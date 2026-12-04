@@ -22,7 +22,7 @@ head:
 
 Redis 没有外部依赖，Linux 和 OS X 是 Redis 开发和测试最多的两个操作系统，官方推荐生产环境使用 Linux 部署 Redis。
 
-个人学习的话，你可以自己本机安装 Redis 或者通过 Redis 官网提供的[在线 Redis 环境](https://try.redis.io/)（少部分命令无法使用）来实际体验 Redis。
+个人学习的话，你可以自己本机安装 Redis 或者通过 Redis 官网提供的[在线 Redis 环境](https://redis.io/try/sandbox/)（少部分命令无法使用）来实际体验 Redis。
 
 ![try-redis](https://oss.javaguide.cn/github/javaguide/database/redis/try.redis.io.png)
 
