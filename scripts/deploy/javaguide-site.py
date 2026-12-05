@@ -136,7 +136,7 @@ def main():
                     print('- ' + p.name)
             return
         if args == ['export-baseline']:
-            subprocess.run(['tar', '--exclude=./.*', '--exclude=./' + MARKER,
+            subprocess.run(['tar', '--exclude=*/.*', '--exclude=./' + MARKER,
                             '-czf', '-', '-C', str(RELEASES / 'baseline'), '.'], check=True)
             return
         if len(args) != 2 or not re.fullmatch(VERSION, args[1]):
