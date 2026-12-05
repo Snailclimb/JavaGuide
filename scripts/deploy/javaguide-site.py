@@ -59,11 +59,15 @@ def asset_from_html(directory):
     return paths[0].lstrip('/')
 
 
-def prepare(target, version):
+def validate_site(target):
     for name in ('index.html', ARTICLE, 'sitemap.xml'):
         if not (target / name).stat().st_size:
             raise ValueError('empty ' + name)
     asset_from_html(target)
+
+
+def prepare(target, version):
+    validate_site(target)
     for file in SHARED.iterdir():
         shutil.copyfile(str(file), str(target / file.name))
     (target / '.well-known').symlink_to(ACME)
@@ -148,6 +152,12 @@ def main():
         if args == ['export-baseline']:
             subprocess.run(['tar', '--dereference', '--exclude=*/.*', '--exclude=./' + MARKER,
                             '-czf', '-', '-C', str(RELEASES / 'baseline'), '.'], check=True)
+            return
+        if args == ['check-build']:
+            with tempfile.TemporaryDirectory(dir=str(RELEASES), prefix='.validate-') as tmp:
+                unpack_stream(Path(tmp), sys.stdin.buffer)
+                validate_site(Path(tmp))
+            print('Build validated. Current version: ' + CURRENT.resolve().name)
             return
         if len(args) != 2 or not re.fullmatch(VERSION, args[1]):
             raise ValueError('invalid operation or release')

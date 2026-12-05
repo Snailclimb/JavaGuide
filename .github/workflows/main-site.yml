@@ -7,11 +7,11 @@ on:
       operation:
         description: 操作
         type: choice
-        options: [status, publish, rollback, rehearse]
+        options: [status, check-build, publish, rollback, rehearse]
         default: status
         required: true
       target:
-        description: 发布填成功的 Docs Test 运行 ID；回滚填 status 列出的版本；其他操作留空
+        description: check-build 或 publish 填成功的 Docs Test 运行 ID；回滚填 status 列出的版本；其他操作留空
         type: string
         required: false
 
@@ -34,7 +34,7 @@ jobs:
       TARGET: ${{ inputs.target }}
     steps:
       - name: Prepare the selected main build
-        if: inputs.operation == 'publish'
+        if: inputs.operation == 'publish' || inputs.operation == 'check-build'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -68,6 +68,7 @@ jobs:
                   -o ServerAliveInterval=15 -i "$sshdir/key" "javaguide-deploy@$SSH_HOST")
           case "$OPERATION" in
             status) "${remote[@]}" status ;;
+            check-build) "${remote[@]}" check-build < "$RUNNER_TEMP/build/site.tar.gz" ;;
             publish) "${remote[@]}" "publish $SITE_VERSION" < "$RUNNER_TEMP/build/site.tar.gz" ;;
             rehearse)
               "${remote[@]}" export-baseline > "$RUNNER_TEMP/rehearsal.tar.gz"
