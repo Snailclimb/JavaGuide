@@ -1,0 +1,81 @@
+name: JavaGuide 主站手动发布与回滚
+run-name: 'javaguide.cn · ${{ inputs.operation }} · ${{ inputs.target || github.run_id }}'
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: 操作
+        type: choice
+        options: [status, publish, rollback, rehearse]
+        default: status
+        required: true
+      target:
+        description: 发布填成功的 Docs Test 运行 ID；回滚填 status 列出的版本；其他操作留空
+        type: string
+        required: false
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: javaguide-main-site
+  cancel-in-progress: false
+
+jobs:
+  site:
+    if: github.ref == 'refs/heads/main' && github.repository_id == '132464395'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: javaguide-production
+    env:
+      OPERATION: ${{ inputs.operation }}
+      TARGET: ${{ inputs.target }}
+    steps:
+      - name: Prepare the selected main build
+        if: inputs.operation == 'publish'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$TARGET" =~ ^[0-9]+$ ]]
+          workflow_id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/test.yml" --jq .id)
+          metadata=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$TARGET")
+          sha=$(jq -er --arg repo "$GITHUB_REPOSITORY" --argjson id "$workflow_id" '
+            select(.workflow_id == $id and .head_repository.full_name == $repo and
+                   .head_branch == "main" and .event == "push" and .conclusion == "success") | .head_sha' <<< "$metadata")
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          gh run download "$TARGET" --repo "$GITHUB_REPOSITORY" --name javaguide-site --dir "$RUNNER_TEMP/build"
+          test -s "$RUNNER_TEMP/build/site.tar.gz"
+          echo "SITE_VERSION=build-$TARGET-$sha" >> "$GITHUB_ENV"
+
+      - name: Run the selected operation
+        env:
+          DEPLOY_KEY: ${{ secrets.SITE_DEPLOY_KEY }}
+          KNOWN_HOST: ${{ secrets.SITE_KNOWN_HOST }}
+          SSH_HOST: ${{ vars.SITE_HOST }}
+        run: |
+          set -euo pipefail
+          umask 077
+          sshdir=$(mktemp -d)
+          trap 'rm -rf "$sshdir"' EXIT
+          printf '%s\n' "$DEPLOY_KEY" > "$sshdir/key"
+          printf '%s\n' "$KNOWN_HOST" > "$sshdir/known_hosts"
+          unset DEPLOY_KEY KNOWN_HOST
+          remote=(ssh -T -p 1030 -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes
+                  -o UserKnownHostsFile="$sshdir/known_hosts" -o ConnectTimeout=20
+                  -o ServerAliveInterval=15 -i "$sshdir/key" "javaguide-deploy@$SSH_HOST")
+          case "$OPERATION" in
+            status) "${remote[@]}" status ;;
+            publish) "${remote[@]}" "publish $SITE_VERSION" < "$RUNNER_TEMP/build/site.tar.gz" ;;
+            rehearse)
+              "${remote[@]}" export-baseline > "$RUNNER_TEMP/rehearsal.tar.gz"
+              "${remote[@]}" "publish rehearsal-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" < "$RUNNER_TEMP/rehearsal.tar.gz"
+              ;;
+            rollback)
+              [[ "$TARGET" =~ ^(baseline|build-[0-9]+-[0-9a-f]{40}|rehearsal-[0-9]+-[0-9]+)$ ]]
+              "${remote[@]}" "rollback $TARGET"
+              ;;
+            *) exit 2 ;;
+          esac | tee -a "$GITHUB_STEP_SUMMARY"
