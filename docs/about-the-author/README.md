@@ -18,6 +18,12 @@ category: 走近作者
 
 ![](https://oss.javaguide.cn/javaguide/%E4%B8%AA%E4%BA%BA%E4%BB%8B%E7%BB%8D.png)
 
+## 毕业以后，我做过哪些工作？
+
+我的第一份工作是在武汉一家外企做开发。那时候我女朋友还在中南财大读书，我下班就去找她。这段日子写在[《刚毕业那两年，我在外企上班，老婆还在读书》](./my-first-two-years-after-graduation.md)里。
+
+后来她去湖北的一个山城上班，我也辞职搬了过去。一个人在家写公众号、维护 JavaGuide，和后来加入团队做远程开发，是两段挺不一样的经历。[《辞职以后，我在山城做 OPC，后来远程工作了近两年》](./from-solo-work-to-remote-work.md)接着讲了这段日子。
+
 ## 我坚持写了多久博客？
 
 时间真快啊！我自己是从大二开始写博客的。那时候就是随意地在博客平台上发发自己的学习笔记和自己写的程序。就比如 [谢希仁老师的《计算机网络》内容总结](../cs-basics/network/computer-network-xiexiren-summary.md) 这篇文章就是我在大二学习计算机网络这门课的时候对照着教材总结的。

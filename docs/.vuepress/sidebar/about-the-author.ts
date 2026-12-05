@@ -12,6 +12,11 @@ export const aboutTheAuthor = arraySidebar([
       "javaguide-100k-star",
       "feelings-after-one-month-of-induction-training",
       "feelings-of-half-a-year-from-graduation-to-entry",
+      {
+        text: "毕业后在外企的两年",
+        link: "my-first-two-years-after-graduation",
+      },
+      { text: "从 OPC 到远程工作", link: "from-solo-work-to-remote-work" },
     ],
   },
   {

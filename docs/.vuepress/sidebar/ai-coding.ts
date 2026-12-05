@@ -3,145 +3,164 @@ import { ICONS } from "./constants.js";
 
 export const aiCoding = arraySidebar([
   {
-    text: "入门",
-    icon: ICONS.BASIC,
+    text: "必看文章",
+    icon: ICONS.STAR,
+    collapsible: true,
+    expanded: true,
     children: [
       {
-        text: "AI 编程开放性面试题",
-        link: "practices/ai-ide",
+        text: "⭐ Claude Code 使用指南和最佳实践",
+        link: "practices/claudecode-tips",
       },
       {
-        text: "AI 编程选 CLI 还是 IDE？",
-        link: "practices/cli-vs-ide",
+        text: "⭐ Codex 使用指南和最佳实践",
+        link: "practices/codex-best-practices",
+      },
+      {
+        text: "⭐ Gemini 与 Antigravity 技巧",
+        link: "practices/gemini-antigravity-tips",
+      },
+      {
+        text: "⭐ Vibe Coding 实用技巧",
+        link: "practices/the-cool-tricks-for-vibe-coding",
+      },
+      {
+        text: "⭐ AI 编程 Skills 选型清单",
+        link: "practices/programmer-essential-skills",
       },
     ],
   },
   {
-    text: "Claude Code 与 Codex",
-    icon: ICONS.CODE,
+    text: "入门与选型",
+    icon: ICONS.BASIC,
+    collapsible: true,
     children: [
       {
-        text: "⭐️Claude Code 使用指南",
-        link: "practices/claudecode-tips",
+        text: "CLI 还是 IDE？",
+        link: "practices/cli-vs-ide",
       },
       {
-        text: "Claude Code 核心命令详解",
+        text: "AI 编程面试题",
+        link: "practices/ai-ide",
+      },
+    ],
+  },
+  {
+    text: "编程工具指南",
+    icon: ICONS.TOOL,
+    collapsible: true,
+    children: [
+      {
+        text: "Claude Code 常用命令",
         link: "practices/claudecode-commands",
       },
       {
-        text: "⭐️OpenAI Codex 最佳实践指南",
-        link: "practices/codex-best-practices",
-      },
-      {
-        text: "高颜值 Claude Code 替代 OMP",
+        text: "oh-my-pi（OMP）入门",
         link: "practices/oh-my-pi",
       },
       {
-        text: "Ghostty 安装、配置和常见技巧",
+        text: "Ghostty 终端配置",
         link: "practices/ghostty",
       },
       {
-        text: "Claude Code Agent View 多会话管理",
+        text: "IDEA 中使用 CC GUI",
+        link: "project/cc-guide",
+      },
+    ],
+  },
+  {
+    text: "开发工作流",
+    icon: ICONS.GIT,
+    collapsible: true,
+    children: [
+      {
+        text: "Spec Coding 规范驱动开发",
+        link: "practices/spec-coding",
+      },
+      {
+        text: "用 CLAUDE.md 写项目规则",
+        link: "practices/claude-md-best-practices",
+      },
+      {
+        text: "用 Agent View 管理多会话",
         link: "practices/claudecode-agentview",
       },
     ],
   },
   {
-    text: "Claude Code 原理",
-    icon: ICONS.CODE,
-    prefix: "principles/",
+    text: "Skills 选用",
+    icon: ICONS.COMPONENT,
+    collapsible: true,
     children: [
       {
-        text: "Claude Code 上下文管理",
-        link: "claude-code-context-management",
-      },
-      {
-        text: "Claude Code 记忆系统",
-        link: "claude-code-memory",
-      },
-      {
-        text: "Claude Code Skills 原理",
-        link: "claude-code-skills",
-      },
-      {
-        text: "Claude Code Hooks 原理",
-        link: "claude-code-hooks",
-      },
-      {
-        text: "Claude Code 多 Agent 机制",
-        link: "claude-code-multi-agent",
-      },
-    ],
-  },
-  {
-    text: "规范与提效",
-    icon: ICONS.PERFORMANCE,
-    children: [
-      {
-        text: "⭐️Vibe Coding 实用技巧总结",
-        link: "practices/the-cool-tricks-for-vibe-coding",
-      },
-      {
-        text: "Spec Coding 规范驱动编程",
-        link: "practices/spec-coding",
-      },
-      {
-        text: "⭐️CLAUDE.md 最佳实践",
-        link: "practices/claude-md-best-practices",
-      },
-      {
-        text: "⭐️AI 编程必备 Skills 推荐",
-        link: "practices/programmer-essential-skills",
-      },
-      {
-        text: "AI 编程 Skills 选型与精简",
+        text: "Skills 选型与精简",
         link: "practices/skill-selection-and-pruning",
       },
       {
-        text: "mattpocock/skills 深度使用指南",
+        text: "mattpocock/skills 使用指南",
         link: "practices/mattpocock-skills",
       },
       {
-        text: "mattpocock/skills 精选 10 个 Skill",
-        link: "practices/mattpocock-skills-picks",
-      },
-      {
-        text: "一个好用的 AI 绘图 Skill",
+        text: "用 draw.io Skill 画技术图",
         link: "practices/drawio-chart-skill",
       },
     ],
   },
   {
-    text: "AI 编程实战",
-    icon: ICONS.PROJECT,
+    text: "Claude Code 原理",
+    icon: ICONS.FRAMEWORK,
+    collapsible: true,
     children: [
       {
-        text: "IDEA + Qoder 插件多场景实战",
+        text: "上下文管理",
+        link: "principles/claude-code-context-management",
+      },
+      {
+        text: "记忆系统",
+        link: "principles/claude-code-memory",
+      },
+      {
+        text: "Skills 加载机制",
+        link: "principles/claude-code-skills",
+      },
+      {
+        text: "Hooks 触发机制",
+        link: "principles/claude-code-hooks",
+      },
+      {
+        text: "多 Agent 协作",
+        link: "principles/claude-code-multi-agent",
+      },
+    ],
+  },
+  {
+    text: "项目实战",
+    icon: ICONS.PROJECT,
+    collapsible: true,
+    children: [
+      {
+        text: "Qoder：深分页优化与重构",
         link: "cases/idea-qoder-plugin",
       },
       {
-        text: "Trae + MiniMax 多场景实战",
+        text: "Trae：Redis 排障与重构",
         link: "cases/trae-m2.7",
       },
       {
-        text: "Claude Code 接入第三方模型实战",
+        text: "GLM-5.1：JVM 诊断与慢查询",
         link: "cases/cc-glm5.1",
       },
       {
-        text: "DeepSeek V4 + Claude Code 实战",
+        text: "DeepSeek V4：代码审计与迁移",
         link: "cases/deepseek-v4-claude-code",
       },
       {
-        text: "MiniMax M3 + Claude Code 实战",
+        text: "MiniMax M3：Redis SCAN 与监控",
         link: "cases/cc-m3",
       },
       {
-        text: "Kimi K3 多场景实战",
+        text: "Kimi K3：全栈开发与 Java 改造",
         link: "cases/kimi-k3",
-      },
-      {
-        text: "IDEA + CC GUI 插件实战",
-        link: "project/cc-guide",
       },
     ],
   },

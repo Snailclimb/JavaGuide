@@ -28,6 +28,30 @@ Skill 刚出来那会，模型能力还没那么强。项目还没读明白就�
 
 之前的[万字详解 Agent Skills](https://javaguide.cn/ai/agent/skills.html)讲过 Skill 和 Prompt、MCP 的区别；如果你想知道我为什么开始删减 Skills，可以接着看最新写的这篇 [强模型时代，AI 编程 Skills 还有必要装吗？](./skill-selection-and-pruning.md)。
 
+## xg-dev-skills
+
+xg-dev-skills 是我整理的一组中文开发 Skills。里面有 5 个，每个都可以单独装。拿 Java 项目里常见的接口改动来说，写代码时可以用 `xg-java-dev` 理清旧调用方依赖的行为。等 PR 收到一句“这里可能会把老用户的设置覆盖掉”，就可以用 `xg-review-code` 顺着调用链核实这条意见。
+
+| Skill                    | 什么时候用                                                        |
+| ------------------------ | ----------------------------------------------------------------- |
+| `xg-restate-and-confirm` | 需求还有歧义，希望 Agent 先说清它理解的交付范围，等你确认再动手   |
+| `xg-java-dev`            | 在 Java 或 Spring Boot 项目里写功能、做重构，或弄清已有代码的行为 |
+| `xg-diagnose-bug`        | 手头有出错样本或性能退化的现象，需要查明原因，再验证修复是否有效  |
+| `xg-review-code`         | 合并前检查改动可能引入的回归，或逐条核实已经收到的评审意见        |
+| `xg-release-check`       | Web 功能准备上线，需要结合待发版本和目标环境判断能否发布          |
+
+如果你眼下就有一个 PR 要审，可以先只装代码审查这一个。在项目根目录运行下面的命令，就能给当前项目的 Codex 安装它。
+
+```bash
+npx --yes skills add https://github.com/Snailclimb/xg-dev-skills --agent codex --skill xg-review-code -y
+```
+
+装好后，在 Codex 里新开一个对话就可以这样问：
+
+> 用 $xg-review-code 看一下当前分支对设置接口的改动。旧客户端不传新增字段时，已经保存的设置会被覆盖吗？请指出哪段代码决定了这个结果。
+
+项目地址：<https://github.com/Snailclimb/xg-dev-skills>
+
 ## Superpowers
 
 Superpowers 把需求澄清、计划、TDD、Git Worktree、子 Agent 协作、代码审查和完成前验证串成一套开发方法。它适合陌生代码库、复杂功能和高风险改动；改文案、补空值判断、调整一条校验逻辑时，这套流程通常太重。
@@ -80,7 +104,7 @@ Claude Code 安装界面会让你选择作用范围：
 | `tdd`                    | 用 RED-GREEN-REFACTOR 循环开发功能或修复 Bug               |
 | `code-review`            | 分别检查代码规范和实现是否符合原始需求                     |
 | `to-spec` / `to-tickets` | 把已有讨论整理成规格说明，再拆成带依赖关系的任务           |
-| `domain-modeling`        | 统一领域术语，并把关键决策写进 `CONTEXT.md` 和 ADR         |
+| `domain-modeling`        | 用 `GLOSSARY.md` 记录术语，用 ADR 记录关键决策             |
 
 跨 Agent 安装可以使用：
 
@@ -94,7 +118,7 @@ npx skills@latest add mattpocock/skills
 
 这套 Skills 适合已经有基本开发习惯、只想补几个薄弱环节的人。如果项目里已经有稳定的需求模板、TDD 规范和代码审查流程，重复安装对应 Skill 不会带来多少帮助。
 
-这几个 Skill 的实际用法和适用边界，我单独写了一篇：[mattpocock/skills：我最推荐的 4 个 AI 编程 Skill](https://javaguide.cn/ai-coding/practices/mattpocock-skills.html)。
+这几个 Skill 的实际用法和适用边界，我单独写了一篇：[mattpocock/skills 里，我最推荐的 4 个 AI 编程 Skill](https://javaguide.cn/ai-coding/practices/mattpocock-skills.html)。
 
 项目地址：<https://github.com/mattpocock/skills>
 
@@ -315,18 +339,19 @@ Claude API 这个 Skill 面向的是 AI 应用开发。只在 IDE 里使用 Codi
 
 ## 怎么选
 
-| 你反复遇到的问题                         | 优先考虑                         | 不建议安装的情况                           |
-| ---------------------------------------- | -------------------------------- | ------------------------------------------ |
-| 复杂功能容易漏需求、漏测试               | Superpowers                      | 主要处理小改动，现有 Agent 已能稳定完成    |
-| 只想补需求澄清、Bug 诊断、TDD 或代码审查 | mattpocock/skills                | 项目已经有稳定的等价流程                   |
-| 团队要统一 Agents、Hooks、记忆和安全策略 | ECC                              | 只缺一项代码审查或 TDD 流程                |
-| PRD、技术方案经常写不清楚                | Doc Co-Authoring                 | 只是改一小段已有文档                       |
-| 没有设计系统，AI 生成页面经常千篇一律    | UI UX Pro Max                    | 项目已经有成熟的组件库和设计规范           |
-| React / Next.js 页面能跑但性能问题多     | Vercel React Best Practices      | 项目没有使用 React                         |
-| 提交前想补一轮通用代码审查               | Code Review Expert               | 项目风险主要来自内部规则，通用检查帮不上忙 |
-| PostgreSQL 查询和表结构经常需要返工      | Supabase Postgres Best Practices | 项目使用 MySQL 或其他数据库                |
-| 正在开发 Claude API 应用                 | Claude API                       | 只在 IDE 里使用 Coding Agent               |
-| 想把反复失败的任务沉淀成 Skill           | skill-creator                    | 没做过无 Skill 基线测试                    |
+| 你反复遇到的问题                                              | 优先考虑                         | 不建议安装的情况                           |
+| ------------------------------------------------------------- | -------------------------------- | ------------------------------------------ |
+| Java 项目改接口时容易漏看旧调用方，或 PR 评审意见需要逐条核实 | xg-dev-skills                    | 项目已有覆盖这些场景的开发和审查流程       |
+| 复杂功能容易漏需求、漏测试                                    | Superpowers                      | 主要处理小改动，现有 Agent 已能稳定完成    |
+| 只想补需求澄清、Bug 诊断、TDD 或代码审查                      | mattpocock/skills                | 项目已经有稳定的等价流程                   |
+| 团队要统一 Agents、Hooks、记忆和安全策略                      | ECC                              | 只缺一项代码审查或 TDD 流程                |
+| PRD、技术方案经常写不清楚                                     | Doc Co-Authoring                 | 只是改一小段已有文档                       |
+| 没有设计系统，AI 生成页面经常千篇一律                         | UI UX Pro Max                    | 项目已经有成熟的组件库和设计规范           |
+| React / Next.js 页面能跑但性能问题多                          | Vercel React Best Practices      | 项目没有使用 React                         |
+| 提交前想补一轮通用代码审查                                    | Code Review Expert               | 项目风险主要来自内部规则，通用检查帮不上忙 |
+| PostgreSQL 查询和表结构经常需要返工                           | Supabase Postgres Best Practices | 项目使用 MySQL 或其他数据库                |
+| 正在开发 Claude API 应用                                      | Claude API                       | 只在 IDE 里使用 Coding Agent               |
+| 想把反复失败的任务沉淀成 Skill                                | skill-creator                    | 没做过无 Skill 基线测试                    |
 
 我的做法是先不用 Skill 跑一次同类任务。模型本来就能稳定完成，就不装；同一个问题反复出现，再去看候选项目的 `SKILL.md`、`scripts/` 和 `references/`，确认它确实补上了缺口，也没有危险命令或过宽权限。
 

@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>已付款，会员为什么没开通？</title>
+    <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+    <style>
+      .tint-primary {
+        background: color-mix(in srgb, var(--primary) 12%, transparent);
+        border-color: color-mix(in srgb, var(--primary) 42%, var(--border));
+        color: var(--foreground);
+      }
+      .tint-success {
+        background: color-mix(in srgb, var(--success) 13%, transparent);
+        border-color: color-mix(in srgb, var(--success) 45%, var(--border));
+        color: var(--success);
+      }
+      .tint-warning {
+        background: color-mix(in srgb, var(--warning) 13%, transparent);
+        border-color: color-mix(in srgb, var(--warning) 48%, var(--border));
+        color: var(--warning);
+      }
+      .tint-error {
+        background: color-mix(in srgb, var(--error) 12%, transparent);
+        border-color: color-mix(in srgb, var(--error) 45%, var(--border));
+        color: var(--error);
+      }
+      .tint-muted {
+        background: color-mix(in srgb, var(--foreground) 5%, transparent);
+        border-color: var(--border);
+        color: var(--muted-foreground);
+      }
+      .zone-refund {
+        background: color-mix(in srgb, var(--primary) 4%, var(--background));
+        border-color: color-mix(in srgb, var(--primary) 28%, var(--border));
+      }
+      .zone-order {
+        background: color-mix(in srgb, var(--foreground) 2%, var(--background));
+        border-color: var(--border);
+      }
+      .state-node {
+        transition:
+          transform 120ms ease,
+          border-color 140ms ease,
+          background-color 140ms ease,
+          box-shadow 140ms ease;
+      }
+      .state-node:hover {
+        border-color: var(--primary);
+        background: color-mix(in srgb, var(--primary) 7%, var(--card));
+      }
+      .state-node[aria-pressed="true"] {
+        border-color: var(--primary);
+        background: color-mix(in srgb, var(--primary) 13%, var(--card));
+        box-shadow: 0 0 0 2px
+          color-mix(in srgb, var(--primary) 28%, transparent);
+      }
+      .state-node:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+      }
+      .pending-box {
+        background: color-mix(in srgb, var(--warning) 9%, var(--card));
+        border-color: color-mix(in srgb, var(--warning) 45%, var(--border));
+      }
+      .quote-box {
+        background: color-mix(in srgb, var(--foreground) 3.5%, var(--card));
+        border-left: 3px solid var(--primary);
+      }
+      .step-banner {
+        background: color-mix(in srgb, var(--primary) 8%, var(--card));
+        border-color: color-mix(in srgb, var(--primary) 30%, var(--border));
+      }
+    </style>
+  </head>
+  <body
+    class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0"
+  >
+    <main class="max-w-[960px] mx-auto px-4 py-4 space-y-3">
+      <!-- 顶部标题与第一步提示 -->
+      <header class="space-y-2.5">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h1
+            class="text-[24px] leading-tight font-bold tracking-tight text-[var(--foreground)]"
+          >
+            已付款，会员为什么没开通？
+          </h1>
+          <span
+            class="text-[13px] px-2.5 py-0.5 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)]"
+          >
+            模拟展示 · 依据《开发一个轻量化的后台管理》订单管理
+          </span>
+        </div>
+        <div
+          class="step-banner rounded-lg border px-3.5 py-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[15px]"
+        >
+          <span class="font-bold text-[var(--primary)] shrink-0"
+            >排查第一步</span
+          >
+          <span class="text-[var(--foreground)] font-medium">
+            先按商户订单号核对下单的书架账号
+          </span>
+          <span class="text-[var(--muted-foreground)] text-[14px]">
+            （用户链接指向下单账号，扫码付款的微信身份可能属于另一人）
+          </span>
+        </div>
+      </header>
+
+      <!-- 交互状态图：显式区分「订单状态」与「已支付订单的退款情况」 -->
+      <section
+        class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5"
+        aria-label="订单状态与退款情况交互图"
+      >
+        <div
+          class="grid grid-cols-1 lg:grid-cols-[1.08fr_auto_1fr] gap-3 items-stretch"
+        >
+          <!-- 左区：订单状态（3 种枚举） -->
+          <div
+            class="zone-order rounded-lg border p-3 flex flex-col justify-between gap-2.5"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-[14px] font-bold text-[var(--foreground)]"
+                  >一、订单状态</span
+                >
+                <span class="text-[13px] text-[var(--muted-foreground)]"
+                  >现有 3 种状态</span
+                >
+              </div>
+              <span class="text-[13px] font-mono text-[var(--muted-foreground)]"
+                >pending / paid / closed</span
+              >
+            </div>
+
+            <!-- 第一行：待支付 -> 已支付 -->
+            <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+              <button
+                type="button"
+                data-key="pending"
+                aria-pressed="true"
+                class="state-node text-left rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2.5 cursor-pointer"
+              >
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="text-[17px] font-bold text-[var(--foreground)]"
+                    >待支付</span
+                  >
+                  <span
+                    class="text-[13px] font-mono text-[var(--muted-foreground)]"
+                    >pending</span
+                  >
+                </div>
+                <div class="mt-1 flex items-center justify-between gap-1">
+                  <span
+                    class="text-[13px] px-1.5 py-0.5 rounded border tint-warning font-medium"
+                    >暂不计入权益</span
+                  >
+                  <span class="text-[13px] text-[var(--muted-foreground)]"
+                    >可查单</span
+                  >
+                </div>
+              </button>
+
+              <div
+                class="flex flex-col items-center justify-center px-0.5 text-[var(--muted-foreground)]"
+                aria-hidden="true"
+              >
+                <span class="text-[12px] font-medium whitespace-nowrap"
+                  >查单匹配</span
+                >
+                <svg width="34" height="14" viewBox="0 0 34 14" fill="none">
+                  <path
+                    d="M1 7H31M31 7L25 2M31 7L25 12"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+
+              <button
+                type="button"
+                data-key="paid"
+                aria-pressed="false"
+                class="state-node text-left rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2.5 cursor-pointer"
+              >
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="text-[17px] font-bold text-[var(--foreground)]"
+                    >已支付</span
+                  >
+                  <span
+                    class="text-[13px] font-mono text-[var(--muted-foreground)]"
+                    >paid</span
+                  >
+                </div>
+                <div class="mt-1 flex items-center justify-between gap-1">
+                  <span
+                    class="text-[13px] px-1.5 py-0.5 rounded border tint-success font-medium"
+                    >计 1 年权益</span
+                  >
+                  <span class="text-[13px] text-[var(--muted-foreground)]"
+                    >看退款 →</span
+                  >
+                </div>
+              </button>
+            </div>
+
+            <!-- 第二行：已关闭 -->
+            <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+              <button
+                type="button"
+                data-key="closed"
+                aria-pressed="false"
+                class="state-node text-left rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2 cursor-pointer"
+              >
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="text-[17px] font-bold text-[var(--foreground)]"
+                    >已关闭</span
+                  >
+                  <span
+                    class="text-[13px] font-mono text-[var(--muted-foreground)]"
+                    >closed</span
+                  >
+                </div>
+                <div class="mt-1 flex items-center justify-between gap-1">
+                  <span
+                    class="text-[13px] px-1.5 py-0.5 rounded border tint-muted font-medium"
+                    >不计入权益</span
+                  >
+                  <span class="text-[13px] text-[var(--warning)] font-medium"
+                    >含待确认</span
+                  >
+                </div>
+              </button>
+              <div class="hidden sm:block"></div>
+              <div
+                class="text-[13px] leading-snug text-[var(--muted-foreground)] px-1"
+              >
+                每笔已确认支付的年度订单本身就是一年会员权益；退款不作为第 4
+                种订单状态。
+              </div>
+            </div>
+          </div>
+
+          <!-- 中间桥接箭头 -->
+          <div
+            class="flex lg:flex-col items-center justify-center gap-1 text-[var(--primary)] py-0.5"
+            aria-hidden="true"
+          >
+            <span class="text-[13px] font-bold whitespace-nowrap"
+              >仅已支付单</span
+            >
+            <svg
+              class="hidden lg:block"
+              width="28"
+              height="16"
+              viewBox="0 0 28 16"
+              fill="none"
+            >
+              <path
+                d="M2 8H25M25 8L18 2.5M25 8L18 13.5"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <svg
+              class="lg:hidden"
+              width="16"
+              height="22"
+              viewBox="0 0 16 22"
+              fill="none"
+            >
+              <path
+                d="M8 2V19M8 19L3 13M8 19L13 13"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span
+              class="text-[13px] text-[var(--muted-foreground)] whitespace-nowrap"
+              >决定权益</span
+            >
+          </div>
+
+          <!-- 右区：退款情况（挂在已支付订单下，非独立订单状态） -->
+          <div
+            class="zone-refund rounded-lg border border-dashed p-3 flex flex-col justify-between gap-2"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[14px] font-bold text-[var(--foreground)]"
+                >二、已支付订单的退款情况</span
+              >
+              <span class="text-[13px] text-[var(--muted-foreground)]"
+                >已登记退款维度</span
+              >
+            </div>
+
+            <div class="space-y-2">
+              <button
+                type="button"
+                data-key="refund_none"
+                aria-pressed="false"
+                class="state-node w-full text-left rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2 flex items-center justify-between gap-2 cursor-pointer"
+              >
+                <div>
+                  <span class="text-[16px] font-bold text-[var(--foreground)]"
+                    >无退款</span
+                  >
+                  <span class="ml-2 text-[14px] text-[var(--muted-foreground)]"
+                    >未登记退款</span
+                  >
+                </div>
+                <span
+                  class="text-[13px] px-2 py-0.5 rounded border tint-success font-semibold shrink-0"
+                  >计入 1 年</span
+                >
+              </button>
+
+              <button
+                type="button"
+                data-key="refund_partial"
+                aria-pressed="false"
+                class="state-node w-full text-left rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2 flex items-center justify-between gap-2 cursor-pointer"
+              >
+                <div>
+                  <span class="text-[16px] font-bold text-[var(--foreground)]"
+                    >部分退款</span
+                  >
+                  <span class="ml-2 text-[14px] text-[var(--muted-foreground)]"
+                    >累计未满全额</span
+                  >
+                </div>
+                <span
+                  class="text-[13px] px-2 py-0.5 rounded border tint-success font-semibold shrink-0"
+                  >保留 1 年</span
+                >
+              </button>
+
+              <button
+                type="button"
+                data-key="refund_full"
+                aria-pressed="false"
+                class="state-node w-full text-left rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2 flex items-center justify-between gap-2 cursor-pointer"
+              >
+                <div>
+                  <span class="text-[16px] font-bold text-[var(--foreground)]"
+                    >累计全额退款</span
+                  >
+                  <span class="ml-2 text-[14px] text-[var(--muted-foreground)]"
+                    >已退满订单额</span
+                  >
+                </div>
+                <span
+                  class="text-[13px] px-2 py-0.5 rounded border tint-error font-semibold shrink-0"
+                  >剔除并重算</span
+                >
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 详情面板：点击任意状态即时更新 -->
+      <section
+        id="detail-panel"
+        class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3.5"
+        aria-live="polite"
+      >
+        <!-- 选中状态标题栏 -->
+        <div
+          class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--card-border)]"
+        >
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span
+              id="d-dimension"
+              class="text-[13px] font-semibold px-2.5 py-0.5 rounded border tint-primary"
+            ></span>
+            <h2
+              id="d-title"
+              class="text-[20px] font-bold text-[var(--foreground)]"
+            ></h2>
+          </div>
+          <span
+            id="d-entitlement"
+            class="text-[14px] font-semibold px-3 py-1 rounded-full border"
+          ></span>
+        </div>
+
+        <!-- 两栏紧凑信息区 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- 左栏：支付结果 + 对应的需求原句 -->
+          <div class="space-y-3.5">
+            <div>
+              <h3
+                class="text-[15px] font-bold text-[var(--foreground)] mb-1.5 flex items-center gap-1.5"
+              >
+                <span
+                  class="inline-block w-2 h-2 rounded-full bg-[var(--primary)]"
+                ></span>
+                支付结果
+              </h3>
+              <p
+                id="d-result"
+                class="text-[16px] leading-relaxed text-[var(--foreground)]"
+              ></p>
+              <p
+                id="d-why"
+                class="mt-1.5 text-[14.5px] leading-relaxed text-[var(--muted-foreground)]"
+              ></p>
+            </div>
+
+            <div>
+              <h3
+                class="text-[15px] font-bold text-[var(--foreground)] mb-1.5 flex items-center gap-1.5"
+              >
+                <span
+                  class="inline-block w-2 h-2 rounded-full bg-[var(--primary)]"
+                ></span>
+                对应的需求原句
+              </h3>
+              <div id="d-quotes" class="space-y-2"></div>
+            </div>
+          </div>
+
+          <!-- 右栏：站长能做什么 + 待确认规则 -->
+          <div class="space-y-3.5">
+            <div>
+              <h3
+                class="text-[15px] font-bold text-[var(--foreground)] mb-1.5 flex items-center gap-1.5"
+              >
+                <span
+                  class="inline-block w-2 h-2 rounded-full bg-[var(--primary)]"
+                ></span>
+                站长能做什么
+              </h3>
+              <ul
+                id="d-actions"
+                class="space-y-1.5 text-[15.5px] leading-relaxed text-[var(--foreground)] list-disc pl-5"
+              ></ul>
+            </div>
+
+            <div class="pending-box rounded-lg border px-3.5 py-2.5">
+              <div class="flex items-center gap-2 mb-1.5">
+                <span
+                  class="text-[13px] font-bold px-2 py-0.5 rounded border tint-warning"
+                  >待确认</span
+                >
+                <span class="text-[14.5px] font-bold text-[var(--foreground)]"
+                  >文档尚未确定的规则</span
+                >
+              </div>
+              <ul
+                id="d-tbd"
+                class="space-y-1 text-[14.5px] leading-relaxed text-[var(--foreground)] list-disc pl-5"
+              ></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer
+        class="flex flex-wrap items-center justify-between gap-2 text-[13px] text-[var(--muted-foreground)] px-1"
+      >
+        <span>点击上方任意节点切换详情（支持键盘 ← / → 切换）</span>
+        <span>纯前端模拟说明 · 不连接微信支付，不修改任何订单或项目文件</span>
+      </footer>
+    </main>
+
+    <script>
+      const STATES = {
+        pending: {
+          dimension: "订单状态 · pending",
+          title: "待支付（pending）",
+          entitlement: "会员权益：暂不计入",
+          entitlementTone: "tint-warning",
+          result:
+            "本地仍记录为待支付，尚未确认收款，因此这笔订单暂不计入会员期限。",
+          why: "常见原因：微信已扣款但异步回调延迟/未送达、支付仍在处理中，或支付窗口已结束成为首页待办中的「超时待核实订单」。",
+          actions: [
+            "先按商户订单号核对下单的书架账号（注意扫码付款的微信身份可能属于另一人）。",
+            "点击「查询微信支付结果」，复用现有渠道查单逻辑核实渠道真实状态。",
+            "只有渠道确认成功，且订单号、渠道流水号、金额、币种全部匹配时，才更新本地为已支付并计入 1 年权益（回调与查单同时到达，同一订单只计一次）。",
+            "若查单返回「支付处理中」，保留待支付状态；若「查单失败」，可稍后重试。",
+          ],
+          tbd: [
+            "渠道查单发现实付金额或币种不匹配时，除不更新本地结果外，后续人工处置流程待确认。",
+            "待支付订单超时后是否允许站长在后台手动关闭，以及自动关闭的触发时机待确认。",
+          ],
+          quotes: [
+            "现有订单状态为待支付（pending）、已支付（paid）和已关闭（closed）。",
+            "收到「已付款但会员没开通」的反馈，先按订单号核对账号。对待支付订单可以点「查询微信支付结果」，复用现有渠道查单逻辑。渠道确认成功且订单、流水、金额、币种匹配后才更新本地结果；支付处理中保留待支付，查单失败可稍后重试。回调和查单同时到达，同一订单只计一次。",
+          ],
+        },
+        paid: {
+          dimension: "订单状态 · paid",
+          title: "已支付（paid）",
+          entitlement: "会员权益：默认计入 1 年（视退款情况）",
+          entitlementTone: "tint-success",
+          result:
+            "本地已确认收款成功，订单详情有支付成功时间与渠道流水号；每笔已确认支付的年度订单本身就是一年的会员权益。",
+          why: "若状态已显示 paid 却反馈「会员没开通」，常见原因有二：① 买错/代付账号（用户登录的不是下单书架账号）；② 该单已登记累计全额退款，已被剔除出会员期限计算（详见右侧「退款情况」）。",
+          actions: [
+            "按商户订单号打开订单详情，先点击用户链接核对下单的书架账号，排查是否他人代付或登错账号。",
+            "分别核对详情中的三项信息：支付结果、这笔订单是否计入会员期限、账号当前到期日，并查看已登记退款。",
+            "按支付时间核对续期起算点：有效期内从原到期日顺延一年，已过期从本次支付时间起算。",
+            "如需退款，沿用「微信商户平台办理 + 按商户退款单号补查登记」的现有流程。",
+          ],
+          tbd: [
+            "确认「买错账号 / 他人微信代付」时，后台是否支持跨账号转移权益或人工调整到期日待确认。",
+            "按商户退款单号补查登记是否直接做到后台订单详情页，还是继续沿用既有命令/流程待确认。",
+          ],
+          quotes: [
+            "用户链接指向下单的书架账号，扫码付款的微信身份可能属于另一人。",
+            "每笔已确认支付的年度订单本身就是一年的会员权益。现有订单状态为待支付（pending）、已支付（paid）和已关闭（closed）。订单详情分别展示支付结果、这笔订单是否计入会员期限，以及账号当前到期日。",
+            "已支付订单可核对退款与到期日。退款沿用商户平台办理、按商户退款单号补查登记的现有流程。",
+          ],
+        },
+        closed: {
+          dimension: "订单状态 · closed",
+          title: "已关闭（closed）",
+          entitlement: "会员权益：不计入",
+          entitlementTone: "tint-muted",
+          result: "本地订单状态为已关闭，未确认支付成功，不计入任何会员期限。",
+          why: "若用户拿着已关闭的订单反馈「已扣款」，需核对商户订单号是否看错（如重试下单产生了新订单），或核对商户平台真实交易流水。",
+          actions: [
+            "按商户订单号查询订单详情，核对下单的书架账号、金额、下单时间与支付状态。",
+            "按书架用户筛选该账号的全部订单，排查是否另有其他待支付或已支付订单。",
+          ],
+          tbd: [
+            "文档仅写明对「待支付订单」可点「查询微信支付结果」；已关闭订单若用户称实际已扣款，后台是否允许查单或从 closed 恢复为 paid 待确认。",
+            "已关闭订单是否区分并展示具体关闭原因（如超时关闭、渠道关闭）待确认。",
+          ],
+          quotes: [
+            "支持按商户订单号、书架用户、支付状态和时间查询。详情展示商品、金额、币种、下单时间、支付成功时间、渠道流水号和已登记退款。",
+            "现有订单状态为待支付（pending）、已支付（paid）和已关闭（closed）。",
+            "对待支付订单可以点「查询微信支付结果」，复用现有渠道查单逻辑。",
+          ],
+        },
+        refund_none: {
+          dimension: "退款情况 · 隶属已支付（paid）订单",
+          title: "无退款（已支付订单）",
+          entitlement: "会员权益：计入 1 年",
+          entitlementTone: "tint-success",
+          result:
+            "订单状态为已支付（paid）且未登记任何退款，该笔订单正常计入 1 年会员权益。",
+          why: "起算规则：下单时会员仍有效，从原到期日顺延一年；已过期则从本次支付时间起算。若读者仍称没开通，重点核对是否登录了与下单账号不同的书架账号。",
+          actions: [
+            "核对详情中的下单书架账号（区分扫码付款的微信身份）以及账号当前到期日。",
+            "向读者确认对应的书架账号与顺延/起算后的到期日。",
+            "如确实要退款，在商户平台办理后按商户退款单号补查登记。",
+          ],
+          tbd: [
+            "确认已支付且无退款、但读者因买错账号无法使用时，是否提供后台人工换绑或补偿时长待确认。",
+          ],
+          quotes: [
+            "每笔已确认支付的年度订单本身就是一年的会员权益。",
+            "未全额退款的已支付订单按支付时间依次计算，会员仍有效时从原到期日顺延一年，已过期时从本次支付时间起算。",
+            "已支付订单可核对退款与到期日。退款沿用商户平台办理、按商户退款单号补查登记的现有流程。",
+          ],
+        },
+        refund_partial: {
+          dimension: "退款情况 · 隶属已支付（paid）订单",
+          title: "部分退款（已支付订单）",
+          entitlement: "会员权益：保留该单 1 年",
+          entitlementTone: "tint-success",
+          result:
+            "订单状态仍为已支付（paid），已登记部分退款但累计未达全额，系统仍保留该笔订单的 1 年会员权益。",
+          why: "规则明确：只要未累计至全额退款，这笔已支付订单仍按支付时间参与会员期限计算，不会因部分退款而失效。",
+          actions: [
+            "在订单详情中核对「已登记退款」金额、「这笔订单是否计入会员期限」与账号当前到期日。",
+            "如后续在商户平台继续退还剩余金额，按新商户退款单号补查登记，累计满全额后再触发剔除重算。",
+          ],
+          tbd: [
+            "后台订单列表是否用额外角标或筛选条件区分「已支付（含部分退款）」与普通已支付订单待确认。",
+            "多次部分退款在订单详情中的逐笔明细展示格式与后台补查入口待确认。",
+          ],
+          quotes: [
+            "未全额退款的已支付订单按支付时间依次计算，会员仍有效时从原到期日顺延一年，已过期时从本次支付时间起算。",
+            "部分退款保留该单权益，累计全额退款后剔除该单并重新计算。",
+            "已支付订单可核对退款与到期日。退款沿用商户平台办理、按商户退款单号补查登记的现有流程。",
+          ],
+        },
+        refund_full: {
+          dimension: "退款情况 · 隶属已支付（paid）订单",
+          title: "累计全额退款（已支付订单）",
+          entitlement: "会员权益：剔除该单并重算",
+          entitlementTone: "tint-error",
+          result:
+            "已登记的退款累计达到订单全额；订单本身属于已支付后的退款登记维度（文档未另设「已退款」订单状态），但该笔订单会被剔除出会员期限并重新计算。",
+          why: "若该账号没有其他未全额退款的已支付订单，剔除重算后会员即不再有效——这正是「曾经已付款，但当前会员未开通」的一类直接原因。",
+          actions: [
+            "在订单详情中核对「已登记退款」、是否计入会员期限，以及剔除该单后重新计算出的账号当前到期日。",
+            "核对同一书架用户下是否还有其他未全额退款的已支付订单仍在计入。",
+            "若商户平台已全额退款但本地尚未登记，按商户退款单号补查登记（重复登记同一笔退款不会重复扣减期限）。",
+          ],
+          tbd: [
+            "累计全额退款后，订单列表与详情是否仅保持 status=paid 并靠「已登记退款 / 不计入期限」提示，还是增加独立界面标签待确认。",
+            "按商户退款单号补查登记的操作入口是否直接集成到管理页，还是继续使用维护命令待确认。",
+          ],
+          quotes: [
+            "现有订单状态为待支付（pending）、已支付（paid）和已关闭（closed）。订单详情分别展示支付结果、这笔订单是否计入会员期限，以及账号当前到期日。",
+            "部分退款保留该单权益，累计全额退款后剔除该单并重新计算。",
+            "已支付订单可核对退款与到期日。退款沿用商户平台办理、按商户退款单号补查登记的现有流程。",
+          ],
+        },
+      };
+
+      const ORDER = [
+        "pending",
+        "paid",
+        "closed",
+        "refund_none",
+        "refund_partial",
+        "refund_full",
+      ];
+      const buttons = Array.from(document.querySelectorAll("button[data-key]"));
+      let activeKey = "pending";
+
+      function render(key) {
+        const data = STATES[key];
+        if (!data) return;
+        activeKey = key;
+
+        for (const btn of buttons) {
+          btn.setAttribute("aria-pressed", String(btn.dataset.key === key));
+        }
+
+        document.getElementById("d-dimension").textContent = data.dimension;
+        document.getElementById("d-title").textContent = data.title;
+
+        const ent = document.getElementById("d-entitlement");
+        ent.textContent = data.entitlement;
+        ent.className =
+          "text-[14px] font-semibold px-3 py-1 rounded-full border " +
+          data.entitlementTone;
+
+        document.getElementById("d-result").textContent = data.result;
+        document.getElementById("d-why").textContent = data.why;
+
+        const actionsEl = document.getElementById("d-actions");
+        actionsEl.innerHTML = "";
+        for (const text of data.actions) {
+          const li = document.createElement("li");
+          li.textContent = text;
+          actionsEl.appendChild(li);
+        }
+
+        const tbdEl = document.getElementById("d-tbd");
+        tbdEl.innerHTML = "";
+        for (const text of data.tbd) {
+          const li = document.createElement("li");
+          li.textContent = text;
+          tbdEl.appendChild(li);
+        }
+
+        const quotesEl = document.getElementById("d-quotes");
+        quotesEl.innerHTML = "";
+        for (const q of data.quotes) {
+          const bq = document.createElement("blockquote");
+          bq.className =
+            "quote-box rounded-r-md px-3 py-2 text-[14.5px] leading-relaxed text-[var(--foreground)]";
+          bq.textContent = "“" + q + "”";
+          quotesEl.appendChild(bq);
+        }
+      }
+
+      for (const btn of buttons) {
+        btn.addEventListener("click", () => render(btn.dataset.key));
+      }
+
+      window.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+        const idx = ORDER.indexOf(activeKey);
+        const next =
+          event.key === "ArrowRight"
+            ? ORDER[(idx + 1) % ORDER.length]
+            : ORDER[(idx - 1 + ORDER.length) % ORDER.length];
+        render(next);
+      });
+
+      render("pending");
+    </script>
+  </body>
+</html>
