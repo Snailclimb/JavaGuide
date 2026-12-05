@@ -487,7 +487,7 @@ public  class Person implements Comparable<Person> {
         pdata.put(new Person("李四", 20), "lisi");
         pdata.put(new Person("王五", 10), "wangwu");
         pdata.put(new Person("小红", 5), "xiaohong");
-        // 得到key的值的同时得到key所对应的值
+        // 遍历所有 key，打印每个 key 的年龄和姓名
         Set<Person> keys = pdata.keySet();
         for (Person key : keys) {
             System.out.println(key.getAge() + "-" + key.getName());
