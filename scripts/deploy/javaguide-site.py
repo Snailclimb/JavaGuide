@@ -18,7 +18,7 @@ RELEASES = BASE / 'releases'
 CURRENT = BASE / 'current'
 HISTORY = BASE / 'history/assets'
 SHARED = BASE / 'verification'
-LEGACY = Path('/www/wwwroot/javaguide.cn')
+ACME = BASE / 'acme'
 VERSION = r'(?:baseline|build-[0-9]+-[0-9a-f]{40}|rehearsal-[0-9]+-[0-9]+)'
 MARKER = 'site-release.txt'
 ARTICLE = 'java/basis/java-basic-questions-01.html'
@@ -66,16 +66,17 @@ def prepare(target, version):
     asset_from_html(target)
     for file in SHARED.iterdir():
         shutil.copyfile(str(file), str(target / file.name))
-    (target / '.well-known').symlink_to(LEGACY / '.well-known')
+    (target / '.well-known').symlink_to(ACME)
     (target / MARKER).write_text(version + '\n')
-    # Old pages can request chunks after a release or rollback. Nginx first
-    # checks the active release, then this append-only hard-link archive.
+    # Preserve the original bytes of each URL for old pages and rollbacks.
     for file in (target / 'assets').rglob('*'):
         if file.is_file():
             backup = HISTORY / file.relative_to(target / 'assets')
             backup.parent.mkdir(parents=True, exist_ok=True)
             if not backup.exists():
                 os.link(str(file), str(backup))
+    (target / 'assets').rename(target / '.version-assets')
+    (target / 'assets').symlink_to('.version-assets')
 
 
 def point_to(version):
@@ -106,6 +107,15 @@ def verify(version):
 
 def activate(version):
     old = CURRENT.resolve().name
+    # Every version has its own assets view. Its own files win on name
+    # collisions. Add missing historical URLs before switching the pointer.
+    view = RELEASES / version / '.version-assets'
+    for file in HISTORY.rglob('*'):
+        if file.is_file():
+            dest = view / file.relative_to(HISTORY)
+            if not dest.exists():
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                os.link(str(file), str(dest))
     point_to(version)
     try:
         verify(version)
@@ -136,7 +146,7 @@ def main():
                     print('- ' + p.name)
             return
         if args == ['export-baseline']:
-            subprocess.run(['tar', '--exclude=*/.*', '--exclude=./' + MARKER,
+            subprocess.run(['tar', '--dereference', '--exclude=*/.*', '--exclude=./' + MARKER,
                             '-czf', '-', '-C', str(RELEASES / 'baseline'), '.'], check=True)
             return
         if len(args) != 2 or not re.fullmatch(VERSION, args[1]):
