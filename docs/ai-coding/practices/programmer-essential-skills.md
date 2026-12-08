@@ -30,7 +30,7 @@ Skill 刚出来那会，模型能力还没那么强。项目还没读明白就�
 
 ## xg-dev-skills
 
-xg-dev-skills 是我整理的一组中文开发 Skills。里面有 5 个，每个都可以单独装。拿 Java 项目里常见的接口改动来说，写代码时可以用 `xg-java-dev` 理清旧调用方依赖的行为。等 PR 收到一句“这里可能会把老用户的设置覆盖掉”，就可以用 `xg-review-code` 顺着调用链核实这条意见。
+xg-dev-skills 是我自用的一些开发相关的 Skill，覆盖需求确认、Java 开发、故障诊断、代码评审和上线验收：
 
 | Skill                    | 什么时候用                                                        |
 | ------------------------ | ----------------------------------------------------------------- |
@@ -40,15 +40,15 @@ xg-dev-skills 是我整理的一组中文开发 Skills。里面有 5 个，每�
 | `xg-review-code`         | 合并前检查改动可能引入的回归，或逐条核实已经收到的评审意见        |
 | `xg-release-check`       | Web 功能准备上线，需要结合待发版本和目标环境判断能否发布          |
 
-如果你眼下就有一个 PR 要审，可以先只装代码审查这一个。在项目根目录运行下面的命令，就能给当前项目的 Codex 安装它。
+拿 Java 项目里常见的接口改动来说，写代码时可以用 `xg-java-dev` 理清旧调用方依赖的行为。等 PR 收到一句“这里可能会把老用户的设置覆盖掉”，就可以用 `xg-review-code` 顺着调用链核实这条意见。
 
-```bash
-npx --yes skills add https://github.com/Snailclimb/xg-dev-skills --agent codex --skill xg-review-code -y
-```
+在要使用这些 Skill 的项目里打开你的 Coding Agent（例如 Codex），把下面这句话直接发给它就行：
 
-装好后，在 Codex 里新开一个对话就可以这样问：
+> 请按你支持的安装方式，把这个仓库里的所有 skill 安装到当前项目，装好后列出它们的名称。仓库地址是 [https://github.com/Snailclimb/xg-dev-skills](https://github.com/Snailclimb/xg-dev-skills)
 
-> 用 $xg-review-code 看一下当前分支对设置接口的改动。旧客户端不传新增字段时，已经保存的设置会被覆盖吗？请指出哪段代码决定了这个结果。
+只想装一个时，直接告诉助手要装哪个。例如：
+
+> 请按你支持的安装方式，从 [https://github.com/Snailclimb/xg-dev-skills](https://github.com/Snailclimb/xg-dev-skills) 只安装 `xg-review-code` 到当前项目。
 
 项目地址：<https://github.com/Snailclimb/xg-dev-skills>
 

@@ -86,6 +86,8 @@ AI 生成的代码，一定要过测试、审查和可回滚的提交管理。�
 - [mattpocock/skills 使用指南](./practices/mattpocock-skills.md)：用知识库面试、SDK 升级和订单导出讲解需求访谈、资料核实、Bug 诊断与代码审查。
 - [drawio-chart Skill 开源](./practices/drawio-chart-skill.md)：分享如何用 Agent 自动生成可编辑的 draw.io 技术图，适合流程图、架构图和模块关系图。
 - [15 个 Gemini 和 Antigravity 实用技巧](./practices/gemini-antigravity-tips.md)：用知识书架的订单和评论审核案例，讲解方案评审、代码批注和页面验收。
+- [DeepSeek Harness 使用与原理](./practices/deepseek-harness-guide.md)：系统梳理 DSH 的定位与亮点、7 个上手技巧，以及“一切皆插件”的底层架构与 Cordis 插件机制。
+- [10 个值得装的 DeepSeek Harness 插件](./practices/deepseek-harness-plugins.md)：精选 10 个高实用性的 DSH 插件与开源客户端，覆盖多后端终端、侧栏工作台、计划批注、上下文分析和飞书/微信机器人。
 - [OpenAI Codex 最佳实践指南](./practices/codex-best-practices.md)：讲 Codex 云端智能体和 CLI 怎么配提示词、工具权限和安全策略。
 - [高颜值 Claude Code 替代 OMP](./practices/oh-my-pi.md)：介绍这个高颜值 Claude Code 替代工具的 Hashline、LSP/DAP、内置工具、多模型路由和上手配置。
 - [Claude Code Agent View 多会话管理](./practices/claudecode-agentview.md)：多 Agent 并行时，最怕状态乱、权限确认乱，这篇主要解决这个问题。

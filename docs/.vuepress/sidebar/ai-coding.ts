@@ -21,6 +21,10 @@ export const aiCoding = arraySidebar([
         link: "practices/gemini-antigravity-tips",
       },
       {
+        text: "⭐ DeepSeek Harness 使用与原理",
+        link: "practices/deepseek-harness-guide",
+      },
+      {
         text: "⭐ Vibe Coding 实用技巧",
         link: "practices/the-cool-tricks-for-vibe-coding",
       },
@@ -28,31 +32,48 @@ export const aiCoding = arraySidebar([
         text: "⭐ AI 编程 Skills 选型清单",
         link: "practices/programmer-essential-skills",
       },
-    ],
-  },
-  {
-    text: "入门与选型",
-    icon: ICONS.BASIC,
-    collapsible: true,
-    children: [
       {
-        text: "CLI 还是 IDE？",
-        link: "practices/cli-vs-ide",
-      },
-      {
-        text: "AI 编程面试题",
+        text: "⭐ 10 道 AI 编程相关的开放性面试问题",
         link: "practices/ai-ide",
       },
     ],
   },
   {
-    text: "编程工具指南",
+    text: "工具与工作流",
     icon: ICONS.TOOL,
     collapsible: true,
     children: [
       {
+        text: "DeepSeek Harness 插件推荐",
+        link: "practices/deepseek-harness-plugins",
+      },
+      {
         text: "Claude Code 常用命令",
         link: "practices/claudecode-commands",
+      },
+      {
+        text: "用 CLAUDE.md 写项目规则",
+        link: "practices/claude-md-best-practices",
+      },
+      {
+        text: "用 Agent View 管理多会话",
+        link: "practices/claudecode-agentview",
+      },
+      {
+        text: "Spec Coding 规范驱动开发",
+        link: "practices/spec-coding",
+      },
+      {
+        text: "Skills 选型与精简",
+        link: "practices/skill-selection-and-pruning",
+      },
+      {
+        text: "mattpocock/skills 使用指南",
+        link: "practices/mattpocock-skills",
+      },
+      {
+        text: "用 draw.io Skill 画技术图",
+        link: "practices/drawio-chart-skill",
       },
       {
         text: "oh-my-pi（OMP）入门",
@@ -65,44 +86,6 @@ export const aiCoding = arraySidebar([
       {
         text: "IDEA 中使用 CC GUI",
         link: "project/cc-guide",
-      },
-    ],
-  },
-  {
-    text: "开发工作流",
-    icon: ICONS.GIT,
-    collapsible: true,
-    children: [
-      {
-        text: "Spec Coding 规范驱动开发",
-        link: "practices/spec-coding",
-      },
-      {
-        text: "用 CLAUDE.md 写项目规则",
-        link: "practices/claude-md-best-practices",
-      },
-      {
-        text: "用 Agent View 管理多会话",
-        link: "practices/claudecode-agentview",
-      },
-    ],
-  },
-  {
-    text: "Skills 选用",
-    icon: ICONS.COMPONENT,
-    collapsible: true,
-    children: [
-      {
-        text: "Skills 选型与精简",
-        link: "practices/skill-selection-and-pruning",
-      },
-      {
-        text: "mattpocock/skills 使用指南",
-        link: "practices/mattpocock-skills",
-      },
-      {
-        text: "用 draw.io Skill 画技术图",
-        link: "practices/drawio-chart-skill",
       },
     ],
   },

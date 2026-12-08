@@ -22,7 +22,7 @@ head:
 
 下面这些内容基本来自我这一年多的使用记录，偏实战，不追求把官方文档重新讲一遍。
 
-PS：Claude Code 迭代非常快，本文按 v2.1.218（2026-07-24）的官方文档和个人使用经验整理。命令、权限模式、插件、Auto Mode、Sub-Agent 和 Worktree 行为，可能受版本、平台、账号套餐、provider 和安装渠道影响。实际使用前，最好先看 `claude --version`、`claude --help`、`/help` 和官方文档。比如 `/run`、`/verify` 需要 v2.1.145+；`/code-review` 支持 effort 等级、`--comment` 和 `--fix`；`/simplify` 当前更适合理解成 cleanup-only review，不是完整的 correctness bug review。
+> **版本说明**：本文按 v2.1.218（2026-07-24）的官方文档和我的使用经验整理。实际行为可能受版本、平台、账号套餐、provider 和安装渠道影响，可以先用 `claude --version` 核对版本，再看 `claude --help`、`/help` 和官方文档。比如 `/run` 和 `/verify` 都需要 v2.1.145+。
 
 国内使用还要考虑账号、网络、成本和第三方中转稳定性。GLM、MiniMax、Kimi、DeepSeek 这类国产模型可以作为替代或补充；但碰到大规模代码修改、复杂重构、长链路排错，Claude 目前仍然值得单独研究。
 
@@ -46,19 +46,21 @@ PS：Claude Code 迭代非常快，本文按 v2.1.218（2026-07-24）的官方�
 
 ### 放在哪里
 
-`CLAUDE.md` 可以放在多个位置。官方的加载顺序大致从全局到局部，别只盯着项目根目录那一份：
+`CLAUDE.md` 的加载顺序大致是从全局到局部。除了项目根目录那一份，还有几处也能放规则。
 
 ![CLAUDE.md 层级与优先级](https://oss.javaguide.cn/github/javaguide/ai/coding/claudecode/claude-md-best-practices-file-hierarchy.png)
 
-最外层是组织级文件，通常给 IT 或 DevOps 统一下发规范。macOS 路径是 `/Library/Application Support/ClaudeCode/CLAUDE.md`，Linux/WSL 是 `/etc/claude-code/CLAUDE.md`，Windows 是 `C:\Program Files\ClaudeCode\CLAUDE.md`。这类规则一般不是个人项目里要动的东西。
+| 层级   | 路径                                                                                                                                                      | 用途                                                      |
+| ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| 组织级 | macOS：`/Library/Application Support/ClaudeCode/CLAUDE.md`<br>Linux/WSL：`/etc/claude-code/CLAUDE.md`<br>Windows：`C:\Program Files\ClaudeCode\CLAUDE.md` | IT 或 DevOps 统一下发的规范，个人项目一般用不着改。       |
+| 用户级 | `~/.claude/CLAUDE.md`                                                                                                                                     | 自己在不同项目里通用的偏好。                              |
+| 项目级 | `./CLAUDE.md` 或 `./.claude/CLAUDE.md`                                                                                                                    | 团队共同遵守的项目规则，提交到 Git。                      |
+| 本地级 | `./CLAUDE.local.md`                                                                                                                                       | 只在当前项目用的个人配置，记得加进 `.gitignore`。         |
+| 子目录 | 对应子目录下的 `CLAUDE.md`                                                                                                                                | 只写这个目录的约定，Claude 读到该目录的文件时才按需加载。 |
 
-再往下是用户级 `~/.claude/CLAUDE.md`，适合放自己的通用偏好。项目级文件放在 `./CLAUDE.md` 或 `./.claude/CLAUDE.md`，应该提交到 Git，让团队都看到。本地级 `./CLAUDE.local.md` 只留个人配置，记得加进 `.gitignore`。子目录里的 `CLAUDE.md` 不会一开局就全塞进上下文，Claude 访问到对应目录时才按需加载。
+已加载的规则会一起留在上下文里。作用范围越具体，规则通常加载得越靠后，Claude 也更容易采纳。比如用户级写“统一用空格缩进”，项目级写“这个仓库使用 Tab”，Claude 在这个项目里通常就会用 Tab。
 
-这些文件会一起进入上下文，后加载的文件不会把前面的内容整块覆盖掉。只是越靠近当前项目、作用范围越具体的规则，会排在更后面，Claude 通常也更容易采纳。
-
-比如用户级规则写“统一用空格缩进”，项目级规则写“这个仓库使用 Tab”，那在这个项目里，Claude 通常会优先按项目规则来。官方文档里的加载顺序也是从组织级、用户级，一直到项目级和本地级。
-
-我的习惯是把项目级 `CLAUDE.md` 提交到 Git，只写团队共同遵守的规则。只和自己有关的偏好，比如某个项目里想让提交信息用中文，放进 `CLAUDE.local.md`，再加到 `.gitignore`。
+我只把团队共用的规则放进项目级 `CLAUDE.md`。像“这个项目的提交信息用中文”这样的个人偏好，我会写进 `CLAUDE.local.md`。
 
 项目规模大时，可以拆开：
 
@@ -147,21 +149,16 @@ Auto Mode 的分类器也会参考你在对话里写下的边界，但这不是�
 
 ## 安全边界
 
-生产凭据、数据库密码、云厂商长期 token，不要直接暴露给 Claude；生产环境也别让它直接碰，除非这件事本来就有审批和审计。
-
-Git 这边也要收紧。不要允许它默认 push 到 `main`，更不要让强推远端分支变成一个随手能执行的动作。来源不明的远程脚本，尤其是 `curl | bash` 这种写法，最好只在隔离环境里试。
-
-文件读取范围同样要管住。`.env`、`secrets/`、证书目录、SSH key、数据库 dump、生产日志，这些都不该默认进 Claude 的可读范围。
-
-不只是 `.env`。像 `~/.aws/`、`~/.gcp/`、`~/.kube/`、`~/.ssh/`、Maven `settings.xml`、npm token、生产日志和数据库 dump，都不应该随便暴露给 Claude。真要让它看日志，也尽量先脱敏、截取和限定范围。
-
-真的需要自动化高权限任务时，放进容器、临时凭据、最小权限账号里跑。这样即使命令执行错了，影响范围也更可控。
+- **凭据与环境**：别把生产凭据、数据库密码、云厂商长期 token 或 npm token 直接交给 Claude。要访问生产环境，得有审批和审计。
+- **Git 操作**：别让 Claude 默认就能 push 到 `main`，强推远端分支也要拦住。
+- **文件读取范围**：默认限制读取 `.env`、`secrets/`、证书目录、SSH key、Maven `settings.xml`，以及 `~/.aws/`、`~/.gcp/`、`~/.kube/`、`~/.ssh/`。数据库 dump 和生产日志也一样。真要看日志，先脱敏，只截取排错用得上的那一段。
+- **隔离运行**：来源不明的远程脚本，尤其是 `curl | bash` 这种写法，只在隔离环境里试。高权限任务确实需要自动化时，就放进容器，用临时凭据和最小权限账号跑，缩小误操作的影响范围。
 
 ## MCP、Skills、Sub-Agent 和插件怎么分
 
 Claude Code 周边东西很多，刚接触时确实容易混在一起。我自己的分法大概是这样：
 
-| **机制**    | **解决什么问题**       | **适合放什么**                         | **不适合放什么**       |
+| 机制        | 解决什么问题           | 适合放什么                             | 不适合放什么           |
 | ----------- | ---------------------- | -------------------------------------- | ---------------------- |
 | `CLAUDE.md` | 每次会话都要知道的背景 | 构建命令、目录约定、团队规则           | 多步骤任务流程         |
 | Rules       | 按路径加载局部规则     | 前端规则、后端规则、安全规则           | 全项目都要看的核心约定 |
@@ -214,7 +211,7 @@ MCP Server 要克制。工具越多，Claude 越容易选错，也越难审计�
 
 Skill 放任务步骤，比如代码审查、写测试、改前端页面、网页调研、写技术文章。这些任务每次走法都差不多，不必在聊天里反复提醒。
 
-小 G 之前写过两篇相关的文章：[Agent Skills 是什么？和 Prompt、MCP 到底差在哪？](https://javaguide.cn/ai/agent/skills.html) 和 [AI 编程 Skills 选型清单](https://javaguide.cn/ai-coding/practices/programmer-essential-skills.html)。
+我在 [Agent Skills 是什么？和 Prompt、MCP 到底差在哪？](https://javaguide.cn/ai/agent/skills.html) 里细聊过 Skill 和 Prompt、MCP 的区别。
 
 Skill 就是一份按需加载的任务说明。某类任务怎么做、有哪些约束、要检查哪些点、踩过哪些坑，都写进 `SKILL.md`。
 
@@ -260,7 +257,7 @@ Sub-Agent 我用得比较多。
 
 Claude Code 内置的 subagent 里，我最常见到的是 Explore、Plan 和 general-purpose。这些内置 subagent 都继承父会话权限，但会叠加各自的工具限制：
 
-| **子代理**          | **模型**            | **工具/权限**                    | **用途**                       |
+| 子代理              | 模型                | 工具/权限                        | 用途                           |
 | ------------------- | ------------------- | -------------------------------- | ------------------------------ |
 | **Explore**         | Haiku，偏快速低延迟 | 只读，无 Write / Edit            | 文件发现、代码搜索、代码库探索 |
 | **Plan**            | 继承主对话模型      | 只读，无 Write / Edit            | Plan Mode 下的代码库研究       |
@@ -365,7 +362,7 @@ AI 写代码最麻烦的地方在于，它很会写“看起来合理”的代�
 
 如果测试没有先失败过，就很难确认后面的实现到底修到了哪个问题。否则它可能直接改一堆代码，然后告诉你“已修复”。
 
-[AI 编程 Skills 选型清单](https://javaguide.cn/ai-coding/practices/programmer-essential-skills.html)中推荐的 Superpowers 就把 TDD 给封装好了。
+[AI 编程 Skills 选型清单](https://javaguide.cn/ai-coding/practices/programmer-essential-skills.html) 中推荐的 Superpowers 就把 TDD 给封装好了。
 
 ### 让 Claude 自己验证
 
@@ -477,19 +474,35 @@ Claude 写 commit message 和 PR 描述很快，但最后别只看它的总结�
 
 命令不用背，真用的时候打 `/` 翻一下就行。我平时按两类记。
 
-第一类是基础命令。`/help` 看当前环境到底有哪些命令；`/diff` 看 Claude 改了哪些文件、哪些行；长任务变慢、变飘时，先看 `/context`，上下文太满再用 `/compact`；权限相关看 `/permissions`，规则和记忆的配置位置看 `/memory`，MCP 连接看 `/mcp`，用量拆分看 `/usage`。
+### 基础命令
 
-第二类是 bundled skills / workflow 相关命令。`/code-review` 用来扫当前改动里的 correctness bug、边界条件和潜在风险，可以指定 effort，比如 `/code-review high`；加 `--comment` 可以把发现发成 GitHub PR 行内评论；加 `--fix` 会把 review findings 应用到工作区。
+| 命令                   | 什么时候用                                                                     |
+| ---------------------- | ------------------------------------------------------------------------------ |
+| `/help`                | 看当前环境有哪些命令。                                                         |
+| `/diff`                | 看 Claude 改了哪些文件、哪些行。                                               |
+| `/context`、`/compact` | 长任务变慢、变飘时，先用 `/context` 看上下文占用，快满了再用 `/compact` 压缩。 |
+| `/permissions`         | 查看和调整权限。                                                               |
+| `/memory`              | 查看规则和记忆的配置位置。                                                     |
+| `/mcp`                 | 查看 MCP 连接状态。                                                            |
+| `/usage`               | 查看各项用量明细。                                                             |
 
-`/simplify` 当前更适合当成 cleanup-only review，用来处理复用、简化、效率这类清理项，并自动应用修复。它不是完整的 bug-hunting review。老版本里 `/simplify` 和 `/code-review --fix` 的关系变过，如果你看到的命令行为和本文不一致，优先看当前 `/help` 和官方 commands 文档。
+用 `/compact` 压缩后，根目录的 `CLAUDE.md` 会重新注入，子目录里的嵌套规则不一定会马上回到上下文里。我会先让 Claude 复述当前目标、已改文件、剩余风险和下一步验证命令，再继续往下跑。
 
-`/batch` 用在边界清晰的多模块大改上，会把需求拆成多个工作单元，开后台 Worker 在隔离 worktree 里并行干。`/loop` 用来按间隔重复执行 Prompt，适合轮询 CI 或定时维护；需要立即持续修复直到满足测试全绿、迁移完成等条件时，使用 `/goal`，并写清验收与停止条件。`/run` 用来把应用启动起来，看改动是否生效；`/verify` 更轻，主要做 build 和运行验证，快速确认有没有编译或运行时问题。
+### 工作流命令
 
-这些命令和 bundled skills 迭代很快，不同版本、平台和套餐看到的列表可能不一样。写文章可以介绍经验，真到自己机器上用，还是先看 `/help` 和官方 commands 文档。某个版本里的行为不一定长期保持不变。
+| 命令           | 什么时候用                                                                                                                                                                           |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `/code-review` | 检查当前改动里的逻辑错误、边界条件和潜在风险。可以用 `/code-review high` 指定 effort 等级，加 `--comment` 把发现发成 GitHub PR 行内评论，加 `--fix` 把审查发现的问题直接修在工作区。 |
+| `/simplify`    | 做代码清理（cleanup-only review），找出可以复用、简化或提高效率的地方，并自动应用修复。要全面排查 bug，用 `/code-review`。                                                           |
+| `/batch`       | 做边界清晰的多模块大改。Claude 会把需求拆成多个工作单元，交给后台 Worker 在隔离的 worktree 里并行处理。                                                                              |
+| `/loop`        | 按间隔重复执行 prompt，比如轮询 CI 或定时维护。                                                                                                                                      |
+| `/goal`        | 需要立即开始、持续修到测试全绿或迁移完成时用。先写清验收和停止条件。                                                                                                                 |
+| `/run`         | 启动应用，看改动有没有生效。                                                                                                                                                         |
+| `/verify`      | 做一次轻量的构建和运行验证，快速检查编译或运行时问题。                                                                                                                               |
 
-`/compact` 还有一个容易忽略的点：压缩之后，有些规则不会立刻回到上下文里。根目录的 `CLAUDE.md` 会重新注入，但子目录里的嵌套规则不一定马上回来。长任务压缩后，最好让 Claude 先复述一遍当前目标、已改文件、剩余风险和下一步验证命令，再继续往下跑。
+这些命令和内置 Skills 会随版本变化，不同平台、套餐能看到的列表也可能不同。比如老版本里，`/simplify` 和 `/code-review --fix` 的关系就变过。遇到和本文不一致的地方，先看当前环境的 `/help` 和官方命令文档。
 
-命令细节我在 [Claude Code 核心命令详解：code-review、loop、goal、batch、run、verify](https://javaguide.cn/ai-coding/practices/claudecode-commands.html) 这篇里展开写过，这里就不重复铺太长了。
+具体用法我在 [Claude Code 核心命令详解：code-review、loop、goal、batch、run、verify](https://javaguide.cn/ai-coding/practices/claudecode-commands.html) 里展开写过。
 
 ## 提示词怎么写
 
@@ -544,21 +557,16 @@ Claude 写 commit message 和 PR 描述很快，但最后别只看它的总结�
 
 设计规范也可以做成 Skill，让 Claude 每次写前端前先读项目视觉约束。先把不该出现的套路挡住。后台工具就按后台工具来，信息密度、可扫描性、操作反馈，比“氛围感”重要得多。
 
-[AI 编程 Skills 选型清单](https://javaguide.cn/ai-coding/practices/programmer-essential-skills.html)中也有推荐前端相关的开源 Skills。
+[AI 编程 Skills 选型清单](https://javaguide.cn/ai-coding/practices/programmer-essential-skills.html) 中也有推荐前端相关的开源 Skills。
 
 ## 常见失败模式
 
-我自己踩得最多的是会话太杂。一个会话里同时聊需求、排错、重构、发版，Claude 很快就开始带着前一个话题的惯性做下一个任务。切任务时直接 `/clear`，必要时写一份 `HANDOFF.md`，不要硬撑着同一个上下文继续聊。
-
-第二种是纠正死循环。同一处错误纠正 3 次还不对，就别继续在原上下文里磨了。停下来，重新写起始 prompt，把目标、证据和禁止动作说清楚。
-
-`CLAUDE.md` 膨胀也很常见。规则很多，Claude 反而不遵守，这时不要继续加规则，先删掉代码里能读出来的内容，只保留真实犯错后总结出的约束。
-
-还有一种是无边界调查。让 Claude “看一下这个项目”，它可能一次读几百个文件，上下文很快耗尽。限定目录、目标和禁止动作，或者交给 Sub-Agent。
-
-测试全绿也不代表行为正确。让 Claude 展示证据，对比 main 和 feature 分支，该看日志就看日志，该跑手工验证就跑手工验证。
-
-权限过宽最危险。为了省确认直接 bypass，后面排查误操作会很麻烦。allow/deny、Auto Mode、容器隔离、临时凭据，尽量按风险分层配置。
+- **会话太杂**：我自己踩得最多的就是这个坑。一个会话里同时聊需求、排错、重构、发版，Claude 很容易带着上个话题的思路做下个任务。切任务时我会用 `/clear`，有东西要交接就先写进 `HANDOFF.md`。
+- **纠正死循环**：同一处错误纠正 3 次还不对，就别在原会话里磨了。重新写起始 prompt，把目标、证据和禁止动作说清楚。
+- **`CLAUDE.md` 膨胀**：规则越写越多，Claude 反而容易漏掉该遵守的那几条。先删掉从代码里就能读出来的内容，留下它实际犯过错才补上的约束。
+- **无边界调查**：一句“看一下这个项目”，可能让 Claude 连读几百个文件，把上下文耗光。先限定目录、目标和禁止动作，需要单独调查时就交给 Sub-Agent。
+- **迷信测试全绿**：测试都过了，实际行为仍可能有问题。让 Claude 拿出证据，对比 `main` 和 `feature` 分支的行为，必要时看日志、做手工验证。
+- **权限过宽**：为了少点几次确认就直接 bypass，出了误操作很难排查。按风险配置 allow/deny 规则，再决定哪些操作能交给 Auto Mode，哪些要用容器隔离和临时凭据。
 
 ## 总结
 

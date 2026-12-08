@@ -8,23 +8,43 @@ head:
       content: Claude Code,命令,slash commands,/simplify,/code-review,/review,/loop,/goal,/batch,/run,/verify,/debug,AI编程,AI辅助开发
 ---
 
-你好，我是小 G。Claude Code 里其实有不少好用的命令，例如代码审查、代码简化、定时任务，但我发现很多每天经常用的朋友并不知道，也不知道如何用。
+你好，我是小 G。Claude Code 里其实有不少好用的命令，可以审查代码、清理重复实现，还能定时检查 PR 状态。
 
-很多朋友认为用了 Cluade Code 直接对话就够了，不需要了解这些命令。但站在我用了这么久的角度来看，你了解一下肯定还是更好的。
+很多朋友用 Claude Code 时习惯直接对话。我用下来觉得，这些命令不用死记硬背，知道大概有这么个东西就够了。真需要用的时候，直接输入 `/`，再从列表里选就行。
 
-当然了，了解不是说得死记硬背这些命令。你知道大概有这个东西就足够了！真需要用的时候，直接输入 `/`，再从命令列表里选即可。
+如果你用的是 MiniMax、GLM 等第三方模型，文末附录里有接入步骤和验证清单。
 
 > **版本说明**：本文按 Claude Code v2.1.218（2026-07-25）的官方文档和客户端行为整理。命令更新很快，最终以 `/help`、`/` 命令列表和官方 Commands 页面为准。
+
+## 核心命令速查表
+
+| 命令                    | 定位/用途                                     | 典型使用时机                               |
+| ----------------------- | --------------------------------------------- | ------------------------------------------ |
+| `/code-review`          | 审查当前 diff 或指定 PR，找逻辑错误和边界问题 | 提交前检查本地改动                         |
+| `/review`               | 对 GitHub PR 做一轮只读审查                   | PR 已建好，合并前想快速过一遍              |
+| `/simplify`             | 清理重复实现、过深的分支和低效代码            | 重构已经通过测试，几个类里还留着相似的方法 |
+| `/loop`                 | 在当前会话里按间隔重复执行任务                | 每隔半小时看一次 PR 状态                   |
+| `/goal`                 | 持续执行，直到满足验收条件                    | 现在开始修失败的测试，直到全部通过         |
+| `/debug`                | 结合日志排查 Claude Code 自身的问题           | MCP 连不上，或 Hook 没触发                 |
+| `/run`                  | 启动应用，观察实际行为                        | 改完登录逻辑，想走一遍登录流程             |
+| `/verify`               | 执行构建和运行检查                            | 提交前检查能否编译、运行                   |
+| `/batch`                | 拆分相对独立的改动，让多个 Worker 并行处理    | 一次需求涉及多个可分别交付的模块           |
+| `/permissions`、`/diff` | 查看权限规则、核对实际改动                    | 自动化任务开始前查权限，结束后看改了哪些行 |
+| `/context`、`/compact`  | 查看上下文占用、按需压缩会话                  | 长会话开始漏掉约束，还想接着做             |
 
 ## `/` 菜单里不只有内置命令
 
 在 Claude Code 中输入 `/`，看到的是当前环境里所有可以直接调用的入口。除了 Claude Code 自带的内置命令，这里还会列出 Bundled Skills、用户自己编写的 Skills，以及插件和 MCP Server 提供的命令。具体能看到哪些条目，还会受版本、平台、套餐和当前环境影响。
 
-[官方 Commands 文档](https://code.claude.com/docs/en/commands)把大多数内置命令描述为“行为直接写在 CLI 中”的命令，例如 `/clear`、`/compact`、`/model`、`/diff`、`/context` 和 `/permissions`。[Bundled Skills](https://code.claude.com/docs/en/slash-commands#bundled-skills) 则基于 Prompt 工作：Claude 会加载对应指令，再调用工具或组织子代理完成任务。`/simplify`、`/batch`、`/debug`、`/loop`、`/run`、`/verify`、`/code-review` 和 `/claude-api` 都属于这一类。官方命令表会在这类条目后标注 `Skill`；少数会并行调度多个子代理并在后台运行的能力则标注为 `Workflow`。
+翻看 [官方 Commands 文档](https://code.claude.com/docs/en/commands) 时，可以留意这三种说法。
+
+- **内置命令**的行为大多直接写在 CLI 里，比如 `/clear`、`/compact`、`/model`、`/diff`、`/context` 和 `/permissions`。
+- **Bundled Skills** 靠 Prompt 驱动。Claude 会加载指令，再调用工具或调度子代理。`/simplify`、`/batch`、`/debug`、`/loop`、`/run`、`/verify`、`/code-review` 和 `/claude-api` 都属于这一类，命令表通常标为 `Skill`。具体说明见 [Bundled Skills](https://code.claude.com/docs/en/slash-commands#bundled-skills)。
+- **Workflow** 是少数条目用的标记，表示它们会并行调度多个子代理，在后台运行。
 
 `/review` 是内置命令，用来对 GitHub Pull Request 做一次快速、只读的单轮审查；不带参数时会先列出可选的 Open PR。要检查当前 diff 的正确性问题和清理机会，使用 `/code-review`；要对 PR 做可调节强度的多 Agent 审查，可以执行 `/code-review <level> <PR 编号>`。需要云端深度审查时使用 `/code-review ultra`，`/ultrareview` 目前是它的别名。
 
-## /simplify：代码简化与重构
+## `/simplify`：代码简化与重构
 
 一份改动已经能正常运行，但里面可能留着重复 helper、绕得过深的分支，或者放错层级的业务逻辑。这时再跑 `/simplify`。它会检查当前改动，并尝试应用清理类修复。
 
@@ -165,7 +185,7 @@ case "year", "yearly", "y" -> "month";  // Bug！应该是 "year"
 
 它不适合代替全项目审计。裸跑时主要检查当前增量；代码风格交给 formatter，正确性和安全问题则交给 `/code-review`、`/security-review` 与 SAST 工具。
 
-## /code-review 和 /review：代码审查
+## `/code-review` 和 `/review`：代码审查
 
 本地工作区有一份尚未提交的 diff，先用 `/code-review` 查正确性、边界条件和潜在 Bug。已经提交为 Pull Request，则用 `/review` 选择或指定 PR。涉及登录、支付、权限和上传等敏感模块时，还需要 `/security-review`。
 
@@ -194,14 +214,14 @@ case "year", "yearly", "y" -> "month";  // Bug！应该是 "year"
 
 报告出来后，可以继续输入“修复所有 Critical 问题”，让 Claude 按审查结果修改。
 
-### /code-review、/review、/security-review 怎么选
+### `/code-review`、`/review`、`/security-review` 怎么选
 
 - 当前 diff 或本地变更：`/code-review`
 - 已经创建的 Pull Request：`/review 123`
 - 登录、支付、权限、上传、Webhook 等敏感模块：`/security-review`
 - 核心 PR 合并前需要更重的云端审查：`/code-review ultra`
 
-### /code-review ultra：云端深度审查
+### `/code-review ultra`：云端深度审查
 
 `/code-review ultra` 把审查放到云端沙箱中，由多个 Agent 分析同一个 PR。它适合核心 PR 合并前再加一轮检查。旧命令 `/ultrareview` 仍然保留为别名，但当前官方更推荐 `/code-review ultra`。
 
@@ -216,9 +236,9 @@ case "year", "yearly", "y" -> "month";  // Bug！应该是 "year"
 
 对一份还不敢确认正确的改动，先跑 `/code-review`。等逻辑错误、边界条件和安全问题处理完，再用 `/simplify` 删除冗余代码。若只是刚写完原型，已经有测试证明行为没变，也可以直接让 `/simplify` 做一轮清理。
 
-### 实战案例
+### 案例：认证模块里自测漏掉的问题
 
-有一次我写了一个用户认证模块，自测通过就准备提交了。顺手跑了一遍 `/code-review`，它标出了三个问题：
+我在提交用户认证模块前跑了 `/code-review`。模块已经通过了自测，审查报告里却有三条提醒，分别落在密码重置、Token 配置和日志上。
 
 **Critical：密码重置接口没做速率限制。** 攻击者可以无限次调用重置接口轰炸用户邮箱。这个我自己测试的时候根本想不到——测试环境只有我一个用户，哪来的速率限制需求。
 
@@ -323,13 +343,13 @@ PR 状态、测试结果、文档同步都适合按时间检查。定时任务�
 
 ### 运行限制
 
-调度器每秒检查到期任务，但 Claude 忙于当前对话时不会立刻执行，任务会排队。Recurring Task 还有 jitter：当前最多延迟 30 分钟；间隔小于 1 小时时，延迟上限为半个 interval。要求精确到分钟的调度不要交给 `/loop`。
+- **排队与抖动**。调度器每秒检查到期任务，Claude 正忙于当前对话时，任务会排队。循环任务还有调度抖动（jitter），最多延迟 30 分钟。间隔小于 1 小时时，延迟上限是间隔的一半。要求精确到分钟的任务别交给 `/loop`。
+- **7 天有效期与会话依赖**。循环任务创建 7 天后自动过期，删除前会执行最后一次。会话由 supervisor 托管时，关掉终端也能继续执行。否则，会话关闭期间的任务会跳过，也不会补跑。用 `--resume` 或 `--continue` 恢复同一会话，可以找回尚未过期的任务。
+- **Token 消耗与安全边界**。高频 `/loop` 和长时间运行的 `/goal` 都会持续消耗 Token。改动关键路径前，先提交一份可回滚的版本。定时检查默认只汇报，给 `/goal` 的指令则要写清验收标准、哪些动作需要审批，以及做不下去时怎么退出。
 
-循环任务创建 7 天后自动过期，并在删除前执行最后一次。它依赖当前 Session；Session 由 supervisor 托管时，关闭终端后仍能继续，否则关闭期间不会执行，也不会补跑。使用 `--resume` 或 `--continue` 恢复同一会话时，尚未过期的任务可以恢复。
+需要长期可靠地调度任务时，用 Cloud 或 Desktop Scheduled Tasks。`/loop` 适合会话里的临时检查，不能替代 CI/CD。
 
-高频 `/loop` 和长时间 `/goal` 都会持续消耗 Token。关键路径先提交一份可回滚的版本，定时检查默认只汇报；`/goal` 还要写明验收标准、审批动作和无法继续时的退出方式。需要长期可靠运行时，改用 Cloud 或 Desktop Scheduled Tasks，不要把 `/loop` 当成 CI/CD。
-
-## /debug：排查 Claude Code 运行时问题
+## `/debug`：排查 Claude Code 运行时问题
 
 MCP Server 连不上、Hook 没有触发、工具调用被拒绝，这些问题通常出在 Claude Code 的配置或当前会话。先用对应命令查看实际状态：`/mcp` 检查连接和授权，`/hooks` 查看已经载入的 Hook，`/permissions` 查看生效的权限规则及其来源。状态信息仍解释不了问题时，再运行 `/debug`。
 
@@ -345,11 +365,11 @@ MCP Server 连不上、Hook 没有触发、工具调用被拒绝，这些问题�
 
 `/debug` 解决的是 Claude Code 自身的运行和配置问题。业务代码的 Bug 仍然要用项目的调试器、应用日志和测试排查。
 
-## /run 和 /verify：把改动跑起来
+## `/run` 和 `/verify`：把改动跑起来
 
 Claude Code v2.1.145+ 提供了 `/run` 和 `/verify` 两个 Bundled Skills。前者启动应用并观察结果，后者侧重构建与运行检查。
 
-### /run：启动应用并观察
+### `/run`：启动应用并观察
 
 ```bash
 /run
@@ -357,7 +377,7 @@ Claude Code v2.1.145+ 提供了 `/run` 和 `/verify` 两个 Bundled Skills。前
 
 `/run` 会尝试识别项目的启动方式并拉起应用。改完登录逻辑后，可以让它启动服务，再检查登录流程是否按预期工作。
 
-### /verify：构建或运行来验证改动
+### `/verify`：构建或运行来验证改动
 
 ```bash
 /verify
@@ -365,7 +385,7 @@ Claude Code v2.1.145+ 提供了 `/run` 和 `/verify` 两个 Bundled Skills。前
 
 `/verify` 不要求完整走一遍交互流程，主要执行构建和运行检查，适合先排除编译错误与明显的运行时问题。
 
-### /run-skill-generator：记录项目的启动方式
+### `/run-skill-generator`：记录项目的启动方式
 
 ```bash
 /run-skill-generator
@@ -373,15 +393,15 @@ Claude Code v2.1.145+ 提供了 `/run` 和 `/verify` 两个 Bundled Skills。前
 
 Claude 通常会从 README、`package.json`、`Makefile` 等文件推断启动方式。多模块项目、特殊环境变量或自定义启动脚本容易让它判断错误。先运行一次 `/run-skill-generator`，确认并记录正确流程，后续 `/run` 和 `/verify` 会复用这份配置。
 
-## /batch：多任务并行编排
+## `/batch`：多任务并行编排
 
 `/batch` 适合一次交付多项、彼此相对独立的改动。这组需求同时涉及页面、组件、提示词管理和历史记录：
 
 ```bash
-/batch  1、移除自选股界面，直接通过分析界面来管理，每一行股票的最右侧展示选项，支持删除和分组。
-  2、自选股提取一个组件、K线展示和讨论室都单独提取一个组件出来。
-  3、优化提示词管理，例如支持删除和重命名。
-  4、历史记录目前支持10条记录，这块的设计优化一下。
+/batch 1. 移除自选股界面，直接通过分析界面来管理，每一行股票的最右侧展示选项，支持删除和分组。
+       2. 自选股提取一个组件，K 线展示和讨论室也各自提取一个组件。
+       3. 优化提示词管理，例如支持删除和重命名。
+       4. 历史记录目前支持 10 条记录，这块的设计优化一下。
 ```
 
 Claude 会先把需求拆成多个 Unit（工作单元），通常为 5～30 个，等你确认计划后再启动后台 Worker。每个 Worker 使用独立的 Git Worktree，分别修改对应模块，避免多个 Agent 直接写同一个工作区。
@@ -390,7 +410,7 @@ Claude 会先把需求拆成多个 Unit（工作单元），通常为 5～30 个
 
 Worker 完成后，主进程会逐个检查改动，每个单元通常对应一个独立 PR。
 
-> **风险提示**：`/batch` 适合边界清晰、模块相对独立的大任务；不适合强耦合核心链路一次性大改。共享文件（如 package.json、路由表、公共类型、数据库迁移脚本）容易冲突。使用前建议先 commit 干净工作区。
+> **风险提示**：`/batch` 适合边界清晰、模块相对独立的大任务；不适合强耦合核心链路一次性大改。共享文件（如 `package.json`、路由表、公共类型、数据库迁移脚本）容易冲突。使用前建议先 commit 干净工作区。
 
 ![Claude Code 合并改动](https://oss.javaguide.cn/github/javaguide/ai/coding/claudecode/claudecode-batch-create-pr.png)
 
@@ -398,7 +418,7 @@ Worker 完成后，主进程会逐个检查改动，每个单元通常对应一�
 
 `/context`、`/permissions` 和 `/diff` 分别回答三个问题：当前上下文还剩多少，Claude 被允许执行哪些操作，它刚才实际修改了什么。
 
-### 长会话先看 /context
+### 长会话先看 `/context`
 
 长任务开始遗漏约束或重复读取文件时，先检查上下文占用：
 
@@ -414,7 +434,7 @@ Worker 完成后，主进程会逐个检查改动，每个单元通常对应一�
 
 裸跑 `/compact` 容易把仍在使用的约束一起压缩。示例中明确保留重构目标、已完成改动、剩余 TODO 和关键约束，后续更容易接着做。
 
-### 自动化任务前先收紧 /permissions
+### 自动化任务前先收紧 `/permissions`
 
 `/loop`、`/goal` 和 `/batch` 会让 Claude 在较长时间内持续执行。开始前运行：
 
@@ -432,7 +452,7 @@ Worker 完成后，主进程会逐个检查改动，每个单元通常对应一�
 
 权限由 Claude Code 客户端执行，不依赖模型是否记得你的要求。因此，“不要部署”这类 Prompt 只能作为行为提醒；必须禁止的操作，应落实为 `deny` 规则或 PreToolUse Hook。
 
-### 改完先看 /diff
+### 改完先看 `/diff`
 
 Claude 的文字总结可能漏掉顺手修改的文件。执行：
 
@@ -446,11 +466,9 @@ Claude 的文字总结可能漏掉顺手修改的文件。执行：
 
 ## 按任务规模组合命令
 
-普通功能改动不需要把所有命令跑一遍。先用 `/code-review` 检查当前 diff；确认逻辑后执行 `/simplify`；接着用 `/verify` 跑构建和必要的运行检查，最后通过 `/diff` 人工确认。
-
-多模块需求才考虑 `/batch`。开始前检查 `/permissions`，各个 Worker 完成后分别审查；敏感模块追加 `/security-review`，形成 PR 后再用 `/review` 做合并前检查。
-
-`/loop` 和 `/goal` 也不属于固定流水线。前者只处理周期性检查，后者处理有明确验收条件的连续任务。会话变长时再看 `/context`，必要时带保留范围执行 `/compact`。
+- **普通功能改动**。我一般按 `/code-review` → `/simplify` → `/verify` → `/diff` 的顺序来。先查逻辑，有重复或复杂实现再做清理，接着跑构建和必要的运行检查，最后自己看一遍差异。
+- **多模块需求**。各模块能分开交付时，用 `/permissions` → `/batch` → 逐个审查 Worker 的改动。敏感模块追加 `/security-review`，建好 PR 后再用 `/review` 做合并前检查。
+- **长会话与定时任务**。按间隔检查用 `/loop`，要持续做到满足验收条件用 `/goal`。会话变长时，先用 `/context` 看上下文占用。确实需要压缩，再用 `/compact` 写清要保留的目标和约束。
 
 ## 非交互模式：脚本和 CI 里用 Claude Code
 
@@ -524,17 +542,17 @@ Claude Code on the web 中的任务需要访问本地仓库或命令行时，可
 - [ ] 是否能跑 subagent
 - [ ] 是否能处理长上下文和压缩
 - [ ] 是否支持 MCP 工具调用
-- [ ] 是否能完成真实项目的“改代码 → 跑测试 → 修复”闭环
+- [ ] 是否能在真实项目里改代码、跑测试，再根据测试结果修复问题
 
 ## 几组命令怎么选
 
-`/code-review` 检查当前 diff，`/review` 检查已经创建的 PR。逻辑确认后仍有重复和复杂代码，再运行 `/simplify`。
-
-`/loop` 按时间间隔触发，`/goal` 围绕验收条件持续执行。前者适合定时检查，后者适合修复失败测试或完成技术迁移。
-
-`/run` 用来启动应用并观察实际行为，`/verify` 先做构建和运行检查。复杂项目先让 `/run-skill-generator` 记录正确的启动方式。
-
-`/batch`、`/simplify`、`/goal` 都可能带来较大范围的修改。执行前检查 `/permissions`，执行后看 `/diff`、跑测试。会话过长时，先用 `/context` 找出占用来源，再决定是否执行 `/compact`。
+| 场景                                               | 推荐命令                                                                                                                     |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| 本地改动准备提交，或 PR 已经建好                   | 本地 diff 先用 `/code-review` 查逻辑，已有 PR 用 `/review` 快速过一遍。逻辑确认后还有重复或复杂代码，再用 `/simplify` 清理。 |
+| 想定时看测试结果，或想把失败的测试修好             | 按时间检查用 `/loop`。要持续修到测试全绿，或做到迁移验收通过，用 `/goal`。                                                   |
+| 改完代码，想确认能跑起来                           | 查构建和运行问题用 `/verify`，要启动应用看实际行为用 `/run`。启动方式复杂的项目先用 `/run-skill-generator` 记录流程。        |
+| 准备用 `/batch`、`/simplify` 或 `/goal` 做较大改动 | 执行前用 `/permissions` 查权限，执行后用 `/diff` 核对改动，再跑测试。                                                        |
+| 会话太长，想保留目标接着做                         | 先用 `/context` 看哪里占空间，需要压缩时再用 `/compact` 指定要保留的内容。                                                   |
 
 ## 参考资料
 
