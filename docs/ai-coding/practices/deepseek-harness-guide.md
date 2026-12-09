@@ -90,7 +90,7 @@ dsh plugin --profile web add @deepseek-ai/dsh-client-ui-sidechat
 
 ### 用 `/goal` 设置任务目标
 
-如果连去重规则都还没定，可以借用 [grilling](https://github.com/mattpocock/skills/blob/72188b29f453b07d5759c56e303e1542cb1cea92/skills/productivity/grilling/SKILL.md) 的做法，让 Agent 按取舍分轮追问，并给出建议。比如先确定发现重复记录时是整批跳过，还是只跳过重复项。选了逐条去重，再问用哪个字段判断两条记录是不是同一条。
+如果连去重规则都还没定，可以借用 [grilling](https://javaguide.cn/ai-coding/practices/mattpocock-skills.html) 的做法，让 Agent 按取舍分轮追问，并给出建议。比如先确定发现重复记录时是整批跳过，还是只跳过重复项。选了逐条去重，再问用哪个字段判断两条记录是不是同一条。
 
 ![grilling 先追问待定的取舍，再按答复展开下一轮问题](https://oss.javaguide.cn/projects/shared/grilling-decision-tree.webp)
 
