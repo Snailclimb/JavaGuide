@@ -88,7 +88,7 @@ GraphRAG 会把节点、边、路径和社区摘要纳入检索上下文；图�
 
 ## GraphRAG 和传统向量 RAG 的区别
 
-![GraphRAG 和传统向量 RAG 的区别](https://oss.javaguide.cn/github/javaguide/ai/rag/graphrag-vs-rag.png)
+![GraphRAG 和传统向量 RAG 的区别](https://oss.javaguide.cn/github/javaguide/ai/rag/graphrag-vs-rag.webp)
 
 | 维度     | 传统向量 RAG                 | GraphRAG                               |
 | -------- | ---------------------------- | -------------------------------------- |

@@ -21,7 +21,7 @@ head:
 
 ![群友讨论 grill-me、Trellis 和 Superpowers 各自适合什么任务](https://oss.javaguide.cn/github/javaguide/ai/skills/skill-selection-discussion.png)
 
-[Matt Pocock 的仓库](https://github.com/mattpocock/skills) 里，我最推荐下面四个 Skill。第一次用，可以先照文末的命令装好，再挑手头的一件事试。
+[Matt Pocock 的仓库](https://github.com/mattpocock/skills) 里，我最推荐下面四个 Skill。第一次用，可以把仓库地址发给 Agent，让它帮你装好，再从表里挑一件手头正要做的事试试。
 
 | Skill             | 解决什么问题                   | 什么时候用                             |
 | ----------------- | ------------------------------ | -------------------------------------- |
@@ -58,11 +58,11 @@ head:
 
 ![research 对照两个 SDK 版本的流式事件并记录出处](https://oss.javaguide.cn/github/javaguide/ai/skills/mattpocock-research-sdk-events.webp)
 
-打开返回的 Markdown 笔记，先看“正常结束”那一项，点开出处找到新版的事件定义，再和页面上结束“生成中”状态的监听代码对照。“中途断开”也单独核一次。这样即使两版都保留了同一个结束事件，你也能看出连接意外断开时要不要另做处理。
+打开 Markdown 笔记，从“正常结束”那一项点进新版文档，看看 SDK 发的事件和页面监听的是不是同一个。再看“中途断开”：连接断了，页面还能收到这个事件吗？如果收不到，就得再查查页面靠什么退出“生成中”。
 
 ## 用 `diagnosing-bugs` 复现订单导出超时
 
-`diagnosing-bugs` 帮你找到能复现故障的输入，再用同一组输入验证修复。假设用户反馈订单“大多数时候都能导，偶尔会超时”，你得先拿到一条能跑出超时的请求，才知道改完 SQL 该拿什么来测。
+`diagnosing-bugs` 帮你找到能复现故障的输入，再用同一组输入验证修复。假设用户说“大多数时候都能导，偶尔会超时”。这时就算改了 SQL，再导一次也成功了，怎么知道是改动起了作用，还是这次刚好没碰上超时？
 
 在项目的 Agent 对话里贴上出问题的导出请求，交代租户、日期范围和测试数据。先让它把故障跑出来：
 
@@ -88,7 +88,7 @@ head:
 
 ![同一份 Diff 如何按仓库规范和原始需求分开审查](https://oss.javaguide.cn/github/javaguide/ai/skills/code-review-two-tracks.webp)
 
-比如审查意见说“测试库里全是 A 租户的订单，去掉租户筛选，测试照样能过”。你可以准备 A、B 两家的订单，用 A 的账号导出，再打开 CSV 检查订单归属。只要出现一笔 B 的订单，就能指出是哪条验收条件没满足。
+比如审查意见说“测试库里全是 A 租户的订单，去掉租户筛选，测试照样能过”。你可以准备 A、B 两家的订单，用 A 的账号导出，再打开 CSV 检查订单归属。用 A 的账号导出来的 CSV 里，哪怕只有一笔 B 的订单，也说明“只能导出当前租户的订单”这条没做到。
 
 ## 其他 Skill 按任务选
 
@@ -132,13 +132,13 @@ head:
 
 ### 用 `/improve-codebase-architecture` 找值得重构的模块
 
-`/improve-codebase-architecture` 会检查代码库，把值得调整的模块和接口整理成一份 HTML 报告。比如每次给订单导出加一列，接口、后台任务和文件生成都得跟着改，就可以在仓库里运行这个命令。打开报告，如果报告里提到了导出字段，就选中那一项，接着讨论两个问题：列定义放在哪个模块合适？下次加列时，从哪个接口测就能知道导出的文件是对的？
+`/improve-codebase-architecture` 会检查代码库，把值得调整的模块和接口整理成一份 HTML 报告。比如每次给订单导出加一列，接口、后台任务和文件生成都得跟着改，就可以在仓库里运行这个命令。如果报告里提到导出字段，就挑这一项接着问：列定义放在哪儿，下次加一列才不用跟着改三个地方？改完以后，怎么测才能知道 CSV 里确实多了这一列，值也填对了？
 
 ## 让 Agent 帮你安装 Skill，再配置项目
 
 在目标项目里打开 Codex 或 Claude Code，把 GitHub 仓库地址发给它，就可以让它按 README 帮你安装。直接复制这句就行：
 
-> 帮我安装 https://github.com/mattpocock/skills 里的 Skills。按 README 选适合当前 Agent 的安装方式，装好后告诉我怎么在这个项目里用 `/grill-me`。
+> 帮我安装 <https://github.com/mattpocock/skills> 里的 Skills。按 README 选适合当前 Agent 的安装方式，装好后告诉我怎么在这个项目里用 `/grill-me`。
 
 如果想自己装，同一个 Agent 选一种方式就够了。想自己挑 Skill、改访谈规则，就用 `npx skills`。希望插件自动更新，就选插件安装。
 
