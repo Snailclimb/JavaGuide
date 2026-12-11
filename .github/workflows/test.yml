@@ -30,7 +30,21 @@ jobs:
       - name: Build test
         env:
           NODE_OPTIONS: --max_old_space_size=4096
-        run: pnpm docs:build
+          DOCSEARCH_APP_ID: ${{ vars.DOCSEARCH_APP_ID }}
+          DOCSEARCH_INDEX_NAME: ${{ vars.DOCSEARCH_INDEX_NAME }}
+          DOCSEARCH_API_KEY: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && secrets.DOCSEARCH_API_KEY || '' }}
+        run: |
+          if [[ "$GITHUB_REPOSITORY_ID" == 132464395 && "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]]; then
+            : "${DOCSEARCH_APP_ID:?Missing DocSearch application ID}"
+            : "${DOCSEARCH_INDEX_NAME:?Missing DocSearch index name}"
+            : "${DOCSEARCH_API_KEY:?Missing DocSearch search-only API key}"
+          fi
+          pnpm docs:build
+
+      - name: Verify the production search entry
+        if: github.repository_id == '132464395' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          grep -q 'DocSearch-Button' dist/index.html || { echo 'DocSearch is missing from the built home page'; exit 1; }
 
       - name: Package the main site for optional manual release
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
