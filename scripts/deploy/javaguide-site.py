@@ -149,6 +149,19 @@ def main():
                 if re.fullmatch(VERSION, p.name):
                     print('- ' + p.name)
             return
+        if len(args) == 2 and args[0] == 'export-search-source':
+            release = CURRENT.resolve()
+            if not re.fullmatch(VERSION, args[1]) or release.name != args[1]:
+                raise ValueError('requested version is not active')
+            with tarfile.open(fileobj=sys.stdout.buffer, mode='w|gz') as archive:
+                archive.add(str(release / 'sitemap.xml'), arcname='sitemap.xml')
+                for root, dirs, files in os.walk(str(release)):
+                    dirs[:] = [name for name in dirs if not name.startswith('.') and name != 'assets']
+                    for name in files:
+                        page = Path(root) / name
+                        if name.endswith('.html') and not page.is_symlink() and page.is_file():
+                            archive.add(str(page), arcname=str(page.relative_to(release)))
+            return
         if args == ['export-baseline']:
             subprocess.run(['tar', '--dereference', '--exclude=*/.*', '--exclude=./' + MARKER,
                             '-czf', '-', '-C', str(RELEASES / 'baseline'), '.'], check=True)

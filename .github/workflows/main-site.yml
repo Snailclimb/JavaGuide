@@ -1,5 +1,5 @@
 name: JavaGuide 主站手动发布与回滚
-run-name: 'javaguide.cn · ${{ inputs.operation }} · ${{ inputs.target || github.run_id }}'
+run-name: "javaguide.cn · ${{ inputs.operation }} · ${{ inputs.target || github.run_id }}"
 
 on:
   workflow_dispatch:
@@ -27,7 +27,7 @@ jobs:
   site:
     if: github.ref == 'refs/heads/main' && github.repository_id == '132464395'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     environment: javaguide-production
     env:
       OPERATION: ${{ inputs.operation }}
@@ -51,6 +51,7 @@ jobs:
           echo "SITE_VERSION=build-$TARGET-$sha" >> "$GITHUB_ENV"
 
       - name: Run the selected operation
+        id: site
         env:
           DEPLOY_KEY: ${{ secrets.SITE_DEPLOY_KEY }}
           KNOWN_HOST: ${{ secrets.SITE_KNOWN_HOST }}
@@ -80,3 +81,44 @@ jobs:
               ;;
             *) exit 2 ;;
           esac | tee -a "$GITHUB_STEP_SUMMARY"
+
+          case "$OPERATION" in
+            publish) version=$SITE_VERSION ;;
+            rollback) version=$TARGET ;;
+            rehearse) version=rehearsal-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT ;;
+            *) exit 0 ;;
+          esac
+          mkdir "$RUNNER_TEMP/search-source"
+          "${remote[@]}" "export-search-source $version" | tar -xz -C "$RUNNER_TEMP/search-source"
+          echo "search_version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout the release tooling
+        if: steps.site.outputs.search_version != ''
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Install pnpm
+        if: steps.site.outputs.search_version != ''
+        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320
+
+      - name: Set up Node.js
+        if: steps.site.outputs.search_version != ''
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install indexing dependencies
+        if: steps.site.outputs.search_version != ''
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Synchronize the live DocSearch index
+        if: steps.site.outputs.search_version != ''
+        env:
+          DOCSEARCH_APP_ID: ${{ vars.DOCSEARCH_APP_ID }}
+          DOCSEARCH_INDEX_NAME: ${{ vars.DOCSEARCH_INDEX_NAME }}
+          DOCSEARCH_ADMIN_API_KEY: ${{ secrets.DOCSEARCH_ADMIN_API_KEY }}
+        run: |
+          : "${DOCSEARCH_INDEX_NAME:?Missing production search index name}"
+          DOCSEARCH_SOURCE_DIR="$RUNNER_TEMP/search-source" pnpm docsearch:index

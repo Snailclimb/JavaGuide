@@ -1,3 +1,5 @@
+import { randomUUID } from "node:crypto";
+import { setTimeout as delay } from "node:timers/promises";
 import { load } from "cheerio";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -32,15 +34,34 @@ async function algoliaRequest(path, body, method = "POST") {
   const response = await fetch(`${algoliaHost}${path}`, {
     method,
     headers: algoliaHeaders,
+    signal: AbortSignal.timeout(60_000),
     body: JSON.stringify(body),
   });
 
   if (!response.ok) {
     const text = await response.text();
-    throw new Error(`Algolia request failed ${response.status}: ${text}`);
+    const error = new Error(
+      `Algolia request failed ${response.status}: ${text}`,
+    );
+    error.status = response.status;
+    throw error;
   }
 
   return response.json();
+}
+
+async function waitForTask(indexPath, { taskID }) {
+  const deadline = Date.now() + 180_000;
+  while (Date.now() < deadline) {
+    const task = await algoliaRequest(
+      `${indexPath}/task/${taskID}`,
+      undefined,
+      "GET",
+    );
+    if (task.status === "published") return;
+    await delay(1000);
+  }
+  throw new Error(`Timed out waiting for Algolia task ${taskID}`);
 }
 
 async function fetchText(url) {
@@ -78,7 +99,11 @@ async function readPageHtml(url) {
         ? path.join(decodeURIComponent(pathname.slice(1)), "index.html")
         : decodeURIComponent(pathname.slice(1));
 
-  return readFile(path.join(sourceDir, relativePath), "utf8");
+  const root = path.resolve(sourceDir);
+  const file = path.resolve(root, relativePath);
+  if (!file.startsWith(root + path.sep))
+    throw new Error(`Invalid sitemap URL: ${url}`);
+  return readFile(file, "utf8");
 }
 
 function extractUrlsFromSitemap(xml) {
@@ -225,17 +250,10 @@ async function main() {
   const pageRecords = await mapConcurrent(
     urls,
     async (url, index) => {
-      try {
-        const html = await readPageHtml(url);
-        const records = extractRecords(url, html);
-        console.log(`${index + 1}/${urls.length} ${records.length} ${url}`);
-        return records;
-      } catch (error) {
-        console.warn(
-          `${index + 1}/${urls.length} skipped ${url}: ${error.message}`,
-        );
-        return [];
-      }
+      const html = await readPageHtml(url);
+      const records = extractRecords(url, html);
+      console.log(`${index + 1}/${urls.length} ${records.length} ${url}`);
+      return records;
     },
     concurrency,
   );
@@ -247,10 +265,55 @@ async function main() {
     throw new Error("No records extracted; aborting Algolia update.");
   }
 
-  await algoliaRequest(`/1/indexes/${encodeURIComponent(indexName)}/clear`, {});
+  const live = `/1/indexes/${encodeURIComponent(indexName)}`;
+  const tempName = `${indexName}_stage_${randomUUID()}`;
+  const stage = `/1/indexes/${encodeURIComponent(tempName)}`;
+  try {
+    let copy;
+    try {
+      copy = await algoliaRequest(`${live}/operation`, {
+        operation: "copy",
+        destination: tempName,
+        scope: ["settings", "synonyms", "rules"],
+      });
+    } catch (error) {
+      // A first-time setup has no existing index settings to preserve.
+      if (error.status !== 404) throw error;
+    }
+    if (copy) await waitForTask(stage, copy);
+    await populateIndex(stage, records);
+    const counts = await algoliaRequest(`${stage}/query`, {
+      query: "",
+      hitsPerPage: 0,
+      distinct: false,
+    });
+    if (counts.nbHits !== records.length) {
+      throw new Error(
+        `Staged index contains ${counts.nbHits} of ${records.length} records`,
+      );
+    }
+    const move = await algoliaRequest(`${stage}/operation`, {
+      operation: "move",
+      destination: indexName,
+    });
+    await waitForTask(live, move);
+  } catch (error) {
+    try {
+      await algoliaRequest(stage, undefined, "DELETE");
+    } catch (cleanupError) {
+      if (cleanupError.status !== 404)
+        console.warn(`Could not clean up ${tempName}: ${cleanupError.message}`);
+    }
+    throw error;
+  }
+  console.log(
+    `Published ${records.length} records from ${urls.length} sitemap URLs to ${indexName}.`,
+  );
+}
 
-  await algoliaRequest(
-    `/1/indexes/${encodeURIComponent(indexName)}/settings`,
+async function populateIndex(stage, records) {
+  const settings = await algoliaRequest(
+    `${stage}/settings`,
     {
       attributesForFaceting: ["type", "lang", "language", "version", "tags"],
       attributesToRetrieve: [
@@ -302,9 +365,11 @@ async function main() {
     "PUT",
   );
 
+  await waitForTask(stage, settings);
+  let batch;
   for (let i = 0; i < records.length; i += 1000) {
     const chunk = records.slice(i, i + 1000);
-    await algoliaRequest(`/1/indexes/${encodeURIComponent(indexName)}/batch`, {
+    batch = await algoliaRequest(`${stage}/batch`, {
       requests: chunk.map((body) => ({
         action: "addObject",
         body,
@@ -315,7 +380,7 @@ async function main() {
     );
   }
 
-  console.log("DocSearch index update completed.");
+  await waitForTask(stage, batch);
 }
 
 main().catch((error) => {
