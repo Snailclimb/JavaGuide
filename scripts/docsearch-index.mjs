@@ -28,13 +28,6 @@ const algoliaHeaders = {
 const textOf = ($, selector) =>
   $(selector).first().text().replace(/\s+/g, " ").trim();
 
-const slug = (value) =>
-  value
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 80);
-
 async function algoliaRequest(path, body, method = "POST") {
   const response = await fetch(`${algoliaHost}${path}`, {
     method,
@@ -102,7 +95,7 @@ function recordFor({ url, title, hierarchy, content, anchor, type, position }) {
   const recordUrl = anchor ? `${url}#${anchor}` : url;
 
   return {
-    objectID: `${slug(url)}-${anchor || "page"}-${position}`,
+    objectID: `${url}#${position}`,
     hierarchy,
     content,
     anchor,
