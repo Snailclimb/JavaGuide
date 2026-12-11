@@ -282,16 +282,7 @@ async function main() {
     }
     if (copy) await waitForTask(stage, copy);
     await populateIndex(stage, records);
-    const counts = await algoliaRequest(`${stage}/query`, {
-      query: "",
-      hitsPerPage: 0,
-      distinct: false,
-    });
-    if (counts.nbHits !== records.length) {
-      throw new Error(
-        `Staged index contains ${counts.nbHits} of ${records.length} records`,
-      );
-    }
+    await verifyRecordCount(stage, records.length);
     const move = await algoliaRequest(`${stage}/operation`, {
       operation: "move",
       destination: indexName,
@@ -309,6 +300,25 @@ async function main() {
   console.log(
     `Published ${records.length} records from ${urls.length} sitemap URLs to ${indexName}.`,
   );
+}
+
+async function verifyRecordCount(stage, expected) {
+  const deadline = Date.now() + 180_000;
+  let count;
+  do {
+    const result = await algoliaRequest(`${stage}/query`, {
+      query: "",
+      hitsPerPage: 0,
+      distinct: false,
+    });
+    count = result.nbHits;
+    if (count === expected) return;
+    console.log(
+      `Waiting for staged records to become searchable: ${count}/${expected}`,
+    );
+    await delay(3000);
+  } while (Date.now() < deadline);
+  throw new Error(`Staged index contains ${count} of ${expected} records`);
 }
 
 async function populateIndex(stage, records) {
@@ -366,21 +376,22 @@ async function populateIndex(stage, records) {
   );
 
   await waitForTask(stage, settings);
-  let batch;
+  const batches = [];
   for (let i = 0; i < records.length; i += 1000) {
     const chunk = records.slice(i, i + 1000);
-    batch = await algoliaRequest(`${stage}/batch`, {
+    const batch = await algoliaRequest(`${stage}/batch`, {
       requests: chunk.map((body) => ({
         action: "addObject",
         body,
       })),
     });
+    batches.push(batch);
     console.log(
       `Uploaded ${Math.min(i + chunk.length, records.length)}/${records.length}`,
     );
   }
 
-  await waitForTask(stage, batch);
+  await mapConcurrent(batches, (task) => waitForTask(stage, task), 6);
 }
 
 main().catch((error) => {
