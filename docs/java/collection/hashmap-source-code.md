@@ -271,6 +271,8 @@ HashMap 只提供了 put 用于添加元素，putVal 方法只是给 put 方法�
 1. 如果定位到的数组位置没有元素 就直接插入。
 2. 如果定位到的数组位置有元素就和要插入的 key 比较，如果 key 相同就直接覆盖，如果 key 不相同，就判断 p 是否是一个树节点，如果是就调用 `e = ((TreeNode<K,V>)p).putTreeVal(this, tab, hash, key, value)` 将元素添加进入。如果不是就遍历链表插入（插入的是链表尾部）。
 
+对于链表插入，树化检查发生在**新节点尾插之后**：先执行 `p.next = newNode(hash, key, value, null)`，再判断 `binCount >= TREEIFY_THRESHOLD - 1` 并调用 `treeifyBin(tab, hash)`，随后跳出遍历循环，继续执行公共的 `++modCount`、`++size` 和扩容检查。这里的 `binCount` 从 0 开始；当它等于 7 时，`p` 是插入前的第 8 个节点，追加新节点后链表共有 9 个节点，因此触发检查。`treeifyBin` 也不等于一定会树化：如果数组长度小于 `MIN_TREEIFY_CAPACITY`（64），会先通过 `resize()` 扩容。如果遍历过程中找到了 key 相同的节点，则走覆盖逻辑并在 `e != null` 时直接返回，不会执行新增节点的 `modCount`、`size` 和扩容流程。
+
 ![ ](https://oss.javaguide.cn/github/javaguide/database/sql/put.png)
 
 ```java
