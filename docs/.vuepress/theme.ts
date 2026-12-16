@@ -14,7 +14,7 @@ const docsearchOptions =
     ? {
         appId: docsearchAppId,
         apiKey: docsearchApiKey,
-        indexName: docsearchIndexName,
+        indices: [docsearchIndexName],
         locales: {
           "/": {
             placeholder: "搜索 JavaGuide",

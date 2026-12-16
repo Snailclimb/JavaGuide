@@ -8,9 +8,11 @@ head:
       content: Agent Skills,MCP,Function Calling,Prompt,AI Agent,智能体,延迟加载,上下文注入,SKILL.md
 ---
 
-做 Code Review 时，经常需要同一份检查清单：这次改动有没有越权风险，有没有循环查库，是否符合项目约定。把清单保存在 Skill 中，下一次审查就能按需读取，不必每次重新粘贴。
+假设你经常让 Agent 帮忙做 Code Review。每次审查都得交代一遍“看看有没有循环查库、有没有越权、指出问题时记得附上文件名和行号”。时间一长，光是复制粘贴这段提示词就挺麻烦的。
 
-全局项目约定仍可以放在 `AGENTS.md`。Skill 保存的是这类任务的操作说明，只有审查任务需要的长清单和资料，也可以跟着它一起管理。
+直接把这些要求写到项目的 `AGENTS.md` 里行不行？当然可以。不过，假如代码审查清单有好几百行，你只是想给一个方法补两行注释，有必要把整份清单都读一遍吗？
+
+这就用得上 **Agent Skills** 了。项目通用的约定可以留在 `AGENTS.md` 中，只有审查代码时才用得上的清单、示例和脚本，可以单独做成一个 Skill。
 
 ## Agent Skills 是什么？
 
@@ -20,11 +22,12 @@ head:
 
 ## Skill 和 Prompt、MCP、Function Calling 有什么联系？
 
-这几个概念常同时出现，但可以沿一次报表分析把它们分开。
+还是拿代码审查举例。
 
-拿“帮我分析这份报表”这个请求来说，用户说的话是 **Prompt**。模型决定调用 `read_file` 并生成结构化参数时，用到的是 **Function Calling**；`read_file` 若由 MCP Server 提供，**MCP** 负责的是连接和协议。
-
-如果团队要求分析前先确认字段口径，再查异常值，可以把这套要求写进 **Skill**。Skill 加载后成为上下文中的指令材料，模型再据此调用读文件或数据分析工具。用户请求、操作说明、工具调用和连接协议分别完成各自的工作。
+- 你对 Agent 说“帮我看看这次提交有没有性能问题”，这句话就是 **Prompt**。
+- 团队约定先看改动，再查调用方，对循环查库等问题要给出依据。这些步骤可以写进 **Skill**。
+- 模型决定读取本次提交的 diff，返回工具名 `git_diff` 和参数，用到的是 **Function Calling**。
+- 如果 `git_diff` 由 MCP Server 提供，宿主可以通过 **MCP** 获取工具定义、发起调用并拿到结果。工具在本地就能直接调用的话，这一步也可以不用 MCP。
 
 ![ Skill 和 Prompt、MCP、Function Calling 对比](https://oss.javaguide.cn/github/javaguide/ai/skills/skill-prompt-function-calling-mcp-comparison.webp)
 
@@ -53,7 +56,7 @@ head:
 ```text
 skill-name/
 ├── SKILL.md          # 主文件，触发时加载
-├── scripts/          # 实用脚本（执行，不需要加载到上下文）
+├── scripts/          # 实用脚本（按需读取或执行）
 ├── references/       # 参考资料（按需加载）
 └── assets/           # 模板和静态文件（按需加载）
 ```
@@ -63,11 +66,25 @@ skill-name/
 1. 前面是 **YAML 前置元数据**，告诉宿主“我是谁、什么时候该用我”；
 2. 后面是**正文**，写具体流程、约束、示例和失败处理。
 
-想要学 Skill 怎么写，我们直接看最顶级的开源 Skill 就好了。
+就拿开头说的循环查库问题来说。新建一个 `reviewing-java-queries` 目录，在里面放上这样一个 `SKILL.md` 就可以了。
 
-这里我们以 [Superpowers 的 TDD 技能](https://github.com/obra/superpowers/blob/main/skills/test-driven-development/SKILL.md)为例，
+```markdown
+---
+name: reviewing-java-queries
+description: 审查 Java 代码中的循环查库和 N+1 查询问题。评审涉及 Mapper、Repository 或订单明细查询的代码变更时使用。
+---
 
-它的元数据只有两行：
+# Java 数据库查询审查
+
+1. 查看本次改动，找到循环里调用的 Mapper 或 Repository 方法。
+2. 继续查看方法实现，确认每次调用是否都会访问数据库。
+3. 如果能确认存在重复查询，给出文件位置、查询次数和修改建议。
+4. 如果只看到了接口，列出还需要查看的实现或 SQL 日志。
+```
+
+假设你看到的是 [订单查询的例子](./prompt-engineering.md)，每笔订单都单独查一次明细，查 20 笔订单就得多执行 20 条 SQL。换成循环里从已经查好的 `Map` 中取明细，就不能再报同样的问题了。写完 Skill，正好可以用这两种情况各试一次。
+
+再看一个开源项目中的例子。[Superpowers 的 TDD 技能](https://github.com/obra/superpowers/blob/main/skills/test-driven-development/SKILL.md)的元数据只有两个字段。
 
 ```yaml
 ---
@@ -141,57 +158,17 @@ If you did not watch the test fail, the test is not trusted.
 | `test-driven-development` | `tools`，啥也没说              |
 | `analyzing-spreadsheets`  | `anthropic-helper`，包含保留字 |
 
-`description` 更关键。如果`description` 写的不好，那这个Skill 就没办法在该调用的时候被调用。毕竟 Agent 不会先把每个 Skill 的 `SKILL.md` 都读一遍，而是先看描述来判断该不该加载。
+**`description` 里应该写什么呢？** 我建议大家写清楚两件事，这个 Skill 能做什么，什么时候用它。
 
-`description`的描述不能太简洁，也不要太多。一个好用的 `description`，建议说清楚两件事就足够了：
+下面几组例子可以对比着看。
 
-1. 这个 Skill 做什么
-2. 在什么场景下需要用它
+| 场景         | 过于笼统的描述 | 更具体的描述                                                            |
+| ------------ | -------------- | ----------------------------------------------------------------------- |
+| 处理 PDF     | 帮你处理 PDF   | 需要从 PDF 提取文本或表格、填写表单或合并多个 PDF 文件时使用            |
+| 代码审查     | 改善代码质量   | 审查本次 Git 变更，检查重复查询、越权访问等问题并给出修改建议           |
+| 生成提交信息 | 处理 Git       | 用户要求为暂存区的改动编写提交信息时，根据 `git diff --cached` 生成摘要 |
 
-我们前面列举的 Superpowers 的 TDD 技能就是满足这个要求的。
-
-最好再带上一些用户可能会说出来的词。比如 PDF、表单、提取、提交消息、git diff 这类词。这样不管是规则匹配还是语义匹配，都更容易抓到。
-
-```yaml
-# ✓ 好的：有能力、有场景、有触发词
-description: 从 PDF 文件中提取文本和表格、填充表单、合并文档。在处理 PDF 文件或用户提及 PDF、表单、文档提取时使用。
-
-# ✗ 避免：第一人称 + 触发条件不清楚
-description: 我可以帮助您处理 PDF 文件
-
-# ✗ 避免：只写能力，不写什么时候用
-description: 处理 Excel 文件
-```
-
-看几个实际例子：
-
-```yaml
-# Superpowers 的 TDD
-name: test-driven-development
-description: Use when implementing any feature or bugfix, before writing implementation code
-
-# sanyuan-skills 的 Code Review Expert
-name: code-review-expert
-description: Expert code review of current git changes with a senior engineer lens. Detects SOLID violations, security risks, and proposes actionable improvements.
-
-# Git 提交助手
-description: 通过分析 git diff 生成描述性提交消息。当用户要求帮助编写提交消息或审查暂存更改时使用。
-```
-
-只写概念、范围过宽或缺少触发条件的 `description`，例如：
-
-```yaml
-# Superpowers 的 TDD 反例，只写概念，不写触发时机
-name: test-driven-development
-description: Helps with test-driven development and writing better tests.
-
-# Code Review Expert 反例，太泛
-name: code-review-expert
-description: Helps review code and improve quality.
-
-# Git 提交助手反例，只写功能名
-description: 生成提交消息。
-```
+拿第三个例子来说，“帮我看一下最近一次提交改了什么”和“帮我给已暂存的改动写条提交信息”都涉及 Git，但只有后者需要这个 Skill。写完 `description` 后，除了测试应该触发的请求，也别忘了试一下这种很容易误触发的请求。
 
 ### 正文
 
@@ -319,7 +296,7 @@ PDF Skill 的目录里可以同时放着提取文本、填写表单的说明。�
 
 **文件已经安装，与模型已经读过它，是两回事。** 渐进式披露安排的就是读取时机：先提供用于选择 Skill 的描述，选中后再读取正文，执行到某个分支时才补充对应资料。
 
-这样能减少无关内容的占用，至于回答是否更准确，还要用具体任务检查。**Context Rot（上下文腐化）**讨论上下文增长后的信息利用问题，**Lost in the Middle** 关注相关信息所处的位置；输入长度本身不能说明是哪种问题，具体区别见 [上下文为什么会失效](./context-engineering.md#上下文为什么会失效)。
+这样能减少无关内容的占用，至于回答是否更准确，还要用具体任务检查。**Context Rot**（上下文腐化）讨论上下文增长后的信息利用问题，**Lost in the Middle** 关注相关信息所处的位置；输入长度本身不能说明是哪种问题，具体区别见 [上下文为什么会失效](./context-engineering.md#上下文为什么会失效)。
 
 ![渐进式披露](https://oss.javaguide.cn/github/javaguide/ai/skills/skills-progressive-disclosure.svg)
 
@@ -579,7 +556,7 @@ examples:
 
 在这个方案中，路由器把 `examples`、`name` 和 `description` 一起向量化，正文仍按选中的 Skill 加载。若使用第三方宿主，先查它支持哪些字段；宿主不读取的索引，写得再详细也不会参与选择。
 
-几十个 Skill 用 NumPy 在内存中计算相似度即可，耗时通常来自外部 embedding API。先缓存 Query 向量；数量增长到数百或数千后，再评估 ANN 索引或向量数据库。
+如果只有几十个 Skill，可以预先算好每个 Skill 的向量。新请求进来时，只计算本次请求的向量，再和已有向量逐一比较。如果耗时主要花在调用 Embedding 接口上，即使换了向量数据库，速度也未必会有明显提升。
 
 通用调度器可拆成四个部分：
 

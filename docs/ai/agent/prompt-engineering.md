@@ -1,6 +1,6 @@
 ---
 title: 大模型提示词工程（Prompt Engineering）是什么？提示词技巧有哪些？
-description: 深入解析 Prompt Engineering 核心概念，涵盖四要素框架、六大核心技巧（角色扮演、思维链、少样本学习、任务分解、结构化输出、XML 标签与预填充）、高级工程技巧及企业级安全实践。
+description: 通过 Java 代码评审和信息提取示例，介绍怎么写 Prompt、补充示例、约束结构化输出，以及如何判断提示词改动是否有效。
 category: AI 应用开发
 head:
   - - meta
@@ -8,54 +8,56 @@ head:
       content: Prompt Engineering,提示词工程,CoT,Few-Shot,结构化输出,Prompt注入,AI Agent,LLM
 ---
 
-把背景、限制和示例全部堆进一条 Prompt，模型不一定更稳定。重复信息会增加输入成本，互相冲突的要求还会让输出偏离任务。Prompt 应该写清任务、必要背景、约束和输出格式，其余资料按需进入上下文。
+假如你想让大模型帮忙看看下面这段 Java 代码有没有性能问题，你会怎么问？
 
-> 前置知识：本文默认你已经理解 Token、上下文窗口、Temperature、Top-p 等 LLM 底层概念。如果还不熟，可以先看[《LLM 运行机制：Token、上下文窗口与采样参数怎么影响输出》](../llm-basis/llm-operation-mechanism.md)。
+```java
+List<Order> orders = orderMapper.selectByUserId(userId);
+for (Order order : orders) {
+    order.setItems(itemMapper.selectByOrderId(order.getId()));
+}
+```
+
+直接问“这段代码有什么性能问题”当然可以。不过，假如模型告诉你“改成批量查询，接口响应时间能减少 90%”，这个数字能信吗？
+
+**只看这几行代码，推不出响应时间能减少多少。** 我们只知道返回多少笔订单，循环就会执行多少次。至于具体执行了多少条 SQL，还得结合 Mapper 实现和缓存情况来看。下面就拿这段代码举例。
 
 ## 什么是 Prompt？
 
 Prompt 是提供给大语言模型（LLM）的输入指令，可以包含任务、背景、约束和输出格式。
 
-LLM 会根据当前上下文生成后续 Token。输入没有说明任务边界、所需信息和结果形式时，模型只能自行补全这些条件，输出便更容易偏题或编造。Prompt 的作用是把这部分条件交代清楚。
+开头的代码加上“这段代码有什么性能问题”，就是一个简单的 Prompt。我们根据任务补充必要条件、调整问法，再验证回答有没有改善，这个过程就属于 **Prompt Engineering（提示词工程）**。
+
+如果你对 Token、上下文窗口、Temperature、Top-p 还不熟悉，可以先看[《LLM 运行机制》](../llm-basis/llm-operation-mechanism.md)。
 
 ## Prompt 应该怎么写？
 
-Prompt 写得好不好，不看长度，看它有没有把任务说清楚。
-
-一个合格的 Prompt，通常要交代四件事：Role、Task、Context、Format。
+写 Prompt 时，可以从 Role、Task、Context、Format 这四个方面想一想，哪些信息是这次任务需要的。
 
 ![Prompt 四要素框架](https://oss.javaguide.cn/github/javaguide/ai/context-engineering/prompt-four-element-framework.svg)
 
-| 要素              | 作用                             | 常见表述                                        |
-| ----------------- | -------------------------------- | ----------------------------------------------- |
-| Role（角色）      | 告诉模型该用哪个领域的知识和语气 | “你是一位 10 年经验的 Java 架构师”              |
-| Task（任务）      | 说明要完成什么动作               | “请评审以下代码的性能问题”                      |
-| Context（上下文） | 补充和任务相关的背景             | “当前线上 QPS 2000，响应时间超 500ms”           |
-| Format（格式）    | 规定输出长什么样                 | “输出 JSON，包含 bottleneck、solution 两个字段” |
+| 要素              | 作用                             | 常见表述                               |
+| ----------------- | -------------------------------- | -------------------------------------- |
+| Role（角色）      | 告诉模型该用哪个领域的知识和语气 | “请从 Java 后端开发者的角度评审”       |
+| Task（任务）      | 说明要完成什么动作               | “请评审以下代码的性能问题”             |
+| Context（上下文） | 补充和任务相关的背景             | “每次调用 Mapper 都执行一条 SQL”       |
+| Format（格式）    | 规定输出长什么样                 | “分别给出查询次数、优化建议和验证方法” |
 
 ### 为什么要拆成四要素
 
-以订单查询接口的性能评审为例：
+还是开头的订单查询代码。我们可以把问题问得更具体一些。
 
 ```text
-差 Prompt：
-分析这段代码的性能问题，给出优化建议。
-
-好 Prompt：
-你是一位有 10 年经验的 Java 架构师（Role），擅长性能优化与代码评审。
-请评审以下 Java 接口代码的性能问题（Task）：
-- 代码功能：用户订单查询
-- 当前状况：线上 QPS 2000，响应时间超 500ms（Context）
-
-输出需包含：
-1. 性能瓶颈点（标注代码行号 + 问题描述）
-2. 优化方案（附具体修改代码片段）
-3. 优化后预期性能指标（输出 Format）
+请从 Java 后端开发者的角度评审这段订单查询代码，重点看数据库访问次数。
+假设 selectByUserId 返回 20 笔订单，每次调用 Mapper 都执行一条 SQL，不走缓存。
+请给出以下内容。
+1. 这段代码一共执行多少条 SQL？列出计算过程。
+2. 如果改用一次批量查询获取全部订单明细，能减少多少条 SQL？
+3. 要知道接口到底快了多少，还需要做哪些测试？
 ```
 
-差 Prompt 只有“分析性能”这一动作。模型不知道要以什么视角评审，也拿不到订单查询的负载情况和结果粒度。
+这样一来，前两个问题就有了明确的答案。查订单列表执行 1 条 SQL，再分别查 20 笔订单的明细，合计执行 `1 + 20 = 21` 条 SQL。这就是常说的 **N+1 查询问题**。
 
-好 Prompt 给出了角色、任务、背景和格式。模型可以据此确定分析重点，并按指定粒度返回结果。
+改成批量查询后，查订单列表和查明细各执行 1 条，一共 2 条，少了 19 条。至于接口耗时能减少多少，得在相同数据量和负载下压测才能知道。
 
 四要素也不是固定的排列顺序。[《Lost in the Middle》](https://arxiv.org/abs/2307.03172)在多文档问答和键值检索实验中观察到，相关信息移到长上下文中部后，部分模型的表现会下降。但这不能直接推出“角色必须放开头、格式必须放结尾”。
 
@@ -85,9 +87,9 @@ Prompt 写得好不好，不看长度，看它有没有把任务说清楚。
 
 ### 角色扮演
 
-前面订单查询的 Prompt 把模型设成了“有 10 年经验的 Java 架构师”。这句话给的是评审视角，不会让模型真的多出十年项目经历。比起继续增加资历描述，把检查范围写成查询次数、索引使用和锁竞争，更方便核对回答有没有偏题。
+把前面的“请从 Java 后端开发者的角度评审”改成“你是一位有 10 年经验的 Java 架构师”，模型就能发现更多问题吗？
 
-至于哪处是瓶颈、修改后能快多少，还得看负载、执行计划和测试结果。示例要求的“预期性能指标”只能作为待验证假设；没有测量依据，不能把生成的提升百分比写成事实。
+大家可以试一下。假如你的目的是排查慢 SQL，直接告诉它重点关注循环查库、索引使用和锁竞争，回答就有了明确的检查范围。“10 年经验”这几个字可没法补上缺失的执行计划。
 
 ### 思维链（Chain-of-Thought，CoT）
 
@@ -188,7 +190,7 @@ BabyAGI 这类架构里，则会把任务拆给几个不同 Agent：
 
 程序要读取模型结果时，先确定字段名、类型和允许的取值。例如下面的 `QuestionListDTO` 约定返回 `questions` 列表，每项包含题目、类型、分类和追问。
 
-下列代码为 `QuestionListDTO` 创建 `BeanOutputConverter`，再将 `getFormat()` 返回的格式说明拼接到系统提示词中。`BeanOutputConverter`、`ChatClient`、native structured output 开关和模型适配范围会随版本变化，接入前应以当前版本文档为准。
+以 Spring AI 为例，我们可以用 `BeanOutputConverter` 生成格式说明，通过 `getFormat()` 取出来，拼接到系统提示词中。
 
 ```java
 // Spring AI 实现示例
@@ -212,18 +214,16 @@ String systemPromptWithFormat = systemPrompt + "\n\n" + outputConverter.getForma
 
 格式说明只是在提示模型怎样输出。[Spring AI 文档](https://docs.spring.io/spring-ai/reference/api/structured-output/converters.html)把 Output Converter 的方式称为 best effort：转换器能解析结果，不代表模型一定按要求生成。
 
-JSON 要检查语法、字段和类型；XML 需要解析标签结构；YAML 要处理缩进和类型；Markdown 则更适合直接展示。选择哪种格式，要看接收端怎样使用它。解析失败后保留原始响应和错误，按策略有限重试；只有业务允许缺省的字段才能使用默认值，不能把关键字段缺失伪装成成功。
+假如模型返回了 `{"questions":[]}`，它是合法的 JSON，也可能被正常转换成 Java 对象。但我们让它出 3 道题，结果 1 道都没有，这显然不符合要求。所以，反序列化之后还得检查业务条件。
 
 ```java
-// 异常场景处理
-try {
-    result = outputConverter.convert(response);
-} catch (Exception e) {
-    // 字段缺失时使用默认值
-    // 触发模型重试生成特定字段
-    // 记录日志供后续分析
+QuestionListDTO result = outputConverter.convert(response);
+if (result == null || result.questions() == null || result.questions().size() != 3) {
+    throw new IllegalArgumentException("应返回 3 道面试题");
 }
 ```
+
+上面只检查了题目数量。题干是否允许为空、有没有重复题，也需要根据业务要求校验。
 
 更完整的失败处理链路可以这样设计：
 
@@ -237,27 +237,20 @@ try {
 
 ### 原生结构化输出
 
-支持原生结构化输出的接口可以直接接收 Schema 参数，而不只是把格式要求写进 Prompt。使用前要确认模型和适配层支持哪些约束；返回对象仍需通过业务校验，字段类型正确不能证明其中的事实正确。
+**把 Schema 写进 Prompt 和使用原生结构化输出，有什么区别？** 前者将格式要求作为文本发给模型，后者通过模型服务商提供的 API 参数传递 Schema。
+
+还是用前面的 `QuestionListDTO`。按照 [Spring AI 2.0.2 官方文档](https://docs.spring.io/spring-ai/reference/2.0/api/structured-output/native.html)（2026-12-15 核对），可以这样请求原生结构化输出。
 
 ```java
-// 启用原生结构化输出（适用于支持该特性的模型）
-ActorsFilms result = ChatClient.create(chatModel).prompt()
-    .advisors(AdvisorParams.ENABLE_NATIVE_STRUCTURED_OUTPUT)
-    .user("Generate the filmography for a random actor.")
+QuestionListDTO result = chatClient.prompt()
+    .user("请出 3 道和 Java 集合有关的面试题。")
     .call()
-    .entity(ActorsFilms.class);
+    .entity(QuestionListDTO.class, spec -> spec.useProviderStructuredOutput());
 ```
 
-如果按 Spring AI 1.1.x 文档看，native structured output 支持范围包括：
+有一点很容易忽略。如果模型的 Chat Options 没有实现 `StructuredOutputChatOptions`，Spring AI 会忽略这个开关，退回到在 Prompt 中附加格式说明的方式。即使拿到了 Java 对象，也不能据此断定原生结构化输出已经生效。
 
-- OpenAI：GPT-4o 及更新模型
-- Anthropic：Claude 3.5 Sonnet 及更新模型
-- Vertex AI Gemini：Gemini 1.5 Pro 及更新模型
-- Mistral AI：Mistral Small 及更新模型
-
-如果讨论 Claude API 官方 structured outputs，则支持范围又是另一套，应以 Anthropic 当前模型列表和 `output_config.format` 文档为准，不要和 Spring AI 适配层混写。
-
-原生结构化输出只在特定模型、框架和配置组合中可用。切换模型、SDK 或网关后，应使用包含必填字段和枚举值的请求验证 Schema 兼容性，不能默认所有组合都能稳定遵守约束。
+另外，`List<QuestionDTO>` 只规定了列表元素的类型。即使输出完全符合这个结构，仍然要检查题目数量是否为 3。
 
 ### XML 标签与预填充
 
@@ -296,34 +289,19 @@ XML 标签用于标出不同内容块的边界，预填充则在 Prompt 末尾�
 分析以上文档，识别战略优势并推荐第三季度重点关注领域。
 ```
 
-还有一种很实用的办法：先引用，再分析。
-
-长文档任务里，可以先让模型提取相关原文，再基于引用做判断。
-
-```xml
-从患者记录中找出与诊断相关的引用，放在 <quotes> 标签中。
-然后，在 <diagnosis> 标签中给出诊断建议。
-```
-
-这样可以减少模型空口编结论的问题。
-
 ### 减少幻觉
 
-幻觉没法彻底消掉，只能降低概率。
+如果你想知道“第二季度销售额同比增长了多少”，文档里却只给了今年第二季度的数据，模型应该怎么回答？
 
-可以在 Prompt 里明确允许模型承认不知道。
-
-```text
-如果对任何方面不确定，或者报告缺少必要信息，请直接说"我没有足够的信息来评估这一点"。
-```
-
-涉及长文档时，可以要求模型先提取逐字引用，再根据引用分析。
+可以要求模型先找出计算需要的两个数字，再决定能不能算。
 
 ```text
-1. 从政策中提取与 GDPR 合规性最相关的引用
-2. 使用这些引用来分析合规性，引用必须编号
-3. 如果找不到相关引用，说明"未找到相关引用"
+请从报表中提取今年和去年第二季度的销售额，标明单位和出处。
+如果两年的统计口径一致，且去年同期销售额不为 0，给出同比增长率和计算公式。
+如果缺少数据或者无法计算，直接说明原因。
 ```
+
+这样就能逐项核对。假如模型找出的是今年一季度和二季度的数据，即使减法和除法都算对了，得到的也是环比变化，回答不了同比增长的问题。
 
 还可以多次采样，但要区分两种用法。**Best-of-N** 会生成 N 个候选，再由评分器、规则或人工选择分数最高的结果；**一致性检查** 则比较多次采样的关键字段、引用证据和结论，必要时通过投票或聚合得到输出。两种方式都会增加调用成本，评分器也可能选错，不能把多次生成直接等同于更可靠。
 
@@ -336,6 +314,7 @@ XML 标签用于标出不同内容块的边界，预填充则在 Prompt 末尾�
 ```json
 {
   "type": "object",
+  "required": ["sentiment"],
   "properties": {
     "sentiment": {
       "type": "string",
@@ -356,7 +335,7 @@ XML 标签用于标出不同内容块的边界，预填充则在 Prompt 末尾�
 }
 ```
 
-在支持响应预填充的接口中，可以给出 `{` 或 `<response>` 作为开头。前缀只限定起点，不能保证后续内容合法；不支持预填充的模型应改用其支持的输出约束。
+这里的 `required` 和 `enum` 各管一件事。`required` 要求结果中必须有 `sentiment` 字段，`enum` 限制字段的取值。如果只写 `enum`，连空对象 `{}` 都能通过这份 Schema 的校验。
 
 客服机器人这类场景，还可以用检索把回答限定在固定知识库里。
 
@@ -504,11 +483,18 @@ RAG 把检索到的材料放入上下文，模型据此回答。提示词可以�
 
 查询返回的 `order_id` 还要能用于后续调用。字段名称、含义和类型应保持一致，避免模型把展示单号当成内部主键。返回值可以只包含当前任务需要的状态和标识，不必附上整份业务记录。工具粒度与返回内容的取舍可参考 [Anthropic 的工具设计说明](https://www.anthropic.com/research/writing-tools-for-agents)，MCP 的具体接入见 [MCP 详解](./mcp.md)。
 
-MCP（Model Context Protocol）是连接 LLM 应用与外部数据源、工具的开放协议。它让不同 Agent 和 IDE 可以更容易接入外部工具；具体 transport、鉴权、工具注解和安全要求，应以对应 revision 的规范为准。
-
 ## 用回归集维护 Prompt
 
-前面“职业字段漏提取”的输入应该留下来，修复后用它检查缺失值规则是否生效。同时保留字段完整、字段缺失和表述有歧义的样例，记录 Prompt、模型版本、采样参数与工具定义。只看那一条失败样例恢复正常，无法发现新规则是否破坏了其他输入。
+前面提到，模型有时会漏掉职业字段。假设我们要求“只提取原文明确说明的当前职业，没提到就返回 `null`”，至少要用下面几种输入试一下。
+
+| 输入                                         | 预期的 `occupation` |
+| -------------------------------------------- | ------------------- |
+| 王芳 28 岁，是一名数据分析师。               | `"数据分析师"`      |
+| 王芳今年 28 岁。                             | `null`              |
+| 王芳以前做过数据分析师。                     | `null`              |
+| 王芳以前做过数据分析师，现在是一名产品经理。 | `"产品经理"`        |
+
+第三条很容易漏掉。原文里虽然出现了“数据分析师”，但说的是过去的职业。只检查 JSON 里有没有 `occupation` 字段，发现不了这类问题。
 
 格式问题可以用 Schema 自动检查，工具调用则核对工具名、参数和授权条件。新增 Few-shot、链式调用或多次采样时，同时记录 Token 和延迟。模型或 API 版本变化后也要重跑，旧版本的结果不能直接代表新版本。
 

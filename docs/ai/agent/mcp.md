@@ -1,6 +1,6 @@
 ---
 title: 什么是 Model Context Protocol (MCP)？和 Function Calling、Agent 什么关系？
-description: MCP（Model Context Protocol）核心概念、四层分层架构、JSON-RPC 2.0 通信机制及生产级 MCP Server 开发实践。
+description: 结合读取 Git 提交记录的例子，区分 MCP 的 Host、Client 和 Server，介绍工具发现、JSON-RPC 消息、传输方式和 MCP Server 的调试方法。
 category: AI 应用开发
 head:
   - - meta
@@ -8,13 +8,13 @@ head:
       content: MCP,Model Context Protocol,JSON-RPC,Function Calling,AI Agent,工具接入,Anthropic
 ---
 
-读取 Git 提交记录的代码已经写好了，接入 Claude Desktop 要适配一次，换成 Cursor 或自建 Agent 又要适配一次。重复的工作往往出在工具怎样被发现、参数怎样传入、结果怎样返回。
+假如你已经写好了一个查询 Git 提交记录的方法，想让 Claude Desktop、Cursor 和自己开发的 Agent 都能用，难道还要分别给它们写一套接口吗？
 
-MCP 统一的就是这部分通信。把 Git 工具放进 MCP Server，各应用通过自己的 Client 调用它；拿到提交记录以后，是总结改动还是继续分析代码，再由上层应用决定。
+如果这几个应用都支持 MCP，就可以把查询功能封装成一个 MCP Server。各个应用按同一套规则查询有哪些工具、传入参数、获取结果。
 
 ![MCP 图解](https://oss.javaguide.cn/github/javaguide/ai/skills/mcp-simple-diagram.png)
 
-> 本文以当前稳定的 [2026-07-28 revision](https://modelcontextprotocol.io/specification/2026-07-28) 为主。上一代 `2025-11-25` revision 使用初始化握手和传输层会话；`2026-07-28` 改为无状态、自描述请求，移除了 `initialize`/`initialized` 握手和 `Mcp-Session-Id`，并将 Tasks 移至 `io.modelcontextprotocol/tasks` 扩展。兼容旧版的客户端和 SDK 可能仍使用 `2025-11-25`，接入前要同时确认协议 revision、SDK 版本和 Host 能力。
+> 本文按 [MCP 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28) 讲解（2026-12-15 核对）。如果你看到的示例一上来就调用 `initialize`，可以先看看它用的协议版本。旧版 `2025-11-25` 有初始化握手，新版改为每次请求携带协议版本和客户端能力。
 
 ## MCP 到底是什么？
 
@@ -24,11 +24,7 @@ MCP 全称是 Model Context Protocol，通常译为“模型上下文协议”�
 
 这里要分清三个角色：用户面对的是 **Host**，例如桌面应用或 IDE；Host 内的 **Client** 发送协议请求；**Server** 收到请求后执行查询等操作。模型通常由 Host 调用，并不直接和 Server 建立连接。
 
-比如 G 友问：“帮我看看这个项目最近一次提交改了什么。”模型没有这份本地提交记录，需要应用读取 Git 日志。应用可以直接调用本地函数，也可以连接一个提供 Git 工具的 MCP Server。
-
-有了 MCP 之后，Git 相关能力可以被封装成一个 MCP Server。Host 里的 MCP Client 连上它，先发现有哪些工具，再按协议调用工具，最后把结果交给模型继续分析。
-
-同一个 Server 可以被其他支持 MCP 的 Host 接入。协议复用了，但每个 Host 的授权、工具展示和结果处理仍要配置，不能把“支持 MCP”理解成所有功能都会自动可用。
+比如 G 友问：“帮我看看这个项目最近一次提交改了什么。”模型没有这份本地提交记录。应用可以直接调用本地函数，也可以通过 MCP Client 调用 Git Server 上的工具。用哪种方式，取决于应用怎么接入这个工具。
 
 ## MCP、Function Calling、Agent 到底是什么关系？
 
@@ -81,7 +77,12 @@ Host 是用户使用的 AI 应用，例如 Claude Desktop、Cursor、VS Code 中
 
 ![MCP 调用时序图](https://oss.javaguide.cn/github/javaguide/ai/skills/mcp-call-seq.png)
 
-模型发现自己缺少 Git 日志后，先生成工具调用。Host 把调用交给 MCP Client，Client 通过 JSON-RPC 请求 Server；Server 查询 Git，再把结果沿原路径返回，模型据此组织回答。
+1. **发现工具**。Host 通过 MCP Client 发送 [`tools/list`](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#listing-tools)，拿到工具名、用途和参数定义。假设其中有个查询最近提交的工具 `git_log`。
+2. **选择工具**。Host 将允许使用的工具介绍给模型。模型根据用户的问题选择 `git_log`，并给出参数，比如只查最近一次提交。
+3. **执行工具**。Host 检查这次调用，通过 Client 发送 `tools/call`。Server 校验仓库访问权限和参数，查询 Git，返回结果。
+4. **使用结果**。Host 把结果交给模型。如果拿到的只有提交说明，模型可能还需要查看这次提交的 diff，才能说清楚具体改了哪些代码。
+
+大家可以注意一下，`tools/list` 能列出 `git_log`，只说明当前能发现这个工具。真正查提交记录发生在第 3 步。
 
 工具的名称、`description`、参数说明和禁用场景会直接影响模型的选择。Server 接收到的参数也必须视为不可信输入：文件读取要限制目录，SQL 要参数化，高危操作要审批，返回数据要脱敏。
 
@@ -101,7 +102,7 @@ Tools 暴露可调用的函数，例如查询数据库、发送消息、创建�
 
 Prompts 是可复用的提示词模板，例如“按团队规范做代码审查”或“把接口文档整理成测试用例”。
 
-Tools 通常由模型选择并调用；Resources 和 Prompts 的展示、选择方式还可以由 Host、用户界面或应用逻辑决定。
+Tools 通常由模型选择，宿主程序发起调用。Resources 和 Prompts 的展示、选择方式则可以由宿主程序或用户决定。
 
 继续看仓库分析场景：项目说明可以作为 Resource 供应用读取，查询某次提交可以暴露为 Tool，“按团队规范审查这次 Diff”则可以做成 Prompt 模板。三者分别提供材料、操作和任务入口。
 
@@ -113,11 +114,15 @@ Resource 由 URI 标识，Host 决定何时将它加入上下文，具体见[规
 
 Roots 传递的是预期的文件工作范围。例如 Host 只公布项目目录，Server 就知道任务围绕哪个仓库展开。不过这份目录列表并没有修改操作系统权限。Server 读文件前仍要规范化路径、检查越界，需要强隔离时再使用沙箱。
 
-日志 Server 已经拿到日志，想借用 Host 的模型生成摘要，可以发起 Sampling 请求。这里请求从 Server 发向 Client，实际是否调用模型仍由 Host 控制。
+**Server 想让用户补充信息，能主动发一个 JSON-RPC 请求给 Client 吗？**
 
-缺少的是用户输入时，则使用 Elicitation。例如某个选项尚未确定，Server 可以请 Host 向用户询问。请求发出后，用户能否看到交互，还取决于 Host 有没有实现这项能力。
+在本文使用的 `2026-07-28` 版本中，不能。[MCP 的消息方向](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports#messages)有明确规定。假设查询日志时，Server 发现还需要用户选择环境，Client 又声明了支持表单形式的 [Elicitation](https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation)，可以这样处理。
 
-因此，SDK 里能调用某个方法，不代表目标 Host 就支持它。先按工具需求实现 Tools，需要提供只读材料或任务模板时再加入 Resources、Prompts；Roots、Sampling、Elicitation 和 Tasks 扩展另行核对两端支持情况。
+1. Server 在本次响应的 `InputRequiredResult` 中带上 `elicitation/create`，请用户选择测试环境或生产环境。
+2. Host 展示选项，用户做出选择。
+3. Client 重新提交原请求，通过 `inputResponses` 带上选择结果。Server 仍然要校验用户是否有权查看这个环境的日志。
+
+[Sampling](https://modelcontextprotocol.io/specification/2026-07-28/client/sampling) 也是类似的交互。例如，日志 Server 想借用 Host 的模型生成摘要，可以在响应里带上 `sampling/createMessage`。这项能力已经被标记为弃用，新项目接入前尤其要留意。
 
 ## 为什么 MCP 用 JSON-RPC？
 
@@ -192,10 +197,11 @@ JSON-RPC 响应中的 `result` 与 `error` 不能同时出现，也不要附上 
 
 stdio 模式下，stdout 是 JSON-RPC 消息通道，不能用于打印调试日志。一行 `print()` 输出就可能破坏消息格式，导致 Host 解析失败或 Server 断连。调试日志应写入 stderr 或文件；排查“Server 启动失败”时，也要确认 stdout 中没有混入日志。
 
-远程 Server 更适合使用 Streamable HTTP。MCP 早期远程传输常见 HTTP + SSE，后来转向 Streamable HTTP；旧版 HTTP+SSE 已被标记为 deprecated。`2026-07-28` 继续使用 Streamable HTTP，但采用无状态请求，并要求请求携带 `Mcp-Method` 和 `Mcp-Name` 头，认证、负载均衡和网关接入可以沿用普通 HTTP 服务的运维方式。
+远程 Server 更适合使用 Streamable HTTP。MCP 早期远程传输常见 HTTP + SSE，后来转向 Streamable HTTP；旧版 HTTP+SSE 已被标记为 deprecated。按 [`2026-07-28` 的请求头规范](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http#standard-request-headers)，所有请求都要带 `Mcp-Method`。`tools/call`、`resources/read` 和 `prompts/get` 还要带 `Mcp-Name`，值取自请求体里的 `params.name` 或 `params.uri`。比如，列出工具时用 `tools/list`，无需指定工具名，调用 `read_file` 时则要指明名称。
 
 ```http
 POST /mcp HTTP/1.1
+Host: example.com
 Authorization: Bearer xxx
 Content-Type: application/json
 Accept: application/json, text/event-stream
@@ -218,19 +224,13 @@ Mcp-Name: read_file
 
 ## MCP 接进来之后，就能直接上生产吗？
 
-一次工具调用成功，只验证了这次输入和权限组合。换一个用户、传入错误参数，或者下游超时，Server 还需要给出可判断的结果。
+假设订单查询工具通过了测试，输入自己的订单号能正确返回金额。再试一下下面几种情况。
 
-时间字段是 ISO-8601 还是时间戳、金额单位是元还是分、分页默认值是什么，都要写进 Schema、字段说明和示例。Server 要据此校验参数，并返回模型能够据以修正请求的错误信息。
+- 同一个订单号换个用户查，会不会读到别人的订单？
+- 接口返回 `1999`，模型会说是 1999 元，还是 19.99 元？工具说明里有没有写清楚单位？
+- 下游订单服务超时，模型会告诉用户“暂时查不到”，还是误以为“订单不存在”？
 
-一条 Agent 回答可能经过多个 Server 和工具。Trace ID、结构化日志和调用链需要记录调用参数、耗时、结果摘要与错误码，才能定位哪一步影响了最终回答。
-
-本地 stdio 可能获得用户机器上的文件权限，远程 Server 可能连到内部系统。文件目录、可查询的表、是否可写生产 API、是否允许发送邮件都应明确授权。删除、修改、发送和生产调用等写操作还需要二次确认、审计和回滚预案。
-
-Server 的 `description`、Prompt 模板和返回内容同样需要审核：恶意或粗糙的内容可能夹带提示词注入，引导模型读取更多文件或外传信息。Server 来源、依赖包、权限范围和更新记录都属于上线审查范围。
-
-模型 Token、向量检索、第三方 API 和云资源都会产生费用。调用应能关联到用户、业务线和工具，否则费用上升时无法判断成本来自哪里。
-
-工具接口的字段、枚举或返回结构发生不兼容变更，也会改变模型的判断。工具级版本、灰度、旧版本保留和自动化兼容性测试应与 Server 一起维护。
+一次正常调用覆盖不了这几种情况。下面这份清单可以用来逐项检查。
 
 ## 企业落地 MCP 前，应该先检查哪些问题？
 
@@ -389,12 +389,12 @@ npx --yes @modelcontextprotocol/inspector@2.5.0 --cli \
 
 ## 接入时记录协议 revision
 
-MCP 统一了 Host 与外部工具、数据源之间的发现和调用方式，但不会替代业务鉴权、数据权限和执行审计。一个 Server 在某个 Host 中可用，也不代表换到另一个 Host 后仍支持 Sampling、Elicitation、Tasks 等可选能力。
+同一个 Server 在 Inspector 中能调用，换到 IDE 中却找不到工具，怎么排查？
 
-实现最小 Server 时，先固定协议 revision 和 SDK 版本，使用 Inspector 验证连接协商、能力发现、参数校验和错误响应。准备接入远程服务后，再补 OAuth、限流、Trace、版本兼容和回滚；文件与命令工具还要在 Server 侧落实目录校验和沙箱。
+先对照两次请求用的协议版本、SDK 版本和调用身份。比如旧客户端使用初始化握手，就看握手时声明的能力。新版客户端则检查本次请求的 `_meta` 和 `tools/list` 的结果。即使连的是同一个 Server，不同用户能看到的工具也可能不同。
+
+如果 `tools/list` 里已经有目标工具，再看 Host 有没有把它提供给模型。模型看到了却没有选中，才需要进一步检查工具名称、描述和用户问题是否匹配。
 
 ## 总结
 
-MCP 为 Host、Client 和 Server 建立了统一的能力发现与调用方式，解决的是外部工具和数据源的接入问题。模型如何决定调用、业务如何编排、请求是否被授权，仍分别由 Function Calling、Agent/Workflow 和业务安全策略负责。
-
-接入时先确认协议 revision、SDK 与 Host 的能力协商结果，用最小 Server 验证连接、Schema 和错误处理。进入生产环境后，工具权限、数据脱敏、目录或 SQL 校验、限流、审计和版本兼容都需要由 Server 与宿主共同落实。
+回到开头的例子。查 Git 提交记录的方法只需要实现一次，MCP 让不同的应用可以按同一套协议发现并调用它。至于看完提交说明后要不要继续查 diff，可以由模型判断，也可以直接写在工作流里。具体能读哪个仓库，仍然要由服务端校验。

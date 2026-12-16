@@ -11,33 +11,42 @@ sidebar: false
 
 <!-- @include: @small-advertisement.snippet.md -->
 
-Agent 不是“会调用工具的聊天机器人”。一旦任务变长，它就要处理状态、记忆、权限、失败重试、上下文裁剪和执行边界。
+“帮我看看今天早上 `user-service` 的接口为什么这么慢。”
 
-这份 **AI Agent 专题** 面向想理解和落地 Agent 应用的开发者，把 Agent Loop、Memory、Prompt、Context、Tools、MCP、Skills、Harness Engineering 和 Workflow 放到同一条工程主线里看。
+假如你来排查，看到慢 SQL 告警，可能会去查执行计划。假如同一时段频繁发生 Full GC，你大概率会先翻一下 GC 日志。**接下来查什么，得看上一步查到了什么。**
 
-## 适合谁看
+我们也可以让大模型来做这个判断。程序负责查监控、读日志，把结果交给模型，模型再决定下一步怎么查。这就是下面要介绍的 **Agent Loop**。
 
-- 想理解 AI Agent 原理和工程落地方式的开发者。
-- 正在做工具调用、自动化任务、多轮推理、长任务执行相关 AI 应用的工程师。
-- 准备 Agent、MCP、Prompt、Context、Skills、工作流相关面试题的同学。
+<!-- markdownlint-configure-file {"MD033":{"allowed_elements":["span"]}} -->
+<!-- 保留旧版小节的锚点，兼容已分享的链接。 -->
 
-## 学习重点
-
-- Agent 和 Workflow 的区别不在于有没有调用大模型，而在于是否具备观察、规划、行动和反馈闭环。
-- Memory 解决跨轮、跨任务的信息保留问题，但必须设计生命周期、存储边界和隐私治理。
-- Prompt Engineering 更关注指令表达，Context Engineering 更关注把正确的信息在正确时机放进上下文。
-- MCP、Skills、Harness Engineering 决定 Agent 能不能稳定、安全、可扩展地接入真实工具和环境。
+<span id="适合谁看"></span>
 
 ## 建议阅读顺序
 
-1. [AI Agent 核心概念](./agent-basis.md)：先建立 Agent 的整体认知。
-2. [大模型提示词工程](./prompt-engineering.md)、[上下文工程](./context-engineering.md)：理解指令和上下文如何共同影响输出。
-3. [AI Agent 记忆系统](./agent-memory.md)：补齐短期记忆、长期记忆和记忆生命周期。
-4. [万字拆解 MCP 协议](./mcp.md)、[万字详解 Agent Skills](./skills.md)：理解工具接入和能力扩展。
-5. [多 Agent 协作系统设计](./multi-agent.md)：理解任务拆分、状态共享、并发冲突和失败恢复。
-6. [Harness Engineering：六层检查框架、上下文管理与工程实践](./harness-engineering.md)、[AI 工作流中的 Workflow、Graph 与 Loop](./workflow-graph-loop.md)、[Loop Engineering 是什么](./loop-engineering.md)：进入生产级 Agent 工程化。
+第一次接触 Agent，建议先读 [AI Agent 核心概念](./agent-basis.md)，再看 [结构化输出与 Function Calling](../llm-basis/structured-output-function-calling.md) 里的 Java 示例。
 
-阅读时注意区分三种循环：
+拿第一篇里的慢 SQL 查询工具举个例子。**模型返回了 `query_slow_sql` 和一组参数，这时查过慢 SQL 日志了吗？** 还没有。应用程序拿到参数并校验通过之后，才会调用对应的查询工具。
+
+## 核心文章
+
+接下来可以根据自己碰到的问题选读。
+
+| 你遇到的问题                                         | 推荐阅读                                            |
+| ---------------------------------------------------- | --------------------------------------------------- |
+| 怎么让模型帮忙检查 Java 代码里的循环查库问题？       | [提示词工程](./prompt-engineering.md)               |
+| 日志有上万行，要全部发给模型吗？                     | [上下文工程](./context-engineering.md)              |
+| 换个会话，怎么让 Agent 记得项目已经升级到 Java 21？  | [Agent 记忆系统](./agent-memory.md)                 |
+| 想让 IDE 和自建 Agent 共用一个查询工具，怎么接入？   | [MCP 协议](./mcp.md)                                |
+| 每次排查都要粘贴一遍团队的检查清单吗？               | [Agent Skills](./skills.md)                         |
+| 排查过程可以灵活调整，审批、通知的顺序怎么固定下来？ | [Workflow、Graph 与 Loop](./workflow-graph-loop.md) |
+| 让几个 Agent 分头排查，其中一个超时了怎么办？        | [多 Agent 协作系统设计](./multi-agent.md)           |
+| 模型说测试通过了，怎么确认测试真的跑过？             | [Harness Engineering](./harness-engineering.md)     |
+| 测试没通过，要不要再让 Agent 改一轮？                | [Loop Engineering](./loop-engineering.md)           |
+
+## 学习重点
+
+这几篇文章里多次提到了 Loop。大家可以结合下面的例子，看看每次重复执行的是哪一部分。
 
 | 层次                  | 负责什么                                                          | 对应文章                                                                |
 | --------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------------- |
@@ -45,32 +54,17 @@ Agent 不是“会调用工具的聊天机器人”。一旦任务变长，它�
 | 工作流图上的回边      | 按状态和条件返回先前节点，让局部流程继续迭代。                    | [Workflow、Graph 与 Loop](./workflow-graph-loop.md#loop-graph-上的回溯) |
 | 外层 Loop Engineering | 把已有循环接到 CI、定时任务和停止条件上，决定何时启动下一轮任务。 | [Loop Engineering](./loop-engineering.md)                               |
 
-## 核心文章
-
-- [AI Agent 核心概念](./agent-basis.md)：梳理 AI Agent 的演进脉络，讲清 Agent Loop、Context Engineering、Tools 注册等基础概念。
-- [AI Agent 记忆系统](./agent-memory.md)：深入理解短期记忆与长期记忆设计，掌握记忆存储形式、生命周期操作与生产级工程优化策略。
-- [多 Agent 协作系统设计](./multi-agent.md)：从任务契约、共享状态和冲突处理讲到检查点、接管、补偿与人工介入。
-- [大模型提示词工程](./prompt-engineering.md)：从 Prompt 四要素、常见技巧讲到企业级安全实践。
-- [上下文工程](./context-engineering.md)：掌握静态规则编排、动态信息挂载、Token 预算降级等关键技术。
-- [万字详解 Agent Skills](./skills.md)：理解 Skills 的设计理念，以及 Skills 与 Prompt、MCP、Function Calling 的本质区别。
-- [万字拆解 MCP 协议](./mcp.md)：理解 MCP 协议的核心概念、架构设计和生产级最佳实践。
-- [Harness Engineering：六层检查框架、上下文管理与工程实践](./harness-engineering.md)：拆解 OpenAI、Anthropic、Stripe 等团队在 Agent 工程化上的实践思路。
-- [AI 工作流中的 Workflow、Graph 与 Loop](./workflow-graph-loop.md)：对比传统工作流与 AI 工作流的差异，覆盖 Spring AI Alibaba 和 LangGraph 实现。
-- [Loop Engineering 是什么？为什么说它是新瓶装旧酒？](./loop-engineering.md)：把 Loop Engineering 放回 Agent Loop、Context、Harness、Skills、MCP 和验证闭环里，理解它到底新在哪里。
-
-工具调用和评测的完整内容在已有文章中：
-
-- [结构化输出与 Function Calling](../llm-basis/structured-output-function-calling.md)：覆盖工具调用完整链路、权限、二次确认、幂等、审计、超时和 Java 示例。
-- [Agent 应用怎么评测](../llm-basis/llm-evaluation.md#agent-应用怎么评测)：覆盖任务完成率、工具调用、执行轨迹、错误恢复和多次运行一致性等指标。
+<span id="总结"></span>
 
 ## 高频问题
 
-- Agent 和 Workflow、Chatbot、普通工具调用有什么区别？
-- Agent Loop 中观察、规划、行动、反思分别负责什么？
-- Memory 应该存什么、不存什么？如何避免污染和隐私风险？
-- Prompt Engineering 和 Context Engineering 为什么不能混为一谈？
-- MCP、Skills、Function Calling 的边界分别在哪里？
-- 长任务 Agent 如何控制上下文、权限、失败重试和可观测性？
+- [用工作流也能做条件判断，什么时候需要 Agent？](./agent-basis.md#什么时候用-agent-什么时候用-workflow)
+- [长期记忆和 RAG 都可以用向量数据库，有什么区别？](./agent-memory.md#长期记忆和-rag-有什么区别)
+- [压缩上下文之后，怎么检查关键信息有没有丢？](./context-engineering.md#上下文压缩后-怎么检查有没有丢信息)
+- [有了 Function Calling，为什么还需要 MCP？](./mcp.md#mcp、function-calling、agent-到底是什么关系)
+- [怎样评测 Agent 有没有完成任务？](../llm-basis/llm-evaluation.md#agent-应用怎么评测)
+
+更多问题可以参考 [Agent 常见面试题](../interview-questions/agent-interview-questions.md)。
 
 ## 相关专题
 
@@ -79,11 +73,5 @@ Agent 不是“会调用工具的聊天机器人”。一旦任务变长，它�
 - [RAG 专题](../rag/)
 - [AI 应用开发面试题专题](../interview-questions/)
 - [Agent 项目面试怎么讲？](../interview-questions/agent-project-interview-guide.md)
-
-## 总结
-
-Agent 的工程问题会随着任务变长逐步显现：模型要在循环中根据状态做决策，历史信息需要存储和检索，外部工具需要明确的接入、权限与审计规则，失败还要能够回放和处理。
-
-阅读时可以先分清 Agent、Workflow 与普通工具调用的职责，再沿着 Prompt、Context、Memory、MCP、Skills 和 Harness 这条链路补齐实现细节。做具体项目时，从可验证的最小闭环开始，根据实际出现的上下文、成本、权限或稳定性问题增加机制即可。
 
 <!-- @include: @article-footer.snippet.md -->

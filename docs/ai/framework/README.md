@@ -4,7 +4,9 @@ description: 从 Spring AI 的一次业务请求出发，理解模型交互、�
 category: AI
 ---
 
-有了模型、RAG 和工具调用的基础，还需要理解这些能力怎样接入已有 Java 应用。本专题先沿着一次业务请求认识 Spring AI，重点解释组件职责、执行顺序和限制。
+假设你已经有一个 `OrderService`，现在要让用户用自然语言查询自己的订单。是直接在 Controller 里调用 `orderService`，还是给查询方法加上 `@Tool`，让模型决定什么时候查？
+
+如果页面上已经选好了订单，每次都要查，直接调用就可以了。如果是一个通用客服窗口，用户有时问退货政策，有时查订单进度，就可以考虑把查订单的方法作为工具提供给模型。两种写法都要检查当前用户能否查看这笔订单。
 
 ## 阅读顺序
 
@@ -14,9 +16,9 @@ category: AI
 
 ## 常见问题
 
-- ChatClient、ChatModel 与 Advisor 分别负责什么？
-- 检索、会话记忆和工具调用的顺序为什么影响结果？
-- ChatMemory 为什么不能替代完整聊天历史和审计记录？
-- 支持流式输出，是否意味着所有工具都以非阻塞方式执行？
+- [调用 `ChatClient.call()` 就会发出请求吗？](./spring-ai.md#spring-ai-在这次请求里负责什么)
+- [Advisor 的执行顺序为什么会影响检索结果？](./spring-ai.md#advisor-顺序为什么会影响结果)
+- [ChatMemory 能当完整聊天记录吗？](./spring-ai.md#chatmemory-能当完整聊天记录吗)
+- [流式输出时，工具调用会不会阻塞？](./spring-ai.md#流式回答和任务完成有什么区别)
 
 工作流选型与 Spring AI Alibaba Graph 的示例见 [Workflow、Graph 与 Loop](../agent/workflow-graph-loop.md)。该项目与 Spring AI 的 API、版本应分别核对。

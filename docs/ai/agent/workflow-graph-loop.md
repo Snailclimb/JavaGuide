@@ -95,7 +95,25 @@ head:
 
 这张图用评分判断是否继续，但循环本身不依赖 LLM。批处理程序检查列表是否处理完、部署脚本检查外部任务是否完成，用的也是条件判断。
 
-次数固定时，可以类比 `for`；等某个条件满足才退出时，可以类比 `while`。本文的审核同时检查评分和次数：低于 80 分还可以再改，但审核达到 3 次就结束。如果只保留评分条件，模型一直给低分，循环就没有出口。
+**不用图框架，直接写一个 `for` 循环行不行？** 当然可以。先看一下 Java 代码，假设 `review()` 返回已经校验过的评分和反馈，`revise()` 负责修改稿件。
+
+```java
+for (int count = 1; count <= 3; count++) {
+    ReviewResult result = review(draft);
+    if (result.score() >= 80) {
+        return "passed";
+    }
+    if (count == 3) {
+        break;
+    }
+    draft = revise(draft, result.feedback());
+}
+return "review_limit_reached";
+```
+
+大家可以想一下，去掉 `if (count == 3)` 这一段会有什么问题？
+
+要是第 3 次审核仍然没通过，程序就又修改了一次稿件，紧接着退出循环。这样一来，**最后交出去的稿件连一次审核都没经过**，上一次的评分和反馈也对不上这篇稿件。
 
 还有一种容易漏掉的情况：修改节点调用 API，网络超时了，于是在节点内重试。外层正在数修改轮次，内层又有一个请求重试计数器，形成了嵌套循环。
 
@@ -169,7 +187,6 @@ public static KeyStrategyFactory createKeyStrategyFactory() {
     return () -> {
         HashMap<String, KeyStrategy> strategies = new HashMap<>();
         strategies.put("input", new ReplaceStrategy());          // 用户输入
-        strategies.put("messages", new AppendStrategy());        // 对话历史（追加）
         strategies.put("current_draft", new ReplaceStrategy());  // 当前草稿（覆盖）
         strategies.put("review_score", new ReplaceStrategy());   // 审核评分（覆盖）
         strategies.put("review_feedback", new ReplaceStrategy()); // 审核反馈
@@ -182,7 +199,7 @@ public static KeyStrategyFactory createKeyStrategyFactory() {
 }
 ```
 
-这里最容易选错的是 `current_draft`：它保存当前稿，应当覆盖，不能把新旧两篇追加到一起。`messages` 展示的是追加策略，本例没有向它写消息；后续扩展多轮对话时才会用到。
+这里最容易选错的是 `current_draft`：它保存当前稿，应当覆盖，不能把新旧两篇追加到一起。如果希望保留每一轮的审核意见，可以单独增加一个列表字段，采用追加策略。
 
 **第二步：实现节点**
 
@@ -197,16 +214,16 @@ public static class DraftNode implements NodeAction {
 
     @Override
     public Map<String, Object> apply(OverAllState state) throws Exception {
-        String input = state.value("input").map(v -> (String) v).orElse("");
+        String input = state.value("input").map(v -> (String) v).orElseThrow();
 
         String draft = chatClient.prompt()
             .user(String.format("请根据以下要求撰写文章：%s", input))
             .call().content();
 
-        return Map.of(
-            "current_draft", draft,
-            "next_node", "review"
-        );
+        if (draft == null || draft.isBlank()) {
+            throw new IllegalStateException("初稿为空");
+        }
+        return Map.of("current_draft", draft);
     }
 }
 
@@ -237,7 +254,8 @@ public static class ReviewNode implements NodeAction {
         if (result == null || result.score() == null
                 || !Double.isFinite(result.score())
                 || result.score() < 0 || result.score() > 100
-                || result.feedback() == null) {
+                || result.feedback() == null
+                || (result.score() < 80 && result.feedback().isBlank())) {
             throw new IllegalStateException("审核响应缺少字段或评分不合法");
         }
 
@@ -270,10 +288,10 @@ public static class ReviseNode implements NodeAction {
             .user(String.format("请根据反馈修改文章。\n\n原文：%s\n\n反馈意见：%s", draft, feedback))
             .call().content();
 
-        return Map.of(
-            "current_draft", revised,
-            "next_node", "review"
-        );
+        if (revised == null || revised.isBlank()) {
+            throw new IllegalStateException("修改后的稿件为空");
+        }
+        return Map.of("current_draft", revised);
     }
 }
 
@@ -312,26 +330,19 @@ public static CompiledGraph buildWorkflow(ChatModel chatModel) throws GraphState
     // 顺序边
     workflow.addEdge(START, "draft");
 
-    // 条件边：根据 next_node 字段决定路由
-    workflow.addConditionalEdges("draft",
-        edge_async(state ->
-            (String) state.value("next_node").orElse("review")),
-        Map.of("review", "review"));
+    workflow.addEdge("draft", "review");
 
+    // 只有审核节点需要判断下一步是修改还是退出
     workflow.addConditionalEdges("review",
         edge_async(state ->
-            (String) state.value("next_node").orElse("exit")),
+            (String) state.value("next_node").orElseThrow()),
         Map.of(
             "revise", "revise",   // 审核不通过 → 修改
             "exit", "exit"        // 审核通过或达到上限 → 输出
         ));
 
     // 修改后回到审核节点，形成循环
-    workflow.addConditionalEdges("revise",
-        edge_async(state ->
-            (String) state.value("next_node").orElse("review")),
-        Map.of("review", "review"));
-
+    workflow.addEdge("revise", "review");
     workflow.addEdge("exit", END);
 
     // MemorySaver 只保存当前进程内的 checkpoint
@@ -344,7 +355,18 @@ public static CompiledGraph buildWorkflow(ChatModel chatModel) throws GraphState
 }
 ```
 
-沿着 `review → revise → review` 看一次执行，就能找到循环的位置。审核完成后计数加 1，第三次审核后一定退出。`exit_reason` 会告诉调用方是 `passed` 还是 `review_limit_reached`；评分和反馈仍保留在最终 State 中。
+初稿生成后一定进入审核，修改后也一定回到审核，所以这两处直接用 `addEdge()`。只有 `review` 节点需要根据审核结果选择下一步，才用到了 `addConditionalEdges()`。
+
+对照前面的 `for` 循环，大家可以用下面几组评分检查一下执行结果。
+
+| 依次得到的评分 | 审核次数 | 修改次数 | `exit_reason`          |
+| -------------- | -------- | -------- | ---------------------- |
+| 80             | 1        | 0        | `passed`               |
+| 65、82         | 2        | 1        | `passed`               |
+| 65、70、80     | 3        | 2        | `passed`               |
+| 65、70、79     | 3        | 2        | `review_limit_reached` |
+
+注意最后两组，都是审核了 3 次才退出，但一个通过了，一个没通过。所以，调用方得看 `exit_reason` 才能确定审核结果。
 
 `ReviewResult` 的评分使用 `Double`，便于识别缺失值。解析出对象以后，还要检查评分是否有限、是否在 0～100 内，以及反馈字段是否存在。无法解析的响应会抛出异常，字段校验失败也会中断，不会被当成低分继续改稿。
 
@@ -370,7 +392,7 @@ public static CompiledGraph buildWorkflow(ChatModel chatModel) throws GraphState
 
 ## 工作流落地的时候有没有遇到什么坑？
 
-跑通一次正常请求以后，还需要试试模型没返回内容、审核响应无法解析，以及请求迟迟不返回时会怎样。前面的审核节点会拒绝不合法的评分，但生成节点的空响应、调用超时等处理仍要在项目接入时补上。
+上面的代码已经检查了空稿件和不合法的评分。实际接入时，还得考虑调用超时、审核响应无法解析、修改失败等情况，下面分别介绍。
 
 ### State 设计的粒度
 
@@ -419,22 +441,17 @@ Graph 还要额外检查两类问题：
 
 ## 面试准备要点
 
-**高频问题**：
+**工作流能用 `for` 循环和 `if-else` 实现，为什么还要引入 Graph？**
 
-1. **为什么 AI 系统需要工作流？** → 组织 LLM 调用、校验、分支与重试，控制状态和执行边界；工作流不保证生成结果一定达标
-2. **Workflow、Graph、Loop 三者什么关系？** → Workflow 是目标与过程，Graph 是结构与载体，Loop 是图上的控制模式
-3. **Graph Loop 和 Agent Loop 有什么区别？** → Agent Loop 描述推理、行动与观察过程，Graph Loop 描述图上的循环控制结构；Graph 可以实现 Agent Loop，两者也可以嵌套，没有固定的内外层关系
-4. **Loop 如何防止死循环？** → 三要素：继续条件、退出条件、安全边界（最大轮次 + 超时 + Token 预算）
-5. **State 的更新策略怎么选？** → 单值字段用 Replace，累积字段用 Append；多个并行节点写同一字段时，需要明确合并规则，也可以拆成不同字段
-6. **条件边和动态路由的区别？** → 条件边根据运行时状态决定下一跳，本身就能实现动态路由；LangGraph 的 `Send` 还可以为已注册节点动态展开多次调用，并传入各自的状态
-7. **怎么理解 Graph 的抽象设计？** → Node 抽象职责边界（产出什么），Edge 抽象流转规则（何时去哪），State 抽象必须持久记住的信息
+只有上面这几个步骤，用普通 Java 方法就能写得很清楚。换成售后审批，用户可能明天才补齐材料，人工审核还可能驳回申请。这时就要记录停在哪个节点、补完材料从哪里继续，以及哪几个节点可以重试。可以结合[前面的售后申请](#项目为什么选择-graph-编排)来解释引入 Graph 的原因。
 
-**追问准备**：
+**最多审核 3 次，是不是最多调用 3 次大模型？**
 
-- 工作流中断后怎么恢复？（持久化 + checkpoint 机制）
-- 节点内的错误怎么处理？（瞬时错误重试、LLM 可恢复错误循环回去、用户可修复错误转人工、意外错误冒泡）
-- Spring AI Alibaba 和 LangGraph 怎样限制循环？（两者都可在 State 中维护业务计数，再用条件边退出；Spring AI Alibaba 另有 `LoopAgent`，框架运行步数上限不能直接当作业务轮次）
-- 工作流有哪些特有的安全风险？（State 污染影响路由、Loop 放大攻击消耗 Token）
+假设生成、审核和修改每次各调用一次模型，并且没有重试。最坏情况下要生成 1 次、审核 3 次、修改 2 次，一共调用 6 次模型。节点内部还有重试的话，实际调用次数可能更多。
+
+**有了检查点，节点里的操作就只会执行一次吗？**
+
+假如创建售后单成功了，保存检查点之前进程却退出了。恢复后重跑这个节点，就可能又创建一张售后单。要避免重复创建，需要给这次业务操作分配稳定的标识，由售后服务做幂等处理。
 
 ## 总结
 

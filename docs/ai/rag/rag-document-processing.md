@@ -8,13 +8,20 @@ head:
       content: RAG,文档解析,切分,PDF解析,多模态RAG,语义丢失,表格处理,OCR,CLIP,结构化,知识库
 ---
 
-RAG 检索前要先把 PDF、Word、Excel 或扫描件转换成可检索内容。多栏 PDF 的阅读顺序、表格的行列关系、标题层级和 OCR 错误如果在这一步处理错了，后续更换 Embedding 模型或向量数据库也无法恢复丢失的信息。
+假设我们上传了一份产品手册，里面有这么一张表。
 
-本文按文档从上传、解析、切分、校验到多模态入库的顺序，说明各环节的工程做法与边界。
+| 版本   | 单个文件上传上限 | 文件保存时间 |
+| ------ | ---------------- | ------------ |
+| 标准版 | 20 MB            | 7 天         |
+| 专业版 | 100 MB           | 7 天         |
+
+用户问“标准版最多能上传多大的文件？”，检索到的内容却是 `标准版 20 7`。如果只给你这几个字，你能确定 20 后面的单位是 MB 还是 GB 吗？
+
+文档解析时丢了单位，或者切分时把表头和数据拆开了，都有可能出现类似的问题。我们先来看看，一份文档是怎么变成一个个可检索的文本片段（Chunk）的。
 
 ## 文档从上传到入库要经过哪些环节？
 
-文档从上传到进入向量库，中间至少要经过六个环节：
+以常见的向量检索为例，文档从上传到入库的过程如下图所示。
 
 ![RAG 文档处理总链路：上传前半段决定了后半段效果上限](https://oss.javaguide.cn/github/javaguide/ai/rag/rag-document-processing-overall-link.png)
 
@@ -22,15 +29,15 @@ RAG 检索前要先把 PDF、Word、Excel 或扫描件转换成可检索内容�
 
 各环节的常见问题与下游影响如下：
 
-| 环节        | 典型问题                           | 最终影响                   |
-| ----------- | ---------------------------------- | -------------------------- |
-| 文件上传    | 格式伪造、大小超限、编码混乱       | 解析器崩溃或静默失败       |
-| 格式校验    | 扩展名和实际 MIME 类型不符         | 选错解析器                 |
-| Layout 解析 | PDF 多栏、表格合并单元格、页眉页脚 | 结构丢失、上下文错位       |
-| 清洗去噪    | 乱码、特殊字符、重复空行、目录残留 | 噪声入索引、Embedding 失真 |
-| Chunking    | 语义截断、上下文断裂、块太大或太小 | 召回不准、答案残缺         |
-| Metadata    | 没保存来源、页码、版本、权限       | 无法过滤、无法引用         |
-| 入库        | 向量维度不一致、Token 超限         | 检索失败、索引损坏         |
+| 环节         | 典型问题                           | 最终影响                   |
+| ------------ | ---------------------------------- | -------------------------- |
+| 文件上传     | 格式伪造、大小超限、编码混乱       | 解析器崩溃或静默失败       |
+| 格式校验     | 扩展名和实际 MIME 类型不符         | 选错解析器                 |
+| Layout 解析  | PDF 多栏、表格合并单元格、页眉页脚 | 结构丢失、上下文错位       |
+| 清洗去噪     | 乱码、特殊字符、重复空行、目录残留 | 噪声入索引、Embedding 失真 |
+| Chunking     | 语义截断、上下文断裂、块太大或太小 | 召回不准、答案残缺         |
+| Metadata     | 没保存来源、页码、版本、权限       | 无法过滤、无法引用         |
+| 向量化与入库 | 向量维度不一致、Token 超限         | 请求失败、输入被截断       |
 
 Embedding 模型和向量库只能处理输入给它们的文本。多栏 PDF 的阅读顺序错乱、表格列关系丢失或 OCR 错字一旦进入索引，检索阶段无法从向量中还原原始结构。
 
@@ -52,9 +59,13 @@ Embedding 模型和向量库只能处理输入给它们的文本。多栏 PDF �
 
 ### 递归字符切分：保留段落与句子边界
 
-递归字符切分（Recursive Character Splitting）按一组分隔符优先级（如 `["\n\n", "\n", "。", " ", ""]`）逐层尝试。只有当一个自然段落超过目标块大小时，才会退一步按换行或句号继续拆分，从而在受控的 Token 范围内尽量保持章节、段落和句子的完整。
+递归字符切分（Recursive Character Splitting）会按指定的顺序尝试不同的分隔符。比如，可以给中文文档指定 `["\n\n", "\n", "。", " ", ""]`，优先按段落切分。某一段太长，再尝试按换行符、句号等继续拆分。
 
-标题层级不规范、段落长短不一的文档（如技术博客、产品手册和研究报告）通常优先采用这种方案。LangChain 的 `RecursiveCharacterTextSplitter` 是典型实现，通用中文或英文技术文档可以从 400–800 Token 的块大小和 10%–15% 的重叠率开始测试；针对代码文件，则应使用 `RecursiveCharacterTextSplitter.from_language(Language.PYTHON, ...)` 等语言感知切分器，优先沿着 `class`、`def` 等语法边界切分，避免把单个函数体从中间截断。
+**把 `chunk_size` 设为 512，每块就最多有 512 个 Token 吗？**
+
+不一定。以 LangChain 的 [RecursiveCharacterTextSplitter](https://docs.langchain.com/oss/python/integrations/splitters/recursive_text_splitter) 为例，默认使用 `len` 统计字符数。想按 Token 数控制块大小，需要选择与模型匹配的分词器来计算长度。给文本块补上标题和章节路径之后，还要再检查一次实际输入的 Token 数。
+
+针对代码文件，还可以使用 `RecursiveCharacterTextSplitter.from_language(Language.PYTHON, ...)` 等语言相关的切分方式，优先沿着 `class`、`def` 等边界切分。遇到特别长的函数，仍然有可能在函数内部切开。
 
 ### 语义切分：按主题边界聚合
 
@@ -66,7 +77,9 @@ Embedding 模型和向量库只能处理输入给它们的文本。多栏 PDF �
 
 当文档本身具备清晰的版面或语法结构时，直接沿结构边界切分通常比纯字符统计更稳。
 
-在金融财报、法律合同等版式固定的文档中，单页往往对应一个相对独立的主题单元。NVIDIA 针对金融报告和法律文档的一组基准测试显示，按页面切分（Page-Level Chunking）的平均准确率为 0.648，方差也低于固定 Token 切分。但页面级切分并非在所有数据集上都占优：在 FinanceBench 数据集上，1024-Token 切分的准确率（0.579）就略高于页面级切分（0.566）。如果 PDF 只是普通 Word 文档随意导出的流式跨页排版，分页符本身不具备语义边界，按页切分并不会带来收益。此外，事实型查询通常偏好 256–512 Token 的细粒度块，而跨段落分析型查询更适合 1024+ Token 或页面级切分。
+比如，一份 PDF 每页介绍一款产品，按页切分就很方便。如果一张参数表跨了两页，直接按页切分，第二页就可能只剩下几行数字，连表头都找不到。
+
+[NVIDIA 的一组切分实验](https://developer.nvidia.com/blog/finding-the-best-chunking-strategy-for-accurate-ai-responses)也说明了这一点。在参与测试的几个数据集上，按页切分的平均准确率最高（0.648）。但单看 FinanceBench，按 1024 个 Token 切分的准确率（0.579）略高于按页切分（0.566）。实际选择时，建议拿自己的文档和问题做对比。
 
 常见文档结构与起步切分方式如下：
 
@@ -107,9 +120,11 @@ flowchart TB
 
 ### 重叠控制：缓解边界截断
 
-无论采用固定长度还是递归切分，跨块边界都可能拆开同一件事。设置重叠窗口（Overlap）可以让边界附近的句子同时出现在前后两个 Chunk 中，但重叠比例过大会增加索引体积，还会让 Top-K 召回结果出现大量重复文本。
+以前面的 512 个 Token 为例，假设相邻两块重叠 64 个 Token，按固定长度切分，第一块包含第 1～512 个 Token，第二块就从第 449 个 Token 开始。如果一句话横跨第 500～530 个 Token，第一块读不全，第二块却能保留整句话。
 
-通用文本通常可以从 512 Token 块长、50–100 Token 重叠开始建立基线；代码、法规条文和独立表格则应优先保持语法或条款单元完整，仅在单元内部超长时使用重叠切分。文献中常能看到不同切分策略带来几十个百分点准确率差异的报告（例如[一项针对 30 个医疗问答样本的实验](https://pubmed.ncbi.nlm.nih.gov/41301150/)对比了自适应切分与固定切分），但这类结论高度依赖特定语料与问题设计，落地时必须基于自有评测集确定参数。
+重叠也有代价。同一段内容可能在检索结果里出现多次，既增加了存储开销，也占用了其他片段的位置。对于表格、代码等结构明确的内容，优先保留完整的表头、行或方法，通常比盲目增加重叠长度更合适。
+
+关于切分效果，感兴趣的同学可以看看[这项对比自适应切分与固定切分的实验](https://pubmed.ncbi.nlm.nih.gov/41301150/)。比较时要留意研究使用的语料和问题是否与自己的场景相似。
 
 ## 什么是语义丢失，为什么会发生？
 
@@ -199,6 +214,8 @@ def extract_sections(doc_path):
         }
 ```
 
+上面的代码只处理使用了标题样式的正文段落。手工加粗的标题、表格里的文字等内容需要另外处理。
+
 ### Excel 字段关联
 
 Excel 的单元格含义由行表头、列表头、合并单元格和 Sheet 名称共同决定。如果把单元格拆散成纯文本，字段名与数值的对应关系就会断开。
@@ -219,94 +236,50 @@ Excel 的单元格含义由行表头、列表头、合并单元格和 Sheet 名�
 
 ![分层校验策略：没有质检的管线，不是生产级管线](https://oss.javaguide.cn/github/javaguide/ai/rag/rag-document-processing-hierarchical-verification-strategy.png)
 
-生产环境中的上传文档质量参差不齐，文档处理管线必须在上传、解析和切分三个阶段设置校验关卡，并为失败文档准备明确的降级路径。
+文件上传成功、解析器没有抛异常，就可以直接入库了吗？假设一份 50 页的 PDF 最后只解析出了 10 个字，显然还得看看是不是扫描件。
 
 ### 三道校验关卡
 
-第一道是上传阶段的文件格式校验，在落盘或进入解析队列前检查扩展名、真实 MIME 类型（基于文件魔数 Magic Bytes，如 Apache Tika 检测，防止把 `.exe` 或损坏压缩包改名为 `.pdf`）、文件大小和加密状态。
+1. **上传时检查文件**。先检查文件是否为空、大小是否超限，再结合扩展名、文件内容和解析结果确认格式。比如，把一个压缩包的后缀改成 `.pdf`，它也不会变成 PDF。
+2. **解析后检查内容**。统计每页的有效字符数、空白页数量、替换字符（`U+FFFD`）的比例等。扫描件提取不到文字时，可以尝试 OCR。解析表格还要核对表头、列数和单位。
+3. **切分后检查每个 Chunk**。检查是否有空块、过短的碎片、超出模型输入限制的长块，并抽查切分后的内容能否独立理解。
+
+第三步如何用代码实现呢？下面以检查空块和超长块为例。为了方便大家直接运行，示例使用 `String::length` 统计 UTF-16 代码单元数，实际按 Token 限制输入时，传入对应分词器的计数方法即可。
 
 ```java
-public class DocumentValidationException extends RuntimeException {
-  private final ValidationErrorType errorType;
-  private final String fileName;
-  private final Object rejectedValue;
+import java.util.List;
+import java.util.function.ToIntFunction;
 
-  public enum ValidationErrorType {
-    FILE_TOO_LARGE,     // 文件大小超限
-    UNSUPPORTED_FORMAT, // 不支持的格式
-    MIME_TYPE_MISMATCH, // 扩展名与实际 MIME 类型不符
-    CORRUPTED_FILE,     // 文件损坏或加密无法读取
-    EMPTY_FILE,         // 空文件
-    ENCODING_ERROR      // 字符编码异常
-  }
+public class ChunkValidator {
+    static void validate(List<String> chunks, int maxLength, ToIntFunction<String> length) {
+        for (int i = 0; i < chunks.size(); i++) {
+            String chunk = chunks.get(i);
+            if (chunk == null || chunk.isBlank()) {
+                System.out.println("第 " + (i + 1) + " 块为空");
+                continue;
+            }
+            int size = length.applyAsInt(chunk);
+            if (size > maxLength) {
+                System.out.println("第 " + (i + 1) + " 块超长，实际长度为 " + size);
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        List<String> chunks = List.of("标准版", " ", "标准版单个文件上传上限为 20 MB");
+        validate(chunks, 10, String::length);
+    }
 }
 ```
 
-第二道是解析结果校验。解析器返回文本后，检查提取出的字符数是否为空或异常偏短（例如 50 页的扫描版 PDF 用纯文本解析器只抽出几十个空白字符，说明需要转走 OCR 分支），并统计乱码字符（如 `` 及不可见控制字符）比例。
+使用 JDK 11 及以上版本运行，输出如下。
 
-```java
-public class ParseResultValidator {
-
-  public ValidationResult validate(DocumentParseResult parseResult) {
-    List<String> errors = new ArrayList<>();
-
-    if (parseResult.getContent().isEmpty()) {
-      errors.add("解析结果为空，可能是纯图片扫描件或加密文档");
-    }
-
-    double garbledRate = calculateGarbledRate(parseResult.getContent());
-    if (garbledRate > 0.05) { // 超过 5% 乱码字符
-      errors.add("乱码率过高: " + String.format("%.2f%%", garbledRate * 100));
-    }
-
-    int contentLength = parseResult.getContent().length();
-    if (contentLength < 50) {
-      errors.add("有效内容过短，可能解析不完整");
-    }
-    if (contentLength > 10_000_000) {
-      errors.add("单文档文本超过上限，需按章节拆分处理");
-    }
-
-    if (parseResult.hasStructure()) {
-      validateStructure(parseResult.getStructure()).forEach(errors::add);
-    }
-
-    return new ValidationResult(errors);
-  }
-}
+```text
+第 2 块为空
+第 3 块超长，实际长度为 18
 ```
 
-第三道是切分质量校验。Chunking 完成后，检查生成的块数量、最小/最大长度、长度标准差，排查是否出现了大量只有几个字符的碎片块，或者超出 Embedding 模型输入上限的超大块。
-
-```java
-public class ChunkingQualityReport {
-  private final int totalChunks;
-  private final int totalCharacters;
-  private final double averageChunkSize;
-  private final int minChunkSize;
-  private final int maxChunkSize;
-  private final double chunkSizeStdDev;
-
-  private final List<String> warnings = new ArrayList<>();
-  private final List<String> errors = new ArrayList<>();
-
-  public boolean isAcceptable() {
-    if (chunkSizeStdDev > averageChunkSize * 0.5) {
-      warnings.add("Chunk 大小分布波动较大，请检查结构分隔符是否匹配当前文档");
-    }
-
-    if (minChunkSize < 20) {
-      warnings.add("存在过小的碎片 Chunk，建议合并到相邻块");
-    }
-
-    if (maxChunkSize > 5000) {
-      errors.add("存在超长 Chunk，可能超出 Embedding 模型 Token 上限");
-    }
-
-    return errors.isEmpty();
-  }
-}
-```
+这里的 10 只是为了演示。大家可以看到，第一块“标准版”通过了长度校验，单独拿出来却回答不了上传上限是多少。**长度合适和语义完整是两回事。** 还得回到原文，抽查标题、条件和结论是否都保留了。
 
 ### 异常降级策略
 
@@ -335,27 +308,33 @@ public class ChunkingQualityReport {
 3. **多向量索引（Multi-Vector Retriever）**：将上述第二步工程化——向量索引中存放便于检索的图片结构化摘要（包含图中文字、节点流向、核心结论），DocStore（如对象存储 + 键值库）存放原始高清图。检索命中摘要后，根据 `doc_id` 取回原图连同文本上下文一并送入多模态 LLM。
 
 ```python
-# LangChain 多向量检索示例
-# 注：LangChain 0.3 可从 langchain.retrievers.multi_vector 导入；LangChain 1.0+ 迁移至 langchain_classic
+# 以 langchain-classic 的 MultiVectorRetriever 为例
+from langchain_chroma import Chroma
 from langchain_classic.retrievers.multi_vector import MultiVectorRetriever
+from langchain_core.documents import Document
 from langchain_core.stores import InMemoryByteStore
-
-# 向量库存储图像/表格的文本摘要，用于检索匹配
-vectorstore = Chroma(
-    collection_name="multimodal_summaries",
-    embedding_function=OpenAIEmbeddings(),
-)
-
-# DocStore 存储原始图片字节或完整表格内容（生产环境应替换为 S3 + Redis/PostgreSQL）
-docstore = InMemoryByteStore()
+from langchain_openai import OpenAIEmbeddings
 
 retriever = MultiVectorRetriever(
-    vectorstore=vectorstore,
-    byte_store=docstore,
+    vectorstore=Chroma(
+        collection_name="multimodal_summaries",
+        embedding_function=OpenAIEmbeddings(),
+    ),
+    byte_store=InMemoryByteStore(),
     id_key="doc_id",
     search_kwargs={"k": 5},
 )
+
+# 父文档保留完整表格，子文档存放便于检索的摘要
+table = Document(page_content="版本 | 上传上限 | 保存时间\n标准版 | 20 MB | 7 天\n专业版 | 100 MB | 7 天")
+summary = Document(page_content="标准版和专业版的上传上限、保存时间", metadata={"doc_id": "table-1"})
+retriever.docstore.mset([("table-1", table)])
+retriever.vectorstore.add_documents([summary])
 ```
+
+这段代码使用 [Chroma](https://docs.langchain.com/oss/python/integrations/vectorstores/chroma) 和 OpenAI 的 Embedding 服务，运行前需要安装对应依赖并配置 API Key，写入摘要会调用模型。
+
+从 [MultiVectorRetriever 的实现](https://github.com/langchain-ai/langchain/blob/master/libs/langchain/langchain_classic/retrievers/multi_vector.py)可以看到，它会根据命中片段中的 `doc_id` 去重，再从 `docstore` 取回对应的父文档。上面的例子中，命中的是一句摘要，取回的是完整表格。对于图片，可以在父文档中保存图片地址，按权限取回原图。
 
 ### 表格内容的结构化保留
 

@@ -12,121 +12,157 @@ head:
       content: AI Agent面试题,Agent面试题,AI Agent面试,Agent Loop面试,Agent Memory面试题,MCP面试题,Prompt工程面试题,Context Engineering面试,Harness Engineering面试,Agent Skills面试题,Workflow面试,Graph Loop面试,外层Loop,Loop Engineering,停止条件,人工接管
 ---
 
-Agent 接到任务后，需要读取上下文、决定下一步动作、调用工具、观察结果，再判断继续、结束还是交给人工。AI Agent 面试题基本沿着这条执行链路展开，Memory、MCP、Skills、Harness 和 Workflow 都可以放回链路中理解。
-
-题目按 JavaGuide AI Agent 专题的章节分组。每组都附有详细文章，这里只整理考点和问题，不重复展开答案。
+给大模型提供一个查订单的接口，它就成了 Agent 吗？我们先来看看，同样调用一次查订单接口，程序可以有哪几种写法。
 
 ## Agent 基础
 
-相关内容：[《AI Agent 核心概念：Agent Loop、Plan-and-Execute、结构化任务契约、Agentic Workflows、Tools 注册》](../agent/agent-basis.md)、[《多 Agent 协作系统设计：任务拆分、状态共享、冲突处理与失败恢复》](../agent/multi-agent.md)
+### Agent 和 Workflow 有什么区别？
 
-工具调用完整链路、权限、二次确认、幂等、审计、超时和 Java 示例，见 [结构化输出与 Function Calling](../llm-basis/structured-output-function-calling.md)；任务完成率、工具调用和执行轨迹等评测指标，见 [Agent 应用怎么评测](../llm-basis/llm-evaluation.md#agent-应用怎么评测)。
+假如你写了个接口，先查订单，再查物流，最后让大模型把物流信息整理成一段话返回给用户。这里调用了大模型，也调用了外部接口，不过，整个执行流程在写代码的时候就已经定好了。这就是一个简单的工作流（Workflow）。
 
-这部分通常从 Agent 的定义开始，随后追问运行循环和编排方式。准备时要能分清 Chatbot、Workflow 与 Agent 在任务路径、状态和工具使用上的差别。
+用户问“我买的东西怎么还没到”，接下来该查什么呢？如果还没发货，可以查发货进度。如果已经签收，可以查签收记录。让模型根据每一步拿到的结果来决定下一步做什么，就用到了 Agent 的思路。
 
-常见面试题：
+**区分两者，主要看下一步由谁决定。** 如果上面两种情况用几个 `if` 就能处理好，我更建议直接写代码。实际项目里也可以只把其中不好提前确定的步骤交给 Agent。
 
-- AI Agent 是什么？和普通 Chatbot 有什么区别？
-- Agent = LLM + Planning + Memory + Tools 这条公式怎么理解？
-- Agent Loop 的完整流程是什么？
-- Agent 和传统编程、Workflow 的核心区别是什么？
-- ReAct、Plan-and-Execute、Reflection、Multi-Agent 分别适合什么场景？
-- Tools 注册时，工具 description 为什么很关键？
-- 什么时候用纯 Agent，什么时候用 Workflow 或 Agentic Workflow？
-- Multi-Agent 协作的主要问题是什么？为什么生产里不能盲目上多 Agent？
+### 什么是 Agent Loop？
+
+模型根据问题提出一个动作，比如调用 `queryOrder`。程序校验参数和权限，查出“已发货”，把结果交给模型。模型再决定查物流还是直接回答。这样反复执行的过程就叫 Agent Loop。
+
+如果查了几次都没拿到新信息怎么办？可以限制调用次数和总耗时。缺订单号就让用户补充，工具不可用就说明情况，没必要把剩余次数都用完。
 
 ![AI Agent 核心架构](https://oss.javaguide.cn/github/javaguide/ai/agent/agent-core-arch.png)
 
 ![Agent Loop 工作流程](https://oss.javaguide.cn/github/javaguide/ai/agent/agent-loop-flow.png)
 
+**相关问题**
+
+- AI Agent 是什么？和普通 Chatbot 有什么区别？
+- Agent = LLM + Planning + Memory + Tools 这条公式怎么理解？
+- ReAct、Plan-and-Execute、Reflection、Multi-Agent 分别适合什么场景？
+- Tools 注册时，工具 description 为什么很关键？
+- 什么时候用纯 Agent，什么时候用 Workflow 或 Agentic Workflow？
+- Multi-Agent 协作的主要问题是什么？为什么生产里不能盲目上多 Agent？
+
+可以对照 [Agent 核心概念](../agent/agent-basis.md) 和 [多 Agent 协作系统设计](../agent/multi-agent.md) 里的例子，看看什么情况下值得拆分任务。
+
 ## Agent Memory
 
-相关内容：[《AI Agent 记忆系统：短期记忆、长期记忆与记忆演化机制》](../agent/agent-memory.md)
+### 短期记忆和长期记忆有什么区别？
 
-Memory 题会追到信息从哪里来、保存多久、什么时候读取，以及出现过期或冲突后怎么处理。聊天记录、当前任务状态和跨会话记忆需要分别讨论。
+你让助手“查一下订单 A”，接着又问“什么时候发的货”。第二次提问没说订单号，助手需要从当前会话中找到 A，这里用到了**短期记忆**。
 
-常见面试题：
+如果你希望以后新开的会话也默认用中文回答，可以把这个偏好保留下来，在需要时读取，这就是**长期记忆**的一种用法。区分两者要看信息在哪些任务和会话里有效。即使把当前任务的进度写进 MySQL，它也可以只在这次任务中使用。
 
-- Agent 的短期记忆和长期记忆有什么区别？
+### 把所有聊天记录都存下来，Agent 就有记忆了吗？
+
+保存记录只解决了“以后能不能找到”。假如你刚问完订单 A，又选中了订单 B，这时问“什么时候发货”，应用还得知道该取哪个订单号。如果把历史记录一股脑儿地发给模型，过期信息反而可能干扰这次查询。
+
+![Agent 记忆分类全景图](https://oss.javaguide.cn/github/javaguide/ai/agent/agent-memory-memory-taxonomy.svg)
+
+**相关问题**
+
 - Agent 记忆系统要解决哪些核心问题？
 - 向量记忆和 Markdown 记忆分别适合什么场景？
 - Auto Memory 是什么？它为什么不能无限自动写入？
 - 哪些团队共享记忆适合走 Git 和 Code Review，哪些更适合数据库？
 - 记忆压缩、记忆过期、记忆冲突应该怎么处理？
 - 如何避免长期记忆污染上下文？
-- 面试里怎么讲“有记忆”不是简单保存聊天记录？
 
-![Agent 记忆分类全景图](https://oss.javaguide.cn/github/javaguide/ai/agent/agent-memory-memory-taxonomy.svg)
+关于记忆的存储、检索和过期处理，可以看 [AI Agent 记忆系统](../agent/agent-memory.md)。
 
 ## Prompt 与 Context Engineering
 
-相关内容：[《大模型提示词工程（Prompt Engineering）是什么？提示词技巧有哪些？》](../agent/prompt-engineering.md)、[《上下文工程(Context Engineering) 是什么？和 Prompt Engineering 有什么区别？》](../agent/context-engineering.md)
+### Prompt Engineering 和 Context Engineering 有什么区别？
 
-Prompt 题关注指令如何表达，Context 题还会涉及历史状态、工具结果、检索证据和任务计划的装载。长任务中的裁剪、压缩和隔离也是常见追问。
+让模型排查一条慢 SQL 时，你在提示词里写“请结合执行计划，说明这条 SQL 为什么慢”，这是在改进**提示词**。
 
-常见面试题：
+那模型到哪儿看执行计划呢？把原 SQL、表结构、索引和对应的执行计划找出来，去掉不相关的日志，在这次调用时一起发给模型，就涉及**上下文工程**。提示词也是上下文的一部分。
 
-- Prompt Engineering 和 Context Engineering 有什么区别？
+### 模型看过一次执行计划，下一轮还需要再给吗？
+
+取决于下一轮实际能读到什么。比如压缩历史消息后，摘要里只剩“检查过索引”，却没留下用了哪个索引、预计扫描多少行，模型就很难继续分析。可以把关键字段写进摘要，保留原始执行计划的引用，需要时再读取。
+
+![Prompt engineering vs. context engineering](https://oss.javaguide.cn/github/javaguide/ai/context-engineering/context-engineering-vs-prompt-engineering.png)
+
+**相关问题**
+
 - Prompt 四要素 Role、Task、Context、Format 分别解决什么问题？
 - Few-Shot、CoT、任务分解、结构化输出分别适合什么场景？
 - Prompt 注入攻击是什么？常见防护方式有哪些？
-- 为什么 Agent 场景下只优化 Prompt 不够？
 - Context Engineering 要解决哪些问题？
 - 静态规则、动态信息、工具结果、记忆应该如何进入上下文？
 - 长任务上下文溢出时，Compaction、结构化笔记、Sub-agent 分别怎么用？
 - 压缩上下文时，哪些信息必须保留？如何检查摘要有没有遗漏任务约束、关键事实和未完成事项？参考：[压缩后的信息核验](../agent/context-engineering.md#上下文压缩后-怎么检查有没有丢信息)。
 - 工具返回大量日志或长文档时，如何控制 Token 开销？裁剪或摘要后，怎样保留排障需要的原始证据？参考：[压缩后的交接记录](../agent/context-engineering.md#压缩后的交接记录保留什么)。
 
-![Prompt engineering vs. context engineering](https://oss.javaguide.cn/github/javaguide/ai/context-engineering/context-engineering-vs-prompt-engineering.png)
+可以结合 [提示词工程](../agent/prompt-engineering.md) 和 [上下文工程](../agent/context-engineering.md) 阅读。
 
 ## MCP 与 Agent Skills
 
-相关内容：[《什么是 Model Context Protocol (MCP)？和 Function Calling、Agent 什么关系？》](../agent/mcp.md)、[《Agent Skills 是什么？和 Prompt、MCP 到底差在哪？》](../agent/skills.md)
+### MCP 和 Function Calling 有什么区别？
 
-Function Calling、MCP 和 Skills 位于不同环节：模型需要表达调用意图，宿主需要接入工具，Agent 还要加载完成任务所需的流程与资料。这组题经常继续追问权限、参数校验、超时和审计。
+以查日志为例。模型返回工具名 `searchLogs` 和查询参数，这一步用到了 **Function Calling**。应用可以直接调用本地 Java 方法，也可以通过 **MCP** 客户端调用另一台机器上的日志工具。
 
-常见面试题：
+如果多个应用都要接入这个日志工具，MCP 提供了一套发现和调用工具的协议。只用 Function Calling 也可以完成工具调用，并不强制依赖 MCP。
+
+### 有了查日志的工具，还需要 Skill 吗？
+
+查一次日志，告诉模型要查哪个服务、哪个时间段就够了。如果团队经常按同一套步骤排查慢请求，可以把“先按 Trace ID 找到慢请求，再核对耗时最长的调用，最后附上相关日志”写进 `SKILL.md`。下次碰到类似任务，助手就可以按需加载这份说明。工具负责查日志，Skill 记录团队怎么用这些工具排查问题。
+
+**相关问题**
 
 - MCP 解决什么问题？为什么常被类比成 AI 领域的 USB-C？
 - MCP Client、MCP Server、Host 分别是什么？
 - MCP 的 Tools、Resources、Prompts 分别解决什么问题？
-- MCP 和 Function Calling 有什么区别？
 - 生产级 MCP Server 要做哪些安全治理？
-- Agent Skills 是什么？它和 Prompt、MCP、Function Calling 的边界是什么？
 - Skills 为什么要延迟加载？Skill 数量增加后，如何避免无关指令和参考资料占满上下文？参考：[延迟加载与渐进式披露](../agent/skills.md#⭐️延迟加载与渐进式披露)。
 - Skill 路由怎么做？为什么它和 RAG 相似但目标不同？
 - 如何为一个具体任务设计 Skill？哪些内容放进 `SKILL.md`，哪些拆到参考文件，哪些交给脚本执行？参考：[Skill 文件组织](../agent/skills.md#实际项目中怎么组织文件)。
 - Skill 如何做版本管理？更新后，不同服务实例和正在执行的任务如何选择版本？参考：[Skill 版本与任务绑定](../agent/skills.md#skill-更新后-正在执行的任务用哪个版本)。
 - Skill 指令、MCP 工具返回值和知识库资料发生冲突时，如何核对来源、有效版本和业务规则？参考：[来源冲突处理](../agent/skills.md#skill、工具结果和知识库冲突时听谁的)。
 
+具体的接入和执行过程见 [MCP](../agent/mcp.md)、[Agent Skills](../agent/skills.md) 和 [结构化输出与 Function Calling](../llm-basis/structured-output-function-calling.md)。
+
 ## Harness Engineering
 
-相关内容：[《Harness Engineering：六层检查框架、上下文管理与工程实践》](../agent/harness-engineering.md)
+### Agent = Model + Harness 怎么理解？
 
-Harness Engineering 把注意力放到模型外部的执行环境，包括任务管理、上下文供给、工具反馈、验证和错误恢复。相关问题通常要求把这些抽象概念落到具体组件。
+以编程 Agent 为例，大模型可以生成一段补丁。谁把补丁应用到项目里？谁执行单元测试？编译出错了，谁把报错信息交给模型继续修改？负责这些工作的程序，以及它提供的工具、运行环境和限制，统称为 Harness。
 
-常见面试题：
+### 模型说“问题已经修复”，怎么验证？
+
+比如修复一个空指针异常，先看补充的测试用例能否在修改前稳定复现异常，应用补丁后再运行同一条用例和相关回归测试。还要检查代码差异，防止测试通过只是因为断言被删掉了。
+
+![Harness 和 Prompt/Context Engineering 的关系](https://oss.javaguide.cn/github/javaguide/ai/harness/harness-engineering-layers-arch.png)
+
+**相关问题**
 
 - Harness Engineering 是什么？它和 Prompt Engineering、Context Engineering 有什么关系？
-- 为什么说 Agent = Model + Harness？
 - JavaGuide AI Agent 专题归纳的 Harness 六层检查框架分别解决什么问题？
 - 模型能力升级后，Harness 里的某些机制为什么需要重新验证？
 - 上下文污染、代码熵积累、工具调用可靠性分别怎么治理？
 - Agent 工程里为什么需要评测器、验证器和任务状态管理？
-- 一线团队做 Agent 工程化时，共同遇到的难点是什么？
+- 如果测试依赖外部服务，怎么判断是代码改错了，还是测试环境出了问题？
 
-![Harness 和 Prompt/Context Engineering 的关系](https://oss.javaguide.cn/github/javaguide/ai/harness/harness-engineering-layers-arch.png)
+关于执行环境和反馈机制，可以看 [Harness Engineering](../agent/harness-engineering.md)。
 
 ## Workflow、Graph 与 Loop
 
-相关内容：[《AI 工作流中的 Workflow、Graph 与 Loop：从概念到实现》](../agent/workflow-graph-loop.md)、[《Loop Engineering 是什么？为什么说它是新瓶装旧酒？》](../agent/loop-engineering.md)
+### Workflow、Graph、Loop 是什么关系？
 
-工作流题主要检查流程结构、状态保存和循环控制。除了解释 Node、Edge、State，还要准备中断恢复、并行更新和停止条件等工程问题。外层 Loop Engineering 在这里指把已有循环接到 CI、定时任务和停止条件上的工程实践，重点是如何调度、验证和停止。
+拿售后审批来说，提交申请、检查材料、等待审核、通知用户，这一套处理流程就是 Workflow。把每个处理步骤画成节点（Node），用有方向的边（Edge）表示步骤之间的跳转，就得到了一张图（Graph）。
 
-常见面试题：
+材料不全时，流程会退回到“补充材料”，用户补交后再次检查。这就形成了循环（Loop）。这里的跳转条件完全可以用代码判断。
+
+### 工作流中断后，从哪儿继续执行？
+
+假设工单已经创建，服务却在发送通知之前宕机了。如果保存了工单号和当前进度，恢复后就可以从通知这一步继续。
+
+麻烦的是工单已经创建，进度还没来得及保存。此时要用原来的业务请求号查工单服务，确认是否已经创建成功。**保存检查点能帮助恢复进度，防止重复写入还得靠业务接口的幂等设计。**
+
+**相关问题**
 
 - 为什么 AI 系统需要工作流？
-- Workflow、Graph、Loop 三者是什么关系？
 - Graph Loop 和 Agent Loop 有什么区别？
 - 外层 Loop 由谁触发下一轮：CI 事件、定时任务、目标检查还是人工审批？
 - 外层 Loop 与一次任务内部的 Agent Loop 有什么区别，状态和验证结果怎样交接？
@@ -136,14 +172,13 @@ Harness Engineering 把注意力放到模型外部的执行环境，包括任务
 - 条件边和动态路由有什么区别？
 - 项目为什么选择 LangGraph 等编排框架？以一条实际业务流程为例，节点、条件边和 State 分别怎么设计？参考：[Graph 编排的选型案例](../agent/workflow-graph-loop.md#项目为什么选择-graph-编排)。
 - 工具调用失败时，哪些错误适合重试？认证失败和非幂等写操作怎么处理？
-- 工作流中断后怎么恢复？
 - 工作流有哪些特有的安全风险？
+
+更多例子见 [Workflow、Graph 与 Loop](../agent/workflow-graph-loop.md) 和 [Loop Engineering](../agent/loop-engineering.md)。
 
 ## 综合设计题
 
-项目面试除了考概念，还会继续追问架构、选型依据、效果证据和线上失败。完整的回答组织方法可以参考 [《Agent 项目面试怎么讲？从系统架构、技术选型到 Badcase 复盘》](./agent-project-interview-guide.md)。
-
-综合题会把前面的组件放进同一个任务里，重点检查选型和故障处理：
+可以用自己做过的一次任务回答下面的问题。涉及效果时，建议把[任务完成率和工具调用指标](../llm-basis/llm-evaluation.md#agent-应用怎么评测)分开讲。具体的售后工单案例见 [Agent 项目面试怎么讲？](./agent-project-interview-guide.md)。
 
 - 如果让 Agent 完成一次需要调用多个工具的长任务，你会如何拆分执行步骤？
 - 哪些节点适合交给模型判断，哪些节点应该由规则或代码控制？

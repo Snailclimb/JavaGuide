@@ -7,25 +7,25 @@
   "author": "Guide",
   "pnpm": {
     "overrides": {
-      "vite": "8.0.16",
+      "vite": "8.3.8",
       "undici": "7.29.0",
       "mdast-util-to-hast": ">=13.2.1",
       "js-yaml@>=3.0.0 <3.15.2": "3.15.2",
       "js-yaml@>=4.0.0 <4.3.2": "4.3.2",
       "rollup": ">=4.59.0",
-      "dompurify": ">=3.3.2",
+      "dompurify": "^3.5.0",
       "lodash-es": ">=4.18.0",
       "@xmldom/xmldom": "0.9.12",
-      "browserslist@<4.28.7": "4.28.7",
+      "browserslist@<4.28.7": "^4.28.7",
       "baseline-browser-mapping@<2.11.0": "2.11.0",
       "fflate@<0.8.3": "0.8.3",
       "picomatch": ">=4.0.4",
       "immutable": "5.1.8",
-      "linkify-it": "5.0.2",
-      "markdown-it": "14.2.0",
+      "linkify-it@5": "^5.0.2",
+      "markdownlint@0.37.3>markdown-it": "14.3.3",
       "nanoid@>=3.0.0 <3.3.18": "3.3.18",
       "nanoid@>=4.0.0 <5.1.16": "5.1.16",
-      "postcss": "8.5.23",
+      "postcss": "^8.5.33",
       "esbuild": "0.28.1",
       "uuid": ">=11.1.1"
     }
@@ -51,23 +51,23 @@
     ".md": "markdownlint-cli2"
   },
   "dependencies": {
-    "@vuepress/bundler-vite": "2.0.0-rc.28",
-    "@vuepress/helper": "2.0.0-rc.128",
-    "@vuepress/plugin-docsearch": "2.0.0-rc.128",
-    "@vuepress/plugin-feed": "2.0.0-rc.128",
+    "@vuepress/bundler-vite": "2.0.0-rc.33",
+    "@vuepress/helper": "2.0.0-rc.144",
+    "@vuepress/plugin-docsearch": "2.0.0-rc.144",
+    "@vuepress/plugin-feed": "2.0.0-rc.144",
     "husky": "9.1.7",
     "markdownlint-cli2": "0.17.1",
     "mathjax-full": "3.2.2",
     "nano-staged": "0.8.0",
     "prettier": "3.4.2",
-    "sass-embedded": "1.99.0",
-    "vue": "^3.5.32",
-    "vuepress": "2.0.0-rc.28",
-    "vuepress-theme-hope": "2.0.0-rc.106"
+    "sass-embedded": "^1.108.2",
+    "vue": "^3.5.47",
+    "vuepress": "2.0.0-rc.33",
+    "vuepress-theme-hope": "2.0.0-rc.112"
   },
   "packageManager": "pnpm@10.0.0",
   "devDependencies": {
     "cheerio": "1.2.0",
-    "mermaid": "^11.16.1"
+    "mermaid": "^12.3.0"
   }
 }

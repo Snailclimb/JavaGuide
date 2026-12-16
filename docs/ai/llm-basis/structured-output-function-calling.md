@@ -8,13 +8,7 @@ head:
       content: 结构化输出,JSON Schema,JSON Mode,Structured Outputs,Function Calling,Tool Calling,MCP,Agent Skill,AI 应用开发,Java
 ---
 
-工单分类接口约定 `priority` 只能取几个枚举值，`confidence` 必须是数字。模型返回的对象即使能被 JSON 解析器读入，也可能在这两项上不符合要求；响应前面若多了“好的，以下是结果”，还会更早地卡在解析阶段。
-
-后端需要分别回答两个问题：这份数据符合字段契约吗？如果它表示一次工具调用，当前用户有权执行吗？前者可以用 Schema 约束并校验，后者要交给可信执行层检查。
-
-JSON Mode、Structured Outputs、MCP 与 Java 服务端分别处在这条调用链的不同位置。
-
-接入 OpenAI、Anthropic、Gemini 或 MCP 时，要核对目标模型和协议版本支持的能力。同一份 Schema 不一定能直接用于所有供应商。
+假如让大模型给工单分类，要求它返回 JSON。它也老老实实地返回了 JSON，结果程序还是报错了。这是怎么回事呢？
 
 ## 为什么“请返回 JSON”不可靠？
 
@@ -36,15 +30,20 @@ JSON Mode、Structured Outputs、MCP 与 Java 服务端分别处在这条调用�
 }
 ```
 
-这份结果能否落库，还取决于后端的字段约定：
+我们先看看 Java 后端是怎么定义工单类型的。
 
-- `category` 只能是 `PAYMENT`、`LOGISTICS`、`AFTER_SALE`、`ACCOUNT`。
-- `priority` 只能是 `LOW`、`MEDIUM`、`HIGH`。
-- `confidence` 必须是 `0` 到 `1` 之间的小数。
-- `reason` 可以为空吗？最大长度是多少？
-- 如果用户输入缺少信息，应该返回 `NEED_MORE_INFO`，还是继续猜？
+```java
+enum Category {
+    PAYMENT, LOGISTICS, AFTER_SALE, ACCOUNT, NEED_MORE_INFO
+}
 
-自然语言 Prompt 很难把这些边界稳定地传递到每一次调用，格式、字段、类型、追加文本和边界条件都可能失守。
+System.out.println(Category.valueOf("PAYMENT")); // PAYMENT
+System.out.println(Category.valueOf("payment")); // 抛出 IllegalArgumentException
+```
+
+`valueOf()` 要求传入的字符串和枚举常量名完全一致。上面的 `"payment"` 虽然是个合法的 JSON 字符串，却和 `PAYMENT` 对不上。
+
+**把字符串转成大写不就行了吗？** 这次确实可以。可要是模型下次返回的是 `"pay"` 呢？再仔细看看上面的结果，假如后端要求每张工单都要有一个数值类型的 `confidence` 字段，这个字段也没返回。
 
 ### 格式漂移
 
@@ -60,7 +59,7 @@ JSON Mode、Structured Outputs、MCP 与 Java 服务端分别处在这条调用�
 }
 ```
 
-这段结果对人来说能读懂，解析器却无法直接消费。流式输出、长上下文和多轮对话还会让模型重新带上解释性文字。
+开头多了几个字，直接把整个响应当成 JSON 解析就会失败。
 
 ### 字段缺失
 
@@ -130,7 +129,7 @@ JSON Mode、JSON Schema 和 Structured Outputs 分别负责输出模式、结构
 - **JSON Schema** 是一种结构描述规范，用来定义 JSON 应该包含哪些字段、字段类型是什么、哪些必填、枚举值有哪些、是否允许额外字段。
 - **Structured Outputs** 是模型供应商提供的结构化生成能力，它接收 JSON Schema 或类似 Schema，让模型在生成阶段尽量或严格贴合这份结构。
 
-JSON Schema 只描述契约。Structured Outputs、Function Calling / Tool Calling 等模型 API 能力负责在生成时应用这份契约。
+写好 Schema 后，可以交给校验器检查已有数据。要在模型生成时就约束字段，还得看所用的模型和接口是否支持相应的结构化输出或严格工具参数校验。
 
 ### JSON Mode 只能保证什么？
 
@@ -189,7 +188,8 @@ JSON Schema 是一种描述 JSON 文档结构的规范。根据 JSON Schema 官�
     },
     "reason": {
       "type": "string",
-      "description": "分类依据，控制在 80 个中文字符以内。"
+      "maxLength": 80,
+      "description": "用一句话说明分类依据。"
     }
   },
   "required": ["category", "priority", "confidence", "reason"],
@@ -197,7 +197,9 @@ JSON Schema 是一种描述 JSON 文档结构的规范。根据 JSON Schema 官�
 }
 ```
 
-Schema 把后端可接受的数据形状写清了。调用支持结构化输出的 API 时，需要把它随请求传入；服务端也要用同一份规则或等价校验器检查模型输出。
+再来看开头那条数据。用这个 Schema 校验，一共能发现三个问题。工单类型 `payment` 和优先级 `high` 都不在各自的枚举范围内，还缺少必填的 `confidence`。
+
+这里有个容易忽略的细节。假如只在 `description` 里写“分类依据不超过 80 个字符”，返回 81 个字符能通过校验吗？能！[`description`](https://json-schema.org/understanding-json-schema/reference/annotations) 只起说明作用，限制字符串长度用的是 [`maxLength`](https://json-schema.org/understanding-json-schema/reference/string#length)。如果模型接口不支持这个关键字，可以在服务端校验时再检查长度。
 
 ### Structured Outputs 能前移哪些约束？
 
@@ -390,7 +392,10 @@ Skill 记录任务需要的上下文、执行步骤和处理规则，可以理�
 
 ## 什么时候该用 Structured Outputs，什么时候该上工具？
 
-上面已经拆过层次，这里换成工程选型视角：你到底应该只要结构化结果，还是应该让模型选择工具并触发外部系统？
+同一个工单系统里，给用户反馈分类和帮用户查询订单进度，应该怎么选？
+
+- **工单分类**所需信息已经在用户反馈里了，使用 Structured Outputs 约束分类结果即可。
+- **查订单进度**需要访问订单服务。如果订单号已经确定，程序可以直接查。需要模型根据用户问题判断是否查询时，再考虑用 Function Calling。
 
 | 维度             | JSON Mode             | JSON Schema              | Structured Outputs        | Function Calling / Tool Calling    | MCP                                                          |
 | ---------------- | --------------------- | ------------------------ | ------------------------- | ---------------------------------- | ------------------------------------------------------------ |
@@ -402,9 +407,7 @@ Skill 记录任务需要的上下文、执行步骤和处理规则，可以理�
 | 适合场景         | 简单结构化文本        | 定义数据契约和校验规则   | 数据抽取、分类、参数生成  | 订单查询、发邮件、查库存等工具任务 | 多工具、多客户端、团队共享工具生态                           |
 | 主要风险         | 合法 JSON 但字段不对  | 只描述不执行，容易被高估 | Schema 太复杂或支持不一致 | 工具误调用、参数越权               | Server 权限、安全边界、协议兼容                              |
 
-如果只从工单文本提取分类和优先级，Structured Outputs 就可以约束返回结构。若还要查询或修改订单，模型需要生成 Function Calling / Tool Calling 意图，再交给执行器处理。
-
-当这些工具需要被多个 IDE 或 Agent 复用时，可以通过 MCP 统一暴露。任务另有固定 SOP 时，再用 Skill 保存工具组合与决策步骤。这些机制可以出现在同一条链路中，选择取决于要约束的是返回数据、工具调用、跨客户端接入还是任务流程。
+当多个 IDE 或 Agent 需要复用同一批工具时，可以通过 MCP 提供这些工具。处理工单的步骤和注意事项也可以整理成 Skill，按需加载。
 
 ## 结构化输出怎么工程化落地？
 
@@ -485,7 +488,7 @@ Schema 确定之后，还要与消费方约定字段含义、版本兼容、失�
 - 用 `null` 明确表达未知，例如 `"refundId": null`。
 - 用状态字段表达缺信息，例如 `"status": "NEED_MORE_INFO"`。
 
-字段不存在应表示协议异常，而不是“未知”。未知值要在 Schema 内用 `null` 或状态字段表达，后端才能据此走不同分支。
+必填字段缺失时校验失败。可选字段则允许省略。如果业务需要区分“没传”和“传了，但值未知”，可以在 Schema 中明确允许 `null`，或者增加表示状态的字段。
 
 ### 5. 版本兼容：Schema 也要有版本号
 
@@ -503,7 +506,9 @@ Schema 确定之后，还要与消费方约定字段含义、版本兼容、失�
 }
 ```
 
-新增字段尽量作为可选扩展；删除字段前先灰度，确认下游没有依赖；新增枚举也要确认旧消费者能否识别。Prompt、Schema、解析代码和看板指标应使用同一版本边界，因为下游真正消费的是它们共同形成的接口。
+**直接把上面这段 JSON 发给旧接口会怎样？** 前面定义的 Schema 设置了 `additionalProperties: false`，又没声明 `schemaVersion`，所以校验会失败。即使新字段在新版里是可选的，也不能保证旧接口可以接收。
+
+可以先让消费方支持新旧两份 Schema，再让生产方发送新格式。新增枚举值也要检查旧代码能不能识别。过渡期内记录每次调用使用的 Prompt、Schema 和解析代码版本，方便排查。
 
 ### 6. 校验失败重试：让模型修正具体错误
 
@@ -720,27 +725,29 @@ Schema 能检查类型和结构，但检查不了业务权限。
 
 ### Java 服务端校验与分发
 
-Java 服务端使用 Jackson 解析 JSON，再用 JSON Schema Validator 做结构校验。真实项目中的依赖版本应跟随项目 BOM 或安全扫描结果统一管理。
+下面的示例使用 JDK 21、Jackson 2 和 [`com.networknt:json-schema-validator:2.0.0`](https://github.com/networknt/json-schema-validator/releases/tag/2.0.0)。订单查询、权限和审计通过接口传入。这里重点看 `handleQueryOrder()` 方法，想一想，哪些请求会在调用订单服务之前就被拦下来？
 
 ```java
 package cn.javaguide.ai.tool;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.networknt.schema.JsonSchema;
-import com.networknt.schema.JsonSchemaFactory;
-import com.networknt.schema.SpecVersion;
-import com.networknt.schema.ValidationMessage;
+import com.networknt.schema.Schema;
+import com.networknt.schema.SchemaRegistry;
+import com.networknt.schema.SpecificationVersion;
 
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.Set;
 
 public class ToolCallDispatcher {
 
-    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
+    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper()
+            .enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS)
+            .enable(DeserializationFeature.FAIL_ON_READING_DUP_TREE_KEY);
 
     private static final String QUERY_ORDER_SCHEMA = """
             {
@@ -764,7 +771,7 @@ public class ToolCallDispatcher {
             }
             """;
 
-    private final JsonSchema queryOrderSchema;
+    private final Schema queryOrderSchema;
     private final OrderService orderService;
     private final PermissionService permissionService;
     private final AuditLogService auditLogService;
@@ -776,8 +783,8 @@ public class ToolCallDispatcher {
             AuditLogService auditLogService,
             AuditSanitizer auditSanitizer
     ) {
-        JsonSchemaFactory factory = JsonSchemaFactory.getInstance(SpecVersion.VersionFlag.V202012);
-        this.queryOrderSchema = factory.getSchema(QUERY_ORDER_SCHEMA);
+        SchemaRegistry registry = SchemaRegistry.withDefaultDialect(SpecificationVersion.DRAFT_2020_12);
+        this.queryOrderSchema = registry.getSchema(QUERY_ORDER_SCHEMA);
         this.orderService = orderService;
         this.permissionService = permissionService;
         this.auditLogService = auditLogService;
@@ -790,7 +797,7 @@ public class ToolCallDispatcher {
         try {
             ToolResult result = switch (toolCall.name()) {
                 case "query_order" -> handleQueryOrder(toolCall.argumentsJson(), userContext);
-                default -> ToolResult.failed("UNSUPPORTED_TOOL", "不支持的工具：" + toolCall.name());
+                default -> ToolResult.failed("UNSUPPORTED_TOOL", "不支持的工具。");
             };
 
             auditLogService.record(new AuditEvent(
@@ -816,20 +823,26 @@ public class ToolCallDispatcher {
     }
 
     private ToolResult handleQueryOrder(String argumentsJson, UserContext userContext) throws Exception {
-        JsonNode arguments = OBJECT_MAPPER.readTree(argumentsJson);
-
-        Set<ValidationMessage> errors = queryOrderSchema.validate(arguments);
-        if (!errors.isEmpty()) {
-            return ToolResult.failed("INVALID_ARGUMENTS", formatValidationErrors(errors));
+        if (argumentsJson == null || argumentsJson.isBlank()) {
+            return ToolResult.failed("INVALID_ARGUMENTS", "缺少工具参数。");
+        }
+        JsonNode arguments;
+        try {
+            arguments = OBJECT_MAPPER.readTree(argumentsJson);
+        } catch (JsonProcessingException ex) {
+            return ToolResult.failed("INVALID_ARGUMENTS", "工具参数不是合法的 JSON 对象。");
+        }
+        if (arguments == null || !arguments.isObject() || !queryOrderSchema.validate(arguments).isEmpty()) {
+            return ToolResult.failed("INVALID_ARGUMENTS", "请检查参数版本、订单号和物流查询选项。");
         }
 
         QueryOrderArgs args = OBJECT_MAPPER.treeToValue(arguments, QueryOrderArgs.class);
 
-        if (!permissionService.canReadOrder(userContext.userId(), args.orderId())) {
+        if (!permissionService.canReadOrder(userContext, args.orderId())) {
             return ToolResult.failed("FORBIDDEN", "当前用户无权查询该订单。");
         }
 
-        OrderView order = orderService.queryOrder(args.orderId(), args.includeLogistics());
+        OrderView order = orderService.queryOrder(userContext, args.orderId(), args.includeLogistics());
         if (order == null) {
             return ToolResult.failed("ORDER_NOT_FOUND", "未查询到该订单。");
         }
@@ -847,15 +860,7 @@ public class ToolCallDispatcher {
         return ToolResult.success(payload);
     }
 
-    private String formatValidationErrors(Set<ValidationMessage> errors) {
-        return errors.stream()
-                .map(ValidationMessage::getMessage)
-                .sorted()
-                .reduce((left, right) -> left + "；" + right)
-                .orElse("参数不符合 Schema。");
-    }
-
-    // callId 用于回填模型：Anthropic 的 tool_use_id / Gemini 的 functionCall.id 必须原样带回
+    // 将执行结果关联到原来的 callId，避免并行调用时返回错位。
     public record ToolCall(String callId, String name, String argumentsJson) {
     }
 
@@ -889,11 +894,11 @@ public class ToolCallDispatcher {
     }
 
     public interface OrderService {
-        OrderView queryOrder(String orderId, boolean includeLogistics);
+        OrderView queryOrder(UserContext user, String orderId, boolean includeLogistics);
     }
 
     public interface PermissionService {
-        boolean canReadOrder(String userId, String orderId);
+        boolean canReadOrder(UserContext user, String orderId);
     }
 
     public interface AuditLogService {
@@ -917,9 +922,28 @@ public class ToolCallDispatcher {
 }
 ```
 
-沿着 `query_order` 看，参数在进入订单服务前有两个退出点：Schema 校验失败时返回 `INVALID_ARGUMENTS`，不会反序列化为 `QueryOrderArgs`；反序列化后若权限检查未通过，则返回 `FORBIDDEN`，不会执行 `orderService.queryOrder`。未知工具在分发入口就返回 `UNSUPPORTED_TOOL`。
+假设 `query_order` 收到下面这组参数。
 
-查询执行后，未找到订单会得到 `ORDER_NOT_FOUND`；找到订单才组装状态、金额等数据，作为结构化结果供模型生成回答。`dispatch` 记录结果码与成功标记，异常分支记录异常类型；用户标识和参数都先经过 `AuditSanitizer` 处理。直接把模型参数传给订单服务，会跳过这里的结构与权限检查。
+```json
+{
+  "schemaVersion": "query_order_v1",
+  "orderId": "O202605070001",
+  "includeLogistics": true
+}
+```
+
+我们每次只改一个条件，看看 `dispatch()` 会返回什么。
+
+| 测试条件                            | 结果码              | 是否调用订单查询接口 |
+| ----------------------------------- | ------------------- | -------------------- |
+| 订单存在，当前用户有权查看          | `OK`                | 是                   |
+| 把 `true` 改成字符串 `"true"`       | `INVALID_ARGUMENTS` | 否                   |
+| 去掉订单号开头的大写字母 `O`        | `INVALID_ARGUMENTS` | 否                   |
+| 换成无权访问该订单的另一租户用户    | `FORBIDDEN`         | 否                   |
+| 权限校验通过，但查询时已找不到订单  | `ORDER_NOT_FOUND`   | 是                   |
+| 把工具名改成未注册的 `cancel_order` | `UNSUPPORTED_TOOL`  | 否                   |
+
+注意，`UserContext` 来自服务端认证后的登录信息。权限服务需要同时检查租户和用户的访问范围，订单服务查询时也要带上相应条件。只凭订单号查询，再把结果交给模型判断用户能不能看，就已经把数据泄露给模型了。
 
 ## 上线前应该检查哪些工程细节？
 

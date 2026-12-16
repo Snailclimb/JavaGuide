@@ -8,17 +8,45 @@ tag:
   - Reranker
 ---
 
-知识库找不到正确资料时，换一个 Embedding 模型可能有帮助；正确资料已经进入候选池但排得靠后时，更值得检查重排。原文缺失、权限过滤错误或切分丢掉条件时，换模型也无法补回这些信息。
+假设我们给 JavaGuide 做了一个知识库问答功能，有同学提了这么一个问题。
 
-排障方法已经在 [RAG 检索优化](./rag-optimization.md)中展开。本文讨论确认模型值得比较以后，如何筛选候选、安排对照，以及根据哪些证据决定更换。
+> 线程池的任务队列还没满，为什么提交任务时也会触发拒绝策略？
+
+看过 [ThreadPoolExecutor 的 JDK 文档](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html)的同学应该知道，调用 `shutdown()` 之后，线程池就不再接收新任务了。即使队列是空的，再提交任务也会触发拒绝策略。
+
+我们可以用下面这段代码验证一下。
+
+```java
+import java.util.concurrent.*;
+
+public class RejectDemo {
+    public static void main(String[] args) {
+        ThreadPoolExecutor pool = new ThreadPoolExecutor(
+                1, 1, 0L, TimeUnit.SECONDS, new ArrayBlockingQueue<>(10));
+        pool.shutdown();
+        System.out.println(pool.getQueue().remainingCapacity()); // 10
+        try {
+            pool.execute(() -> System.out.println("执行任务"));
+        } catch (RejectedExecutionException e) {
+            System.out.println("任务被拒绝");
+        }
+    }
+}
+```
+
+这里使用的是默认拒绝策略 `AbortPolicy`，任务被拒绝时会抛出 `RejectedExecutionException`。改用其他拒绝策略，任务被拒绝时不一定会抛出这个异常。
+
+假如问答系统反复解释队列容量和最大线程数，唯独没提到线程池关闭的情况，应该换 Embedding 模型，还是换 Reranker 呢？
 
 ## Embedding 与 Reranker 需要一起更换吗？
 
-**不需要。先分别判断两者解决的问题，再测试组合效果。** 常见双塔检索分别编码问题与文档，适合从大量文档中取得候选；Cross-Encoder 类重排模型联合处理问题和候选内容，进一步比较相关性。具体流程可参考 [Sentence Transformers 的 Retrieve & Re-Rank 文档](https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html)。
+**不需要。** 假设我们先检索 50 个片段，重排后只取前 3 个放到大模型的上下文中。
 
-假设用户问“线程池在什么条件下触发拒绝策略”。如果候选里只有参数解释，没有触发条件的原文，应检查召回；如果正确片段已经存在，只是被不相关示例挤到最终截断范围之外，才有理由优先比较 Reranker。
+- **前 50 个片段里都没有提到 `shutdown()` 的规定**。重排模型再好也没用。先检查原文是否入库、切分是否合理、过滤条件是否正确，再考虑比较不同的 Embedding 模型。
+- **正确片段在第 8 位，重排后还是进不了前 3**。这时候我们可以把同一批候选片段交给不同的 Reranker，看看哪个能把这段话排到前面。
+- **正确片段已经进入了最终的 Prompt**。再检查大模型有没有误读或遗漏这段内容。具体可以参考 [RAG 检索优化](./rag-optimization.md)。
 
-Reranker 不会增加候选池之外的文档。单独比较重排模型时，要固定同一批候选片段；否则换了 Embedding 后候选变好，容易被误认为是重排模型的提升。
+前两步的分工很好理解。常见的双塔检索分别编码问题和文档，适合从大量文档中选出候选片段。Cross-Encoder 类重排模型把问题和每个候选片段放在一起处理，再根据相关性重新排序。感兴趣的同学可以看看 [Sentence Transformers 的 Retrieve & Re-Rank 文档](https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html)。
 
 ![Embedding 检索候选片段，Reranker 对已有候选重排，再选取靠前片段作为上下文](https://oss.javaguide.cn/github/javaguide/ai/rag/embedding-reranker-retrieval-flow.webp)
 
@@ -73,7 +101,7 @@ Reranker 不会增加候选池之外的文档。单独比较重排模型时，�
 | 含否定条件   | 说明“不满足条件时不能操作”的片段 | 重排后第 1   | 重排后第 4   | 新配置是否忽略否定条件，其他同类题是否退步？       |
 | 资料不存在   | 无可用证据                       | 返回相似片段 | 返回相似片段 | 应由可答性与拒答评测处理，不能把有返回结果当成成功 |
 
-表里的“第 6 变成第 2”说明位置提前了，但还不能据此选 B：另一道含否定条件的问题从第 1 降到了第 4，需要打开原始片段，看看它有没有忽略“不满足条件”这几个字，再检查同类问题是否也有退步。
+**假设只保留前 3 个片段，配置 B 多答对了几道题呢？** 单看排名还没法确定。第二道题的证据从第 6 升到第 2，进入了前 3。第三道题却从第 1 降到第 4，恰好被排除在外。两道题合起来，A 和 B 都只命中了其中一道，而且命中证据也不代表最后一定答对。
 
 ![配置 B 的逐题排名变化：相近条件区分从第 6 升到第 2，含否定条件从第 1 降到第 4](https://oss.javaguide.cn/github/javaguide/ai/rag/embedding-reranker-evidence-ranks.webp)
 

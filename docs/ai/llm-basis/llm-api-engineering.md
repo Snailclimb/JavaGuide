@@ -10,11 +10,9 @@ head:
 
 假设用户提交问题后等了 8 秒，页面还没有内容，于是刷新重试。此时后端需要判断：旧请求仍在生成，还是已经中断？新请求应订阅旧任务，还是创建一次新的模型调用？如果直接再调一次供应商 API，就可能产生两份结果和两笔费用。
 
-即使已经收到响应，也不能马上标记成功。`{"answer": "根因是` 这样的半截 JSON 还不能交给下游；供应商返回 429 时，立即重试又可能加剧限流。调用链需要保存生成状态，并把取消、重试、配额与结果校验接到这些状态上。
+**刷新页面会不会多花一次调用费？** 得看后端能否认出这是同一次提问，以及旧任务有没有继续执行。我们先从一次请求的处理过程说起。
 
-阅读这条调用链需要了解 Token、上下文窗口、Temperature、Top-p 等基础概念。如果还有疑问，建议先看[《LLM 运行机制：Token、上下文窗口与采样参数怎么影响输出》](./llm-operation-mechanism.md)和[《大模型提示词工程（Prompt Engineering）是什么？提示词技巧有哪些？》](../agent/prompt-engineering.md)。
-
-说明：OpenAI、Anthropic、Gemini 等供应商能力和参数变化较快，生产系统应从控制台、响应头或配置中心动态管理，而非依赖文档里的静态数字。
+如果你对 Token、上下文窗口等概念还不熟悉，建议先看 [LLM 运行机制](./llm-operation-mechanism.md) 和 [大模型提示词工程](../agent/prompt-engineering.md)。
 
 ## 一次生产级 LLM 调用包含哪些阶段？
 
@@ -47,7 +45,7 @@ flowchart LR
 
 组装好的请求交给 `LLMGateway` 或共享客户端层。它负责选择供应商、模型和区域，并应用 API Key、限流桶、超时与重试配置。业务模块共用这一层，才能对同一种供应商错误采用一致的处理方式。
 
-供应商可能返回完整响应，也可能通过 SSE、WebSocket 或普通 HTTP 响应体逐步返回。解析层需要识别 delta、finish reason、tool call、usage、拒答和异常中断；结构化结果还要经过 JSON 校验。增量片段和进行中的状态可以持续保存；结束后再汇总用量与成本，只有确认正常结束并通过结果校验，才能将回答标记为完整、将业务任务标记为成功。
+供应商可能返回完整响应，也可能通过 SSE、WebSocket 或普通 HTTP 响应体逐步返回。解析层需要识别 delta、finish reason、tool call、usage、拒答和异常中断；结构化结果还要经过 JSON 校验。增量片段和进行中的状态可以持续保存；结束后再汇总用量与成本，确认正常结束并通过结果校验后，才能将回答标记为完整。涉及创建工单等业务操作时，还得根据业务服务的结果判断任务是否成功。
 
 排查时，用 traceId 与 providerRequestId 找到这次请求，再看 TTFT、总耗时、重试次数、429 次数和解析失败率。这样可以区分故障发生在输入准备、供应商调用还是结果处理阶段。
 
@@ -55,47 +53,45 @@ flowchart LR
 
 ## 同步返回和流式返回有什么区别？
 
-同步调用要等模型生成完全部内容，再一次性返回完整结果。流式输出则是边生成边返回：模型每产生一段文本或一个事件，供应商就通过长连接把增量推给调用方。OpenAI 官方文档把 HTTP streaming 放在 SSE 场景下描述；Anthropic Messages API 也支持通过 SSE 增量返回事件；Gemini API 同样提供标准、流式和实时相关接口。具体字段和模型能力会变，**以官方文档最新展示为准**。
+比如模型生成一段 800 个 Token 的回答。等这 800 个 Token 全部生成完再返回，用户得一直等着。改成流式输出，收到第一段文字就可以显示了。
 
-**为什么 Streaming 能降低 TTFT？**
+这里说的“同步返回”指大家常用的同步调用、一次性取回完整结果的写法。严格来说，**同步和异步描述的是调用方式，流式和非流式描述的是结果怎么返回**。比如你完全可以在后台异步执行一个任务，等任务完成后一次性取回整份报告。
 
-TTFT（Time To First Token）指从请求发出到收到第一个可展示 Token 的时间。同步返回时，用户要等模型生成完整答案；例如模型要生成 800 个 Token，后端必须等这 800 个 Token 都完成才把结果返回。流式返回只需等到第一个片段，用户就能看到内容逐步出现。
+| 对比项               | 一次性返回             | 流式返回                                     |
+| -------------------- | ---------------------- | -------------------------------------------- |
+| 什么时候可以展示文字 | 收到完整回答后         | 收到第一段可展示的文字后                     |
+| 怎么解析 JSON        | 直接解析完整响应       | 先缓存片段或使用增量解析器，完整校验后再使用 |
+| 连接中断             | 可能没有收到结果       | 可能已经展示了一部分，还要处理重连和去重     |
+| 常见用途             | 短文本分类、后台批处理 | 聊天、长文生成、进度通知                     |
 
-流式输出没有让模型少算 Token，也不会天然省钱。它缩短的是首字等待时间，并不一定缩短整次生成的耗时。
+流式输出能让用户更早看到回答。至于整段话生成得快不快、要花多少钱，还得看模型的生成速度和实际用量。
 
-| 对比项       | 同步返回                   | 流式返回                             |
-| ------------ | -------------------------- | ------------------------------------ |
-| 首字延迟     | 高，需要等完整结果         | 低，收到第一个片段即可展示           |
-| 端到端总耗时 | 取决于完整生成时间         | 通常仍取决于完整生成时间             |
-| 前端体验     | 像提交表单后等待结果       | 像聊天软件逐字出现                   |
-| 后端实现     | 简单，拿到完整字符串再处理 | 复杂，需要处理增量事件、取消、断流   |
-| 结构化解析   | 简单，完整 JSON 一次解析   | 需要缓存完整内容，或使用增量解析器   |
-| 适合场景     | 短文本、后台任务、严格事务 | 聊天、写作、报告生成、长回答         |
-| 不适合场景   | 用户强交互的长回答         | 强事务、必须一次性校验完整结果的链路 |
+<!-- markdownlint-configure-file {"MD033":{"allowed_elements":["span"]}} -->
+<!-- 保留旧版小节的锚点，兼容已分享的链接。 -->
 
-面向用户展示的长文本通常优先流式返回；后台批处理和必须拿到完整对象才能提交的任务更适合同步返回。
+<span id="sse、websocket-和-http-chunked-这三种流式协议怎么选"></span>
 
-## SSE、WebSocket 和 HTTP chunked 这三种流式协议怎么选
+## SSE 和 WebSocket 怎么选？HTTP chunked 又是什么？
 
-文本聊天只需要服务端持续推送增量，语音交互还需要客户端持续上传数据。选型先看通信方向，再确定事件格式；HTTP chunked 则属于更底层的传输机制。
+- **SSE（Server-Sent Events）** 适合服务端持续往浏览器推送内容，比如一段段返回模型生成的文字。浏览器可以通过 `EventSource` 接收 `text/event-stream` 格式的响应。
+- **WebSocket** 支持双向通信。比如语音助手一边接收用户上传的音频，一边返回合成的语音，还要处理用户插话，就可以考虑用 WebSocket。
 
-| 方式         | 核心特点                                                                     | 适合场景                               | 边界                                                        |
-| ------------ | ---------------------------------------------------------------------------- | -------------------------------------- | ----------------------------------------------------------- |
-| SSE          | 浏览器原生 `EventSource`，服务端到客户端单向推送，格式是 `text/event-stream` | 文本聊天、模型增量输出、状态通知       | 单向通信；复杂双向控制需要额外 HTTP 请求                    |
-| WebSocket    | 双向长连接，客户端和服务端都能随时发消息                                     | 实时语音、多人协作、需要频繁取消或插话 | 连接管理更复杂，网关、鉴权、心跳都要自己管好                |
-| HTTP chunked | HTTP/1.1 的分块传输机制，响应体分块发送                                      | 后端到后端流式代理、低层传输           | 它是传输机制，不是应用事件协议；HTTP/2 之后有自己的流式机制 |
+![SSE、WebSocket 与 HTTP chunked 的区别](https://oss.javaguide.cn/github/javaguide/ai/llm/llm-api-engineering-streaming-protocols.webp)
 
-![SSE、WebSocket 与 HTTP chunked 的流式协议选型对比](https://oss.javaguide.cn/github/javaguide/ai/llm/llm-api-engineering-streaming-protocols.webp)
+**用了 SSE，还能用 HTTP chunked 吗？** 当然可以！[chunked](https://www.rfc-editor.org/rfc/rfc9112.html#section-7.1) 是 HTTP/1.1 的一种传输编码。服务端可以把 SSE 事件放在响应体里，再分块传输。一个事件可能跨好几个块，一个块里也可能有多个事件。
 
-SSE 的优势是简单。浏览器端几行代码就能接收事件，服务端按 `data:` 一段段写出去即可。MDN 对 EventSource 的描述也强调了它和 WebSocket 的区别：SSE 是服务端到客户端的单向数据流。
+假设按顺序读到了下面两段文本，`\n` 代表换行符。
 
-WebSocket 适合更实时、更复杂的交互。比如语音 Agent 里，客户端要不断上传音频，服务端要不断返回 ASR、LLM、TTS 状态，还要支持用户中途打断。这种场景用 WebSocket 更自然。
+```text
+第一次读取：data: 订单已
+第二次读取：发货\n\ndata: 正在配送\n\n
+```
 
-HTTP chunked 更底层。很多服务端框架在没有 `Content-Length` 的情况下会用分块响应，它能实现“边写边发”，但不会帮你定义事件类型、重连语义、消息边界。业务层仍然要自己设计协议。
+如果每读一次就当成一条完整的消息，第一次只拿到“订单已”，第二次读到的内容里既有第一条的结尾，又有完整的第二条。按 [SSE 事件格式](https://html.spec.whatwg.org/multipage/server-sent-events.html#event-stream-interpretation)解析，才会得到两条完整的消息，“订单已发货”和“正在配送”。
 
 ### SSE 协议的事件边界
 
-SSE 通常通过 HTTP 响应承载，媒体类型是 `text/event-stream`，消息格式是一份 UTF-8 文本事件流。每个事件由若干行字段组成，事件之间用**空行**分隔；实际换行可以是 `\n` 或 `\r\n`，所以事件分隔常见写法是 `\n\n` 或 `\r\n\r\n`。
+SSE 通常通过 HTTP 响应承载，媒体类型是 `text/event-stream`，消息格式是一份 UTF-8 文本事件流。每个事件由若干行字段组成，事件之间用**空行**分隔；换行可以是 `\n`、`\r\n` 或单独的 `\r`，所以事件分隔常见写法是 `\n\n` 或 `\r\n\r\n`。
 
 常用字段如下：
 
@@ -103,12 +99,12 @@ SSE 通常通过 HTTP 响应承载，媒体类型是 `text/event-stream`，消�
 | ------- | ---------------------------------------------- |
 | `data`  | 业务载荷；允许多行 `data:`，客户端会按规范拼接 |
 | `event` | 自定义事件名；浏览器默认事件类型是 `message`   |
-| `id`    | 事件序号；配合浏览器重连语义可做断点提示       |
+| `id`    | 事件 ID，可用来标识重连后从哪里继续            |
 | `retry` | 建议的重连间隔（毫秒）                         |
 
 **空行才是事件分隔符**。单个换行只是结束当前字段行，不会直接结束事件。服务端手写 `data:` 时如果没有给正文每一行加字段前缀，客户端可能丢掉后续行；额外写入空行还会提前结束事件。Markdown 列表和代码块很容易触发这些情况。
 
-小 G 在[《SpringAI 智能面试平台+RAG 知识库》](https://javaguide.cn/zhuanlan/interview-guide.html)的知识库问答里用的就是 SSE：模型一边生成，浏览器一边打字机展示；链路不长，但协议细节一个不落下。
+小 G 在[《SpringAI 智能面试平台+RAG 知识库》](https://javaguide.cn/zhuanlan/interview-guide.html)的知识库问答里用的就是 SSE。模型一边生成，浏览器一边展示。
 
 ### Spring Boot + Spring AI 的 SSE 写法
 
@@ -137,7 +133,7 @@ Flux<String> tokens = chatClient.prompt()
     .content();
 ```
 
-工程上要心里有数：WebMVC + `Flux` 只是在 Controller 出口用了响应式类型做 SSE，底层仍是 Servlet 容器。线程池、连接数和超时仍要按「长请求」来治理；Java 21 虚拟线程可以把「占着一个平台线程傻等」的成本降下来，这对动辄数十秒的生成链路很实用。
+上面第一段代码每隔 500 毫秒生成一条模拟消息，会一直发到订阅取消。第二段的 `tokens` 才来自模型接口。这里的变量名容易让人误解，`Flux<String>` 每次发出的是一段文本，不能按收到的字符串个数统计 Token 用量。
 
 ### 模型正文包含换行时怎么处理
 
@@ -156,12 +152,12 @@ Flux<String> tokens = chatClient.prompt()
 
 ### Nginx 与网关的流式配置
 
-只要前面挂了 Nginx 或其它响应缓冲型网关，`text/event-stream` 可能被攒够一整块才下发，用户侧的 TTFT 体感瞬间回到同步接口。
+如果后端日志显示每隔几百毫秒就发出一条消息，浏览器却等了几秒才一次收到一批，可以检查 Nginx 或其他网关有没有缓冲响应。
 
-最小改动通常是：
+可以只对流式接口关闭响应缓冲。以下面的 Nginx 配置为例。
 
 ```nginx
-location /api/ {
+location = /chat/stream {
     proxy_pass http://backend;
     proxy_buffering off;
     proxy_cache off;
@@ -171,7 +167,7 @@ location /api/ {
 }
 ```
 
-再配合 `proxy_read_timeout`（或等价配置）把「长生成」守住，否则链路会在沉默超时处被中间件切断。
+这里的 [`proxy_read_timeout 300s`](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_read_timeout) 限制的是 Nginx 两次从上游读取数据之间的等待时间。只要上游持续返回数据，整次响应就可能超过 300 秒。要限制任务的总耗时，应用还得单独设置截止时间。
 
 ### 流式异常的四类场景
 
@@ -181,21 +177,16 @@ location /api/ {
 
 **用户取消。**
 
-用户关闭页面、点击停止生成、切换会话，都应该触发取消。后端要同时取消：
+用户点击“停止生成”时，后端应尽量取消上游模型请求，停止解析和后续语音合成，并记录取消状态。已经提交的写操作仍需要查询业务结果。
 
-- 到供应商 API 的请求。
-- 正在解析的响应流。
-- 后续 TTS、工具调用、落库任务。
-- 还没提交的增量缓存。
-
-取消信号要沿这条链路传到供应商请求。若只停止前端展示，后端仍可能继续接收生成内容并消耗 Token。
+**刷新页面也要取消任务吗？** 如果生成任务只服务于当前连接，断开后可以取消。如果支持刷新后继续查看生成结果，页面断开时只取消本次订阅，后台任务继续运行。下次连接时，校验用户对任务的访问权限，再按消息 ID 恢复订阅。
 
 **超时。**
 
 超时至少分三层：
 
 - 连接超时：连不上供应商。
-- TTFT 超时：连接上了，但迟迟没有第一个事件。
+- TTFT 超时：连接上了，但迟迟没有第一段可展示的文字。心跳包和开始事件都不算正文。
 - 总时长超时：一直有输出，但超过业务可接受时间。
 
 三者要分开记录。TTFT 超时通常指向模型排队、上下文过长或供应商抖动；总时长超时可能只是用户让模型写太长。
@@ -213,13 +204,11 @@ location /api/ {
 - 服务端为每个流式响应生成 `messageId` 和递增 `sequence`。
 - 已发送片段写入短期缓存。
 - 前端重连时先补发已缓存片段。
-- 如果供应商流已结束或失效，提示用户重新生成，而不是假装无缝续写。
+- 如果生成已经完成，直接返回完整结果。如果生成中断且无法恢复，标记为已中断，提示用户是否重新生成。
 
 ## 哪些错误能重试，哪些不能重试？
 
-重试是后端工程师最熟悉也最容易滥用的能力。
-
-大模型 API 的重试有两个特殊点：
+决定是否重试之前，除了看错误码，还要考虑两个问题。
 
 1. **请求贵**：失败请求也可能消耗配额，甚至已经消耗了部分 Token。
 2. **输出非确定**：即使 Prompt 一样，第二次返回也可能和第一次不同。
@@ -249,35 +238,31 @@ OpenAI 官方限流文档建议对 rate limit error 使用随机指数退避，�
 一个实用公式：
 
 ```text
-sleep = min(maxDelay, baseDelay * 2^retryCount) + random(0, jitter)
+sleep = min(maxDelay, baseDelay * 2^retryCount + random(0, jitter))
 ```
 
-生产里别忘了加两条硬约束：
-
-- **最大重试次数**：通常 2-3 次足够，别无限重试。
-- **总体截止时间**：用户请求有整体 SLA，例如 15 秒，到点就失败，不要因为重试拖成 1 分钟。
+假设一次请求最多允许等 15 秒，第一次调用已经花了 14 秒，退避时间还有 2 秒。这次就不该再等了。即使还没达到最大重试次数，也要看剩余时间够不够下一次尝试。
 
 ### 幂等 Key 和去重机制
 
-只要有重试，就必须讨论幂等。
+回到开头的问题。用户刷新页面后，怎样让两次请求共用一个生成任务呢？
 
-幂等 Key 可以由业务生成，例如：
+可以在第一次发送前为这条消息分配 `messageId`，重发时沿用它。服务端根据可信的用户身份和消息 ID 生成幂等键。
 
 ```text
-tenantId:userId:conversationId:messageId:attemptGroup
+tenantId:userId:conversationId:messageId
 ```
 
-服务端拿到请求后，先查这个 Key 是否已经存在：
+**先查一次数据库，没有记录就发请求，能防止重复调用吗？** 两个请求同时进来，都可能查不到记录。可以给幂等键加上唯一约束，先尝试插入记录，插入成功的请求才有资格发起调用。
 
-- 如果已经成功，直接返回历史结果。
-- 如果正在生成，返回同一个流式任务的订阅地址。
-- 如果失败且允许重试，创建新的 attempt，但仍然挂在同一个业务消息下。
-- 如果失败但不可重试，直接返回失败原因。
+重复请求到达时，先检查请求内容是否和原来一致。同一个键对应不同的请求内容，应当拒绝。内容一致时，再看原任务的状态。
 
-这能避免两个坑：
+- 已经成功，返回保存的结果。
+- 正在生成，订阅原任务。
+- 确认失败且允许重试，通过条件更新取得执行权，再创建一次新的调用尝试（attempt）。
+- 结果还不确定，先查询原任务的执行情况。尤其是已经调用过写接口时，要核对业务系统的记录。
 
-1. 用户狂点“重新发送”，后端创建多个模型调用。
-2. 网关超时后自动重试，第一次其实已经成功落库，第二次又写了一条重复消息。
+用户主动要求“再生成一个答案”时，可以给这次生成分配新的标识。注意，重新生成回答不代表用户又申请了一次退款。退款这类操作还需要单独的业务幂等键。
 
 ### 响应重复的处理
 
@@ -294,9 +279,9 @@ tenantId:userId:conversationId:messageId:attemptGroup
 
 ## 为什么要限流？如何限流？
 
-很多团队的限流意识，是从收到第一个 429 开始的。
+假设供应商给你的额度是每分钟 100 次调用。平时每分钟有 80 条用户消息，突然有 30 条各重试了一次。如果这些请求都在同一个统计窗口内，供应商收到的就是 110 次调用。
 
-收到供应商 429 才开始限流，说明系统缺少自己的容量管理。429 只能作为外部保护信号，不能代替应用侧的预算、排队和并发控制。
+**限制用户提问次数，还得限制实际发给供应商的请求次数。** 一条消息可能引起多轮工具调用，重试也会再次消耗配额。
 
 ### 限流的四层架构
 
@@ -372,9 +357,7 @@ Gemini 官方限流文档把限流维度拆成 RPM、输入 TPM、RPD，并说�
 - **最大输出**：`max_tokens` 或类似参数。
 - **日/月预算**：租户或用户总成本。
 
-请求应先扣预算，再发给供应商。
-
-请求进入网关后，先估算 `input_tokens + reserved_output_tokens`，在用户、租户、模型、供应商几个桶里尝试扣减。扣不到就不要发给供应商，直接排队、降级或拒绝。
+可以用 `input_tokens + reserved_output_tokens` 估算本次调用需要预留的容量。上游配额要按供应商的限流规则计算，比如只限制输入 Token 时，就不能直接把输入输出之和当作它的实际扣减量。内部成本预算可以先预留，收到用量明细后再结算。
 
 ### 常见限流策略对比
 
@@ -573,6 +556,7 @@ public final class LLMGateway {
     public LLMResponse chatWithRetry(BusinessCommand command) {
         String idemKey = command.idempotencyKey();
         LLMRequest request = buildRequest(command);
+        TokenBudget budget = tokenEstimator.estimate(request);
         String requestFingerprint = command.requestFingerprint();
         IdempotencyClaim claim = idempotencyStore.claim(idemKey, requestFingerprint);
 
@@ -582,20 +566,17 @@ public final class LLMGateway {
         if (!claim.isOwner()) {
             throw new LLMException("Request with the same idempotency key is already running");
         }
-
-        TokenBudget budget = tokenEstimator.estimate(request);
-        try {
-            rateLimiter.acquire(command.tenantId(), request.model(), budget);
-        } catch (RuntimeException ex) {
-            idempotencyStore.releaseClaim(idemKey, requestFingerprint);
-            throw ex;
-        }
-
         RetryPolicy retryPolicy = RetryPolicy.defaultPolicy();
-        Throwable lastError = null;
 
-        for (int attempt = 0; attempt <= retryPolicy.maxRetries(); attempt++) {
-            String attemptId = idemKey + ":attempt:" + attempt;
+        for (int attempt = 0; ; attempt++) {
+            // 每次尝试都占用上游配额，重试也不例外
+            try {
+                rateLimiter.acquire(command.tenantId(), request.model(), budget);
+            } catch (RuntimeException ex) {
+                idempotencyStore.markStopped(idemKey, requestFingerprint, ex);
+                throw ex;
+            }
+            String attemptId = java.util.UUID.randomUUID().toString();
             long startNanos = System.nanoTime();
 
             try {
@@ -607,25 +588,28 @@ public final class LLMGateway {
                 observation.recordSuccess(request, response.usage(), startNanos, attempt);
                 return response;
             } catch (LLMException ex) {
-                lastError = ex;
                 observation.recordFailure(request, ex, startNanos, attempt);
 
-                if (!retryPolicy.canRetry(ex, attempt)) {
+                if (attempt == retryPolicy.maxRetries() || !retryPolicy.canRetry(ex, attempt)) {
                     idempotencyStore.markFailed(idemKey, attemptId, ex);
                     throw ex;
                 }
 
-                sleep(retryPolicy.nextDelay(ex, attempt));
+                try {
+                    sleep(retryPolicy.nextDelay(ex, attempt));
+                } catch (LLMException interrupted) {
+                    idempotencyStore.markStopped(idemKey, requestFingerprint, interrupted);
+                    throw interrupted;
+                }
             }
         }
-
-        throw new LLMException("LLM request failed after retries", lastError);
     }
 
     public void stream(BusinessCommand command, StreamHandler downstream) {
         String idemKey = command.idempotencyKey();
         LLMRequest request = buildRequest(command).enableStream();
         String messageId = command.messageId();
+        TokenBudget budget = tokenEstimator.estimate(request);
         String requestFingerprint = command.requestFingerprint();
         IdempotencyClaim claim = idempotencyStore.claim(idemKey, requestFingerprint);
         if (!claim.isOwner()) {
@@ -634,7 +618,6 @@ public final class LLMGateway {
             return;
         }
 
-        TokenBudget budget = tokenEstimator.estimate(request);
         try {
             rateLimiter.acquire(command.tenantId(), request.model(), budget);
         } catch (RuntimeException ex) {
@@ -644,9 +627,10 @@ public final class LLMGateway {
         }
 
         StreamBuffer buffer = new StreamBuffer(messageId);
-        idempotencyStore.startAttempt(idemKey, requestFingerprint, messageId);
+        String attemptId = java.util.UUID.randomUUID().toString();
+        idempotencyStore.startAttempt(idemKey, requestFingerprint, attemptId);
 
-        client.stream(request, new StreamHandler() {
+        client.stream(request.withAttemptId(attemptId), new StreamHandler() {
             @Override
             public void onStart(String ignored) {
                 downstream.onStart(messageId);
@@ -658,7 +642,7 @@ public final class LLMGateway {
                     return;
                 }
                 buffer.append(sequence, delta);
-                idempotencyStore.appendDelta(messageId, sequence, delta);
+                idempotencyStore.appendDelta(attemptId, sequence, delta);
                 downstream.onDelta(messageId, sequence, delta);
             }
 
@@ -667,9 +651,9 @@ public final class LLMGateway {
                 String fullText = buffer.fullText();
                 try {
                     ParsedAnswer parsed = parseAndValidate(fullText, command.schema());
-                    idempotencyStore.markSuccess(idemKey, messageId, fullText, parsed, usage);
+                    idempotencyStore.markSuccess(idemKey, attemptId, fullText, parsed, usage);
                 } catch (Exception ex) {
-                    idempotencyStore.markFailed(idemKey, messageId, ex);
+                    idempotencyStore.markFailed(idemKey, attemptId, ex);
                     downstream.onError(messageId, ex);
                     return;
                 }
@@ -678,7 +662,7 @@ public final class LLMGateway {
 
             @Override
             public void onError(String ignored, Throwable error) {
-                idempotencyStore.markInterrupted(idemKey, messageId, buffer.fullText(), error);
+                idempotencyStore.markInterrupted(idemKey, attemptId, buffer.fullText(), error);
                 downstream.onError(messageId, error);
             }
         });
@@ -716,7 +700,9 @@ public final class LLMGateway {
 }
 ```
 
-这段代码省略了存储接口和并发控制实现，`claim` 必须落到 Redis `SET NX`、数据库唯一约束或带条件的原子更新，不能用“先查询、再写入”代替。幂等键还要绑定请求指纹；同一个键对应不同请求时应返回冲突，而不是历史结果。
+上面的伪代码只演示生成任务，省略了订阅重连、总体截止时间、进程中断后的恢复和实际用量结算。流式分支假设 SDK 只在正常结束时触发 `onComplete`，断流和截断由适配器转入 `onError`。
+
+`claim` 必须落到 Redis `SET NX`、数据库唯一约束或带条件的原子更新，不能用“先查询、再写入”代替。幂等键还要绑定请求指纹；同一个键对应不同请求时应返回冲突，而不是历史结果。
 
 这段实现中，业务入口只接触 `LLMGateway`。发送前先估算 Token 并扣限流桶；重试产生新的 attempt，但仍归属于同一条业务消息的幂等记录。同步响应直接进入结果处理，流式响应还需记录 `sequence`，以便重连补发时去重。结构化解析失败应写入失败状态，不能将未通过校验的数据当成业务结果保存。
 
@@ -774,11 +760,11 @@ provider_request_id
 
 ### 2. Streaming 为什么能改善体验
 
-Streaming 让模型边生成边返回，用户可以更早看到第一个 Token，因此降低 TTFT。它不保证总生成时间变短，也不天然减少 Token 成本。后端需要额外处理取消、超时、断流、重连、半成品 JSON 和增量落库。
+Streaming 让用户更早看到第一段文字，但模型生成第一个 Token 的速度未必有变化。它不保证总生成时间变短，也不天然减少 Token 成本。后端需要额外处理取消、超时、断流、重连、半成品 JSON 和增量落库。
 
 ### 3. SSE 和 WebSocket 怎么选
 
-如果只是服务端向浏览器推模型文本，SSE 更简单，天然适合单向增量输出；落地时别忘了 **`text/event-stream` 对换行与事件边界敏感**，以及反向代理缓冲会把「流式」攒成「批量」。如果客户端也要频繁向服务端发数据，例如语音流、实时控制、多人协作、插话打断，WebSocket 更适合。HTTP chunked 更偏底层传输机制，业务层仍要自己定义消息边界和事件类型。
+如果只是服务端向浏览器推模型文本，SSE 更简单，天然适合单向增量输出；落地时别忘了 **`text/event-stream` 对换行与事件边界敏感**，以及反向代理缓冲可能导致多条消息一次性到达。如果客户端也要频繁向服务端发数据，例如语音流、实时控制、多人协作、插话打断，WebSocket 更适合。HTTP chunked 更偏底层传输机制，业务层仍要自己定义消息边界和事件类型。
 
 ### 4. 哪些大模型 API 错误可以重试
 
@@ -794,7 +780,7 @@ Streaming 让模型边生成边返回，用户可以更早看到第一个 Token�
 
 ### 7. JSON Mode 和 Structured Outputs 有什么区别
 
-JSON Mode 更关注“输出是合法 JSON”，但不一定符合你的业务 Schema。Structured Outputs 或 JSON Schema 约束更强，可以要求字段、类型、必填项、枚举等结构。Function Calling 或 Tool Use 更适合让模型产出工具调用参数。不同供应商支持的 Schema 子集不同，落地前要查官方文档并写兼容层。
+JSON Mode 约束 JSON 语法。JSON Schema 用来描述字段类型、必填项和枚举值等，Structured Outputs 可以在生成阶段应用模型支持的约束。Function Calling 或 Tool Use 更适合让模型产出工具调用参数。不同供应商支持的 Schema 子集不同，落地前要查官方文档并写兼容层。
 
 ### 8. 流式结构化返回怎么处理
 

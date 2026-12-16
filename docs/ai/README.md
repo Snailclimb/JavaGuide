@@ -25,55 +25,41 @@ head:
 
 <!-- @include: @small-advertisement.snippet.md -->
 
-做 AI 应用不是把 Prompt 塞进接口就结束了。真到项目里，马上会遇到上下文长度、结构化输出、RAG 召回、工具权限、评测回归、成本和稳定性这些问题。
+假如让你给一个现有的 Java 商城加个智能客服，用户问了下面三个问题。
 
-这些问题没法各解各的。大模型基础、Agent、RAG、工具调用、系统设计必须连起来理解——只懂调用 API，到了架构评审会卡住；只熟 RAG 论文，到了知识库维护还是不知道怎么处理增量更新和版本去重。
+- **“你们这儿买的耳机，拆封了还能退吗？”** 得查商城的退货规定。可以把相关条款查出来，交给大模型组织回答，这就用到了 [RAG](./rag/rag-basis.md)。
+- **“我上周买的那副耳机签收几天了？”** 这得查用户自己的订单。你可以直接调用订单服务，也可以把查询接口封装成[工具](./llm-basis/structured-output-function-calling.md#function-calling-到底调用了什么)，供模型按需选择。
+- **“那帮我申请退货吧。”** 这次要往数据库里写数据了。具体退哪笔订单、是否符合退货条件、有没有重复提交，都得由业务系统检查。
 
-如果时间有限，先看 [AI 应用开发面试指南](./interview-questions/ai-interview-guide.md)，把大模型、Agent、RAG、Skills、MCP 和 AI 系统设计里最容易被追问的问题过一遍；如果你还没确定学习顺序，或者正从后端开发转向 AI 应用开发，可以先看 [Java/Go 开发者 AI 应用开发与 Agent 学习路线（2026 最新版）](../roadmap/java-to-ai-roadmap.md) 和 [后端开发者转型 AI Agent 学习建议（2026 最新版）](../roadmap/backend-to-ai-agent-roadmap.md)；如果想补得扎实一些，再按下面的阅读顺序推进。
-
-专题内容按大模型基础、Agent、RAG 和系统设计组织，文章之间通过阅读顺序和相关链接串联：
+**做这样的智能客服，一定要用 Agent 吗？** 如果用户已经选好了订单，退货流程也很明确，用原来的业务代码就可以了。如果要根据查询结果决定接下来查物流、查支付记录，还是请用户补充信息，就可以考虑让 [Agent](./agent/agent-basis.md) 来做这部分判断。
 
 ![AIGuide 内容概览，大量配图](https://oss.javaguide.cn/github/aiguide/aiguide-overview.png)
 
-本专栏内容同时收录在开源 AIGuide 项目中：
-
-- **项目地址**：[https://github.com/Snailclimb/AIGuide](https://github.com/Snailclimb/AIGuide)
-- **在线阅读**：[https://javaguide.cn/ai/](https://javaguide.cn/ai/)
-
-文章会随 API、框架和模型能力变化持续校订，涉及版本、价格和产品能力时请同时核对对应官方文档。
+本专栏同时收录在开源项目 [AIGuide](https://github.com/Snailclimb/AIGuide) 中，在线阅读地址为 <https://javaguide.cn/ai/>。
 
 ## 适合谁看
 
-- 正在从后端开发转向 AI 应用开发，想补齐大模型、Agent、RAG 和系统设计主线的工程师。
-- 准备 AI 工程师、AI 应用开发、后端转 AI 相关岗位面试的同学。
-- 做过 Prompt Demo，但对模型调用链路、结构化输出、RAG 检索优化和评测闭环还不够熟的开发者。
-- 想把 MCP、Function Calling、Tool Calling、向量数据库、模型网关这些概念放到真实项目里理解的读者。
-- 已经在项目中接入大模型，但开始遇到稳定性、成本、安全治理和质量回归问题的团队成员。
+- 刚接触大模型，看到 LLM、RAG、MCP 等缩写容易弄混的同学，可以先看 [AI 核心概念总览](./ai-core-concepts.md)。
+- 已经做过 Java 后端开发，想给项目接入大模型，可以从 [Spring AI 售后问答示例](./framework/spring-ai.md) 看起。
+- 准备面试的同学，可以直接看 [AI 应用开发面试指南](./interview-questions/ai-interview-guide.md) 或 [Agent 项目面试怎么讲？](./interview-questions/agent-project-interview-guide.md)。
 
 ## 几个容易踩坑的地方
 
-大模型真不能只当成一个黑盒 API 来调。Token 被截断、采样参数一变输出就飘、说好返回 JSON 结果还是乱了，这些问题靠 Prompt 很难彻底兜住。你在提示词里加一句“请严格按照 JSON 输出”，只能算第一层约束，真正上线时还是得在调用链路里做格式校验、重试、兜底和异常处理。
-
-Agent 也不是能自动调工具就完事了。真正难的是 Memory 和 Context Engineering。上下文没管好，Agent 跑几轮之后就容易偏题，前面说过什么、当前任务做到哪一步、哪些工具结果还能用，全都可能乱掉。长任务里更明显，有时候它不是不会做，而是循环几次之后自己把自己绕进去了，一直跑到 token 快耗完才停。
-
-RAG 答非所问，很多时候也别急着怪模型。大部分问题其实出在召回阶段：Chunk 切得太粗、Query 没改写、关键词检索和向量检索没结合、重排没做好。这个时候一项一项排查召回链路，往往比直接换一个更贵的模型有用。
-
-MCP、Function Calling、Tool Calling 这些东西，解决的是工具怎么接进来的问题。协议统一之后，接工具确实方便了，但真到生产环境，麻烦的地方反而在后面：谁能调用这个工具、能操作哪些数据、调用记录怎么审计、失败了怎么回滚。这些如果没设计好，协议再标准也不够用。
-
-AI 应用一旦上线，稳定性、可观测、成本控制、质量回归这些问题都会冒出来。Demo 阶段通常感受不到，因为调用量小、场景也干净。等真正接到业务流量里，第一次做生产级 AI 应用的团队，基本都会被这些问题教育一次。
+| 遇到的问题                               | 建议先检查什么？                                                                                                  |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| 模型返回的 JSON 少了个右括号             | [输出有没有被截断？](./llm-basis/llm-operation-mechanism.md#停止条件与截断风险)                                   |
+| 知识库里明明有答案，客服却答错了         | [相关条款有没有出现在最终发给模型的请求里？](./system-design/ai-observability.md#rag-返回了错误答案-应该先看哪里) |
+| 用户只点了一次退款，后台却收到了两次请求 | [两次调用是在哪一层发起的？用的是同一个幂等键吗？](./system-design/ai-observability.md#退款工具为什么执行了两次)  |
+| Agent 改了好几遍代码，测试还是不通过     | [每次修改后，失败的用例和报错有变化吗？](./agent/loop-engineering.md#coding-agent-反复修不好-下一轮还要继续吗)    |
 
 ## 建议阅读顺序
 
-1. [AI 核心概念总览](./ai-core-concepts.md)：先把 LLM、Token、Agent、RAG、MCP、Skills、ReAct 这些概念放到同一条链路里。
-2. [AI 应用开发面试指南](./interview-questions/ai-interview-guide.md)：建立高频问题清单，知道面试和项目复盘最常被追问哪些点。
-3. [LLM 运行机制](./llm-basis/llm-operation-mechanism.md)、[大模型 API 调用工程实践](./llm-basis/llm-api-engineering.md)：理解模型调用链路、上下文和结构化返回。
-4. [AI Agent 核心概念](./agent/agent-basis.md)、[大模型提示词工程](./agent/prompt-engineering.md)、[上下文工程](./agent/context-engineering.md)：建立 Agent 和 Prompt/Context 的基础认知。
-5. [多 Agent 协作系统设计](./agent/multi-agent.md)：继续学习任务拆分、状态共享、冲突处理和失败恢复。
+1. 先看 [LLM 运行机制](./llm-basis/llm-operation-mechanism.md) 和 [大模型 API 调用](./llm-basis/llm-api-engineering.md)，弄清楚一次请求发了哪些内容，怎么拿到完整的回答。
+2. 试着做一个能回答退货政策的客服。先看 [RAG 基础](./rag/rag-basis.md)，再看[文档怎么切分](./rag/rag-document-processing.md)、[检索结果怎么优化](./rag/rag-optimization.md)。
+3. 给客服加上查订单的功能。了解 [Function Calling](./llm-basis/structured-output-function-calling.md) 之后，再看 [Agent](./agent/) 如何根据工具返回的结果决定下一步做什么。
+4. 用[评测集](./llm-basis/llm-evaluation.md)比较修改前后的回答，结合 [AI 系统设计](./system-design/) 了解权限校验、限流、重试和故障排查。
 
-   Memory、MCP、Skills、Harness、Workflow、Loop 的完整顺序见 [Agent 专题 README](./agent/README.md)。
-
-6. [RAG 基础概念](./rag/rag-basis.md)、[RAG 文档处理与切分策略](./rag/rag-document-processing.md)、[RAG 检索优化](./rag/rag-optimization.md)：补齐企业知识库问答主线。
-7. [AI 应用系统设计](./system-design/ai-application-architecture.md)、[LLM/Agent 安全实战](./system-design/llm-security.md)、[大模型网关详解](./system-design/llm-gateway.md)、[AI 应用评测体系](./llm-basis/llm-evaluation.md)：把 Demo 放进真实后端系统里，补齐权限、安全、网关、评测和治理。
+如果你还在考虑怎么从后端开发转到 AI 应用开发，也可以看看 [Java/Go 开发者 AI 学习路线](../roadmap/java-to-ai-roadmap.md) 和 [后端开发者转型 AI Agent 学习建议](../roadmap/backend-to-ai-agent-roadmap.md)。
 
 ## 核心文章
 
@@ -81,9 +67,9 @@ AI 应用一旦上线，稳定性、可观测、成本控制、质量回归这�
 
 - [Java/Go 开发者 AI 应用开发与 Agent 学习路线（2026 最新版）](../roadmap/java-to-ai-roadmap.md)：按大模型基础、LLM API、Prompt、RAG、Agent、工程化和项目实战拆解学习路径。
 - [后端开发者转型 AI Agent 学习建议（2026 最新版）](../roadmap/backend-to-ai-agent-roadmap.md)：先判断是否适合转型，再看 Java AI 与 Python AI 怎么选、能投什么岗位、应该如何学习。
-- [AI 核心概念总览](./ai-core-concepts.md)：按大模型基础、Agent 和 RAG 三条主线串联 LLM、Token、MCP、Skills、ReAct、Embedding、GraphRAG 等核心概念。
+- [AI 核心概念总览](./ai-core-concepts.md)：按大模型基础、Agent、RAG 和系统设计查阅常用术语。
 - [AI 应用开发面试题专题](./interview-questions/)：按大模型基础、AI Agent、RAG 和 AI 系统设计组织复习路线。
-- [AI 应用开发面试指南](./interview-questions/ai-interview-guide.md)：把 AI 应用开发常见追问放到一条复习路线里，适合先看。
+- [AI 应用开发面试指南](./interview-questions/ai-interview-guide.md)：以售后问答为例，看同一个项目可以引出哪些问题。
 - [大模型基础面试题总结](./interview-questions/llm-interview-questions.md)：覆盖 Token、上下文窗口、采样参数、API 调用、结构化输出和评测体系。
 - [AI Agent 面试题总结](./interview-questions/agent-interview-questions.md)：覆盖 Agent Loop、Memory、Prompt、Context、MCP、Skills、Harness Engineering 和工作流。
 - [Agent 项目面试怎么讲？](./interview-questions/agent-project-interview-guide.md)：从系统架构、技术选型、效果证据讲到 Badcase 复盘，适合把真实项目整理成完整面试回答。
@@ -93,7 +79,7 @@ AI 应用一旦上线，稳定性、可观测、成本控制、质量回归这�
 ### 大模型基础
 
 - [大模型基础专题](./llm-basis/)：从模型运行机制、API 调用、结构化输出到 AI 应用评测，先把调用链路看明白。
-- [LLM 运行机制：Token、上下文窗口与采样参数怎么影响输出](./llm-basis/llm-operation-mechanism.md)：把 Token、上下文窗口、Temperature 等概念还原为清晰、可控的工程参数。
+- [LLM 运行机制：Token、上下文窗口与采样参数怎么影响输出](./llm-basis/llm-operation-mechanism.md)：学习估算 Token 用量，了解模型如何选出下一个 Token。
 - [大模型 API 调用工程实践](./llm-basis/llm-api-engineering.md)：拆解 Prompt 组装、模型网关、流式响应、重试限流和结构化返回。
 - [大模型结构化输出详解](./llm-basis/structured-output-function-calling.md)：讲清 JSON Schema、Function Calling、Tool Calling 与 MCP 的底层链路。
 - [AI 应用评测体系](./llm-basis/llm-evaluation.md)：覆盖 Golden Set、LLM-as-Judge、RAG/Agent 指标、Trace 回放和线上灰度闭环。
@@ -126,13 +112,13 @@ AI 应用一旦上线，稳定性、可观测、成本控制、质量回归这�
 
 ### Java AI 框架
 
-- [Java AI 框架专题](./framework/)：沿业务请求理解 Java AI 组件与应用职责。
+- [Java AI 框架专题](./framework/)：了解哪些工作可以交给框架，哪些需要业务代码自己处理。
 - [Spring AI 应用实践](./framework/spring-ai.md)：以售后问答为例，说明 ChatClient、Advisor、会话记忆、检索和工具调用。
 
 ### AI 系统设计
 
-- [AI 系统设计专题](./system-design/)：把 Prompt Demo 放进真实后端系统里看，重点关注架构、模型网关、语音链路、可观测、评测和安全治理。
-- [AI 应用系统设计](./system-design/ai-application-architecture.md)：把 Prompt Demo 放进生产链路，覆盖 Prompt 管理、模型网关、RAG、Memory、Tool 调用、可观测、评测和安全合规。
+- [AI 系统设计专题](./system-design/)：从架构、网关、安全、可观测性和实时语音几个方面了解 AI 应用的设计。
+- [AI 应用系统设计](./system-design/ai-application-architecture.md)：以一次请求为例，介绍服务如何拆分，什么时候用同步、流式或异步接口。
 - [LLM/Agent 安全实战](./system-design/llm-security.md)：覆盖直接与间接 Prompt Injection、工具越权、MCP 授权、敏感数据、代码沙箱、供应链和安全回归。
 - [AI 可观测性与 Trace](./system-design/ai-observability.md)：还原模型、检索、工具和异步任务的执行过程。
 - [大模型网关详解](./system-design/llm-gateway.md)：理解 LLM Gateway 的多模型路由、fallback、限流配额、成本归因、观测审计和缓存策略。
@@ -140,15 +126,15 @@ AI 应用一旦上线，稳定性、可观测、成本控制、质量回归这�
 
 ## 高频问题
 
-- 大模型的 Token、上下文窗口、Temperature、Top P 分别会影响什么？
-- 为什么结构化输出不能只依赖 Prompt？JSON Schema、Function Calling 和服务端校验分别解决什么问题？
-- Agent 和 Workflow 有什么区别？Agent Loop 中观察、规划、行动、反思如何协作？
-- Prompt Engineering 和 Context Engineering 有什么区别？
-- MCP 解决了什么问题？它和 Function Calling、Tool Calling 是什么关系？
-- RAG 为什么会答非所问？应该从召回、排序、上下文压缩还是生成阶段排查？
-- 向量数据库如何选型？HNSW、IVFFLAT 这些索引适合什么场景？
-- AI 应用怎么评测？Golden Set、LLM-as-Judge、线上灰度和 Trace 回放如何串起来？
-- 生产级 AI 应用为什么需要模型网关？如何做限流、fallback、成本控制和审计？
+- [为什么 Temperature 设为 0，回答也可能不一样？](./llm-basis/llm-operation-mechanism.md#temperature-的-冒险程度)
+- [模型能返回 JSON，为什么还需要 JSON Schema？](./ai-core-concepts.md#结构化输出)
+- [Agent 和 Workflow 有什么区别？](./interview-questions/agent-interview-questions.md#agent-基础)
+- [Prompt Engineering 和 Context Engineering 有什么区别？](./interview-questions/agent-interview-questions.md#prompt-与-context-engineering)
+- [MCP 和 Function Calling 有什么关系？](./agent/mcp.md#mcp、function-calling、agent-到底是什么关系)
+- [RAG 答非所问，怎么判断问题出在哪一步？](./interview-questions/rag-interview-questions.md#rag-检索优化)
+- [做 RAG 一定要单独部署向量数据库吗？](./interview-questions/rag-interview-questions.md#向量数据库与索引)
+- [怎么判断改了 Prompt 之后，回答质量有没有提高？](./interview-questions/llm-interview-questions.md#ai-应用评测)
+- [什么时候需要引入大模型网关？](./system-design/llm-gateway.md#你真的需要-llm-gateway-吗)
 
 ## 相关专题
 
