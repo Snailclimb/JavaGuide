@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="459" viewBox="0 0 520 351" role="img" aria-labelledby="learning-paths-title learning-paths-desc" lang="zh-CN">
+  <title id="learning-paths-title">后端学前端，先学到哪一步？</title>
+  <desc id="learning-paths-desc">后端面试和联调先掌握浏览器、请求与接口。想独立做功能，再学页面基础和一个框架，完成测试部署。应聘全栈岗位，根据岗位要求选择组件、性能或工程化等方向深入。</desc>
+  <rect width="520" height="351" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="learning-paths-heading">
+      <g transform="translate(24 14)" stroke="#315570" fill="none" stroke-width="2"><path d="M13 2v25M4 5h18l5 5-5 5H4ZM13 20H5l-4 4 4 4h8" fill="#E4EEF5"/></g>
+      <text x="65" y="37" font-size="22" font-weight="650">后端学前端，先学到哪一步？</text>
+    </g>
+    <g id="learning-paths-path">
+      <path d="M46 87V285" stroke="#AEBFBA" stroke-width="4" fill="none"/>
+      <path d="M39 131l7 7 7-7" stroke="#545F60" stroke-width="2.4" fill="none"/>
+      <path d="M39 227l7 7 7-7" stroke="#545F60" stroke-width="2.4" fill="none"/>
+    </g>
+    <g id="learning-paths-debug">
+      <circle cx="46" cy="85" r="23" fill="#E4EEF5" stroke="#315570" stroke-width="1.6"/>
+      <g transform="translate(32 71)" fill="none" stroke="#315570" stroke-width="2"><rect x="1" y="1" width="25" height="19" rx="3"/><path d="M2 7h23M6 4h1m4 0h1M9 25h9m-5-5v5"/></g>
+      <text x="87" y="82" font-size="20" font-weight="650" fill="#315570">准备后端面试</text>
+      <text x="493" y="82" font-size="17" font-weight="580" fill="#315570" text-anchor="end">跟一次请求</text>
+      <text x="87" y="109" font-size="17" font-weight="500">打开 Network，核对参数、响应和后端日志。</text>
+      <text x="87" y="134" font-size="17" font-weight="500" fill="#545F60">能排查跨域、登录和分页问题。</text>
+      <path d="M87 151H493" stroke="#CFD5D0" stroke-width="1.3" fill="none"/>
+    </g>
+    <g id="learning-paths-develop">
+      <circle cx="46" cy="181" r="23" fill="#DCEEE5" stroke="#226651" stroke-width="1.6"/>
+      <g transform="translate(32 167)" fill="none" stroke="#226651" stroke-width="2"><path d="M9 5L1 13l8 8m10-16 8 8-8 8M16 2l-5 22"/></g>
+      <text x="87" y="178" font-size="20" font-weight="650" fill="#226651">用 AI 独立做功能</text>
+      <text x="493" y="178" font-size="17" font-weight="580" fill="#226651" text-anchor="end">改一个页面</text>
+      <text x="87" y="205" font-size="17" font-weight="500">学 HTML、CSS、JS 和 TS，选 Vue 或 React。</text>
+      <text x="87" y="230" font-size="17" font-weight="500" fill="#545F60">改完页面和接口，自己测试、打包、部署。</text>
+      <path d="M87 247H493" stroke="#CFD5D0" stroke-width="1.3" fill="none"/>
+    </g>
+    <g id="learning-paths-deepen">
+      <circle cx="46" cy="277" r="23" fill="#F8EBCB" stroke="#865118" stroke-width="1.6"/>
+      <g transform="translate(32 263)" fill="none" stroke="#865118" stroke-width="2"><path d="M14 2l12 6-12 6L2 8ZM2 13l12 6 12-6M2 18l12 6 12-6"/></g>
+      <text x="87" y="274" font-size="20" font-weight="650" fill="#865118">应聘全栈岗位</text>
+      <text x="493" y="274" font-size="17" font-weight="580" fill="#865118" text-anchor="end">按岗位深入</text>
+      <text x="87" y="301" font-size="17" font-weight="500">做公共组件、优化页面性能，还是负责构建？</text>
+      <text x="87" y="326" font-size="17" font-weight="500" fill="#545F60">对照岗位要求，挑一个方向做出实际改进。</text>
+    </g>
+  </g>
+</svg>

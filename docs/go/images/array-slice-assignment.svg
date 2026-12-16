@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="186" viewBox="0 0 1040 268" role="img" lang="zh-CN" aria-labelledby="array-slice-assignment-title array-slice-assignment-desc">
+  <title id="array-slice-assignment-title">为什么改 b[0] 不影响 a，改 c[0] 却会改变 a[0]？</title>
+  <desc id="array-slice-assignment-desc">数组 a 初始为 [1 2 3]。b := a 复制整个数组，给 b[0] 写入 10 后，a 仍是 [1 2 3]，b 是 [10 2 3]。随后 c := a[:] 得到共享 a 的切片，给 c[0] 写入 20 就是修改 a 的第一个元素。此时 a 和 c 都是 [20 2 3]，b 仍是 [10 2 3]。</desc>
+  <rect width="1040" height="268" rx="16" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" font-size="21" font-weight="560" stroke-linecap="round" stroke-linejoin="round">
+    <g id="array-slice-assignment-start" font-size="23">
+      <text x="28" y="44">初始数组</text>
+      <text x="1012" y="44" text-anchor="end" font-family="Menlo, Consolas, monospace" fill="#315570">a := [3]int{1, 2, 3}</text>
+      <path d="M28 66H1012M520 91V242" stroke="#D5DBD6" stroke-width="2"/>
+    </g>
+    <g id="array-slice-assignment-copy" transform="translate(0 28)">
+      <circle cx="39" cy="87" r="15" fill="#315570"/>
+      <text x="39" y="94" text-anchor="middle" fill="#FFFEFA" font-size="20" font-weight="680">1</text>
+      <text x="67" y="94" font-family="Menlo, Consolas, monospace" font-size="22">b := a</text>
+      <text x="496" y="94" text-anchor="end" fill="#315570">数组 b 复制了全部元素</text>
+      <g font-family="Menlo, Consolas, monospace" font-size="25" font-weight="630" text-anchor="middle" fill="#315570" data-text-role="key">
+        <text x="39" y="143">a</text>
+        <rect x="60" y="110" width="180" height="49" rx="7" fill="#E3ECF2"/>
+        <path d="M120 110v49M180 110v49" stroke="#A3B3BA" stroke-width="1.6"/>
+        <text x="90" y="143">1</text>
+        <text x="150" y="143">2</text>
+        <text x="210" y="143">3</text>
+        <text x="295" y="143">b</text>
+        <rect x="316" y="110" width="180" height="49" rx="7" fill="#E3ECF2"/>
+        <path d="M323 110H376V159H323q-7 0-7-7v-35q0-7 7-7Z" fill="#FAEBCD"/>
+        <path d="M376 110v49M436 110v49" stroke="#A3B3BA" stroke-width="1.6"/>
+        <text x="346" y="143" fill="#945718">10</text>
+        <text x="406" y="143">2</text>
+        <text x="466" y="143">3</text>
+      </g>
+      <text x="150" y="195" text-anchor="middle" fill="#315570">a[0] 仍是 1</text>
+      <path d="M346 190V165m-6 7 6-7 6 7" fill="none" stroke="#945718" stroke-width="2.6"/>
+      <text x="363" y="195" font-family="Menlo, Consolas, monospace" fill="#945718" font-weight="650">b[0] = 10</text>
+    </g>
+    <g id="array-slice-assignment-share" transform="translate(520 -135)">
+      <circle cx="39" cy="250" r="15" fill="#26765D"/>
+      <text x="39" y="257" text-anchor="middle" fill="#FFFEFA" font-size="20" font-weight="680">2</text>
+      <text x="67" y="257" font-family="Menlo, Consolas, monospace" font-size="22">c := a[:]</text>
+      <text x="496" y="257" text-anchor="end" fill="#216A53">切片 c 与 a 共享数据</text>
+      <g font-family="Menlo, Consolas, monospace" font-size="25" font-weight="630" text-anchor="middle" fill="#315570" data-text-role="key">
+        <text x="39" y="306">a</text>
+        <rect x="60" y="273" width="180" height="49" rx="7" fill="#E3ECF2"/>
+        <path d="M67 273H120V322H67q-7 0-7-7v-35q0-7 7-7Z" fill="#DDEFE5"/>
+        <path d="M120 273v49M180 273v49" stroke="#A3B3BA" stroke-width="1.6"/>
+        <text x="90" y="306" fill="#216A53">20</text>
+        <text x="150" y="306">2</text>
+        <text x="210" y="306">3</text>
+        <text x="295" y="306">b</text>
+        <rect x="316" y="273" width="180" height="49" rx="7" fill="#E3ECF2"/>
+        <path d="M323 273H376V322H323q-7 0-7-7v-35q0-7 7-7Z" fill="#FAEBCD"/>
+        <path d="M376 273v49M436 273v49" stroke="#A3B3BA" stroke-width="1.6"/>
+        <text x="346" y="306" fill="#945718">10</text>
+        <text x="406" y="306">2</text>
+        <text x="466" y="306">3</text>
+      </g>
+      <path d="M90 353V328m-6 7 6-7 6 7" fill="none" stroke="#26765D" stroke-width="2.6"/>
+      <text x="107" y="358" font-family="Menlo, Consolas, monospace" fill="#216A53" font-weight="650">c[0] = 20</text>
+      <text x="406" y="358" text-anchor="middle" fill="#945718">b[0] 仍是 10</text>
+    </g>
+  </g>
+</svg>

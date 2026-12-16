@@ -112,6 +112,13 @@ JVM の部分は主に [JVM 仕様 - Java 8](https://docs.oracle.com/javase/spec
 
 # Java 21、22、23、24、25 の新機能概要
 
+## Go
+
+- [Go の基礎に関するよくある面接問題](./docs/go/go-basic-questions.md)
+- [Go の並行プログラミングに関するよくある面接問題](./docs/go/go-concurrency-questions.md)
+- [Go ランタイムに関するよくある面接問題](./docs/go/go-runtime-questions.md)
+- [Go を使ったバックエンド開発に関するよくある面接問題](./docs/go/go-backend-questions.md)
+
 ## コンピュータ基礎
 
 ### オペレーティングシステム

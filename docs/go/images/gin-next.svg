@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="226" viewBox="0 0 720 226" role="img" lang="zh-CN" aria-labelledby="gin-next-title gin-next-desc">
+  <title id="gin-next-title">Gin 中间件调用 c.Next() 后，暂停接单时还能记下 503 吗？</title>
+  <desc id="gin-next-desc">按 accessLog、orderGate、下单函数的顺序注册。accessLog 开始计时并调用 c.Next()。正常接单时，orderGate 继续调用下单函数，返回后 accessLog 记下 201。暂停接单时，orderGate 写出 503 并中止后续处理，下单函数被跳过。控制权仍会回到 accessLog，记下 503。</desc>
+  <rect width="720" height="226" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="560" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="gin-next-order">
+      <text x="20" y="30" font-size="16" font-weight="640" data-text-role="key">注册顺序</text>
+      <text x="215" y="30" text-anchor="middle" fill="#315570" font-size="16" font-family="Menlo, Consolas, monospace">accessLog</text>
+      <path d="M284 24L351 24m-5-4 5 4-5 4" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <text x="420" y="30" text-anchor="middle" fill="#315570" font-size="16" font-family="Menlo, Consolas, monospace">orderGate</text>
+      <path d="M489 24L556 24m-5-4 5 4-5 4" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <text x="625" y="30" text-anchor="middle" fill="#315570" font-size="16">下单函数</text>
+      <path d="M20 46H700" fill="none" stroke="#D8D9D1" stroke-width="1.25"/>
+      <path d="M360 61V172" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="gin-next-open">
+      <text x="185" y="77" text-anchor="middle" fill="#216A53" font-size="16" font-weight="640" data-text-role="key">正常接单</text>
+      <rect x="21" y="109" width="76" height="30" rx="6" fill="#E3ECF2"/>
+      <text x="59" y="129" text-anchor="middle" fill="#315570">开始计时</text>
+      <text x="123" y="103" text-anchor="middle" fill="#315570" font-size="14" font-family="Menlo, Consolas, monospace">c.Next()</text>
+      <path d="M104 124L157 124m-5-4 5 4-5 4" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <text x="180" y="129" text-anchor="middle">放行</text>
+      <text x="243" y="103" text-anchor="middle" fill="#315570" font-size="14" font-family="Menlo, Consolas, monospace">c.Next()</text>
+      <path d="M203 124L276 124m-5-4 5 4-5 4" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <rect x="283" y="109" width="62" height="30" rx="6" fill="#DDEFE6"/>
+      <text x="314" y="129" text-anchor="middle" fill="#216A53">下单</text>
+      <path d="M314 145v12q0 6-6 6H105" fill="none" stroke="#535957" stroke-width="1.6" stroke-dasharray="4 4"/>
+      <path d="M110 159l-5 4 5 4M185 159l-5 4 5 4" fill="none" stroke="#535957" stroke-width="1.6"/>
+      <text x="59" y="168" text-anchor="middle" fill="#216A53" font-size="16" font-weight="640" data-text-role="key">记录 201</text>
+    </g>
+    <g id="gin-next-abort">
+      <text x="535" y="77" text-anchor="middle" fill="#A54430" font-size="16" font-weight="640" data-text-role="key">暂停接单</text>
+      <rect x="371" y="109" width="76" height="30" rx="6" fill="#E3ECF2"/>
+      <text x="409" y="129" text-anchor="middle" fill="#315570">开始计时</text>
+      <text x="473" y="103" text-anchor="middle" fill="#315570" font-size="14" font-family="Menlo, Consolas, monospace">c.Next()</text>
+      <path d="M454 124L507 124m-5-4 5 4-5 4" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <text x="539" y="129" text-anchor="middle" fill="#A54430" font-size="16" font-family="Menlo, Consolas, monospace">Abort</text>
+      <path d="M575 124h38m0-10v20" fill="none" stroke="#A54430" stroke-width="2.2"/>
+      <rect x="633" y="109" width="62" height="30" rx="6" fill="none" stroke="#9DABA9" stroke-width="1.4" stroke-dasharray="4 4"/>
+      <text x="664" y="129" text-anchor="middle" fill="#535957">跳过</text>
+      <path d="M539 139v18q0 6-6 6H455" fill="none" stroke="#535957" stroke-width="1.6" stroke-dasharray="4 4"/>
+      <path d="M460 159l-5 4 5 4" fill="none" stroke="#535957" stroke-width="1.6"/>
+      <text x="556" y="168" fill="#A54430">写出 503 后返回</text>
+      <text x="409" y="168" text-anchor="middle" fill="#A54430" font-size="16" font-weight="640" data-text-role="key">记录 503</text>
+    </g>
+    <path d="M20 185H700" fill="none" stroke="#D8D9D1" stroke-width="1.25"/>
+    <text x="360" y="210" text-anchor="middle">若先注册 orderGate，拒单时会跳过 accessLog</text>
+  </g>
+</svg>

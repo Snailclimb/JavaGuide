@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="204" viewBox="0 0 720 204" role="img" lang="zh-CN" aria-labelledby="append-capacity-title append-capacity-desc">
+  <title id="append-capacity-title">同样追加 30，为什么只有一种写法保住了 a 中的 3？</title>
+  <desc id="append-capacity-desc">两次都从 a 等于 [1 2 3] 开始。直接追加时，a 和 b 指向同一数组，3 被 30 覆盖。限制容量后，b 指向单独的新数组，a 的第三个元素仍是 3。</desc>
+  <rect width="720" height="204" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-weight="550" font-size="16" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="append-capacity-header">
+      <text x="22" y="32" fill="#315570" font-size="17" font-family="Menlo, Consolas, monospace" font-weight="650" data-text-role="key">a := []int{1, 2, 3}</text>
+      <text x="698" y="32" text-anchor="end" fill="#536360" font-size="15">两次都从同一个初始值开始</text>
+      <path d="M22 47H698" fill="none" stroke="#D3DCD8" stroke-width="1.25"/>
+    </g>
+    <path d="M360 63V185" fill="none" stroke="#D3DCD8" stroke-width="1.2"/>
+    <g id="append-capacity-reuse" transform="translate(2 14) scale(.68)" font-size="22">
+      <text x="24" y="91" font-family="Menlo, Consolas, monospace">b := append(a[:2], 30)</text>
+      <text x="496" y="91" text-anchor="end" fill="#A14330">复用原数组</text>
+      <g font-size="24" font-family="Menlo, Consolas, monospace" fill="#315570">
+        <text x="48" y="160">a</text>
+        <text x="48" y="199">b</text>
+      </g>
+      <path d="M78 152H97L120 171H149m-7-6 7 6-7 6M78 191H97L120 171" fill="none" stroke="#315570" stroke-width="2.6"/>
+      <g transform="translate(157 147)">
+        <rect width="189" height="49" rx="7" fill="#E3ECF2"/>
+        <path d="M126 0h56q7 0 7 7v35q0 7-7 7h-56Z" fill="#F8E1D9"/>
+        <path d="M63 0v49M126 0v49" stroke="#A3B3BA" stroke-width="1.6"/>
+        <g font-family="Menlo, Consolas, monospace" fill="#315570" text-anchor="middle" font-size="25">
+          <text x="31.5" y="33">1</text>
+          <text x="94.5" y="33">2</text>
+          <text x="157.5" y="33" fill="#A14330" font-weight="700">30</text>
+        </g>
+      </g>
+      <text x="496" y="179" text-anchor="end" fill="#A14330">3 被覆盖</text>
+    </g>
+    <g id="append-capacity-copy" transform="translate(362 -82.56) scale(.68)" font-size="22">
+      <text x="24" y="233" font-family="Menlo, Consolas, monospace">b := append(a[:2:2], 30)</text>
+      <text x="496" y="233" text-anchor="end" fill="#216A53">分配新数组</text>
+      <g font-size="24" font-family="Menlo, Consolas, monospace">
+        <text x="48" y="285" fill="#315570">a</text>
+        <text x="48" y="348" fill="#216A53">b</text>
+      </g>
+      <g fill="none" stroke-width="2.6">
+        <path d="M78 277H149m-7-6 7 6-7 6" stroke="#315570"/>
+        <path d="M78 340H149m-7-6 7 6-7 6" stroke="#26765D"/>
+      </g>
+      <g transform="translate(157 253)">
+        <rect width="189" height="49" rx="7" fill="#E3ECF2"/>
+        <path d="M126 0h56q7 0 7 7v35q0 7-7 7h-56Z" fill="#FAEBCD"/>
+        <path d="M63 0v49M126 0v49" stroke="#A3B3BA" stroke-width="1.6"/>
+        <g font-family="Menlo, Consolas, monospace" fill="#315570" text-anchor="middle" font-size="25">
+          <text x="31.5" y="33">1</text>
+          <text x="94.5" y="33">2</text>
+          <text x="157.5" y="33" fill="#945718" font-weight="700">3</text>
+        </g>
+      </g>
+      <g transform="translate(157 316)">
+        <rect width="189" height="49" rx="7" fill="#E3ECF2"/>
+        <path d="M126 0h56q7 0 7 7v35q0 7-7 7h-56Z" fill="#DDEFE5"/>
+        <path d="M63 0v49M126 0v49" stroke="#A3B3BA" stroke-width="1.6"/>
+        <g font-family="Menlo, Consolas, monospace" fill="#315570" text-anchor="middle" font-size="25">
+          <text x="31.5" y="33">1</text>
+          <text x="94.5" y="33">2</text>
+          <text x="157.5" y="33" fill="#216A53" font-weight="700">30</text>
+        </g>
+      </g>
+      <text x="496" y="285" text-anchor="end" fill="#945718">原来的 3</text>
+      <text x="496" y="348" text-anchor="end" fill="#216A53">新写入 30</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="201" viewBox="0 0 1040 290" role="img" lang="zh-CN" aria-labelledby="go-slice-refs-title go-slice-refs-desc">
+  <title id="go-slice-refs-title">files 的长度已经为零，为什么 GC 仍然能找到 32 MiB 的回单数据？</title>
+  <desc id="go-slice-refs-desc">files 缩短到零后，clear(files) 清理了零个元素。外层切片的底层数组仍然引用四块各 8 MiB 的数据。用 clear(files[:cap(files)]) 把这四个元素置为 nil 后，如果没有其他引用，GC 就可以回收这些数据。</desc>
+  <rect width="1040" height="290" rx="16" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="600" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="clear-slice-refs-input">
+      <text x="26" y="42" font-size="24" font-family="Menlo, Consolas, monospace">files = files[:0]</text>
+      <text x="1014" y="42" text-anchor="end" fill="#315570" font-size="23" font-family="Menlo, Consolas, monospace">len(files) = 0</text>
+      <path d="M26 63H1014M520 85V260" fill="none" stroke="#D8D9D1" stroke-width="2"/>
+    </g>
+    <g transform="translate(0 30)" id="go-slice-refs-retained">
+      <text x="22" y="81" font-family="Menlo, Consolas, monospace" font-weight="600">clear(files)</text>
+      <text x="496" y="81" text-anchor="end" font-weight="650" fill="#975614">清理了 0 个元素</text>
+      <text x="22" y="119" font-size="20">底层数组</text>
+      <rect x="112" y="94" width="384" height="35" rx="7" fill="#E1EBF2" stroke="#8299AA" stroke-width="1.5"/>
+      <path d="M208 94V129M304 94V129M400 94V129" stroke="#8299AA" stroke-width="1.5"/>
+      <g fill="#315570">
+        <circle cx="160" cy="111" r="5"/>
+        <circle cx="256" cy="111" r="5"/>
+        <circle cx="352" cy="111" r="5"/>
+        <circle cx="448" cy="111" r="5"/>
+      </g>
+      <path d="M160 111v44m-6-7 6 7 6-7M256 111v44m-6-7 6 7 6-7M352 111v44m-6-7 6 7 6-7M448 111v44m-6-7 6 7 6-7" fill="none" stroke="#315570" stroke-width="2.5"/>
+      <g fill="#F9EBD7" stroke="#CB9A5C" stroke-width="1.5">
+        <rect x="115" y="160" width="90" height="42" rx="7"/>
+        <rect x="211" y="160" width="90" height="42" rx="7"/>
+        <rect x="307" y="160" width="90" height="42" rx="7"/>
+        <rect x="403" y="160" width="90" height="42" rx="7"/>
+      </g>
+      <g fill="#8F5015" text-anchor="middle" font-weight="600">
+        <text x="62" y="177" font-size="20">32 MiB</text>
+        <text x="62" y="201">仍可达</text>
+        <text x="160" y="189">8 MiB</text>
+        <text x="256" y="189">8 MiB</text>
+        <text x="352" y="189">8 MiB</text>
+        <text x="448" y="189">8 MiB</text>
+      </g>
+    </g>
+    <g id="go-slice-refs-cleared" transform="translate(520 30)">
+      <text x="22" y="81" font-family="Menlo, Consolas, monospace" font-weight="600">clear(files[:cap(files)])</text>
+      <text x="496" y="81" text-anchor="end" font-weight="650" fill="#216A53">清掉 4 个引用</text>
+      <text x="22" y="119" font-size="20">底层数组</text>
+      <rect x="112" y="94" width="384" height="35" rx="7" fill="#DBEDE3" stroke="#77A18F" stroke-width="1.5"/>
+      <path d="M208 94V129M304 94V129M400 94V129" stroke="#77A18F" stroke-width="1.5"/>
+      <g fill="#216A53" font-family="Menlo, Consolas, monospace" font-weight="600" text-anchor="middle">
+        <text x="160" y="119">nil</text>
+        <text x="256" y="119">nil</text>
+        <text x="352" y="119">nil</text>
+        <text x="448" y="119">nil</text>
+      </g>
+      <path d="M154 138l12 12m-12 0 12-12M250 138l12 12m-12 0 12-12M346 138l12 12m-12 0 12-12M442 138l12 12m-12 0 12-12" fill="none" stroke="#A14633" stroke-width="2.5"/>
+      <g fill="none" stroke="#83978E" stroke-width="1.7" stroke-dasharray="5 5">
+        <rect x="115" y="160" width="90" height="42" rx="7"/>
+        <rect x="211" y="160" width="90" height="42" rx="7"/>
+        <rect x="307" y="160" width="90" height="42" rx="7"/>
+        <rect x="403" y="160" width="90" height="42" rx="7"/>
+      </g>
+      <g text-anchor="middle" fill="#535957" font-weight="550">
+        <text x="62" y="177" font-size="20" font-weight="600" fill="#216A53">32 MiB</text>
+        <text x="62" y="201" font-weight="600" fill="#216A53">可回收</text>
+        <text x="160" y="189">8 MiB</text>
+        <text x="256" y="189">8 MiB</text>
+        <text x="352" y="189">8 MiB</text>
+        <text x="448" y="189">8 MiB</text>
+      </g>
+    </g>
+      <text x="1014" y="266" text-anchor="end" fill="#535957" font-size="20">假设没有其他引用</text>
+  </g>
+</svg>

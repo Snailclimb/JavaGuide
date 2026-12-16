@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="374" viewBox="0 0 520 286" role="img" aria-labelledby="list-loading-title list-loading-desc" lang="zh-CN">
+  <title id="list-loading-title">列表查完了，还得等统计吗？</title>
+  <desc id="list-loading-desc">假设同时查询列表和统计信息，分别在第 100 和 500 毫秒成功返回。等两项都返回才显示列表，就多等了 400 毫秒。单独管理列表的加载状态，列表就能在第 100 毫秒开始展示，无需等统计结果。</desc>
+  <rect width="520" height="286" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="list-loading-heading">
+      <g transform="translate(24 15)" fill="none" stroke="#315570" stroke-width="2">
+        <rect width="28" height="23" rx="3" fill="#E4EEF5"/>
+        <path d="M6 6h2m5 0h9M6 12h2m5 0h9M6 18h2m5 0h9"/>
+      </g>
+      <text x="65" y="37" font-size="22" font-weight="650">列表查完了，还得等统计吗？</text>
+      <circle cx="381" cy="29" r="11" fill="#226651"/>
+      <path d="M376 29l3.5 3.5 6.5-7" fill="none" stroke="#FFFEFA" stroke-width="2.5"/>
+      <text x="403" y="36" font-size="18" font-weight="600" fill="#226651">可显示列表</text>
+    </g>
+    <g id="list-loading-requests">
+      <path d="M100 83V254M172 83V254M460 83V254" stroke="#BCC8C6" stroke-width="1.5" stroke-dasharray="3 5" fill="none"/>
+      <g font-family="Menlo, Consolas, monospace" font-size="21" font-weight="600" text-anchor="middle" data-text-role="key">
+        <text x="100" y="74">0</text>
+        <text x="172" y="74">100 ms</text>
+        <text x="460" y="74">500 ms</text>
+      </g>
+      <g font-size="18" font-weight="560">
+        <text x="14" y="110">查列表</text>
+        <text x="14" y="149">查统计</text>
+      </g>
+      <g stroke="#315570" fill="#FFFEFA">
+        <path d="M100 104H172M100 143H460" stroke-width="5"/>
+        <circle cx="100" cy="104" r="5" stroke-width="2.5"/>
+        <circle cx="100" cy="143" r="5" stroke-width="2.5"/>
+        <circle cx="172" cy="104" r="6" fill="#315570"/>
+        <circle cx="460" cy="143" r="6" fill="#315570"/>
+      </g>
+      <path d="M22 166H498" stroke="#D2D9D4" stroke-width="1.5"/>
+    </g>
+    <g id="list-loading-together">
+      <text x="14" y="208" font-size="18" font-weight="600">等两项</text>
+      <path d="M106 182H172V220H106Q100 220 100 214V188Q100 182 106 182Z" fill="#E4EEF5"/>
+      <path d="M172 182H460V220H172Z" fill="#F9EAD4"/>
+      <text x="130" y="208" text-anchor="middle" font-size="18" font-weight="550" fill="#315570">加载中</text>
+      <text x="270" y="208" text-anchor="middle" font-size="21" font-weight="560" fill="#894613">多等了</text>
+      <text x="352" y="208" text-anchor="middle" font-size="22" font-weight="650" font-family="Menlo, Consolas, monospace" fill="#894613" data-text-role="key">400 ms</text>
+      <circle cx="460" cy="201" r="10" fill="#226651"/>
+      <path d="M455 201l3.5 3.5 6.5-7" fill="none" stroke="#FFFEFA" stroke-width="2.5"/>
+    </g>
+    <g id="list-loading-separate">
+      <text x="14" y="254" font-size="18" font-weight="600">只等列表</text>
+      <path d="M106 228H172V266H106Q100 266 100 260V234Q100 228 106 228Z" fill="#E4EEF5"/>
+      <path d="M172 228H454Q460 228 460 234V260Q460 266 454 266H172Z" fill="#DCEEE5"/>
+      <text x="130" y="254" text-anchor="middle" font-size="18" font-weight="550" fill="#315570">加载中</text>
+      <circle cx="172" cy="247" r="10" fill="#226651"/>
+      <path d="M167 247l3.5 3.5 6.5-7" fill="none" stroke="#FFFEFA" stroke-width="2.5"/>
+      <text x="320" y="254" text-anchor="middle" font-size="19" font-weight="560" fill="#226651">列表可以显示，统计还在查</text>
+    </g>
+  </g>
+</svg>

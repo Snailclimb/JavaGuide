@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="254" viewBox="0 0 720 254" role="img" lang="zh-CN" aria-labelledby="go-gc-assist-title go-gc-assist-desc">
+  <title id="go-gc-assist-title">下载回单时，哪段时间所有用户代码都要停？</title>
+  <desc id="go-gc-assist-desc">两次短暂的 STW 分别在并发标记前和标记收尾时暂停所有用户 Go 代码。两次停顿之间，申请内存的 G1 可能要协助标记，而 G2 仍可执行业务代码。各段长度只表示先后和重叠关系。</desc>
+  <rect width="720" height="254" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="600" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="gc-assist-header">
+      <text x="22" y="32" fill="#315570" font-size="18">回单下载期间的一轮 GC</text>
+      <text x="698" y="32" text-anchor="end" fill="#535957" font-size="15">时间从左到右，长度不按比例</text>
+      <path d="M22 48H698" fill="none" stroke="#D8D9D1" stroke-width="1.3"/>
+    </g>
+    <g id="gc-assist-pauses">
+      <text x="102" y="74" text-anchor="middle" fill="#A44230" font-size="16">STW</text>
+      <rect x="82" y="85" width="40" height="112" rx="0" fill="#F7E5DC"/>
+      <circle cx="102" cy="101" r="4" fill="#A44230"/>
+      <path d="M98 136v12m8-12v12" fill="none" stroke="#A44230" stroke-width="3.6"/>
+      <path d="M98 175v12m8-12v12" fill="none" stroke="#A44230" stroke-width="3.6"/>
+      <text x="517" y="74" text-anchor="middle" fill="#A44230" font-size="16">STW</text>
+      <rect x="497" y="85" width="40" height="112" rx="0" fill="#F7E5DC"/>
+      <circle cx="517" cy="101" r="4" fill="#A44230"/>
+      <path d="M513 136v12m8-12v12" fill="none" stroke="#A44230" stroke-width="3.6"/>
+      <path d="M513 175v12m8-12v12" fill="none" stroke="#A44230" stroke-width="3.6"/>
+    </g>
+    <g id="gc-assist-tracks">
+      <text x="47" y="107" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">GC</text>
+      <rect x="122" y="85" width="375" height="32" rx="0" fill="#DDEFE5"/>
+      <rect x="537" y="85" width="161" height="32" rx="0" fill="#DDEFE5"/>
+      <text x="47" y="148" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">G1</text>
+      <rect x="122" y="126" width="375" height="32" rx="0" fill="#E3ECF2"/>
+      <rect x="537" y="126" width="161" height="32" rx="0" fill="#E3ECF2"/>
+      <text x="47" y="187" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">G2</text>
+      <rect x="122" y="165" width="375" height="32" rx="0" fill="#E3ECF2"/>
+      <rect x="537" y="165" width="161" height="32" rx="0" fill="#E3ECF2"/>
+      <text x="310" y="107" text-anchor="middle" fill="#216A53" font-size="16">并发标记</text>
+      <text x="617" y="107" text-anchor="middle" fill="#216A53" font-size="16">并发清扫</text>
+      <text x="213" y="148" text-anchor="middle" fill="#315570" font-size="16">分配内存</text>
+      <rect x="301" y="126" width="196" height="32" rx="0" fill="#F9EBD7"/>
+      <path d="M301 127v30" fill="none" stroke="#B87427" stroke-width="1.3"/>
+      <text x="399" y="148" text-anchor="middle" fill="#8F5015" font-size="17" font-family="Menlo, Consolas, monospace" data-text-role="key">GC Assist</text>
+      <text x="617" y="148" text-anchor="middle" fill="#315570" font-size="16">继续下载</text>
+      <text x="310" y="187" text-anchor="middle" fill="#315570" font-size="16">照常执行业务代码</text>
+      <text x="617" y="187" text-anchor="middle" fill="#315570" font-size="16">继续执行</text>
+    </g>
+    <g id="gc-assist-legend">
+      <path d="M22 211H698" fill="none" stroke="#D8D9D1" stroke-width="1.3"/>
+      <path d="M31 225v12m8-12v12" fill="none" stroke="#A44230" stroke-width="3.6"/>
+      <text x="54" y="237" fill="#A44230" font-size="15">所有用户代码暂停</text>
+      <rect x="401" y="224" width="15" height="15" rx="3" fill="#F9EBD7" stroke="#B87427" stroke-width="1.3"/>
+      <text x="433" y="237" fill="#8F5015" font-size="15">G1 帮忙标记，G2 仍可执行业务代码</text>
+    </g>
+  </g>
+</svg>

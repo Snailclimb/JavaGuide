@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="245" viewBox="0 0 720 245" role="img" lang="zh-CN" aria-labelledby="slice-window-title slice-window-desc">
+  <title id="slice-window-title">切片 s 的长度是 2，容量为什么是 4？</title>
+  <desc id="slice-window-desc">a 依次存有 10、20、30、40、50。s 从 a[1] 开始，只包含 20 和 30。若需要，s 还可以向后扩展到 40 和 50。a[0] 在起点之前，不计入容量。</desc>
+  <rect width="720" height="245" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-weight="550" font-size="16" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="slice-len-cap-header">
+      <text x="22" y="32" fill="#315570" font-size="17" font-family="Menlo, Consolas, monospace" font-weight="650" data-text-role="key">s := a[1:3]</text>
+      <text x="698" y="32" text-anchor="end" fill="#536360" font-size="15">从 a[1] 开始，不包含 a[3]</text>
+      <path d="M22 47H698" fill="none" stroke="#D3DCD8" stroke-width="1.25"/>
+    </g>
+    <g id="slice-len-cap-length">
+      <text x="286" y="73" text-anchor="middle" fill="#216A53" font-size="17" font-family="Menlo, Consolas, monospace" font-weight="650" data-text-role="key">len(s) = 2</text>
+      <path d="M155 92v-6q0-5 5-5h252q5 0 5 5v6" fill="none" stroke="#216A53" stroke-width="1.8"/>
+    </g>
+    <g id="slice-len-cap-array">
+      <rect x="24" y="98" width="131" height="68" rx="7" fill="#E9EBE7"/>
+      <rect x="155" y="98" width="262" height="68" rx="7" fill="#DDEFE5"/>
+      <rect x="417" y="98" width="279" height="68" rx="7" fill="#E3ECF2"/>
+      <path d="M155 98v68M286 98v68M417 98v68M556 98v68" fill="none" stroke="#9BAEAB" stroke-width="1.2"/>
+      <text x="90" y="121" text-anchor="middle" fill="#536360" font-size="14" font-family="Menlo, Consolas, monospace">a[0]</text>
+      <text x="90" y="151" text-anchor="middle" fill="#536360" font-size="19" font-family="Menlo, Consolas, monospace" font-weight="650" data-text-role="key">10</text>
+      <text x="220" y="121" text-anchor="middle" fill="#536360" font-size="14" font-family="Menlo, Consolas, monospace">a[1]</text>
+      <text x="220" y="151" text-anchor="middle" fill="#216A53" font-size="19" font-family="Menlo, Consolas, monospace" font-weight="650" data-text-role="key">20</text>
+      <text x="351" y="121" text-anchor="middle" fill="#536360" font-size="14" font-family="Menlo, Consolas, monospace">a[2]</text>
+      <text x="351" y="151" text-anchor="middle" fill="#216A53" font-size="19" font-family="Menlo, Consolas, monospace" font-weight="650" data-text-role="key">30</text>
+      <text x="487" y="121" text-anchor="middle" fill="#536360" font-size="14" font-family="Menlo, Consolas, monospace">a[3]</text>
+      <text x="487" y="151" text-anchor="middle" fill="#315570" font-size="19" font-family="Menlo, Consolas, monospace" font-weight="650" data-text-role="key">40</text>
+      <text x="626" y="121" text-anchor="middle" fill="#536360" font-size="14" font-family="Menlo, Consolas, monospace">a[4]</text>
+      <text x="626" y="151" text-anchor="middle" fill="#315570" font-size="19" font-family="Menlo, Consolas, monospace" font-weight="650" data-text-role="key">50</text>
+      <text x="90" y="188" text-anchor="middle" fill="#536360" font-size="15">起点前</text>
+      <text x="286" y="188" text-anchor="middle" fill="#216A53">当前可读</text>
+      <text x="556" y="188" text-anchor="middle" fill="#315570">扩展后可读</text>
+    </g>
+    <g id="slice-len-cap-capacity">
+      <path d="M155 196v4q0 5 5 5h260l6 5 6-5h259q5 0 5-5v-4" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <text x="426" y="231" text-anchor="middle" fill="#315570" font-size="17" font-family="Menlo, Consolas, monospace" font-weight="650" data-text-role="key">cap(s) = 4</text>
+    </g>
+  </g>
+</svg>

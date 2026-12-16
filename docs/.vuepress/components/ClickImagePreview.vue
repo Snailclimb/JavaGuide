@@ -4,6 +4,10 @@
       <div
         v-if="previewImage"
         class="image-preview-mask"
+        :class="{
+          'image-preview-diagram': previewImage.diagram,
+          'image-preview-figure': previewImage.figure,
+        }"
         role="dialog"
         aria-modal="true"
         @click.self="closePreview"
@@ -16,12 +20,20 @@
         >
           ×
         </button>
-        <img
-          class="image-preview-img"
-          :src="previewImage.src"
-          :alt="previewImage.alt"
-          @click.stop
-        />
+        <div class="image-preview-content" @click.self="closePreview">
+          <img
+            class="image-preview-img"
+            :src="previewImage.src"
+            :alt="previewImage.alt"
+            @click.stop
+          />
+        </div>
+        <span
+          v-if="previewImage.diagram || previewImage.figure"
+          class="image-preview-hint"
+        >
+          左右滑动查看全图
+        </span>
       </div>
     </transition>
   </Teleport>
@@ -33,6 +45,8 @@ import { onMounted, onUnmounted, ref, watch } from "vue";
 interface PreviewImage {
   src: string;
   alt: string;
+  diagram: boolean;
+  figure: boolean;
 }
 
 const CONTENT_SELECTOR =
@@ -70,6 +84,8 @@ const handleClick = (event: MouseEvent) => {
   previewImage.value = {
     src,
     alt: img.alt || "图片预览",
+    diagram: img.classList.contains("go-diagram"),
+    figure: img.classList.contains("article-figure"),
   };
 };
 
@@ -126,6 +142,10 @@ onUnmounted(() => {
   cursor: zoom-out;
 }
 
+.image-preview-content {
+  display: contents;
+}
+
 .image-preview-img {
   display: block;
   max-width: min(100%, 1280px);
@@ -136,8 +156,45 @@ onUnmounted(() => {
   cursor: default;
 }
 
+@mixin scrollable-preview {
+  // 空间足够时自动居中，溢出时从图的左上角开始滚动。
+  .image-preview-img {
+    flex: none;
+    width: clamp(720px, 100%, 1080px);
+    max-width: none;
+    max-height: none;
+    margin: auto;
+  }
+}
+
+.image-preview-diagram {
+  overflow: auto;
+  overscroll-behavior: contain;
+  align-items: flex-start;
+  justify-content: flex-start;
+  @include scrollable-preview;
+}
+
+.image-preview-hint {
+  display: none;
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.image-preview-diagram .image-preview-hint {
+  @media (max-width: 751px) and (min-height: 480px) {
+    position: fixed;
+    inset-inline: 0;
+    bottom: max(24px, env(safe-area-inset-bottom));
+    display: block;
+  }
+}
+
 .image-preview-close {
   position: fixed;
+  z-index: 1;
   top: 16px;
   right: 16px;
   width: 40px;
@@ -168,6 +225,34 @@ onUnmounted(() => {
 @media (max-width: 719px) {
   .image-preview-mask {
     padding: 16px;
+  }
+
+  // 将按钮和提示留在图外，避免长截图滚动时遮住文字。
+  .image-preview-figure {
+    padding: 56px 0 0;
+    @include scrollable-preview;
+
+    .image-preview-content {
+      box-sizing: border-box;
+      display: flex;
+      align-items: flex-start;
+      width: 100%;
+      height: 100%;
+      padding: 0 16px 16px;
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+
+    .image-preview-close {
+      top: 8px;
+    }
+
+    .image-preview-hint {
+      position: absolute;
+      top: 0;
+      display: block;
+      line-height: 56px;
+    }
   }
 }
 </style>

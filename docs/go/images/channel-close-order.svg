@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="220" viewBox="0 0 1040 318" role="img" lang="zh-CN" aria-labelledby="channel-close-order-title channel-close-order-desc">
+  <title id="channel-close-order-title">为什么不能在接收前先调用 senders.Wait()？</title>
+  <desc id="channel-close-order-desc">results 没有缓冲。main 在接收前等待所有发送方结束，发送方却需要 main 接收才能结束，形成死锁。另开一个 goroutine 等待时，main 能边接收边求和。发送方都结束后，等待者关闭 results，main 的 range 随之结束，得到 14。</desc>
+  <rect width="1040" height="318" rx="16" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" font-size="21" font-weight="580" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(0 6)" id="channel-close-order-input">
+      <text x="24" y="36" font-family="Menlo, Consolas, monospace" font-size="23">results := make(chan int)</text>
+      <text x="1016" y="36" text-anchor="end">无缓冲，三个发送方各发一次</text>
+    </g>
+    <path d="M24 63H1016M520 85V292" stroke="#D5DBD6" stroke-width="1.8"/>
+    <g transform="translate(0 18)" id="channel-close-order-deadlock" data-text-role="key">
+      <text x="24" y="87" font-size="21">main 先调用 senders.Wait()</text>
+      <text x="260" y="273" text-anchor="middle" fill="#A54430" font-size="22" font-weight="650">双方互相等待，发生死锁</text>
+      <g text-anchor="middle">
+        <rect x="24" y="120" width="128" height="60" rx="8" fill="#E3ECF2"/>
+        <rect x="368" y="120" width="128" height="60" rx="8" fill="#E3ECF2"/>
+        <text x="88" y="157" fill="#315570" font-size="22">发送方</text>
+        <text x="432" y="157" fill="#315570" font-family="Menlo, Consolas, monospace" font-size="22">main</text>
+        <path d="M161 138H359m-8-6 8 6-8 6M359 162H161m8-6-8 6 8 6" fill="none" stroke="#B34D36" stroke-width="2.6"/>
+        <text x="260" y="126" fill="#A54430">等 main 接收</text>
+        <text x="260" y="192" fill="#A54430">等发送方结束</text>
+      </g>
+    </g>
+    <path d="M260 226V248m-7-8 7 8 7-8" fill="none" stroke="#B34D36" stroke-width="2.6"/>
+    <g transform="translate(520 -140)" id="channel-close-order-receive" data-text-role="key">
+      <text x="24" y="245" fill="#216A53" font-size="22">另开 goroutine 等待并关闭 results</text>
+      <g text-anchor="middle">
+        <rect x="24" y="271" width="128" height="52" rx="8" fill="#E3ECF2"/>
+        <rect x="368" y="271" width="128" height="52" rx="8" fill="#E3ECF2"/>
+        <text x="88" y="304" fill="#315570" font-size="22">发送方</text>
+        <text x="432" y="304" fill="#315570">main 接收</text>
+        <path d="M161 297H359m-8-6 8 6-8 6" fill="none" stroke="#315570" stroke-width="2.6"/>
+        <text x="260" y="285" fill="#315570" font-size="22">1、4、9</text>
+        <text x="260" y="326" fill="#535957">顺序不定</text>
+      </g>
+    </g>
+    <g transform="translate(520 -140)" id="channel-close-order-finish" data-text-role="key">
+      <path d="M88 331v25m-6-8 6 8 6-8M88 392v15m-6-8 6 8 6-8M432 331v70m-6-8 6 8 6-8M222 422H351m-8-6 8 6-8 6" stroke="#26765D" stroke-width="2.5" fill="none"/>
+      <text x="103" y="350" fill="#216A53">都结束</text>
+      <text x="24" y="383">senders.Wait() 返回</text>
+      <text x="24" y="429" fill="#216A53" font-family="Menlo, Consolas, monospace" font-size="21">close(results)</text>
+      <text x="418" y="373" text-anchor="end" fill="#216A53">累加到 14</text>
+      <text x="432" y="429" text-anchor="middle" fill="#216A53" font-size="21">range 结束</text>
+    </g>
+  </g>
+</svg>

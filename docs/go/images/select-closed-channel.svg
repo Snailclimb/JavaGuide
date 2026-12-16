@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="263" viewBox="0 0 720 263" role="img" lang="zh-CN" aria-labelledby="go-select-closed-title go-select-closed-desc">
+  <title id="go-select-closed-title">为什么读完已关闭的 channel 后要把局部变量设为 nil？</title>
+  <desc id="go-select-closed-desc">a 已关闭且数据读完，b 还未就绪。继续接收 a 时，每次 select 都能立刻收到 0 和 false，循环空转。把局部变量 a 设为 nil 后，对应分支不再就绪，例子中的 select 只等待 b。</desc>
+  <rect width="720" height="263" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle" fill="#232A2B" font-size="21" stroke-linejoin="round" stroke-linecap="round">
+      <text x="360" y="32" fill="#232A2B" font-size="16" font-weight="560" text-anchor="middle">a 已关闭且数据已读完，b 还未就绪</text>
+      <path d="M20 49H700M360 68V241" stroke="#D5DBD6" stroke-width="1.25" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <g id="go-select-closed-spin" transform="translate(0 0)">
+      <text x="180" y="84" fill="#232A2B" font-size="17" font-weight="620" text-anchor="middle">继续接收 a</text>
+      <rect x="25" y="109" width="52" height="36" rx="7" fill="#F6E4DC"/>
+      <rect x="25" y="169" width="52" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="51" y="133" fill="#B34D36" font-size="17" font-weight="560" text-anchor="middle" font-family="Menlo, Consolas, monospace">a</text>
+      <text x="51" y="193" fill="#315570" font-size="17" font-weight="560" text-anchor="middle" font-family="Menlo, Consolas, monospace">b</text>
+      <path d="M78 127h41m-6-5 6 5-6 5" stroke="#B34D36" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M78 187H120" stroke="#6B8597" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+      <rect x="124" y="107" width="90" height="100" rx="9" fill="#FFFEFA" stroke="#D8D9D1" stroke-width="1.3"/>
+      <text x="169" y="162" fill="#232A2B" font-size="16" font-weight="560" text-anchor="middle" font-family="Menlo, Consolas, monospace">select</text>
+      <path d="M216 130H268m-6-5 6 5-6 5M275 176v4q0 6-6 6h-49m6-5-6 5 6 5" stroke="#B34D36" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="275" y="163" fill="#B34D36" font-size="16" font-weight="560" text-anchor="middle" font-family="Menlo, Consolas, monospace">0, false</text>
+      <text x="180" y="240" fill="#B34D36" font-size="17" font-weight="630" text-anchor="middle">立即返回，循环空转</text>
+    </g>
+    <g id="go-select-closed-wait" transform="translate(360 0)">
+      <text x="180" y="84" fill="#232A2B" font-size="17" font-weight="620" text-anchor="middle">执行 a = nil</text>
+      <rect x="25" y="109" width="52" height="36" rx="7" fill="#E9EAE5"/>
+      <rect x="25" y="169" width="52" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="51" y="133" fill="#535957" font-size="17" font-weight="560" text-anchor="middle" font-family="Menlo, Consolas, monospace">nil</text>
+      <text x="51" y="193" fill="#315570" font-size="17" font-weight="560" text-anchor="middle" font-family="Menlo, Consolas, monospace">b</text>
+      <path d="M97 121l12 12m-12 0 12-12" stroke="#767C78" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M78 187H120" stroke="#6B8597" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+      <rect x="124" y="107" width="90" height="100" rx="9" fill="#E5F1EA" stroke="#AECCBF" stroke-width="1.3"/>
+      <text x="169" y="162" fill="#232A2B" font-size="16" font-weight="560" text-anchor="middle" font-family="Menlo, Consolas, monospace">select</text>
+      <path d="M217 157H256m-6-5 6 5-6 5" stroke="#26765D" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="277" cy="157" r="16" fill="#FFFEFA" stroke="#26765D" stroke-width="1.6"/>
+      <path d="M277 147v10l7 4" stroke="#26765D" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="180" y="240" fill="#26765D" font-size="17" font-weight="630" text-anchor="middle">只等 b 就绪</text>
+    </g>
+  </g>
+</svg>

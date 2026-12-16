@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="224" viewBox="0 0 720 224" role="img" lang="zh-CN" aria-labelledby="utf8-offsets-title utf8-offsets-desc">
+  <title id="utf8-offsets-title">遍历 Go语言 时，为什么“言”的下标是 5？</title>
+  <desc id="utf8-offsets-desc">字符串 Go语言 的四个码点从字节 0、1、2 和 5 开始。语占用 E8 AF AD 三个字节。s[:3] 只保留了语的首字节，s[:5] 刚好取到完整的 Go语。</desc>
+  <rect width="720" height="224" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-weight="550" font-size="16" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="utf8-offsets-header">
+      <text x="22" y="32" fill="#315570" font-size="17" font-family="Menlo, Consolas, monospace" font-weight="650" data-text-role="key">s := "Go语言"</text>
+      <text x="698" y="32" text-anchor="end" fill="#536360" font-size="15">UTF-8 · 4 个码点，8 个字节</text>
+      <path d="M22 47H698" fill="none" stroke="#D3DCD8" stroke-width="1.25"/>
+    </g>
+    <g id="utf8-offsets-bytes">
+      <rect x="24" y="61" width="84" height="71" rx="5" fill="#E3ECF2"/>
+      <text x="66" y="85" text-anchor="middle" fill="#315570" font-size="18" font-weight="650" data-text-role="key">G</text>
+      <rect x="108" y="61" width="84" height="71" rx="5" fill="#E3ECF2"/>
+      <text x="150" y="85" text-anchor="middle" fill="#315570" font-size="18" font-weight="650" data-text-role="key">o</text>
+      <rect x="192" y="61" width="252" height="71" rx="5" fill="#F9EBCF"/>
+      <text x="318" y="85" text-anchor="middle" fill="#8D5117" font-size="18" font-weight="650" data-text-role="key">语</text>
+      <rect x="444" y="61" width="252" height="71" rx="5" fill="#DDEFE5"/>
+      <text x="570" y="85" text-anchor="middle" fill="#216A53" font-size="18" font-weight="650" data-text-role="key">言</text>
+      <path d="M24 96H696" fill="none" stroke="#9BAEAB" stroke-width="1.2"/>
+      <text x="66" y="121" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">47</text>
+      <circle cx="66" cy="154" r="13" fill="#216A53"/>
+      <text x="66" y="160" text-anchor="middle" fill="#fff" font-family="Menlo, Consolas, monospace">0</text>
+      <path d="M108 61V132" fill="none" stroke="#9BAEAB" stroke-width="1.2"/>
+      <text x="150" y="121" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">6F</text>
+      <circle cx="150" cy="154" r="13" fill="#216A53"/>
+      <text x="150" y="160" text-anchor="middle" fill="#fff" font-family="Menlo, Consolas, monospace">1</text>
+      <path d="M192 61V132" fill="none" stroke="#9BAEAB" stroke-width="1.2"/>
+      <text x="234" y="121" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">E8</text>
+      <circle cx="234" cy="154" r="13" fill="#216A53"/>
+      <text x="234" y="160" text-anchor="middle" fill="#fff" font-family="Menlo, Consolas, monospace">2</text>
+      <path d="M276 96V132" fill="none" stroke="#9BAEAB" stroke-width="1.2"/>
+      <text x="318" y="121" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">AF</text>
+      <text x="318" y="160" text-anchor="middle" fill="#536360" font-family="Menlo, Consolas, monospace">3</text>
+      <path d="M360 96V132" fill="none" stroke="#9BAEAB" stroke-width="1.2"/>
+      <text x="402" y="121" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">AD</text>
+      <text x="402" y="160" text-anchor="middle" fill="#536360" font-family="Menlo, Consolas, monospace">4</text>
+      <path d="M444 61V132" fill="none" stroke="#9BAEAB" stroke-width="1.2"/>
+      <text x="486" y="121" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">E8</text>
+      <circle cx="486" cy="154" r="13" fill="#216A53"/>
+      <text x="486" y="160" text-anchor="middle" fill="#fff" font-family="Menlo, Consolas, monospace">5</text>
+      <path d="M528 96V132" fill="none" stroke="#9BAEAB" stroke-width="1.2"/>
+      <text x="570" y="121" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">A8</text>
+      <text x="570" y="160" text-anchor="middle" fill="#536360" font-family="Menlo, Consolas, monospace">6</text>
+      <path d="M612 96V132" fill="none" stroke="#9BAEAB" stroke-width="1.2"/>
+      <text x="654" y="121" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">80</text>
+      <text x="654" y="160" text-anchor="middle" fill="#536360" font-family="Menlo, Consolas, monospace">7</text>
+      <path d="M276 92v44" fill="none" stroke="#A14330" stroke-width="2" stroke-dasharray="4 4"/>
+      <path d="M444 92v44" fill="none" stroke="#216A53" stroke-width="2"/>
+    </g>
+    <g id="utf8-offsets-cuts">
+      <path d="M22 178H698" fill="none" stroke="#D3DCD8" stroke-width="1.25"/>
+      <text x="22" y="206" fill="#A14330">s[:3] 截断了“语”</text>
+      <text x="360" y="206" text-anchor="middle" fill="#216A53" font-size="15">圆圈标出 range 返回的起始字节下标</text>
+      <text x="698" y="206" text-anchor="end" fill="#216A53">s[:5] 得到“Go语”</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="211" viewBox="0 0 720 211" role="img" lang="zh-CN" aria-labelledby="map-pass-by-value-title map-pass-by-value-desc">
+  <title id="map-pass-by-value-title">在 update 中给 m 重新赋值，stock 为什么仍是 map[A:10]？</title>
+  <desc id="map-pass-by-value-desc">调用 update(stock) 后，参数 m 和 stock 引用同一张表。m["A"] = 10 把原表里的 1 改为 10。接着给 m 赋一张新表，只改变 m 的指向。调用方的 stock 仍指向原表。</desc>
+  <rect width="720" height="211" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-weight="550" font-size="16" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="map-pass-by-value-header">
+      <text x="22" y="32" fill="#315570" font-size="17" font-family="Menlo, Consolas, monospace" font-weight="650" data-text-role="key">update(stock)</text>
+      <text x="698" y="32" text-anchor="end" fill="#536360" font-size="15">复制 map 值，共用原表</text>
+      <path d="M22 47H698" fill="none" stroke="#D3DCD8" stroke-width="1.25"/>
+    </g>
+      <path d="M360 63V192" fill="none" stroke="#D3DCD8" stroke-width="1.2"/>
+    <g id="map-pass-by-value-write">
+      <text x="180" y="78" text-anchor="middle" font-family="Menlo, Consolas, monospace">m["A"] = 10</text>
+      <rect x="20" y="101" width="72" height="38" rx="7" fill="#E3ECF2"/>
+      <rect x="286" y="101" width="54" height="38" rx="7" fill="#DDEFE5"/>
+      <text x="56" y="126" text-anchor="middle" fill="#315570" font-size="17" font-family="Menlo, Consolas, monospace">stock</text>
+      <text x="313" y="126" text-anchor="middle" fill="#216A53" font-size="17" font-family="Menlo, Consolas, monospace">m</text>
+      <path d="M99 120L119 120m-6-5 6 5-6 5" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <path d="M279 120L259 120m6-5-6 5 6 5" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <rect x="126" y="101" width="126" height="38" rx="6" fill="#FFFEFA" stroke="#9BAEAB" stroke-width="1.2"/>
+      <text x="189" y="126" text-anchor="middle" fill="#315570" font-size="18" font-family="Menlo, Consolas, monospace">A: 1 → 10</text>
+      <text x="180" y="170" text-anchor="middle" fill="#315570">修改原表中 A 的库存</text>
+      <text x="180" y="195" text-anchor="middle" fill="#536360" font-size="15" font-family="Menlo, Consolas, monospace">stock 和 m 读到的都是 10</text>
+    </g>
+    <g id="map-pass-by-value-rebind">
+      <text x="540" y="78" text-anchor="middle" font-family="Menlo, Consolas, monospace">m = map[string]int{"B": 20}</text>
+      <rect x="380" y="101" width="72" height="38" rx="7" fill="#E3ECF2"/>
+      <rect x="646" y="101" width="54" height="38" rx="7" fill="#DDEFE5"/>
+      <text x="416" y="126" text-anchor="middle" fill="#315570" font-size="17" font-family="Menlo, Consolas, monospace">stock</text>
+      <text x="673" y="126" text-anchor="middle" fill="#216A53" font-size="17" font-family="Menlo, Consolas, monospace">m</text>
+      <path d="M459 120L479 120m-6-5 6 5-6 5" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <path d="M639 120L619 120m6-5-6 5 6 5" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <rect x="486" y="101" width="59" height="38" rx="6" fill="#FFFEFA" stroke="#9BAEAB" stroke-width="1.2"/>
+      <rect x="553" y="101" width="59" height="38" rx="6" fill="#DDEFE5" stroke="#9BAEAB" stroke-width="1.2"/>
+      <text x="516" y="126" text-anchor="middle" fill="#315570" font-size="17" font-family="Menlo, Consolas, monospace">A:10</text>
+      <text x="582" y="126" text-anchor="middle" fill="#216A53" font-size="17" font-family="Menlo, Consolas, monospace">B:20</text>
+      <text x="540" y="170" text-anchor="middle" fill="#216A53">局部变量 m 改为指向新表</text>
+      <text x="540" y="195" text-anchor="middle" fill="#315570" font-size="15" font-family="Menlo, Consolas, monospace">stock → map[A:10]   m → map[B:20]</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,28 @@
+# JavaGuide 项目约定
+
+## 绘图规范
+
+配图前先读[技术文章绘图规范](../../Notes/阅读写作/写作模板和通用规范/技术文章绘图规范.md)。以下是 JavaGuide 的项目约定。
+
+### 查找可复用的配图
+
+**先查[AI 配图清单](TODO/AI配图链接整理.md)和[非 AI 配图清单](TODO/非AI配图链接整理.md)**。两份清单都没有合适的图时，通用概念图再查共用规范中的通用配图库。已有配图符合正文就沿用原链接，无须重新上传。
+
+本仓库的 GPT 插画在表现完整场景时也可用纯白或暖白底。需要可编辑的技术图时，可参考[大模型网关的 draw.io 源文件](docs/ai/system-design/llm-gateway.drawio)和 Go 系列的横版 SVG，如[数组赋值与切片](docs/go/images/array-slice-assignment.svg)、[切片扩容](docs/go/images/slice-growth.svg)和[读写锁的等待顺序](docs/go/images/rwmutex-writer.svg)。
+
+### 按信息量确定正文配图的显示尺寸
+
+按[共用尺寸表](../../Notes/阅读写作/写作模板和通用规范/技术文章绘图规范.md#按信息量确定正文配图的显示尺寸)选择图宽。VuePress 在以下范围内按 3∶2 手绘图的默认尺寸预留空间，只需登记例外。
+
+- **Go 系列**包括 `docs/go/` 直属文章。图片取自 `https://oss.javaguide.cn/github/javaguide/go/`，截图用 `screenshot-` 前缀。
+- **全栈系列**包括 `docs/full-stack/` 直属文章、[全栈学习路线](docs/roadmap/full-stack-roadmap.md)和[前后端交互面试题](docs/interview-preparation/frontend-backend-interaction-interview-questions.md)。图片取自对应的 `full-stack/`、`roadmap/` 或 `interview-preparation/` 栏目。截图前缀为 `console-`、`network-`、`performance-` 或 `screenshot-`。
+
+自动规则只匹配对应 OSS 栏目目录直属的 WebP，排除上述截图前缀。它按路径和文件名识别，无法检测原图比例。**信息密集、比例不同于 3∶2 或需要单独指定尺寸的图**，在 [articleImageSizes.ts](docs/.vuepress/articleImageSizes.ts) 中按文章路径（相对于 `docs/`）和图片文件名（含扩展名）登记 `[显示宽度, 等比高度]`。高度按 `显示宽度 × 原图高度 ÷ 原图宽度` 四舍五入。换图或改名时核对文件名和比例。
+
+手写宽度或高度会跳过统一配置。单图配置优先于系列默认值，未匹配的图片沿用主题样式。
+
+### 资源目录与上传
+
+- **Go 系列**的本地配图和配套源文件统一放在 `docs/go/images/`，不按文章分组。正文用 `./images/文件名` 引用。其他系列沿用原目录，新建时可用文章旁的 `images/<文章名>/`。文件名用小写英文和连字符。
+- **WebP 压缩上传到 OSS 后逐张验证公网链接。** 确认能下载并正常显示对应图片，再替换正文和仓库内其他引用。确认没有遗漏的本地引用后，删除本仓库内对应的原图和压缩副本。上传或验证失败时，保留本地文件和引用。通用配图库的归档原图不在清理范围内。
+- **新绘或从 draw.io 导出的 SVG 只保存在仓库内**，用相对路径引用，不上传到 OSS 或其他图床。复用清单中的已有 SVG 时沿用原链接。

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="232" viewBox="0 0 720 232" role="img" lang="zh-CN" aria-labelledby="slice-growth-title slice-growth-desc">
+  <title id="slice-growth-title">候选容量同为 832，为什么 []byte 和 []int 的实际容量不同？</title>
+  <desc id="slice-growth-desc">在 Go 1.26.4 的 darwin/arm64 环境中，容量为 512 的切片放满后追加一个元素，候选容量为 832。每格表示一个字节。832 个 byte 需要 832 字节，向上取整到 896 字节，可容纳 896 个元素。832 个 int 需要 6656 字节，向上取整到 6784 字节，每个 int 占 8 字节，能放 848 个元素。</desc>
+  <rect width="720" height="232" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-weight="550" font-size="16" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="slice-growth-header">
+      <text x="22" y="32" fill="#315570" font-size="17" font-family="Menlo, Consolas, monospace">原容量 512，追加第 513 个元素 → 候选容量 832</text>
+      <text x="698" y="32" text-anchor="end" fill="#536360" font-size="15">Go 1.26.4 · darwin/arm64</text>
+      <path d="M22 47H698" fill="none" stroke="#D3DCD8" stroke-width="1.25"/>
+    </g>
+    <g id="slice-growth-steps">
+      <text x="92" y="76" text-anchor="middle" fill="#536360" font-size="15">元素大小</text>
+      <text x="276" y="76" text-anchor="middle" fill="#536360" font-size="15">候选容量 × 元素大小</text>
+      <text x="460" y="76" text-anchor="middle" fill="#536360" font-size="15">按分配规格取整</text>
+      <text x="625" y="76" text-anchor="middle" fill="#536360" font-size="15">实际容量</text>
+    </g>
+    <g id="slice-growth-row-0">
+      <text x="47" y="107" text-anchor="middle" fill="#315570" font-size="17" font-family="Menlo, Consolas, monospace">[]byte</text>
+      <text x="114" y="106" text-anchor="middle" fill="#315570" font-size="15">1 字节</text>
+      <rect x="85.5" y="116" width="13" height="14" rx="2" fill="#E3ECF2" stroke="#315570" stroke-width="1.2"/>
+      <rect x="174" y="88" width="195" height="50" rx="7" fill="#E3ECF2"/>
+      <text x="271.5" y="118.44" text-anchor="middle" fill="#315570" font-family="Menlo, Consolas, monospace">832 × 1 = 832 B</text>
+      <path d="M376 113L398 113m-6-5 6 5-6 5" fill="none" stroke="#8D5117" stroke-width="1.8"/>
+      <rect x="405" y="88" width="110" height="50" rx="7" fill="#F9EBCF"/>
+      <text x="460" y="118.78" text-anchor="middle" fill="#8D5117" font-size="17" font-family="Menlo, Consolas, monospace">896 B</text>
+      <path d="M522 113L544 113m-6-5 6 5-6 5" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <rect x="551" y="88" width="147" height="50" rx="7" fill="#DDEFE5"/>
+      <text x="625" y="107" text-anchor="middle" fill="#216A53" font-size="15" font-family="Menlo, Consolas, monospace">896 ÷ 1</text>
+      <text x="625" y="129" text-anchor="middle" fill="#216A53" font-size="17" font-weight="650" data-text-role="key">896 个</text>
+    </g>
+    <g id="slice-growth-row-1">
+      <text x="47" y="174" text-anchor="middle" fill="#315570" font-size="17" font-family="Menlo, Consolas, monospace">[]int</text>
+      <text x="114" y="173" text-anchor="middle" fill="#315570" font-size="15">8 字节</text>
+      <rect x="40" y="183" width="104" height="14" rx="2" fill="#E3ECF2" stroke="#315570" stroke-width="1.2"/>
+      <path d="M53 183v14" fill="none" stroke="#315570" stroke-width="1"/>
+      <path d="M66 183v14" fill="none" stroke="#315570" stroke-width="1"/>
+      <path d="M79 183v14" fill="none" stroke="#315570" stroke-width="1"/>
+      <path d="M92 183v14" fill="none" stroke="#315570" stroke-width="1"/>
+      <path d="M105 183v14" fill="none" stroke="#315570" stroke-width="1"/>
+      <path d="M118 183v14" fill="none" stroke="#315570" stroke-width="1"/>
+      <path d="M131 183v14" fill="none" stroke="#315570" stroke-width="1"/>
+      <rect x="174" y="155" width="195" height="50" rx="7" fill="#E3ECF2"/>
+      <text x="271.5" y="185.44" text-anchor="middle" fill="#315570" font-family="Menlo, Consolas, monospace">832 × 8 = 6656 B</text>
+      <path d="M376 180L398 180m-6-5 6 5-6 5" fill="none" stroke="#8D5117" stroke-width="1.8"/>
+      <rect x="405" y="155" width="110" height="50" rx="7" fill="#F9EBCF"/>
+      <text x="460" y="185.78" text-anchor="middle" fill="#8D5117" font-size="17" font-family="Menlo, Consolas, monospace">6784 B</text>
+      <path d="M522 180L544 180m-6-5 6 5-6 5" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <rect x="551" y="155" width="147" height="50" rx="7" fill="#DDEFE5"/>
+      <text x="625" y="174" text-anchor="middle" fill="#216A53" font-size="15" font-family="Menlo, Consolas, monospace">6784 ÷ 8</text>
+      <text x="625" y="196" text-anchor="middle" fill="#216A53" font-size="17" font-weight="650" data-text-role="key">848 个</text>
+    </g>
+  </g>
+</svg>

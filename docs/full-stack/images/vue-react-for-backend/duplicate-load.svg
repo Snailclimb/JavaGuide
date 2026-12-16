@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="425" viewBox="0 0 520 325" role="img" aria-labelledby="duplicate-load-title duplicate-load-desc" lang="zh-CN">
+  <title id="duplicate-load-title">只勾选一次，谁调了两次 load？</title>
+  <desc id="duplicate-load-desc">筛选事件中直接调用 load 读到旧页码 3。查询条件更新又触发 Vue 的 watch 或 React 的 useEffect，使用新页码 1 再调用 load。删除事件中直接调用 load 的一行，保留条件更新。</desc>
+  <rect width="520" height="325" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="duplicate-load-heading">
+      <g transform="translate(24 14)" stroke="#315570" fill="none" stroke-width="2"><rect x="1" y="3" width="23" height="23" rx="4" fill="#E4EEF5"/><path d="M6 14l5 5L25 5" stroke-width="3"/></g>
+      <text x="65" y="37" font-size="22" font-weight="650">只勾选一次，谁调了两次 load？</text>
+    </g>
+    <g id="duplicate-load-trigger">
+      <rect x="24" y="57" width="472" height="52" rx="9" fill="#E4EEF5"/>
+      <rect x="42" y="73" width="19" height="19" rx="4" fill="#315570"/>
+      <path d="M46 82l4 4 7-8" stroke="#FFFEFA" stroke-width="2.2" fill="none"/>
+      <text x="73" y="90" font-size="19" font-weight="650" fill="#315570">只看待审批</text>
+      <text x="475" y="90" font-size="17" font-weight="500" fill="#315570" text-anchor="end">从第 3 页切换筛选条件</text>
+    </g>
+    <g id="duplicate-load-calls">
+      <path d="M55 109V235Q55 242 62 242H92" stroke="#315570" stroke-width="2" fill="none"/>
+      <circle cx="55" cy="156" r="4" fill="#315570"/>
+      <path d="M59 156H92" stroke="#315570" stroke-width="2.25" fill="none"/>
+      <path d="M84 151L92 156l-8 5" stroke="#315570" stroke-width="2.25" fill="none"/>
+      <path d="M84 237l8 5-8 5" stroke="#315570" stroke-width="2" fill="none"/>
+      <text x="106" y="151" font-size="18" font-weight="640" fill="#A34231">事件里直接调 load</text>
+      <text x="106" y="177" font-size="16" font-weight="500" fill="#545F60">读到旧页码</text>
+      <path d="M303 156H354" stroke="#A34231" stroke-width="2.25" fill="none"/>
+      <path d="M346 151L354 156l-8 5" stroke="#A34231" stroke-width="2.25" fill="none"/>
+      <rect x="361" y="135" width="132" height="42" rx="8" fill="#F8E5DE"/>
+      <text x="427" y="162" font-size="19" font-weight="650" fill="#A34231" text-anchor="middle" font-family="Menlo, Consolas, monospace">page=3</text>
+      <text x="106" y="234" font-size="18" font-weight="640" fill="#226651">更新条件，触发查询</text>
+      <text x="106" y="261" font-size="17" font-weight="500" fill="#545F60">watch 或 useEffect</text>
+      <path d="M303 242H354" stroke="#226651" stroke-width="2.25" fill="none"/>
+      <path d="M346 237L354 242l-8 5" stroke="#226651" stroke-width="2.25" fill="none"/>
+      <rect x="361" y="221" width="132" height="42" rx="8" fill="#DCEEE5"/>
+      <text x="427" y="248" font-size="19" font-weight="650" fill="#226651" text-anchor="middle" font-family="Menlo, Consolas, monospace">page=1</text>
+    </g>
+    <g id="duplicate-load-fix">
+      <path d="M24 279H496" stroke="#CFD5D0" stroke-width="1.3" fill="none"/>
+      <circle cx="38" cy="301" r="11" fill="#226651"/>
+      <path d="M33 301l3.4 3.6 6.9-8" stroke="#FFFEFA" stroke-width="2.3" fill="none"/>
+      <text x="61" y="307" font-size="18" font-weight="620" fill="#226651">事件里只更新条件，保留第 1 页的查询。</text>
+    </g>
+  </g>
+</svg>

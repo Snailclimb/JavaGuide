@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="425" viewBox="0 0 512 320" role="img" lang="zh-CN" aria-labelledby="retry-id-title retry-id-desc">
+  <title id="retry-id-title">下单超时，换个请求号再试会怎样？</title>
+  <desc id="retry-id-desc">用户 7 用请求号 A 下单成功，响应丢失。同一用户用同样的下单参数重试时，联合唯一索引能拦住重复的 (7, A)，却拦不住新的 (7, B)。</desc>
+  <rect width="512" height="320" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linejoin="round" stroke-linecap="round">
+    <g id="retry-id-heading">
+      <path d="M20 29a13 13 0 1 1 5 8M20 18v12h11" fill="none" stroke="#315570" stroke-width="2.8"/>
+      <text x="60" y="36" font-size="22" font-weight="650">下单超时，换个请求号再试会怎样？</text>
+    </g>
+    <g id="retry-id-first" text-anchor="middle" font-size="19" font-weight="600">
+      <rect x="16" y="54" width="150" height="76" rx="10" fill="#E4EEF5"/>
+      <text x="91" y="84" fill="#315570">用户 7 下单</text>
+      <text x="91" y="113" fill="#315570">请求号 A</text>
+      <rect x="346" y="54" width="150" height="76" rx="10" fill="#E0EEE7"/>
+      <text x="421" y="84" fill="#226651">订单已写入</text>
+      <text x="421" y="114" fill="#226651" font-size="22" font-family="Menlo, Consolas, monospace">(7, A)</text>
+      <text x="256" y="73" fill="#315570" font-size="18">提交</text>
+      <path d="M178 81H334m-8-6 8 6-8 6" fill="none" stroke="#315570" stroke-width="2.5"/>
+      <path d="M334 101H213" stroke="#8B7067" stroke-dasharray="6 6" stroke-width="2.4"/>
+      <path d="m194 94 14 14m0-14-14 14" stroke="#B34126" stroke-width="3.6"/>
+      <text x="264" y="126" fill="#A13C25" font-size="18">响应丢失</text>
+    </g>
+    <text x="256" y="162" font-size="19" font-weight="550" text-anchor="middle">同一用户、同样的下单参数，两种重试方式</text>
+    <g id="retry-id-compare" text-anchor="middle" font-weight="600">
+      <rect x="16" y="179" width="234" height="124" rx="10" fill="#E0EEE7"/>
+      <rect x="262" y="179" width="234" height="124" rx="10" fill="#F8E5DE"/>
+      <g font-size="19">
+        <text x="133" y="206">沿用请求号 A</text>
+        <text x="379" y="206">改用请求号 B</text>
+      </g>
+      <g font-family="Menlo, Consolas, monospace" font-size="23" data-text-role="key">
+        <text x="133" y="242" fill="#226651">(7, A)</text>
+        <text x="379" y="242" fill="#A13C25">(7, B)</text>
+      </g>
+      <g font-size="18" font-weight="500">
+        <text x="133" y="268">联合唯一键重复</text>
+        <text x="379" y="268">联合唯一键不重复</text>
+      </g>
+      <g font-size="21" font-weight="650" data-text-role="key">
+        <text x="133" y="294" fill="#226651">仍是原来那一单</text>
+        <text x="379" y="294" fill="#A13C25">可能又下一单</text>
+      </g>
+    </g>
+  </g>
+</svg>

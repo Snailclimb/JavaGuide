@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="230" viewBox="0 0 720 230" role="img" lang="zh-CN" aria-labelledby="swiss-filter-title swiss-filter-desc">
+  <title id="swiss-filter-title">查询 stock["A"] 时，为什么还要比较完整的 key？</title>
+  <desc id="swiss-filter-desc">一个组有八个槽位。假设 B 和 A 的哈希值低七位相同，控制字先筛出两处候选。比较完整的 key 后，排除 B，命中 A。其余槽位的内容省略。</desc>
+  <rect width="720" height="230" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-weight="550" font-size="16" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="swiss-table-filter-header">
+      <text x="22" y="32" fill="#315570" font-size="17" font-family="Menlo, Consolas, monospace" font-weight="650" data-text-role="key">stock["A"]</text>
+      <text x="698" y="32" text-anchor="end" fill="#536360" font-size="15">假设 A 和 B 的哈希低 7 位相同</text>
+      <path d="M22 47H698" fill="none" stroke="#D3DCD8" stroke-width="1.25"/>
+    </g>
+    <g id="swiss-table-filter-slots">
+      <text x="22" y="76">① 按低 7 位筛选</text>
+      <text x="698" y="76" text-anchor="end" fill="#536360" font-size="15">一组 8 个槽位</text>
+      <rect x="22" y="91" width="80" height="38" rx="6" fill="#E9EBE7"/>
+      <rect x="107" y="91" width="80" height="38" rx="6" fill="#F9EBCF" stroke="#8D5117" stroke-width="1.2"/>
+      <text x="147" y="116" text-anchor="middle" fill="#8D5117">相同</text>
+      <rect x="192" y="91" width="80" height="38" rx="6" fill="#E9EBE7"/>
+      <rect x="277" y="91" width="80" height="38" rx="6" fill="#E9EBE7"/>
+      <rect x="362" y="91" width="80" height="38" rx="6" fill="#E9EBE7"/>
+      <rect x="447" y="91" width="80" height="38" rx="6" fill="#E9EBE7"/>
+      <rect x="532" y="91" width="80" height="38" rx="6" fill="#F9EBCF" stroke="#8D5117" stroke-width="1.2"/>
+      <text x="572" y="116" text-anchor="middle" fill="#8D5117">相同</text>
+      <rect x="617" y="91" width="80" height="38" rx="6" fill="#E9EBE7"/>
+    </g>
+    <g id="swiss-table-filter-match">
+      <text x="360" y="157" text-anchor="middle">② 比较完整的 key</text>
+      <path d="M147 136L147 164m-5-6 5 6 5-6" fill="none" stroke="#8D5117" stroke-width="1.8"/>
+      <path d="M572 136L572 164m-5-6 5 6 5-6" fill="none" stroke="#8D5117" stroke-width="1.8"/>
+      <rect x="51" y="172" width="192" height="40" rx="7" fill="#F7E3DA"/>
+      <text x="98" y="198" text-anchor="middle" fill="#A14330" font-size="18" font-family="Menlo, Consolas, monospace">"B"</text>
+      <path d="M135 192L159 192m-6-5 6 5-6 5" fill="none" stroke="#A14330" stroke-width="1.8"/>
+      <text x="197" y="198" text-anchor="middle" fill="#A14330" font-size="17">排除</text>
+      <rect x="476" y="172" width="192" height="40" rx="7" fill="#DDEFE5"/>
+      <text x="523" y="198" text-anchor="middle" fill="#216A53" font-size="18" font-family="Menlo, Consolas, monospace">"A"</text>
+      <path d="M560 192L584 192m-6-5 6 5-6 5" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <text x="622" y="198" text-anchor="middle" fill="#216A53" font-size="17">命中</text>
+    </g>
+  </g>
+</svg>

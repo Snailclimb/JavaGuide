@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="195" viewBox="0 0 1040 282" role="img" lang="zh-CN" aria-labelledby="go-first-title go-first-desc">
+  <title id="go-first-title">只接收 A 的价格后，副本 B 的查询任务怎么退出？</title>
+  <desc id="go-first-desc">副本 A 和 B 都查到 99 元。调用方通过无缓冲的 out 只收一次，A 先送达。B 直接发送就会一直阻塞。改用 select 同时等发送和取消，调用方返回前执行 cancel，B 可以通过 ctx.Done 分支退出。</desc>
+  <rect width="1040" height="282" rx="16" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" text-anchor="middle">
+    <text x="260" y="42" font-size="22" font-weight="600">调用方先收到 A 的价格</text>
+    <text x="780" y="42" font-size="22" font-weight="600">B 的查询任务还能退出吗？</text>
+    <path d="M24 63H1016M520 85V256" stroke="#D5DBD6" stroke-width="1.8"/>
+    <g transform="translate(0 58)" id="go-first-participants">
+      <g stroke="#315570" stroke-width="2" fill="#EDF1F3" stroke-linecap="round">
+        <path d="M48 27V48C48 56 80 56 80 48V27Z"/>
+        <ellipse cx="64" cy="27" rx="16" ry="5.5"/>
+        <path d="M48 37C48 45 80 45 80 37" fill="none"/>
+        <path d="M440 27V48C440 56 472 56 472 48V27Z"/>
+        <ellipse cx="456" cy="27" rx="16" ry="5.5"/>
+        <path d="M440 37C440 45 472 45 472 37" fill="none"/>
+      </g>
+      <g stroke="#315570" stroke-width="2" stroke-linecap="round">
+        <rect x="242" y="22" width="36" height="27" rx="4" fill="#EDF1F3"/>
+        <path d="M260 50V55M251 55H269M251 31H268M251 38H261" fill="none"/>
+      </g>
+      <g font-size="21" font-weight="600">
+        <text x="64" y="83">副本 A</text>
+        <text x="260" y="83">调用方</text>
+        <text x="456" y="83">副本 B</text>
+      </g>
+    </g>
+    <g transform="translate(0 58)" id="go-first-unbuffered">
+      <path d="M64 94V132M456 94V178M260 94V132" stroke="#BDBEB7" stroke-dasharray="4 4" stroke-width="2"/>
+      <text x="157" y="118" font-size="21" fill="#26765D" font-weight="600">99 元已送达</text>
+      <path d="M64 132H239L230 125M239 132L230 139" stroke="#26765D" stroke-width="2.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="64" cy="132" r="4.5" fill="#26765D"/>
+      <circle cx="260" cy="132" r="15" fill="#26765D"/>
+      <path d="M253 132L258 137L267 127" stroke="#FFFEFA" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="365" y="162" font-size="21" fill="#975614" font-weight="600">尝试发送 99 元</text>
+      <circle cx="456" cy="178" r="4.5" fill="#AF681E"/>
+      <path d="M456 178H275" stroke="#AF681E" stroke-width="2.6" stroke-dasharray="6 6" fill="none"/>
+      <path d="M283 171L274 178L283 185" fill="none" stroke="#AF681E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M260 166V190" stroke="#B34D36" stroke-width="4.5" stroke-linecap="round"/>
+      <text x="239" y="185" font-size="19" text-anchor="end">out 无缓冲，只收一次</text>
+    </g>
+    <g transform="translate(520 -143)" id="go-first-blocked">
+      <text x="26" y="259" font-size="21" font-weight="600" text-anchor="start">B 直接发送</text>
+      <path d="M165 252H350" stroke="#F4E6D1" stroke-width="18" stroke-linecap="round"/>
+      <path d="M165 252H350" stroke="#AF681E" stroke-width="2.6" stroke-dasharray="5 6"/>
+      <circle cx="165" cy="252" r="5" fill="#AF681E"/>
+      <circle cx="350" cy="252" r="14" fill="#B34D36"/>
+      <path d="M346 246V258M354 246V258" stroke="#FFFEFA" stroke-width="3.2" stroke-linecap="round"/>
+      <text x="435" y="259" font-size="21" font-weight="600" fill="#B34D36">一直阻塞</text>
+    </g>
+    <g transform="translate(520 -124)" id="go-first-cancelled">
+      <text x="26" y="339" font-size="21" font-weight="600" text-anchor="start">B 用 select</text>
+      <path d="M165 332H260" stroke="#AF681E" stroke-width="2.6" stroke-dasharray="5 6"/>
+      <circle cx="165" cy="332" r="5" fill="#AF681E"/>
+      <path d="M260 332H363M355 325L363 332L355 339" stroke="#26765D" fill="none" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+      <text x="260" y="301" font-size="21" font-weight="500" fill="#315570">调用方执行 cancel()</text>
+      <path d="M260 309V324M254 318L260 325L266 318" fill="none" stroke="#315570" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="260" cy="332" r="5" fill="#315570"/>
+      <text x="260" y="368" font-size="21" fill="#26765D" font-family="Menlo, Consolas, monospace">&lt;-ctx.Done()</text>
+      <text x="435" y="339" font-size="21" font-weight="600" fill="#26765D">可以退出</text>
+    </g>
+  </g>
+</svg>

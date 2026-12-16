@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="340" viewBox="0 0 520 260" role="img" aria-labelledby="long-id-title long-id-desc" lang="zh-CN">
+  <title id="long-id-title">同一个 ID，为什么解析后末位变了？</title>
+  <desc id="long-id-desc">JSON 中的数字 9007199254740993 被 JSON.parse 解析成 JavaScript 的 Number 后变成了 9007199254740992。后端直接返回字符串时，解析后仍是原来的 9007199254740993。</desc>
+  <rect width="520" height="260" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="long-id-heading">
+      <rect x="22" y="15" width="30" height="23" rx="4" fill="#E4EEF5" stroke="#315570" stroke-width="1.8"/>
+      <path d="M32 21v11m6-11h2a5.5 5.5 0 0 1 0 11h-2z" stroke="#315570" stroke-width="2" fill="none"/>
+      <text x="65" y="35" font-size="22" font-weight="650">同一个 ID，解析后末位变了吗？</text>
+    </g>
+    <path d="M260 58V238" stroke="#CFD5D0" stroke-width="1.4"/>
+    <g id="long-id-json" text-anchor="middle">
+      <g font-size="20" font-weight="600" fill="#315570">
+        <text x="130" y="77">后端返回数字</text>
+        <text x="390" y="77">后端返回字符串</text>
+      </g>
+      <g font-size="21" font-weight="550" font-family="Menlo, Consolas, monospace" data-text-role="key">
+        <text x="130" y="110">900719925474099<tspan fill="#865118" font-weight="750">3</tspan></text>
+        <text x="390" y="110"><tspan fill="#226651" font-weight="750">"</tspan>900719925474099<tspan fill="#865118" font-weight="750">3</tspan><tspan fill="#226651" font-weight="750">"</tspan></text>
+      </g>
+    </g>
+    <g id="long-id-parse" fill="#315570" font-family="Menlo, Consolas, monospace" font-size="18" font-weight="550">
+      <path d="M67 126v25m-6-6 6 6 6-6M327 126v25m-6-6 6 6 6-6" fill="none" stroke="#315570" stroke-width="2.2"/>
+      <text x="82" y="145">JSON.parse</text>
+      <text x="342" y="145">JSON.parse</text>
+    </g>
+    <g id="long-id-results" text-anchor="middle" data-text-role="key">
+      <rect x="10" y="163" width="240" height="79" rx="9" fill="#F8E5DE"/>
+      <rect x="270" y="163" width="240" height="79" rx="9" fill="#DCEEE5"/>
+      <g font-size="21" font-weight="550" font-family="Menlo, Consolas, monospace">
+        <text x="130" y="193">900719925474099<tspan fill="#A34231" font-weight="750" text-decoration="underline">2</tspan></text>
+        <text x="390" y="193">"900719925474099<tspan fill="#226651" font-weight="750" text-decoration="underline">3</tspan>"</text>
+      </g>
+      <g font-size="20" font-weight="650">
+        <text x="130" y="227" fill="#A34231">末位从 3 变成了 2</text>
+        <text x="390" y="227" fill="#226651">末位仍然是 3</text>
+      </g>
+    </g>
+  </g>
+</svg>

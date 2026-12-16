@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="196" viewBox="0 0 1040 283" role="img" lang="zh-CN" aria-labelledby="wg-append-title wg-append-desc">
+  <title id="wg-append-title">三个 goroutine 并发写 prices，为什么等到 wg.Wait() 返回也不一定拿到三个价格？</title>
+  <desc id="wg-append-desc">原价 100、200、300 分别打九折。并发 append 时，三个任务可能都读到长度 0，争写同一底层数组的第一个槽位，也会争写切片本身。先把长度设为 3，每个任务只写自己的下标，就能在 Wait 返回后按原顺序读到 90、180、270。</desc>
+  <rect width="1040" height="283" rx="16" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="580" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(0 6)" id="wg-append-input">
+      <text x="24" y="36" font-family="Menlo, Consolas, monospace" font-size="23">wg.Wait()</text>
+      <text x="1016" y="36" text-anchor="end">等三个任务完成，写入 prices 时仍可能并发</text>
+    </g>
+    <path d="M24 63H1016M520 85V256" stroke="#D5DBD6" stroke-width="1.8"/>
+    <g transform="translate(0 20)" id="wg-append-race" data-text-role="key">
+      <text x="24" y="88" font-size="22" fill="#A54430">并发 append</text>
+      <text x="496" y="88" text-anchor="end">假设都读到 len=0，cap=3</text>
+      <g text-anchor="middle">
+        <g font-size="22" fill="#315570">
+          <text x="103" y="128">100 → 90</text>
+          <text x="260" y="128">200 → 180</text>
+          <text x="417" y="128">300 → 270</text>
+        </g>
+        <g fill="none" stroke="#B34D36" stroke-width="2.6">
+          <path d="M103 140Q65 146 65 170m-6-8 6 8 6-8"/>
+          <path d="M260 140Q103 140 103 170m-6-8 6 8 6-8"/>
+          <path d="M417 140C417 166 141 144 141 170m-6-8 6 8 6-8"/>
+        </g>
+        <rect x="24" y="177" width="472" height="46" rx="8" fill="#FFFEFA"/>
+        <path d="M32 177H181V223H32Q24 223 24 215V185Q24 177 32 177Z" fill="#F8E2DA"/>
+        <rect x="24" y="177" width="472" height="46" rx="8" fill="none" stroke="#A1B5B2" stroke-width="1.6"/>
+        <path d="M181 177v46M339 177v46" stroke="#A1B5B2" stroke-width="1.5"/>
+        <text x="103" y="207" fill="#A54430">争写下标 0</text>
+        <text x="260" y="207" fill="#65706F">下标 1</text>
+        <text x="417" y="207" fill="#65706F">下标 2</text>
+      </g>
+    </g>
+    <g transform="translate(520 -167)" id="wg-append-indexed" data-text-role="key">
+      <text x="24" y="275" font-size="22" fill="#216A53">按下标写入</text>
+      <text x="496" y="275" text-anchor="end">预先分配 len=3，cap=3</text>
+      <g text-anchor="middle" font-family="Menlo, Consolas, monospace">
+        <text x="103" y="315" fill="#315570">prices[0]</text>
+        <text x="260" y="315" fill="#315570">prices[1]</text>
+        <text x="417" y="315" fill="#315570">prices[2]</text>
+        <path d="M103 328v27m-6-8 6 8 6-8M260 328v27m-6-8 6 8 6-8M417 328v27m-6-8 6 8 6-8" fill="none" stroke="#26765D" stroke-width="2.6"/>
+        <rect x="24" y="363" width="472" height="48" rx="8" fill="#DDEFE5" stroke="#A1B5B2" stroke-width="1.6"/>
+        <path d="M181 363v48M339 363v48" stroke="#A1B5B2" stroke-width="1.5"/>
+        <g fill="#216A53" font-size="25" font-weight="650">
+          <text x="103" y="396">90</text>
+          <text x="260" y="396">180</text>
+          <text x="417" y="396">270</text>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

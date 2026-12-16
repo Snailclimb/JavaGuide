@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="510" viewBox="0 0 520 390" role="img" lang="zh-CN" aria-labelledby="rolling-assets-title rolling-assets-desc">
+  <title id="rolling-assets-title">滚动发布时，为什么 JS 文件会报 404？</title>
+  <desc id="rolling-assets-desc">节点 A 提供 v2 页面，节点 B 提供 v1 页面。浏览器从 A 拿到 v2 HTML，接着向 B 请求 v2 入口脚本 index-DUkY022W.js。B 只有 v1 脚本时返回 404。两个节点都补齐新旧脚本、保持入口 HTML 不变后，同一请求返回 200。</desc>
+  <rect width="520" height="390" rx="14" fill="#FAF9F6"/>
+  <defs>
+    <g id="rolling-assets-node" stroke="#788D98" stroke-width="1.6">
+      <rect width="98" height="106" rx="8" fill="#FFFEFA"/>
+      <path d="M0 32V8Q0 0 8 0H90Q98 0 98 8V32Z" fill="#E1EBF2"/>
+      <circle cx="12" cy="16" r="3" fill="#315570" stroke="none"/>
+      <path d="M10 69H88" stroke="#D8D9D1" stroke-width="1.3"/>
+    </g>
+    <g id="rolling-assets-file" fill="none" stroke-width="1.55">
+      <path d="M0 0H9L15 6V19H0Z" fill="#FFFEFA"/>
+      <path d="M9 0V6H15M4 10H11M4 14H9"/>
+    </g>
+    <g id="rolling-assets-dialogue" text-anchor="middle" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" font-size="18" font-weight="560">
+      <use href="#rolling-assets-node" x="20"/>
+      <use href="#rolling-assets-node" x="402"/>
+      <g font-size="17" font-weight="630" fill="#315570">
+        <text x="73" y="22">A · v2</text>
+        <text x="455" y="22">B · v1</text>
+      </g>
+      <g transform="translate(211 7)" stroke="#315570" stroke-width="1.8">
+        <rect width="98" height="92" rx="7" fill="#FFFEFA"/>
+        <path d="M0 20V7Q0 0 7 0H91Q98 0 98 7V20Z" fill="#E1EBF2"/>
+        <g fill="#315570" stroke="none">
+          <circle cx="10" cy="10" r="2.2"/>
+          <circle cx="18" cy="10" r="2.2"/>
+          <circle cx="26" cy="10" r="2.2"/>
+        </g>
+      </g>
+      <text x="260" y="55" font-size="18" font-weight="630">浏览器</text>
+      <text x="260" y="81" font-size="17" fill="#315570">引用 v2 JS</text>
+      <g font-size="17" font-weight="550" fill="#315570">
+        <text x="164" y="28">请求页面</text>
+        <text x="356" y="28">请求 v2 JS</text>
+        <path d="M203 40H126l7-5m-7 5 7 5M317 40H394l-7-5m7 5-7 5" fill="none" stroke="#315570" stroke-width="2.1"/>
+      </g>
+      <g fill="none" stroke="#535957" stroke-width="2">
+        <path d="M126 70H203" stroke-dasharray="5 5"/>
+        <path d="M196 65l7 5-7 5"/>
+      </g>
+      <text x="164" y="95" font-size="17" font-weight="550" fill="#535957">v2 HTML</text>
+      <g stroke="#315570">
+        <use href="#rolling-assets-file" x="32" y="78"/>
+        <use href="#rolling-assets-file" x="414" y="41"/>
+      </g>
+      <text x="81" y="94">v2 JS</text>
+      <text x="463" y="57">v1 JS</text>
+    </g>
+    <g id="rolling-assets-response" fill="none" stroke-width="2.2">
+      <path d="M394 70H317" stroke-dasharray="5 5"/>
+      <path d="M324 65l-7 5 7 5"/>
+    </g>
+  </defs>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="rolling-assets-heading">
+      <g transform="translate(24 16)" stroke="#315570" stroke-width="2" fill="none">
+        <path d="M0 2Q0 0 2 0H16L24 8V27Q24 29 22 29H2Q0 29 0 27Z" fill="#EDF1F3"/>
+        <path d="M16 0V8H24M8 13l-4 4 4 4m8-8 4 4-4 4m-3-9-2 10"/>
+      </g>
+      <text x="62" y="39" font-size="22" font-weight="650">滚动发布时，为什么 JS 文件会报 404？</text>
+    </g>
+    <g id="rolling-assets-before">
+      <circle cx="32" cy="76" r="10" fill="#A34231"/>
+      <path d="M28 72l8 8m0-8-8 8" stroke="#FFF" stroke-width="2.3"/>
+      <text x="53" y="82" font-size="19" font-weight="620">每个节点只存一版 JS</text>
+      <g transform="translate(0 100)" text-anchor="middle" font-size="18" font-weight="560">
+        <use href="#rolling-assets-dialogue"/>
+        <g fill="#F8E7E2" stroke="#A34231" stroke-width="1.4" stroke-dasharray="4 4">
+          <rect x="25" y="37" width="88" height="27" rx="5"/>
+          <rect x="407" y="74" width="88" height="27" rx="5"/>
+        </g>
+        <g fill="#A34231">
+          <text x="69" y="57" font-size="17">缺 v1 JS</text>
+          <text x="451" y="94" font-size="17">缺 v2 JS</text>
+          <use href="#rolling-assets-response" stroke="#A34231"/>
+          <text x="356" y="96" font-size="20" font-weight="700">404</text>
+        </g>
+      </g>
+    </g>
+    <path d="M20 222H500" stroke="#D8D9D1" stroke-width="1.5"/>
+    <g id="rolling-assets-after">
+      <circle cx="32" cy="246" r="10" fill="#226651"/>
+      <path d="M27 246l3.5 3.5 6.5-7.5" fill="none" stroke="#FFF" stroke-width="2.3"/>
+      <text x="53" y="252" font-size="19" font-weight="620">各节点补齐两版 JS，入口 HTML 不变</text>
+      <g transform="translate(0 270)" text-anchor="middle" font-size="18" font-weight="560">
+        <use href="#rolling-assets-dialogue"/>
+        <g fill="#DFEFE7">
+          <rect x="25" y="37" width="88" height="27" rx="5"/>
+          <rect x="407" y="74" width="88" height="27" rx="5"/>
+        </g>
+        <g stroke="#226651">
+          <use href="#rolling-assets-file" x="32" y="41"/>
+          <use href="#rolling-assets-file" x="414" y="78"/>
+          <use href="#rolling-assets-response"/>
+        </g>
+        <g fill="#226651">
+          <text x="81" y="57">v1 JS</text>
+          <text x="463" y="94">v2 JS</text>
+          <text x="356" y="96" font-size="20" font-weight="700">200</text>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

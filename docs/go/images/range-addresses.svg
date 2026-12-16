@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="228" viewBox="0 0 720 228" role="img" lang="zh-CN" aria-labelledby="range-addresses-title range-addresses-desc">
+  <title id="range-addresses-title">循环结束后，保存的 &amp;score 和 &amp;scores[i] 分别指向谁？</title>
+  <desc id="range-addresses-desc">另取 scores 为 70、80，只保存地址，不执行加分。Go 1.22 及以后的语言版本中，使用 := 声明的 score 每轮是不同的副本。若用 = 给循环外的 score 赋值，两轮保存的地址都指向最后值为 80 的同一个变量。&amp;scores[i] 则指向切片内的原元素。</desc>
+  <rect width="720" height="228" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-weight="550" font-size="16" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="range-addresses-header">
+      <text x="22" y="32" fill="#315570" font-size="17" font-family="Menlo, Consolas, monospace" font-weight="650" data-text-role="key">scores := []int{70, 80}</text>
+      <text x="698" y="32" text-anchor="end" fill="#536360" font-size="15">Go 1.22 及以上语言版本 · 只存地址，不加分</text>
+      <path d="M22 47H698" fill="none" stroke="#D3DCD8" stroke-width="1.25"/>
+    </g>
+    <g id="range-addresses-declare">
+      <text x="120" y="76" text-anchor="middle" fill="#315570" font-family="Menlo, Consolas, monospace">_, score := range …</text>
+      <text x="71" y="106" text-anchor="middle" fill="#536360" font-size="14">第 1 轮</text>
+      <circle cx="71" cy="118" r="4" fill="#315570"/>
+      <text x="169" y="106" text-anchor="middle" fill="#536360" font-size="14">第 2 轮</text>
+      <circle cx="169" cy="118" r="4" fill="#315570"/>
+      <path d="M71 118L71 142m-5-6 5 6 5-6" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <rect x="28" y="148" width="86" height="35" rx="7" fill="#E3ECF2"/>
+      <text x="71" y="171" text-anchor="middle" fill="#315570" font-size="18" font-family="Menlo, Consolas, monospace">70</text>
+      <path d="M169 118L169 142m-5-6 5 6 5-6" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <rect x="126" y="148" width="86" height="35" rx="7" fill="#E3ECF2"/>
+      <text x="169" y="171" text-anchor="middle" fill="#315570" font-size="18" font-family="Menlo, Consolas, monospace">80</text>
+      <text x="120" y="210" text-anchor="middle" fill="#315570" font-size="15">&amp;score 指向各自的副本</text>
+    </g>
+    <g id="range-addresses-reuse">
+      <path d="M240 63V209" fill="none" stroke="#D3DCD8" stroke-width="1.2"/>
+      <text x="360" y="76" text-anchor="middle" fill="#8D5117" font-family="Menlo, Consolas, monospace">_, score = range …</text>
+      <text x="311" y="106" text-anchor="middle" fill="#536360" font-size="14">第 1 轮</text>
+      <circle cx="311" cy="118" r="4" fill="#8D5117"/>
+      <text x="409" y="106" text-anchor="middle" fill="#536360" font-size="14">第 2 轮</text>
+      <circle cx="409" cy="118" r="4" fill="#8D5117"/>
+      <path d="M311 118v8q0 4 4 4h90q4 0 4-4v-8" fill="none" stroke="#8D5117" stroke-width="1.8"/>
+      <path d="M360 130L360 142m-5-6 5 6 5-6" fill="none" stroke="#8D5117" stroke-width="1.8"/>
+      <rect x="307" y="148" width="106" height="35" rx="7" fill="#F9EBCF"/>
+      <text x="360" y="171" text-anchor="middle" fill="#8D5117" font-size="18" font-family="Menlo, Consolas, monospace">80</text>
+      <text x="360" y="210" text-anchor="middle" fill="#8D5117" font-size="15">&amp;score 指向同一个变量</text>
+    </g>
+    <g id="range-addresses-index">
+      <path d="M480 63V209" fill="none" stroke="#D3DCD8" stroke-width="1.2"/>
+      <text x="600" y="76" text-anchor="middle" fill="#216A53" font-family="Menlo, Consolas, monospace">&amp;scores[i]</text>
+      <text x="551" y="106" text-anchor="middle" fill="#536360" font-size="14">第 1 轮</text>
+      <circle cx="551" cy="118" r="4" fill="#216A53"/>
+      <text x="649" y="106" text-anchor="middle" fill="#536360" font-size="14">第 2 轮</text>
+      <circle cx="649" cy="118" r="4" fill="#216A53"/>
+      <rect x="502" y="148" width="196" height="35" rx="7" fill="#DDEFE5"/>
+      <path d="M600 148v35" fill="none" stroke="#90AC9F" stroke-width="1.2"/>
+      <path d="M551 118L551 142m-5-6 5 6 5-6" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <text x="551" y="171" text-anchor="middle" fill="#216A53" font-size="18" font-family="Menlo, Consolas, monospace">70</text>
+      <path d="M649 118L649 142m-5-6 5 6 5-6" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <text x="649" y="171" text-anchor="middle" fill="#216A53" font-size="18" font-family="Menlo, Consolas, monospace">80</text>
+      <text x="600" y="210" text-anchor="middle" fill="#216A53" font-size="15">指向切片里的原元素</text>
+    </g>
+  </g>
+</svg>

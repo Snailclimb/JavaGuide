@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="442" viewBox="0 0 520 338" role="img" aria-labelledby="proxy-prefix-title proxy-prefix-desc" lang="zh-CN">
+  <title id="proxy-prefix-title">proxy_pass 改的是路径中的哪一段？</title>
+  <desc id="proxy-prefix-desc">在 location /api/ 下，不使用变量或额外改写规则。proxy_pass 不指定 URI 时保留 /api/。若指定 / 或 /v1/，则仅替换 /api/，后面的 orders/21 不变。</desc>
+  <rect width="520" height="338" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="proxy-prefix-heading">
+      <g transform="translate(24 14)" stroke="#315570" fill="none" stroke-width="2"><path d="M6 6h13q4 0 4 4v11m-5-4 5 6 5-6"/><circle cx="3" cy="6" r="3" fill="#FAF9F6"/><path d="M3 25l10-12"/></g>
+      <text x="65" y="37" font-size="22" font-weight="650">多一个斜杠，后端收到什么路径？</text>
+    </g>
+    <g id="proxy-prefix-original">
+      <text x="24" y="79" font-size="18" font-weight="600">请求路径</text>
+      <text x="24" y="105" font-size="16" font-weight="500" fill="#545F60">匹配 location /api/</text>
+      <rect x="238" y="62" width="92" height="38" rx="5" fill="#E4EEF5"/>
+      <text x="284" y="87" font-size="18" font-weight="650" fill="#315570" text-anchor="middle" font-family="Menlo, Consolas, monospace">/api/</text>
+      <rect x="333" y="62" width="139" height="38" rx="5" fill="#EBEEEA"/>
+      <text x="402.5" y="87" font-size="18" font-weight="560" text-anchor="middle" font-family="Menlo, Consolas, monospace">orders/21</text>
+      <text x="284" y="124" font-size="16" font-weight="600" fill="#315570" text-anchor="middle">匹配的前缀</text>
+      <text x="402" y="124" font-size="16" font-weight="500" fill="#545F60" text-anchor="middle">不变的部分</text>
+      <path d="M24 139H496" stroke="#CFD5D0" stroke-width="1.35" fill="none"/>
+    </g>
+    <g id="proxy-prefix-results">
+      <text x="24" y="167" font-size="17" font-weight="600" fill="#545F60">proxy_pass 的 URI</text>
+      <text x="353" y="167" font-size="17" font-weight="600" fill="#545F60" text-anchor="middle">后端收到的路径</text>
+      <text x="24" y="205" font-size="18" font-weight="630" fill="#315570">未指定</text>
+      <path d="M161 198H211" stroke="#545F60" stroke-width="1.7" fill="none"/>
+      <path d="M203 193L211 198l-8 5" stroke="#545F60" stroke-width="1.7" fill="none"/>
+      <rect x="238" y="179" width="92" height="38" rx="5" fill="#E4EEF5"/>
+      <text x="284" y="204" font-size="18" font-weight="650" fill="#315570" text-anchor="middle" font-family="Menlo, Consolas, monospace">/api/</text>
+      <rect x="333" y="179" width="139" height="38" rx="5" fill="#EBEEEA"/>
+      <text x="402.5" y="204" font-size="18" font-weight="560" text-anchor="middle" font-family="Menlo, Consolas, monospace">orders/21</text>
+      <text x="24" y="255" font-size="18" font-weight="630" fill="#226651" font-family="Menlo, Consolas, monospace">/</text>
+      <path d="M161 248H211" stroke="#545F60" stroke-width="1.7" fill="none"/>
+      <path d="M203 243L211 248l-8 5" stroke="#545F60" stroke-width="1.7" fill="none"/>
+      <rect x="294" y="229" width="36" height="38" rx="5" fill="#DCEEE5"/>
+      <text x="312" y="254" font-size="18" font-weight="650" fill="#226651" text-anchor="middle" font-family="Menlo, Consolas, monospace">/</text>
+      <rect x="333" y="229" width="139" height="38" rx="5" fill="#EBEEEA"/>
+      <text x="402.5" y="254" font-size="18" font-weight="560" text-anchor="middle" font-family="Menlo, Consolas, monospace">orders/21</text>
+      <text x="24" y="305" font-size="18" font-weight="630" fill="#226651" font-family="Menlo, Consolas, monospace">/v1/</text>
+      <path d="M161 298H211" stroke="#545F60" stroke-width="1.7" fill="none"/>
+      <path d="M203 293L211 298l-8 5" stroke="#545F60" stroke-width="1.7" fill="none"/>
+      <rect x="252" y="279" width="78" height="38" rx="5" fill="#DCEEE5"/>
+      <text x="291" y="304" font-size="18" font-weight="650" fill="#226651" text-anchor="middle" font-family="Menlo, Consolas, monospace">/v1/</text>
+      <rect x="333" y="279" width="139" height="38" rx="5" fill="#EBEEEA"/>
+      <text x="402.5" y="304" font-size="18" font-weight="560" text-anchor="middle" font-family="Menlo, Consolas, monospace">orders/21</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="442" viewBox="0 0 480 312" role="img" lang="zh-CN" aria-labelledby="jg-default-values-title jg-default-values-desc">
+  <title id="jg-default-values-title">哪些值会被默认值 10 替换？</title>
+  <desc id="jg-default-values-desc">从中间的输入 x 向两侧看。x 为 0、false 或空字符串时，x || 10 返回 10，x ?? 10 保留原值。x 为 null 或 undefined 时，两种写法都返回 10。</desc>
+  <rect width="480" height="312" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="jg-default-values-heading">
+      <g transform="translate(24 15)" fill="none" stroke="#315570" stroke-width="2.3">
+        <path d="M13 6v6Q13 17 8 17H0m5-5-5 5 5 5m8-10q0 5 5 5h8m-5-5 5 5-5 5"/>
+        <circle cx="13" cy="4" r="3.5" fill="#E1EBF2"/>
+      </g>
+      <text x="64" y="37" font-size="22" font-weight="650">哪些值会被默认值 10 替换？</text>
+    </g>
+    <g id="jg-default-values-columns" font-size="21" font-weight="650" text-anchor="middle">
+      <rect x="159" y="54" width="162" height="242" rx="10" fill="#E4EEF5"/>
+      <text x="240" y="81" fill="#315570">原值 x</text>
+      <g font-family="Menlo, Consolas, monospace" data-text-role="key">
+        <text x="79" y="81">x || 10</text>
+        <text x="401" y="81">x ?? 10</text>
+      </g>
+      <path d="M24 94H456M24 215H456" stroke="#C8D0CC" stroke-width="1.5"/>
+    </g>
+    <g id="jg-default-values-inputs" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="21" font-weight="600" fill="#315570" data-text-role="key">
+      <text x="240" y="123">0</text>
+      <text x="240" y="162">false</text>
+      <text x="240" y="201">""</text>
+      <text x="240" y="246">null</text>
+      <text x="240" y="285">undefined</text>
+    </g>
+    <g id="jg-default-values-arrows" fill="none" stroke="#6E7F86" stroke-width="2">
+      <path d="M164 116H137m6-5-6 5 6 5M316 116H343m-6-5 6 5-6 5"/>
+      <path d="M164 155H137m6-5-6 5 6 5M316 155H343m-6-5 6 5-6 5"/>
+      <path d="M164 194H137m6-5-6 5 6 5M316 194H343m-6-5 6 5-6 5"/>
+      <path d="M164 239H137m6-5-6 5 6 5M316 239H343m-6-5 6 5-6 5"/>
+      <path d="M164 278H137m6-5-6 5 6 5M316 278H343m-6-5 6 5-6 5"/>
+    </g>
+    <g font-family="Menlo, Consolas, monospace" font-size="21" font-weight="650" text-anchor="middle" data-text-role="key">
+      <g id="jg-default-values-or" fill="#865118">
+        <rect x="26" y="100" width="106" height="110" rx="9" fill="#F8EBCB"/>
+        <rect x="26" y="223" width="106" height="72" rx="9" fill="#F8EBCB"/>
+        <text x="79" y="123">10</text>
+        <text x="79" y="162">10</text>
+        <text x="79" y="201">10</text>
+        <text x="79" y="246">10</text>
+        <text x="79" y="285">10</text>
+      </g>
+      <g id="jg-default-values-nullish" fill="#226651">
+        <rect x="348" y="100" width="106" height="110" rx="9" fill="#DCEEE5"/>
+        <rect x="348" y="223" width="106" height="72" rx="9" fill="#F8EBCB"/>
+        <text x="401" y="123">0</text>
+        <text x="401" y="162">false</text>
+        <text x="401" y="201">""</text>
+        <text x="401" y="246" fill="#865118">10</text>
+        <text x="401" y="285" fill="#865118">10</text>
+      </g>
+    </g>
+  </g>
+</svg>

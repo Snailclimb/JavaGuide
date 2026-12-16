@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="192" viewBox="0 0 1040 278" role="img" lang="zh-CN" aria-labelledby="go-select-wakeup-title go-select-wakeup-desc">
+  <title id="go-select-wakeup-title">select 同时等待两个 channel，为什么只挂起一次？</title>
+  <desc id="go-select-wakeup-desc">两个接收分支都未就绪，也没有 default。result 和 ctx.Done() 的接收等待队列各登记一条记录，都指向同一个 goroutine G1。假设价格 99 先送达，发送方通过记录 A 唤醒 G1。G1 恢复后清理另一条记录 B，执行接收价格的分支。清理等待记录不会取消请求。</desc>
+  <rect width="1040" height="278" rx="16" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="21" fill="#232A2B" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M520 24V253" stroke="#D5DBD6" stroke-width="1.8"/>
+    <g transform="translate(0 12)" id="go-select-wakeup-wait">
+      <circle cx="36" cy="32" r="15" fill="#315570"/>
+      <text x="36" y="39" fill="#FFFEFA" font-weight="650">1</text>
+      <text x="65" y="39" text-anchor="start" font-size="21" font-weight="600">select 没有 default，两个分支都未就绪</text>
+      <g font-size="21" fill="#535957">
+        <text x="98" y="73">接收分支</text>
+        <text x="254" y="73">各自的等待队列</text>
+      </g>
+      <g font-family="Menlo, Consolas, monospace" font-weight="600">
+        <text x="98" y="113">&lt;-result</text>
+        <text x="98" y="173">&lt;-ctx.Done()</text>
+      </g>
+      <g stroke="#96ACBB" stroke-width="2" fill="none">
+        <path d="M188 82H320M188 130H320M188 142H320M188 190H320"/>
+      </g>
+      <g fill="#EDF1F3" stroke="#6B8A9F" stroke-width="1.6">
+        <rect x="197" y="88" width="114" height="36" rx="6"/>
+        <rect x="197" y="148" width="114" height="36" rx="6"/>
+      </g>
+      <g fill="#315570" font-weight="600">
+        <text x="243" y="113">记录 A</text>
+        <text x="243" y="173">记录 B</text>
+        <circle cx="298" cy="106" r="4.5"/>
+        <circle cx="298" cy="166" r="4.5"/>
+      </g>
+      <g stroke="#315570" stroke-width="2.6" fill="none">
+        <path d="M298 106H335Q343 106 350 109L389 124M379 114L389 124L375 125"/>
+        <path d="M298 166H335Q343 166 350 162L389 137M375 138L389 137L384 150"/>
+      </g>
+      <rect x="397" y="105" width="95" height="50" rx="25" fill="#F6E9D3" stroke="#BD7B33" stroke-width="1.8"/>
+      <g fill="#915313">
+        <path d="M416 120H422V140H416ZM427 120H433V140H427Z"/>
+        <text x="460" y="138" font-size="23" font-weight="650">G1</text>
+        <text x="445" y="184" font-weight="600" data-text-role="key">只挂起一次</text>
+      </g>
+    </g>
+    <g transform="translate(520 -194)" id="go-select-wakeup-result">
+      <circle cx="36" cy="238" r="15" fill="#26765D"/>
+      <text x="36" y="245" fill="#FFFEFA" font-weight="650">2</text>
+      <text x="65" y="245" text-anchor="start" font-size="21" font-weight="600">价格先返回</text>
+      <text x="208" y="245" text-anchor="start" font-family="Menlo, Consolas, monospace" font-size="21" font-weight="600" fill="#26765D" data-text-role="key">result &lt;- 99</text>
+      <g font-family="Menlo, Consolas, monospace" font-weight="600">
+        <text x="98" y="300">result</text>
+        <text x="98" y="361">ctx.Done()</text>
+      </g>
+      <rect x="197" y="275" width="114" height="36" rx="6" fill="#E5F1EA" stroke="#7AB49F" stroke-width="1.6"/>
+      <text x="243" y="300" font-weight="600" fill="#216B54">记录 A</text>
+      <path d="M283 293L289 299L300 286" fill="none" stroke="#26765D" stroke-width="3"/>
+      <text x="355" y="278" fill="#216B54" font-weight="600">唤醒</text>
+      <path d="M317 293H389M380 286L389 293L380 300" stroke="#26765D" stroke-width="2.7" fill="none"/>
+      <rect x="397" y="268" width="95" height="50" rx="25" fill="#E5F1EA" stroke="#5A9B81" stroke-width="1.8"/>
+      <path d="M417 282L434 293L417 304Z" fill="#26765D"/>
+      <text x="460" y="301" fill="#216B54" font-size="23" font-weight="650">G1</text>
+      <rect x="197" y="336" width="114" height="36" rx="6" stroke="#969994" stroke-width="1.8" stroke-dasharray="5 4" fill="#F0F0EB"/>
+      <text x="243" y="361" fill="#535957" font-weight="550">记录 B</text>
+      <path d="M285 347L299 361M299 347L285 361" stroke="#A74632" stroke-width="2.8" fill="none"/>
+      <text x="378" y="342" fill="#535957" font-weight="600">恢复后移除</text>
+      <path d="M445 323V341Q445 354 432 354H317M326 347L317 354L326 361" stroke="#626B6B" stroke-width="2.5" fill="none"/>
+    </g>
+    <text x="260" y="246" font-size="21" font-weight="580" fill="#315570">两个队列里的记录都指向 G1</text>
+    <text x="780" y="246" font-size="21" font-weight="580" fill="#216A53">只执行接收价格的分支</text>
+  </g>
+</svg>

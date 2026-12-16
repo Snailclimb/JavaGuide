@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="235" viewBox="0 0 720 235" role="img" lang="zh-CN" aria-labelledby="module-selection-title module-selection-desc">
+  <title id="module-selection-title">订单服务依赖 A 和 B，Go 会选模块 C 的哪个版本？</title>
+  <desc id="module-selection-desc">模块 A 要求 C 至少为 v1.2.0，模块 B 要求同一模块 C 至少为 v1.5.0。两条线从各自要求的最低版本开始。没有其他约束时，满足两者的最低版本是 v1.5.0，无需升级到 v1.8.0。</desc>
+  <rect width="720" height="235" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="560" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="module-selection-key">
+      <g transform="translate(21 12) scale(.77)" stroke="#315570" stroke-width="2" fill="#E1EBF2">
+        <path d="M14 0 28 7v16l-14 7-14-7V7Z"/>
+        <path d="M0 7l14 7 14-7M14 14v16M7 4l14 7" fill="none"/>
+      </g>
+      <text x="55" y="30" font-size="17" font-weight="640" data-text-role="key">模块 C 的版本</text>
+      <circle cx="535" cy="25" r="5" fill="#315570"/>
+      <path d="M535 25L574 25m-5-4 5 4-5 4" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <text x="700" y="30" text-anchor="end" fill="#315570">从最低要求起</text>
+      <path d="M20 46H700" fill="none" stroke="#D8D9D1" stroke-width="1.25"/>
+    </g>
+    <g id="module-selection-candidates">
+      <rect x="385" y="59" width="145" height="160" rx="9" fill="#DDEFE6"/>
+      <text x="268" y="85" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace" font-weight="640" data-text-role="key">v1.2.0</text>
+      <text x="458" y="85" text-anchor="middle" fill="#216A53" font-size="17" font-family="Menlo, Consolas, monospace" font-weight="640" data-text-role="key">v1.5.0</text>
+      <text x="648" y="85" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace" font-weight="640" data-text-role="key">v1.8.0</text>
+    </g>
+    <g id="module-selection-requirements">
+      <rect x="20" y="118" width="89" height="37" rx="6" fill="#E3ECF2"/>
+      <text x="64.5" y="142" text-anchor="middle" fill="#315570" font-size="16">订单服务</text>
+      <path d="M115 136h12q6 0 6-6v-12q0-6 6-6h14m-5-4 5 4-5 4M127 136q6 0 6 6v11q0 6 6 6h14m-5-4 5 4-5 4" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <circle cx="178" cy="112" r="17" fill="#E3ECF2"/>
+      <text x="178" y="118" text-anchor="middle" fill="#315570" font-size="17" font-family="Menlo, Consolas, monospace">A</text>
+      <circle cx="178" cy="159" r="17" fill="#E3ECF2"/>
+      <text x="178" y="165" text-anchor="middle" fill="#315570" font-size="17" font-family="Menlo, Consolas, monospace">B</text>
+      <circle cx="268" cy="112" r="6" fill="#315570"/>
+      <path d="M268 112L699 112m-5-4 5 4-5 4" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <circle cx="458" cy="159" r="6" fill="#315570"/>
+      <path d="M458 159L699 159m-5-4 5 4-5 4" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <path d="M262 153l12 12m-12 0 12-12" fill="none" stroke="#A54430" stroke-width="2.5"/>
+    </g>
+    <g id="module-selection-result">
+      <text x="268" y="205" text-anchor="middle" fill="#A54430" font-size="16">不满足 B</text>
+      <text x="458" y="205" text-anchor="middle" fill="#216A53" font-size="17" font-weight="640" data-text-role="key">选用</text>
+      <text x="648" y="205" text-anchor="middle" fill="#535957" font-size="16">无需升级</text>
+    </g>
+  </g>
+</svg>

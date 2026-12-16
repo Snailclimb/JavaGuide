@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="238" viewBox="0 0 720 238" role="img" lang="zh-CN" aria-labelledby="go-size-class-title go-size-class-desc">
+  <title id="go-size-class-title">在堆上分配 33 字节的数组，什么时候需要向 mcentral 申请 span？</title>
+  <desc id="go-size-class-desc">33 字节的数组占一个 48 字节的槽位，剩下的 15 字节不能再分给其他对象。当前 P 的 mcache 中，若该档的 span 有空位，就直接分配。空位用完才向 mcentral 申请 span。如果没有合适的 span，再由 mheap 分配连续的页。</desc>
+  <rect width="720" height="238" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="600" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="heap-size-class-class">
+      <text x="22" y="32" fill="#315570" font-size="18" font-family="Menlo, Consolas, monospace">[33]byte</text>
+      <text x="322" y="32" text-anchor="end" fill="#535957" font-size="15">先选槽位大小</text>
+      <text x="370" y="32" fill="#315570" font-size="17">当前 P 的 mcache</text>
+      <text x="698" y="32" text-anchor="end" fill="#535957" font-size="15">每格 48 字节</text>
+      <path d="M22 48H698" fill="none" stroke="#D8D9D1" stroke-width="1.3"/>
+      <path d="M347 64V217" fill="none" stroke="#D8D9D1" stroke-width="1.3"/>
+      <text x="172" y="90" text-anchor="middle" font-size="16">32 字节放不下，选 48 字节档</text>
+      <rect x="28" y="116" width="288" height="45" rx="6" fill="#EAEAE6"/>
+      <path d="M34 116H226V161H34Q28 161 28 155V122Q28 116 34 116Z" fill="#E1EBF2"/>
+      <rect x="28" y="116" width="288" height="45" rx="6" fill="none" stroke="#9FAEAD" stroke-width="1.3"/>
+      <path d="M226 116v45" fill="none" stroke="#8299AA" stroke-width="1.3"/>
+      <text x="127" y="144" text-anchor="middle" fill="#315570" font-size="16">数组占 33 字节</text>
+      <text x="271" y="144" text-anchor="middle" fill="#535957" font-size="16">15 字节</text>
+      <path d="M271 167V180m-4-5 4 5 4-5" fill="none" stroke="#535957" stroke-width="1.6"/>
+      <text x="315" y="206" text-anchor="end" fill="#535957" font-size="15">这 15 字节不能再分给其他对象</text>
+    </g>
+    <g id="heap-size-class-hit">
+      <text x="370" y="86" fill="#216A53" font-size="15">有空位</text>
+      <rect x="425" y="71" width="17" height="20" rx="3" fill="#B8C9D6"/>
+      <rect x="445" y="71" width="17" height="20" rx="3" fill="#B8C9D6"/>
+      <rect x="465" y="71" width="17" height="20" rx="3" fill="#DDEFE5" stroke="#216A53" stroke-width="1.3"/>
+      <rect x="485" y="71" width="17" height="20" rx="3" fill="#B8C9D6"/>
+      <path d="M469 81h9m-4.5-4.5v9" fill="none" stroke="#216A53" stroke-width="1.6"/>
+      <path d="M510 81H527m-6-5 6 5-6 5" fill="none" stroke="#216A53" stroke-width="1.7"/>
+      <text x="539" y="86" fill="#216A53" font-size="15">直接分配，通常无锁</text>
+    </g>
+    <g id="heap-size-class-refill">
+      <text x="370" y="135" fill="#8F5015" font-size="15">已用完</text>
+      <rect x="425" y="120" width="17" height="20" rx="3" fill="#B8C9D6"/>
+      <rect x="445" y="120" width="17" height="20" rx="3" fill="#B8C9D6"/>
+      <rect x="465" y="120" width="17" height="20" rx="3" fill="#B8C9D6"/>
+      <rect x="485" y="120" width="17" height="20" rx="3" fill="#B8C9D6"/>
+      <path d="M510 130H527m-6-5 6 5-6 5" fill="none" stroke="#8F5015" stroke-width="1.7"/>
+      <text x="539" y="135" fill="#8F5015" font-size="15">向 mcentral 申请 span</text>
+    </g>
+    <g id="heap-size-class-fallback">
+      <path d="M548 149V193H571m-5-5 5 5-5 5" fill="none" stroke="#8F5015" stroke-width="1.9"/>
+      <text x="565" y="167" fill="#8F5015" font-size="14">没有合适的 span</text>
+      <text x="580" y="198" font-size="15">mheap 按页分配</text>
+    </g>
+  </g>
+</svg>

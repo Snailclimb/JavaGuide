@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="459" viewBox="0 0 520 351" role="img" lang="zh-CN" aria-labelledby="jg-vr-component-key-title jg-vr-component-key-desc">
+  <title id="jg-vr-component-key-title">切换用户后，备注还在吗？</title>
+  <desc id="jg-vr-component-key-desc">编辑框的本地状态初始为空。给用户 A 输入“重点关注”后，在同一位置切换到用户 B。只修改 userId 时会复用原组件，输入框仍显示“重点关注”。以 userId 作为 key 时，组件重新创建，输入框为空。</desc>
+  <rect width="520" height="351" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="jg-vr-component-key-heading">
+      <g transform="translate(28 16)" fill="none" stroke="#315570" stroke-width="2.1">
+        <path d="M14 4H5a4 4 0 0 0-4 4v15a4 4 0 0 0 4 4h15a4 4 0 0 0 4-4v-9" fill="#EDF1F3"/>
+        <path d="m10 14 12-12q2-2 4 0l1 1q2 2 0 4L15 19l-7 2Z" fill="#FFFEFA"/>
+        <path d="m19 5 5 5M10 14l5 5"/>
+      </g>
+      <text x="68" y="39" font-size="22" font-weight="650">切换用户后，备注还在吗？</text>
+      <text x="68" y="67" font-size="17" fill="#535957">备注保存在编辑框组件内，初始值为空。</text>
+    </g>
+
+    <g id="jg-vr-component-key-original" transform="translate(148 88)">
+      <rect width="224" height="64" rx="12" fill="#E2EBF1"/>
+      <g transform="translate(12 19)" stroke="#315570" stroke-width="1.9" fill="#FFFEFA">
+        <circle cx="12" cy="7" r="6"/>
+        <path d="M1 25c0-6 4-9 11-9s11 3 11 9Z"/>
+      </g>
+      <text x="43" y="39" font-size="18" font-weight="600" fill="#315570">用户 A</text>
+      <rect x="108" y="12" width="104" height="40" rx="6" fill="#FFFEFA" stroke="#6A8BA0" stroke-width="1.5"/>
+      <text x="120" y="39" font-size="19" font-weight="550">重点关注</text>
+      <path d="M199 21v22" fill="none" stroke="#315570" stroke-width="1.8"/>
+    </g>
+
+    <g id="jg-vr-component-key-switch" text-anchor="middle" font-size="18" font-weight="600">
+      <g fill="none" stroke="#315570" stroke-width="1.9">
+        <path d="M260 152v18M136 182q0-12 12-12h224q12 0 12 12"/>
+        <circle cx="260" cy="170" r="3.2" fill="#315570" stroke="none"/>
+        <path d="M136 215v17m-5-6 5 6 5-6M384 215v17m-5-6 5 6 5-6"/>
+      </g>
+      <text x="136" y="205">只修改 userId</text>
+      <text x="384" y="205">用 userId 作为 key</text>
+    </g>
+
+    <g id="jg-vr-component-key-reuse" transform="translate(24 238)">
+      <rect width="224" height="64" rx="12" fill="#F6E7E1"/>
+      <g transform="translate(12 19)" stroke="#315570" stroke-width="1.9" fill="#FFFEFA">
+        <circle cx="12" cy="7" r="6"/>
+        <path d="M1 25c0-6 4-9 11-9s11 3 11 9Z"/>
+      </g>
+      <text x="43" y="39" font-size="18" font-weight="600" fill="#315570">用户 B</text>
+      <rect x="108" y="12" width="104" height="40" rx="6" fill="#FFFEFA" stroke="#A34231" stroke-width="1.6"/>
+      <text x="120" y="39" font-size="19" font-weight="600" fill="#A34231">重点关注</text>
+      <text x="112" y="93" text-anchor="middle" font-size="18" font-weight="600" fill="#A34231">复用原组件，保留备注</text>
+    </g>
+
+    <g id="jg-vr-component-key-remount" transform="translate(272 238)">
+      <rect width="224" height="64" rx="12" fill="#DFEFE7"/>
+      <g transform="translate(12 19)" stroke="#315570" stroke-width="1.9" fill="#FFFEFA">
+        <circle cx="12" cy="7" r="6"/>
+        <path d="M1 25c0-6 4-9 11-9s11 3 11 9Z"/>
+      </g>
+      <text x="43" y="39" font-size="18" font-weight="600" fill="#315570">用户 B</text>
+      <rect x="108" y="12" width="104" height="40" rx="6" fill="#FFFEFA" stroke="#226651" stroke-width="1.6"/>
+      <path d="M120 21v22" fill="none" stroke="#226651" stroke-width="1.8"/>
+      <text x="112" y="93" text-anchor="middle" font-size="18" font-weight="600" fill="#226651">重新创建组件，备注为空</text>
+    </g>
+  </g>
+</svg>

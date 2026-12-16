@@ -37,6 +37,7 @@ JavaGuide 是一份系统化的 **Java 面试指南** 和**后端通用面试复
 - [Java 学习路线（最新版，4w+ 字）](./interview-preparation/java-roadmap.md)
 - [程序员简历编写指南](./interview-preparation/resume-guide.md)
 - [项目经验指南](./interview-preparation/project-experience-guide.md)
+- [后端开发者必知的前后端交互常见面试题](./interview-preparation/frontend-backend-interaction-interview-questions.md)
 - [面试太紧张怎么办？](./interview-preparation/how-to-handle-interview-nerves.md)
 - [校招没有实习经历怎么办？实习经历怎么写？](./interview-preparation/internship-experience.md)
 
@@ -141,6 +142,13 @@ JVM 这部分内容主要参考 [JVM 虚拟机规范-Java8](https://docs.oracle.
 - [Java 24 新特性概览](./java/new-features/java24.md)
 - [Java 25 新特性概览](./java/new-features/java25.md)
 
+## Go
+
+- [Go 基础常见面试题总结](./go/go-basic-questions.md)
+- [Go 并发编程常见面试题总结](./go/go-concurrency-questions.md)
+- [Go 运行时常见面试题总结](./go/go-runtime-questions.md)
+- [Go 后端开发常见面试题总结](./go/go-backend-questions.md)
+
 ## 计算机基础
 
 > 计算机基础（计算机网络、操作系统、数据结构与算法）已独立为单独模块，详见 [计算机基础知识总结](./cs-basics/)。
@@ -228,6 +236,17 @@ JVM 这部分内容主要参考 [JVM 虚拟机规范-Java8](https://docs.oracle.
 
 - [Git 核心概念总结](./tools/git/git-intro.md)
 - [GitHub 实用小技巧总结](./tools/git/github-tips.md)
+
+## 全栈开发实战
+
+准备后端面试，可以先从[前后端交互常见面试题](./interview-preparation/frontend-backend-interaction-interview-questions.md)里挑几道和自己项目有关的题。想借助 AI 给自己的项目写个前端页面，可以先了解一下 JavaScript 和 TypeScript，再根据项目选学 Vue 或 React。
+
+- [后端开发者必知的 JavaScript 和 TypeScript 核心知识](./full-stack/javascript-typescript-for-backend.md)
+- [后端开发者需要了解哪些 Vue 和 React 知识？](./full-stack/vue-react-for-backend.md)
+- [前后端分离项目部署常见问题总结](./full-stack/frontend-backend-deployment.md)
+- [接口如何保证向后兼容？](./full-stack/spring-dto-compatibility.md)
+- [如何判断 AI 生成的测试是否有效？](./full-stack/ai-generated-tests.md)
+- [接口响应很快，为什么页面打开还是很慢？](./full-stack/frontend-backend-performance.md)
 
 ## 系统设计
 

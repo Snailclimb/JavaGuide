@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="235" viewBox="0 0 720 235" role="img" lang="zh-CN" aria-labelledby="go-error-chain-title go-error-chain-desc">
+  <title id="go-error-chain-title">查询订单 42 失败后，errors.As 和 errors.Is 分别匹配哪一层？</title>
+  <desc id="go-error-chain-desc">用 %w 包装时，err 里保留着 *fs.PathError。errors.As 可以取出它，读到 open 和 orders/42.json。它的 Err 字段指向 fs.ErrNotExist，errors.Is 匹配成功。改用 %v 后，外层错误只保留文本，这两次匹配都失败。</desc>
+  <rect width="720" height="235" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-weight="550" font-size="16" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="error-chain-header">
+      <text x="22" y="32" fill="#315570" font-size="17" font-family="Menlo, Consolas, monospace">查询订单 42 失败</text>
+      <text x="698" y="32" text-anchor="end" fill="#536360" font-size="15">%w 保留错误链</text>
+      <path d="M22 47H698" fill="none" stroke="#D3DCD8" stroke-width="1.25"/>
+    </g>
+    <g id="error-chain-path">
+      <rect x="22" y="72" width="84" height="46" rx="7" fill="#315570"/>
+      <text x="64" y="101.12" text-anchor="middle" fill="#FFFEFA" font-size="18" font-family="Menlo, Consolas, monospace">err</text>
+      <path d="M116 95L164 95m-6-5 6 5-6 5" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <rect x="174" y="61" width="235" height="68" rx="7" fill="#E3ECF2" stroke="#9BAEAB" stroke-width="1.2"/>
+      <text x="291" y="88" text-anchor="middle" fill="#315570" font-size="17" font-family="Menlo, Consolas, monospace">*fs.PathError</text>
+      <text x="291" y="114" text-anchor="middle" font-family="Menlo, Consolas, monospace">open orders/42.json</text>
+      <path d="M421 95L499 95m-6-5 6 5-6 5" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <text x="460" y="84" text-anchor="middle" fill="#536360" font-size="15" font-family="Menlo, Consolas, monospace">Err</text>
+      <rect x="511" y="72" width="187" height="46" rx="7" fill="#DDEFE5"/>
+      <text x="604.5" y="100.78" text-anchor="middle" fill="#216A53" font-size="17" font-family="Menlo, Consolas, monospace">fs.ErrNotExist</text>
+      <path d="M291 135L291 151m-5-6 5 6 5-6" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <path d="M605 126L605 151m-5-6 5 6 5-6" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <text x="221" y="174" text-anchor="middle" fill="#315570" font-size="17" font-family="Menlo, Consolas, monospace">errors.As</text>
+      <text x="353" y="174" text-anchor="middle" fill="#315570" font-size="15">取出操作和路径</text>
+      <text x="538" y="174" text-anchor="middle" fill="#216A53" font-size="17" font-family="Menlo, Consolas, monospace">errors.Is</text>
+      <text x="647" y="174" text-anchor="middle" fill="#216A53" font-size="15">确认文件不存在</text>
+    </g>
+    <g id="error-chain-text">
+      <path d="M22 192H698" fill="none" stroke="#D3DCD8" stroke-width="1.25"/>
+      <text x="22" y="219" fill="#A14330">%v 只保留文本</text>
+      <text x="698" y="219" text-anchor="end" fill="#A14330">errors.As 和 errors.Is 都返回 false</text>
+    </g>
+  </g>
+</svg>

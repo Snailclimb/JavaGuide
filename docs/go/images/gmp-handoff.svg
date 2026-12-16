@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="259" viewBox="0 0 720 259" role="img" lang="zh-CN" aria-labelledby="go-gmp-handoff-title go-gmp-handoff-desc">
+  <title id="go-gmp-handoff-title">系统调用阻塞了 M1，P1 还能给谁用？</title>
+  <desc id="go-gmp-handoff-desc">M1 原本持有 P1 执行 G1，P1 的本地队列里有 G2 和 G3。若系统调用迟迟未返回，运行时可以把 P1 转交给 M2。此时 G1 仍随 M1 阻塞，M2 可以执行 G2，G3 仍在 P1 的队列中。</desc>
+  <rect width="720" height="259" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="600" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="gmp-handoff-states">
+      <text x="172" y="31" text-anchor="middle" fill="#315570" font-size="17">系统调用前</text>
+      <text x="553" y="31" text-anchor="middle" fill="#8F5015" font-size="17">若系统调用迟迟未返回</text>
+      <path d="M286 25H418m-6-5 6 5-6 5" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <text x="22" y="75" font-size="18" font-family="Menlo, Consolas, monospace">M1</text>
+      <path d="M65 69H336" fill="none" stroke="#315570" stroke-width="2.6"/>
+      <path d="M336 69H698" fill="none" stroke="#8F5015" stroke-width="2.5" stroke-dasharray="4 5"/>
+      <circle cx="336" cy="69" r="4.5" fill="#FFFEFA" stroke="#8F5015" stroke-width="1.6"/>
+      <rect x="108" y="52" width="128" height="34" rx="17" fill="#E3ECF2"/>
+      <text x="172" y="75" text-anchor="middle" fill="#315570" font-size="16">G1 运行</text>
+      <rect x="489" y="52" width="128" height="34" rx="17" fill="#F9EBD7"/>
+      <text x="553" y="75" text-anchor="middle" fill="#8F5015" font-size="16">G1 阻塞</text>
+      <path d="M172 87V104" fill="none" stroke="#315570" stroke-width="2"/>
+      <text x="22" y="231" font-size="18" font-family="Menlo, Consolas, monospace">M2</text>
+      <path d="M65 225H370" fill="none" stroke="#AEB8B3" stroke-width="1.8" stroke-dasharray="4 5"/>
+      <path d="M370 225H698" fill="none" stroke="#216A53" stroke-width="2.6"/>
+      <circle cx="370" cy="225" r="4.5" fill="#FFFEFA" stroke="#216A53" stroke-width="1.6"/>
+      <rect x="489" y="208" width="128" height="34" rx="17" fill="#DDEFE5"/>
+      <text x="553" y="231" text-anchor="middle" fill="#216A53" font-size="16">G2 运行</text>
+      <path d="M553 178V207" fill="none" stroke="#216A53" stroke-width="2"/>
+    </g>
+    <g id="go-gmp-handoff-p1-before" font-size="19" transform="translate(103 104) scale(.84)">
+      <rect width="164" height="86" rx="11" fill="#FFFEFA" stroke="#8299AA" stroke-width="1.7"/>
+      <text x="82" y="29" text-anchor="middle" font-weight="600" fill="#315570">P1 本地队列</text>
+      <g font-family="Menlo, Consolas, monospace" font-size="22" font-weight="650" text-anchor="middle">
+        <rect x="11" y="40" width="68" height="35" rx="5" fill="#DBEDE5"/>
+        <text x="45" y="65" fill="#26765D">G2</text>
+        <rect x="85" y="40" width="68" height="35" rx="5" fill="#E4EDF3"/>
+        <text x="119" y="65" fill="#315570">G3</text>
+      </g>
+    </g>
+    <g id="go-gmp-handoff-p1-after" font-size="19" transform="translate(484 104) scale(.84)">
+      <rect width="164" height="86" rx="11" fill="#FFFEFA" stroke="#8299AA" stroke-width="1.7"/>
+      <text x="82" y="29" text-anchor="middle" font-weight="600" fill="#315570">P1 本地队列</text>
+      <rect x="11" y="40" width="68" height="35" rx="5" fill="#E4EDF3"/>
+      <text x="45" y="65" font-family="Menlo, Consolas, monospace" font-size="22" font-weight="650" text-anchor="middle" fill="#315570">G3</text>
+      <rect x="85" y="40" width="68" height="35" rx="5" fill="none" stroke="#C3CACB" stroke-width="1.5" stroke-dasharray="4 4"/>
+    </g>
+    <g id="gmp-handoff-transfer">
+      <text x="363" y="129" text-anchor="middle" fill="#216A53" font-size="16">运行时可把 P1 交给 M2</text>
+      <path d="M253 148H472m-6-5 6 5-6 5" fill="none" stroke="#216A53" stroke-width="2.4"/>
+      <text x="363" y="177" text-anchor="middle" fill="#535957" font-size="15">G3 仍在本地队列中</text>
+    </g>
+  </g>
+</svg>

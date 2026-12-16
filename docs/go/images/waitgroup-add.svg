@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="208" viewBox="0 0 1040 300" role="img" lang="zh-CN" aria-labelledby="go-wg-title go-wg-desc">
+  <title id="go-wg-title">初始计数为 0，Wait 会不会在 Add 之前返回？</title>
+  <desc id="go-wg-desc">假设新任务稍晚才开始执行。在新任务里调用 Add，main 可能先调用 Wait，见计数为 0 直接返回。改在启动前调用 Add，计数变为 1，图中的 Wait 会等到新任务调用 Done 将计数减回 0。</desc>
+  <rect width="1040" height="300" rx="16" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="21" fill="#232A2B" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(0 8)" id="go-wg-scenario">
+      <text x="24" y="34" font-size="22" font-weight="580">WaitGroup 初始计数为 0，假设新任务稍后执行</text>
+      <text x="921" y="34" fill="#535957">时间</text>
+      <path d="M972 27H1016m-8-6 8 6-8 6" stroke="#535957" stroke-width="2" fill="none"/>
+    </g>
+    <path d="M24 63H1016M520 85V275" stroke="#D5DBD6" stroke-width="1.8"/>
+    <g transform="translate(0 28)" id="go-wg-missed">
+      <text x="24" y="78" font-size="22" font-weight="650" fill="#A54430">在新任务里调用 Add(1)</text>
+      <text x="22" y="137" font-weight="600">main</text>
+      <text x="22" y="191" font-weight="600">新任务</text>
+      <path d="M137 130V174Q137 184 147 184H444" fill="none" stroke="#A3ADA9" stroke-width="2.2" stroke-dasharray="4 6"/>
+      <path d="M100 130H253" stroke="#315570" stroke-width="3"/>
+      <path d="M253 130H365m-8-7 8 7-8 7" stroke="#B34D36" stroke-width="3" fill="none"/>
+      <path d="M444 184H493" stroke="#315570" stroke-width="3"/>
+      <circle cx="137" cy="130" r="5" fill="#315570"/>
+      <circle cx="253" cy="130" r="7" fill="#FFFEFA" stroke="#B34D36" stroke-width="3"/>
+      <circle cx="444" cy="184" r="6" fill="#315570"/>
+      <g text-anchor="middle" font-weight="550">
+        <text x="137" y="115">启动任务</text>
+        <text x="253" y="115">Wait()</text>
+        <text x="253" y="164" fill="#A54430">计数为 0</text>
+        <text x="365" y="115" fill="#A54430" font-weight="650">直接返回</text>
+        <text x="444" y="168" fill="#315570">Add(1)</text>
+      </g>
+    </g>
+    <g transform="translate(520 -144)" id="go-wg-counted">
+      <text x="24" y="250" font-size="22" font-weight="650" fill="#26765D">先 Add(1)，再启动任务</text>
+      <text x="22" y="310" font-weight="600">main</text>
+      <text x="22" y="371" font-weight="600">新任务</text>
+      <path d="M222 303V354Q222 364 232 364H325" stroke="#A3ADA9" fill="none" stroke-width="2.2" stroke-dasharray="4 6"/>
+      <path d="M100 303H320M325 364H421" stroke="#315570" stroke-width="3"/>
+      <path d="M320 303H421" stroke="#F6E8CF" stroke-width="16"/>
+      <path d="M320 303H421" stroke="#A85F14" stroke-width="2.4" stroke-dasharray="4 6"/>
+      <path d="M421 364V303H487m-8-7 8 7-8 7" fill="none" stroke="#26765D" stroke-width="3"/>
+      <circle cx="125" cy="303" r="5" fill="#315570"/>
+      <circle cx="222" cy="303" r="5" fill="#315570"/>
+      <circle cx="320" cy="303" r="7" fill="#FFFEFA" stroke="#A85F14" stroke-width="3"/>
+      <circle cx="421" cy="364" r="6" fill="#26765D"/>
+      <g text-anchor="middle" font-weight="550">
+        <text x="125" y="288" fill="#315570">Add(1)</text>
+        <text x="222" y="288">启动任务</text>
+        <text x="320" y="288">Wait()</text>
+        <text x="320" y="341" fill="#96550F">计数为 1，等待</text>
+        <text x="460" y="288" fill="#26765D" font-weight="650">返回</text>
+        <text x="468" y="371" fill="#26765D">Done()</text>
+      </g>
+    </g>
+    <g font-size="21" font-weight="600" text-anchor="middle">
+      <text x="260" y="272" fill="#A54430">Wait 先返回，读取 price 可能发生数据竞争</text>
+      <text x="780" y="272" fill="#216A53">Done 使计数归零，Wait 返回后读到 99</text>
+    </g>
+  </g>
+</svg>

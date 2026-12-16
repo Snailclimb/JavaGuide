@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="281" viewBox="0 0 720 281" role="img" lang="zh-CN" aria-labelledby="slice-pass-title slice-pass-desc">
+  <title id="slice-pass-title">change(b) 追加了 30，为什么打印 b 只看到 10 和 2？</title>
+  <desc id="slice-pass-desc">b 是 a[:2]。调用 change 时把 b 的指针、长度 2 和容量 3 复制给 s。两者都指向 a[0]。s[0] = 10 改了第一个元素，append 在原数组上把 3 改为 30。只有形参 s 的长度变为 3。函数返回后，b 打印为 [10 2]，b[:3] 打印为 [10 2 30]。</desc>
+  <rect width="720" height="281" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-weight="550" font-size="16" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="slice-pass-by-value-header">
+      <text x="22" y="32" fill="#315570" font-size="17" font-family="Menlo, Consolas, monospace" font-weight="650" data-text-role="key">change(b)</text>
+      <text x="698" y="32" text-anchor="end" fill="#536360" font-size="15">复制切片描述，共用底层数组</text>
+      <path d="M22 47H698" fill="none" stroke="#D3DCD8" stroke-width="1.25"/>
+    </g>
+    <g id="slice-pass-by-value-descriptors">
+      <text x="155" y="72" text-anchor="middle" fill="#315570">调用方 b</text>
+      <text x="565" y="72" text-anchor="middle" fill="#216A53">形参 s</text>
+      <rect x="22" y="82" width="266" height="34" rx="7" fill="#E3ECF2"/>
+      <path d="M68 82v34M196 82v34" fill="none" stroke="#9BAEAB" stroke-width="1"/>
+      <circle cx="45" cy="99" r="4" fill="#315570"/>
+      <text x="132" y="105" text-anchor="middle" fill="#315570" font-family="Menlo, Consolas, monospace">len 2</text>
+      <text x="242" y="105" text-anchor="middle" fill="#315570" font-family="Menlo, Consolas, monospace">cap 3</text>
+      <rect x="432" y="82" width="266" height="34" rx="7" fill="#DDEFE5"/>
+      <path d="M478 82v34M606 82v34" fill="none" stroke="#9BAEAB" stroke-width="1"/>
+      <circle cx="455" cy="99" r="4" fill="#216A53"/>
+      <text x="542" y="105" text-anchor="middle" fill="#216A53" font-family="Menlo, Consolas, monospace">len 2 → 3</text>
+      <text x="652" y="105" text-anchor="middle" fill="#216A53" font-family="Menlo, Consolas, monospace">cap 3</text>
+      <path d="M304 99L416 99m-6-5 6 5-6 5" fill="none" stroke="#536360" stroke-width="1.8"/>
+      <text x="360" y="89" text-anchor="middle" fill="#536360" font-size="14">传值</text>
+      <path d="M45 99L45 146m-5-6 5 6 5-6" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <path d="M455 99v27q0 6-6 6H129q-6 0-6 6v8m-5-6 5 6 5-6" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <text x="698" y="140" text-anchor="end" fill="#536360" font-size="14">a 的底层数组</text>
+    </g>
+    <g id="slice-pass-by-value-writes">
+      <rect x="22" y="153" width="676" height="43" rx="7" fill="#FFFEFA" stroke="#9BAEAB" stroke-width="1.2"/>
+      <rect x="22" y="153" width="225" height="43" rx="7" fill="#E3ECF2"/>
+      <rect x="473" y="153" width="225" height="43" rx="7" fill="#DDEFE5"/>
+      <text x="134" y="181" text-anchor="middle" fill="#315570" font-size="18" font-family="Menlo, Consolas, monospace" font-weight="650" data-text-role="key">1 → 10</text>
+      <text x="360" y="181" text-anchor="middle" font-size="18" font-family="Menlo, Consolas, monospace">2</text>
+      <text x="586" y="181" text-anchor="middle" fill="#216A53" font-size="18" font-family="Menlo, Consolas, monospace" font-weight="650" data-text-role="key">3 → 30</text>
+      <path d="M134 215L134 201m-5 6 5-6 5 6" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <path d="M586 215L586 201m-5 6 5-6 5 6" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <text x="134" y="232" text-anchor="middle" fill="#315570" font-family="Menlo, Consolas, monospace">s[0] = 10</text>
+      <text x="586" y="232" text-anchor="middle" fill="#216A53" font-family="Menlo, Consolas, monospace">s = append(s, 30)</text>
+    </g>
+    <g id="slice-pass-by-value-caller">
+      <path d="M22 243H698" fill="none" stroke="#D3DCD8" stroke-width="1.25"/>
+      <text x="22" y="268" fill="#315570" font-size="17" font-family="Menlo, Consolas, monospace">b → [10 2]</text>
+      <text x="698" y="268" text-anchor="end" fill="#216A53" font-size="17" font-family="Menlo, Consolas, monospace">b[:3] → [10 2 30]</text>
+    </g>
+  </g>
+</svg>

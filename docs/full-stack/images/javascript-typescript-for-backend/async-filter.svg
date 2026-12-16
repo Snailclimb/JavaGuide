@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="459" viewBox="0 0 520 351" role="img" aria-labelledby="async-filter-title async-filter-desc" lang="zh-CN">
+  <title id="async-filter-title">为什么加了 async，1 就没被过滤掉？</title>
+  <desc id="async-filter-desc">三个数按 n &gt; 1 筛选。直接传 async 回调，filter 看到的都是 Promise 对象，三个元素都保留。先通过 Promise.all 等到布尔值，再按下标筛选，1 被排除。</desc>
+  <rect width="520" height="351" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="async-filter-heading">
+      <g transform="translate(24 14)" stroke="#315570" fill="none" stroke-width="2"><path d="M2 4h24L17 15v8l-6 3V15Z" fill="#E4EEF5"/></g>
+      <text x="65" y="37" font-size="22" font-weight="650">加了 async，为什么 1 也留下了？</text>
+    </g>
+    <g id="async-filter-input">
+      <text x="24" y="78" font-size="18" font-weight="600" fill="#545F60">条件  n &gt; 1</text>
+      <circle cx="221" cy="72" r="17" fill="#F8EBCB"/>
+      <text x="221" y="79" font-size="19" font-weight="650" fill="#865118" text-anchor="middle">1</text>
+      <circle cx="330" cy="72" r="17" fill="#E4EEF5"/>
+      <text x="330" y="79" font-size="19" font-weight="650" fill="#315570" text-anchor="middle">2</text>
+      <circle cx="439" cy="72" r="17" fill="#E4EEF5"/>
+      <text x="439" y="79" font-size="19" font-weight="650" fill="#315570" text-anchor="middle">3</text>
+    </g>
+    <g id="async-filter-promise">
+      <path d="M25 101H495" stroke="#CFD5D0" stroke-width="1.4" fill="none"/>
+      <text x="24" y="129" font-size="19" font-weight="650" fill="#315570">把 async 回调直接传给 filter</text>
+      <text x="24" y="166" font-size="17" font-weight="500" fill="#545F60">回调返回值</text>
+      <text x="24" y="206" font-size="17" font-weight="500" fill="#545F60">保留的元素</text>
+      <rect x="172" y="141" width="98" height="33" rx="6" fill="#E4EEF5"/>
+      <text x="221" y="164" font-size="17" font-weight="600" fill="#315570" text-anchor="middle" font-family="Menlo, Consolas, monospace">Promise</text>
+      <path d="M221 175v9m-4-4 4 4 4-4" stroke="#315570" stroke-width="1.6" fill="none"/>
+      <text x="221" y="206" font-size="19" font-weight="650" fill="#A34231" text-anchor="middle">1</text>
+      <rect x="281" y="141" width="98" height="33" rx="6" fill="#E4EEF5"/>
+      <text x="330" y="164" font-size="17" font-weight="600" fill="#315570" text-anchor="middle" font-family="Menlo, Consolas, monospace">Promise</text>
+      <path d="M330 175v9m-4-4 4 4 4-4" stroke="#315570" stroke-width="1.6" fill="none"/>
+      <text x="330" y="206" font-size="19" font-weight="650" fill="#315570" text-anchor="middle">2</text>
+      <rect x="390" y="141" width="98" height="33" rx="6" fill="#E4EEF5"/>
+      <text x="439" y="164" font-size="17" font-weight="600" fill="#315570" text-anchor="middle" font-family="Menlo, Consolas, monospace">Promise</text>
+      <path d="M439 175v9m-4-4 4 4 4-4" stroke="#315570" stroke-width="1.6" fill="none"/>
+      <text x="439" y="206" font-size="19" font-weight="650" fill="#315570" text-anchor="middle">3</text>
+    </g>
+    <g id="async-filter-flags">
+      <path d="M25 224H495" stroke="#CFD5D0" stroke-width="1.4" fill="none"/>
+      <text x="24" y="253" font-size="18" font-weight="650" fill="#226651">先等 Promise.all，再按 flags[i] 筛选</text>
+      <text x="24" y="289" font-size="17" font-weight="500" fill="#545F60">判断结果</text>
+      <text x="24" y="329" font-size="17" font-weight="500" fill="#545F60">保留的元素</text>
+      <rect x="172" y="266" width="98" height="31" rx="6" fill="#F8E5DE"/>
+      <text x="221" y="287" font-size="17" font-weight="600" fill="#A34231" text-anchor="middle" font-family="Menlo, Consolas, monospace">false</text>
+      <circle cx="198" cy="323" r="9" fill="#A34231"/>
+      <path d="M194 319l8 8m0-8-8 8" stroke="#FFFEFA" stroke-width="2.3" fill="none"/>
+      <text x="232" y="329" font-size="16" font-weight="600" fill="#A34231" text-anchor="middle">排除</text>
+      <rect x="281" y="266" width="98" height="31" rx="6" fill="#DCEEE5"/>
+      <text x="330" y="287" font-size="17" font-weight="600" fill="#226651" text-anchor="middle" font-family="Menlo, Consolas, monospace">true</text>
+      <path d="M330 298v9m-4-4 4 4 4-4" stroke="#226651" stroke-width="1.6" fill="none"/>
+      <text x="330" y="329" font-size="19" font-weight="650" fill="#226651" text-anchor="middle">2</text>
+      <rect x="390" y="266" width="98" height="31" rx="6" fill="#DCEEE5"/>
+      <text x="439" y="287" font-size="17" font-weight="600" fill="#226651" text-anchor="middle" font-family="Menlo, Consolas, monospace">true</text>
+      <path d="M439 298v9m-4-4 4 4 4-4" stroke="#226651" stroke-width="1.6" fill="none"/>
+      <text x="439" y="329" font-size="19" font-weight="650" fill="#226651" text-anchor="middle">3</text>
+    </g>
+  </g>
+</svg>

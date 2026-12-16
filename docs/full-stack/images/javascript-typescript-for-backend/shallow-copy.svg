@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="408" viewBox="0 0 520 312" role="img" lang="zh-CN" aria-labelledby="jg-js-shallow-copy-title jg-js-shallow-copy-desc">
+  <title id="jg-js-shallow-copy-title">浅拷贝后，为什么两边的城市都变了？</title>
+  <desc id="jg-js-shallow-copy-desc">用展开语法复制 original 后，修改 copy.name 只会把副本的名字改为 JavaGuide，原对象的名字仍是 Guide。两个对象的 address 都指向同一个地址对象，通过 copy.address.city 把武汉改为长沙后，从两边读到的城市都是长沙。</desc>
+  <rect width="520" height="312" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="jg-js-shallow-copy-heading">
+      <g transform="translate(29 16)" stroke="#315570" stroke-width="2.2">
+        <rect width="18" height="21" rx="3" fill="#E1EBF2"/>
+        <rect x="7" y="6" width="18" height="21" rx="3" fill="#FAF9F6"/>
+        <path d="M12 13h8m-8 6h5"/>
+      </g>
+      <text x="68" y="39" font-size="22" font-weight="650">浅拷贝后，为什么两边的城市都变了？</text>
+    </g>
+    <g id="jg-js-shallow-copy-original" transform="translate(26 61)">
+      <rect width="222" height="116" rx="10" fill="#F5F8FA" stroke="#B6C9D6" stroke-width="1.5"/>
+      <path d="M1 39V10q0-9 9-9h202q9 0 9 9v29Z" fill="#E1EBF2"/>
+      <text x="16" y="26" font-family="Menlo, Consolas, monospace" font-size="19" font-weight="650" fill="#315570">original</text>
+      <text x="206" y="26" text-anchor="end" font-size="17" fill="#315570">原对象</text>
+      <g font-family="Menlo, Consolas, monospace" font-size="18">
+        <text x="16" y="68">name:</text>
+        <text x="206" y="68" text-anchor="end">"Guide"</text>
+        <text x="16" y="101">address:</text>
+      </g>
+    </g>
+    <g id="jg-js-shallow-copy-copy" transform="translate(272 61)">
+      <rect width="222" height="116" rx="10" fill="#F5F8FA" stroke="#B6C9D6" stroke-width="1.5"/>
+      <path d="M1 39V10q0-9 9-9h202q9 0 9 9v29Z" fill="#E1EBF2"/>
+      <text x="16" y="26" font-family="Menlo, Consolas, monospace" font-size="19" font-weight="650" fill="#315570">copy</text>
+      <text x="206" y="26" text-anchor="end" font-size="17" fill="#315570">副本</text>
+      <g font-family="Menlo, Consolas, monospace" font-size="18">
+        <text x="16" y="68">name:</text>
+        <text x="206" y="68" text-anchor="end" fill="#A34231" font-weight="600">"JavaGuide"</text>
+        <text x="16" y="101">address:</text>
+      </g>
+    </g>
+    <g id="jg-js-shallow-copy-shared-address">
+      <rect x="130" y="217" width="260" height="74" rx="10" fill="#DFEFE7" stroke="#8AB49F" stroke-width="1.5"/>
+      <text x="260" y="245" font-size="19" text-anchor="middle" fill="#226651" font-weight="650">同一个地址对象</text>
+      <text x="157" y="275" font-family="Menlo, Consolas, monospace" font-size="18">city:</text>
+      <text x="246" y="275" text-anchor="middle" font-size="18" fill="#535957">"武汉"</text>
+      <path d="M282 268h20m-6-5 6 5-6 5" fill="none" stroke="#226651" stroke-width="2"/>
+      <text x="338" y="275" text-anchor="middle" font-size="18" font-weight="650" fill="#A34231">"长沙"</text>
+    </g>
+    <g id="jg-js-shallow-copy-references" fill="#226651">
+      <circle cx="144" cy="156" r="4.5"/>
+      <circle cx="390" cy="156" r="4.5"/>
+      <g fill="none" stroke="#226651" stroke-width="2.4">
+        <path d="M144 156v31q0 9 9 9h34q9 0 9 9v11m-6-7 6 7 6-7"/>
+        <path d="M390 156v31q0 9-9 9h-48q-9 0-9 9v11m-6-7 6 7 6-7"/>
+      </g>
+    </g>
+  </g>
+</svg>

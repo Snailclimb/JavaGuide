@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="281" viewBox="0 0 720 281" role="img" lang="zh-CN" aria-labelledby="go-g0-growth-title go-g0-growth-desc">
+  <title id="go-g0-growth-title">G1 的栈快满了，在哪里执行扩栈操作？</title>
+  <desc id="go-g0-growth-desc">同一个线程 M 从 G1 的旧栈切到 g0 系统栈，调用 newstack 扩栈。运行时把 G1 已用的栈内容直接复制到更大的新栈，并修正栈内指针。例如指针 p 改为指向新栈里的变量 x。M 切回 G1，在新栈上继续执行。</desc>
+  <rect width="720" height="281" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="600" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="g0-stack-growth-thread">
+      <text x="360" y="30" text-anchor="middle" font-size="17">同一个线程 M</text>
+      <path d="M22 24H270M450 24H698" fill="none" stroke="#D8D9D1" stroke-width="1.3"/>
+      <rect x="37" y="50" width="168" height="34" rx="17" fill="#E3ECF2"/>
+      <text x="121" y="73" text-anchor="middle" fill="#315570" font-size="17">G1 旧栈</text>
+      <text x="121" y="111" text-anchor="middle" fill="#315570" font-size="16">空间不足</text>
+      <rect x="276" y="50" width="168" height="34" rx="17" fill="#F9EBD7"/>
+      <text x="360" y="73" text-anchor="middle" fill="#8F5015" font-size="17">g0 系统栈</text>
+      <text x="360" y="111" text-anchor="middle" fill="#8F5015" font-size="16" font-family="Menlo, Consolas, monospace">newstack</text>
+      <rect x="515" y="50" width="168" height="34" rx="17" fill="#DDEFE5"/>
+      <text x="599" y="73" text-anchor="middle" fill="#216A53" font-size="17">G1 新栈</text>
+      <text x="599" y="111" text-anchor="middle" fill="#216A53" font-size="16">继续执行</text>
+      <path d="M214 67H267m-6-5 6 5-6 5" fill="none" stroke="#535957" stroke-width="2"/>
+      <path d="M453 67H506m-6-5 6 5-6 5" fill="none" stroke="#535957" stroke-width="2"/>
+    </g>
+    <g transform="translate(51 12) scale(.81)" font-size="20" id="go-g0-growth-old" fill="#315570" font-weight="600" text-anchor="middle">
+      <rect x="22" y="140" width="130" height="108" rx="10" fill="#FFFEFA" stroke="#8299AA" stroke-width="1.8"/>
+      <rect x="30" y="148" width="88" height="38" rx="5" fill="#E4EDF3"/>
+      <text x="74" y="174">变量 x</text>
+      <rect x="30" y="192" width="88" height="38" rx="5" fill="#E4EDF3"/>
+      <text x="74" y="218">指针 p</text>
+      <path d="M115 211H130Q138 211 138 203V175Q138 167 130 167H116m7-6-7 6 7 6" stroke="#315570" stroke-width="2.5" fill="none"/>
+      <circle cx="115" cy="211" r="4" fill="#315570"/>
+    </g>
+    <g transform="translate(248 12) scale(.81)" font-size="20" id="go-g0-growth-new" fill="#216A53" font-weight="600" text-anchor="middle">
+      <rect x="368" y="140" width="130" height="166" rx="10" fill="#FFFEFA" stroke="#77A18F" stroke-width="1.8"/>
+      <rect x="376" y="148" width="88" height="38" rx="5" fill="#DBEDE5"/>
+      <text x="420" y="174">变量 x</text>
+      <rect x="376" y="192" width="88" height="38" rx="5" fill="#DBEDE5"/>
+      <text x="420" y="218">指针 p</text>
+      <path d="M461 211H476Q484 211 484 203V175Q484 167 476 167H462m7-6-7 6 7 6" stroke="#26765D" stroke-width="2.5" fill="none"/>
+      <circle cx="461" cy="211" r="4" fill="#26765D"/>
+      <path d="M377 239H489" stroke="#77A18F" stroke-width="1.8" stroke-dasharray="5 5"/>
+      <text x="433" y="279" font-size="20">空闲空间</text>
+    </g>
+    <g id="g0-stack-growth-copy">
+      <text x="360" y="150" text-anchor="middle" font-size="16">复制已用的栈内容</text>
+      <path d="M196 166H522m-6-5 6 5-6 5" fill="none" stroke="#8F5015" stroke-width="2.4"/>
+      <text x="360" y="193" text-anchor="middle" font-size="16">修正栈内指针</text>
+      <circle cx="217" cy="241" r="10" fill="#216A53"/>
+      <path d="M213 241l3 3 6-7" fill="none" stroke="#FFFEFA" stroke-width="2.4"/>
+      <text x="240" y="247" fill="#216A53" font-size="16">p 保存了 x 在新栈中的地址</text>
+    </g>
+  </g>
+</svg>

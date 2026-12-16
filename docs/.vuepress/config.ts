@@ -1,6 +1,7 @@
 import { createRequire } from "node:module";
 import { viteBundler } from "@vuepress/bundler-vite";
 import { defineUserConfig } from "vuepress";
+import { getArticleImageSize } from "./articleImageSizes.js";
 import theme from "./theme.js";
 
 const require = createRequire(import.meta.url);
@@ -71,6 +72,32 @@ export default defineUserConfig({
   }),
 
   theme,
+
+  // 在打包前按原始路径识别配图，兼容内联为 data URI 的 SVG。
+  extendsMarkdown(md) {
+    const image = md.renderer.rules.image!;
+    md.renderer.rules.image = (tokens, index, options, env, renderer) => {
+      const token = tokens[index];
+      const page = env?.filePathRelative ?? "";
+      const src = token.attrGet("src") ?? "";
+      if (
+        /^go\/[^/]+\.md$/.test(page) &&
+        /^\.\/images\/[a-z0-9-]+\.svg$/.test(src)
+      ) {
+        token.attrJoin("class", "go-diagram");
+      }
+
+      if (!token.attrGet("width") && !token.attrGet("height")) {
+        const size = getArticleImageSize(page, src);
+        if (size) {
+          token.attrJoin("class", "article-figure");
+          token.attrSet("width", String(size[0]));
+          token.attrSet("height", String(size[1]));
+        }
+      }
+      return image(tokens, index, options, env, renderer);
+    };
+  },
 
   pagePatterns: [
     "**/*.md",

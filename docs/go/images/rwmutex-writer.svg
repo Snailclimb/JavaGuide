@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="272" viewBox="0 0 720 272" role="img" lang="zh-CN" aria-labelledby="rwmutex-writer-title rwmutex-writer-desc">
+  <title id="rwmutex-writer-title">A 持有读锁，B 已经在等写锁，C 能和 A 一起读吗？</title>
+  <desc id="rwmutex-writer-desc">同一把 sync.RWMutex 上，A 先持有读锁。B 调用 Lock，正在等待 A 释放读锁，此时 C 调用 RLock。A 释放读锁，B 才能拿到写锁。C 从申请读锁起一直等到 B 释放写锁，才能开始读。</desc>
+  <rect width="720" height="272" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" font-size="20" font-weight="580" stroke-linecap="round" stroke-linejoin="round">
+    <g id="rwmutex-writer-time">
+      <text x="22" y="30" fill="#232A2B" font-size="18" font-weight="620" text-anchor="start" font-family="Menlo, Consolas, monospace">sync.RWMutex</text>
+      <text x="600" y="30" fill="#535957" font-size="15" font-weight="560" text-anchor="start">时间</text>
+      <path d="M645 24h52m-6-5 6 5-6 5" stroke="#535957" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M22 46H698M22 220H698" stroke="#D8D9D1" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M333 81V210M528 81V210" stroke="#A1B5B2" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+      <text x="333" y="71" fill="#315570" font-size="15" font-weight="560" text-anchor="middle">A 释放读锁</text>
+      <text x="528" y="71" fill="#216A53" font-size="15" font-weight="560" text-anchor="middle">B 释放写锁</text>
+    </g>
+    <g id="rwmutex-writer-a" data-text-role="key">
+      <text x="22" y="109" fill="#232A2B" font-size="16" font-weight="560" text-anchor="start">A 读</text>
+      <rect x="107" y="86" width="226" height="34" rx="7" fill="#E3ECF2"/>
+      <text x="220" y="109" fill="#315570" font-size="16" font-weight="560" text-anchor="middle">持有读锁</text>
+    </g>
+    <g id="rwmutex-writer-b" data-text-role="key">
+      <text x="22" y="153" fill="#232A2B" font-size="16" font-weight="560" text-anchor="start">B 写</text>
+      <path d="M186 130H333V164H186Q180 164 180 158V136Q180 130 186 130Z" fill="#F6E8CF"/>
+      <path d="M333 130H522Q528 130 528 136V158Q528 164 522 164H333Z" fill="#DDEFE5"/>
+      <text x="256" y="153" fill="#96550F" font-size="16" font-weight="560" text-anchor="middle">等 A 释放</text>
+      <text x="430" y="153" fill="#216A53" font-size="16" font-weight="560" text-anchor="middle">持有写锁</text>
+    </g>
+    <g id="rwmutex-writer-c" data-text-role="key">
+      <text x="22" y="197" fill="#232A2B" font-size="16" font-weight="560" text-anchor="start">C 读</text>
+      <path d="M255 174H528V208H255Q249 208 249 202V180Q249 174 255 174Z" fill="#F6E8CF"/>
+      <path d="M528 174H692Q698 174 698 180V202Q698 208 692 208H528Z" fill="#E3ECF2"/>
+      <text x="389" y="197" fill="#96550F" font-size="16" font-weight="560" text-anchor="middle">等 B 写完并释放</text>
+      <text x="613" y="197" fill="#315570" font-size="16" font-weight="560" text-anchor="middle">持有读锁</text>
+    </g>
+      <text x="360" y="252" fill="#232A2B" font-size="16" font-weight="560" text-anchor="middle">B 已在等写锁，后来的 C 调用 <tspan font-family="Menlo, Consolas, monospace">RLock</tspan> 会阻塞</text>
+  </g>
+</svg>

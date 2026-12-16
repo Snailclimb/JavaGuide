@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="192" viewBox="0 0 1040 277" role="img" lang="zh-CN" aria-labelledby="go-channel-slice-title go-channel-slice-desc">
+  <title id="go-channel-slice-title">切片发到 ch 后，修改 buf[0] 会影响接收结果吗？</title>
+  <desc id="go-channel-slice-desc">同一个 goroutine 先发送，再把 buf 的首字节从 a 改为 x，最后接收并打印字符串。直接发送 buf 时，缓冲槽里的切片值和 buf 指向同一数组，输出 xbc。发送 bytes.Clone(buf) 时，缓冲槽里的切片值指向独立副本，输出 abc。</desc>
+  <rect width="1040" height="277" rx="16" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" font-size="21" font-weight="550" stroke-linecap="round" stroke-linejoin="round">
+    <g id="go-channel-slice-order">
+      <text x="24" y="42" font-family="Menlo, Consolas, monospace" font-size="22" font-weight="650">buf := []byte("abc")</text>
+      <text x="338" y="42">ch 只有一个缓冲槽</text>
+      <text x="575" y="42">先发送</text>
+      <path d="M653 35h58m-8-6 8 6-8 6M878 35h58m-8-6 8 6-8 6" fill="none" stroke="#677D88" stroke-width="2.5"/>
+      <text x="794" y="42" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="21" font-weight="650" fill="#A14330" data-text-role="key">buf[0] = 'x'</text>
+      <text x="1016" y="42" text-anchor="end">再接收</text>
+    </g>
+    <path d="M24 63H1016M520 85V250" stroke="#D5DBD6" stroke-width="1.8"/>
+    <g transform="translate(0 -16)" id="go-channel-slice-shared">
+      <g font-weight="650" data-text-role="key">
+        <text x="22" y="132" font-family="Menlo, Consolas, monospace" font-size="22">ch &lt;- buf</text>
+        <text x="498" y="132" fill="#315570" text-anchor="end">共享底层数组</text>
+      </g>
+      <text x="145" y="172" font-family="Menlo, Consolas, monospace" text-anchor="end" fill="#315570" font-size="22">buf</text>
+      <rect x="22" y="193" width="166" height="40" rx="7" fill="#E3ECF2" stroke="#829EAE" stroke-width="1.5"/>
+      <text x="35" y="220" fill="#315570">槽内的切片值</text>
+      <g fill="#315570">
+        <circle cx="171" cy="165" r="5"/>
+        <circle cx="171" cy="213" r="5"/>
+      </g>
+      <path d="M171 165H190L215 189H239M171 213H190L215 189M231 182L239 189 231 196" fill="none" stroke="#315570" stroke-width="2.8"/>
+      <g transform="translate(246 165)" font-family="Menlo, Consolas, monospace" font-size="26" font-weight="650" text-anchor="middle" fill="#315570">
+        <rect width="135" height="48" rx="7" fill="#E3ECF2"/>
+        <path d="M7 0H45V48H7Q0 48 0 41V7Q0 0 7 0" fill="#F8E1D9"/>
+        <path d="M45 0V48M90 0V48" stroke="#9AAEBB" stroke-width="1.6"/>
+        <text x="22.5" y="32" fill="#A14330">x</text>
+        <text x="67.5" y="32">b</text>
+        <text x="112.5" y="32">c</text>
+      </g>
+      <text x="498" y="197" text-anchor="end" fill="#A14330" font-weight="650" data-text-role="key">输出 <tspan font-family="Menlo, Consolas, monospace" font-size="24">xbc</tspan></text>
+    </g>
+    <g transform="translate(520 -170)" id="go-channel-slice-cloned">
+      <g font-weight="650" data-text-role="key">
+        <text x="22" y="286" font-family="Menlo, Consolas, monospace" font-size="21">ch &lt;- bytes.Clone(buf)</text>
+        <text x="498" y="286" fill="#216A53" text-anchor="end">独立的底层数组</text>
+      </g>
+      <text x="145" y="337" font-family="Menlo, Consolas, monospace" text-anchor="end" fill="#315570" font-size="22">buf</text>
+      <circle cx="171" cy="330" r="5" fill="#315570"/>
+      <path d="M171 330H239M231 323L239 330 231 337" fill="none" stroke="#315570" stroke-width="2.8"/>
+      <rect x="22" y="364" width="166" height="40" rx="7" fill="#E0EFE7" stroke="#77A18F" stroke-width="1.5"/>
+      <text x="35" y="391" fill="#216A53">槽内的切片值</text>
+      <circle cx="171" cy="384" r="5" fill="#216A53"/>
+      <path d="M171 384H239M231 377L239 384 231 391" fill="none" stroke="#26765D" stroke-width="2.8"/>
+      <g transform="translate(246 309)" font-family="Menlo, Consolas, monospace" font-size="26" font-weight="650" text-anchor="middle" fill="#315570">
+        <rect width="135" height="42" rx="7" fill="#E3ECF2"/>
+        <path d="M7 0H45V42H7Q0 42 0 35V7Q0 0 7 0" fill="#F8E1D9"/>
+        <path d="M45 0V42M90 0V42" stroke="#9AAEBB" stroke-width="1.6"/>
+        <text x="22.5" y="29" fill="#A14330">x</text>
+        <text x="67.5" y="29">b</text>
+        <text x="112.5" y="29">c</text>
+      </g>
+      <g transform="translate(246 363)" font-family="Menlo, Consolas, monospace" font-size="26" font-weight="650" text-anchor="middle" fill="#216A53">
+        <rect width="135" height="42" rx="7" fill="#DDEFE5"/>
+        <path d="M45 0V42M90 0V42" stroke="#81A995" stroke-width="1.6"/>
+        <text x="22.5" y="29">a</text>
+        <text x="67.5" y="29">b</text>
+        <text x="112.5" y="29">c</text>
+      </g>
+      <text x="498" y="338" text-anchor="end" fill="#526D7A">原数组</text>
+      <text x="498" y="392" text-anchor="end" fill="#216A53" font-weight="650" data-text-role="key">输出 <tspan font-family="Menlo, Consolas, monospace" font-size="24">abc</tspan></text>
+    </g>
+  </g>
+</svg>

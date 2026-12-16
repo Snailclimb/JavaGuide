@@ -504,6 +504,8 @@ HTML 和 CSS 相对 JS 来说就比较简单了。你可以在 [W3school](http:/
 
 JavaScript 的水更深，也是前端面试中的重心。
 
+如果你想借助 AI 给自己的后端项目加个管理页面，可以先看[后端开发者必知的 JavaScript 和 TypeScript 核心知识](../full-stack/javascript-typescript-for-backend.md)，再挑几道[前后端交互常见面试题](../interview-preparation/frontend-backend-interaction-interview-questions.md)练练手。
+
 学习 JS 的话，[MDN](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript) 上的 JS 相关的内容是必须要看的！上面的内容很全面，质量非常高！
 
 除此之外，开源的 JS 教程[《The Modern JavaScript Tutorial》](https://javascript.info/)非常赞！目前的话，这个系列的教程还被翻译成了多国的语言。

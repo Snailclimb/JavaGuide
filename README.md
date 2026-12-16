@@ -142,6 +142,13 @@ JVM 这部分内容主要参考 [JVM 虚拟机规范-Java8](https://docs.oracle.
 - [Java 24 新特性概览](./docs/java/new-features/java24.md)
 - [Java 25 新特性概览](./docs/java/new-features/java25.md)
 
+## Go
+
+- [Go 基础常见面试题总结](./docs/go/go-basic-questions.md)
+- [Go 并发编程常见面试题总结](./docs/go/go-concurrency-questions.md)
+- [Go 运行时常见面试题总结](./docs/go/go-runtime-questions.md)
+- [Go 后端开发常见面试题总结](./docs/go/go-backend-questions.md)
+
 ## 计算机基础
 
 ### 操作系统

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="425" viewBox="0 0 520 325" role="img" aria-labelledby="json-alias-title json-alias-desc" lang="zh-CN">
+  <title id="json-alias-title">加了 @JsonAlias 之后，name 能进也能出吗？</title>
+  <desc id="json-alias-desc">给 displayName 加上 @JsonAlias("name") 后，请求 JSON 里的 name 或 displayName 都能读入。把同一个对象再写成 JSON 时，输出的字段名仍然只有 displayName。</desc>
+  <rect width="520" height="325" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="json-alias-heading">
+      <g transform="translate(24 14)" stroke="#315570" fill="none" stroke-width="2"><path d="M9 3H6Q4 3 4 6v5l-3 3 3 3v5q0 3 3 3h2m10-22h3q2 0 2 3v5l3 3-3 3v5q0 3-3 3h-2"/></g>
+      <text x="65" y="37" font-size="22" font-weight="650">@JsonAlias("name") 会返回 name 吗？</text>
+    </g>
+    <g id="json-alias-input">
+      <text x="24" y="79" font-size="18" font-weight="650" fill="#315570">请求 JSON</text>
+      <text x="496" y="79" font-size="18" font-weight="620" fill="#545F60" text-anchor="end">Java 属性</text>
+      <rect x="24" y="94" width="148" height="39" rx="7" fill="#E4EEF5"/>
+      <text x="98" y="120" font-size="18" font-weight="600" fill="#315570" text-anchor="middle" font-family="Menlo, Consolas, monospace">name</text>
+      <rect x="24" y="158" width="148" height="39" rx="7" fill="#E4EEF5"/>
+      <text x="98" y="184" font-size="18" font-weight="600" fill="#315570" text-anchor="middle" font-family="Menlo, Consolas, monospace">displayName</text>
+      <text x="98" y="152" font-size="17" font-weight="500" fill="#545F60" text-anchor="middle">或</text>
+      <path d="M172 114H209Q224 114 224 129V162Q224 178 209 178H172" stroke="#315570" stroke-width="2.2" fill="none"/>
+      <text x="283" y="133" font-size="17" font-weight="600" fill="#315570" text-anchor="middle">反序列化</text>
+      <path d="M224 146H346" stroke="#315570" stroke-width="2.25" fill="none"/>
+      <path d="M338 141L346 146l-8 5" stroke="#315570" stroke-width="2.25" fill="none"/>
+      <rect x="348" y="126" width="148" height="39" rx="7" fill="#EAEBE6"/>
+      <text x="422" y="152" font-size="18" font-weight="600" text-anchor="middle" font-family="Menlo, Consolas, monospace">displayName</text>
+    </g>
+    <g id="json-alias-output">
+      <path d="M24 211H496" stroke="#CFD5D0" stroke-width="1.4" fill="none"/>
+      <text x="24" y="240" font-size="18" font-weight="650" fill="#226651">响应 JSON</text>
+      <text x="496" y="240" font-size="18" font-weight="620" fill="#545F60" text-anchor="end">同一个 Java 属性</text>
+      <rect x="348" y="256" width="148" height="39" rx="7" fill="#EAEBE6"/>
+      <text x="422" y="282" font-size="18" font-weight="600" text-anchor="middle" font-family="Menlo, Consolas, monospace">displayName</text>
+      <rect x="24" y="256" width="148" height="39" rx="7" fill="#DCEEE5"/>
+      <text x="98" y="282" font-size="18" font-weight="600" fill="#226651" text-anchor="middle" font-family="Menlo, Consolas, monospace">displayName</text>
+      <text x="260" y="266" font-size="17" font-weight="600" fill="#226651" text-anchor="middle">序列化</text>
+      <path d="M347 277H174" stroke="#226651" stroke-width="2.25" fill="none"/>
+      <path d="M182 272L174 277l8 5" stroke="#226651" stroke-width="2.25" fill="none"/>
+      <text x="260" y="304" font-size="16" font-weight="500" fill="#545F60" text-anchor="middle">不会多出 name</text>
+    </g>
+  </g>
+</svg>

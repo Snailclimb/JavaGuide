@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="258" viewBox="0 0 720 258" role="img" lang="zh-CN" aria-labelledby="string-builder-title string-builder-desc">
+  <title id="string-builder-title">循环拼接 3 个订单号，哪些字节被反复复制了？</title>
+  <desc id="string-builder-desc">A、B、C 各代表一个 10 字节的订单号，不加逗号。循环用 += 拼接时，第二次复制已有的 A，第三次再复制 A 和 B，旧内容共复制 30 字节。空的 strings.Builder 先调用 Grow(30)，再用 WriteString 依次追加三个订单号，已有内容留在原位。</desc>
+  <rect width="720" height="258" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-weight="550" font-size="16" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="string-builder-header">
+      <text x="22" y="32" fill="#315570" font-size="17" font-family="Menlo, Consolas, monospace">拼接订单号 A、B、C</text>
+      <text x="698" y="32" text-anchor="end" fill="#536360" font-size="15">每个订单号 10 字节，不加逗号</text>
+      <path d="M22 47H698" fill="none" stroke="#D3DCD8" stroke-width="1.25"/>
+    </g>
+      <text x="250" y="74" text-anchor="middle" fill="#536360" font-size="15">写入 A</text>
+      <text x="424" y="74" text-anchor="middle" fill="#536360" font-size="15">写入 B</text>
+      <text x="598" y="74" text-anchor="middle" fill="#536360" font-size="15">写入 C</text>
+    <g id="string-builder-concat">
+      <text x="90" y="103" text-anchor="middle" fill="#A14330" font-family="Menlo, Consolas, monospace">s += id</text>
+      <text x="90" y="128" text-anchor="middle" fill="#536360" font-size="15">拼出新字符串</text>
+      <rect x="187" y="87" width="40" height="39" rx="5" fill="#DDEFE5"/>
+      <text x="207" y="113" text-anchor="middle" fill="#216A53" font-size="18" font-family="Menlo, Consolas, monospace">A</text>
+      <path d="M236 107L353 107m-6-5 6 5-6 5" fill="none" stroke="#A14330" stroke-width="1.8"/>
+      <rect x="361" y="87" width="40" height="39" rx="5" fill="#F7E3DA"/>
+      <text x="381" y="113" text-anchor="middle" fill="#A14330" font-size="18" font-family="Menlo, Consolas, monospace">A</text>
+      <rect x="404" y="87" width="40" height="39" rx="5" fill="#DDEFE5"/>
+      <text x="424" y="113" text-anchor="middle" fill="#216A53" font-size="18" font-family="Menlo, Consolas, monospace">B</text>
+      <path d="M453 107L527 107m-6-5 6 5-6 5" fill="none" stroke="#A14330" stroke-width="1.8"/>
+      <rect x="535" y="87" width="40" height="39" rx="5" fill="#F7E3DA"/>
+      <text x="555" y="113" text-anchor="middle" fill="#A14330" font-size="18" font-family="Menlo, Consolas, monospace">A</text>
+      <rect x="578" y="87" width="40" height="39" rx="5" fill="#F7E3DA"/>
+      <text x="598" y="113" text-anchor="middle" fill="#A14330" font-size="18" font-family="Menlo, Consolas, monospace">B</text>
+      <rect x="621" y="87" width="40" height="39" rx="5" fill="#DDEFE5"/>
+      <text x="641" y="113" text-anchor="middle" fill="#216A53" font-size="18" font-family="Menlo, Consolas, monospace">C</text>
+      <text x="250" y="149" text-anchor="middle" fill="#536360" font-size="15">首次写入</text>
+      <text x="424" y="149" text-anchor="middle" fill="#A14330">复制 10 字节</text>
+      <text x="598" y="149" text-anchor="middle" fill="#A14330" font-size="15">再复制 20 字节，合计 30</text>
+      <path d="M22 164H698" fill="none" stroke="#D3DCD8" stroke-width="1.25"/>
+    </g>
+    <g id="string-builder-builder">
+      <text x="90" y="195" text-anchor="middle" fill="#216A53" font-family="Menlo, Consolas, monospace">strings.Builder</text>
+      <text x="90" y="220" text-anchor="middle" fill="#536360" font-size="15">先调用 Grow(30)</text>
+      <rect x="187" y="179" width="40" height="39" rx="5" fill="#DDEFE5"/>
+      <text x="207" y="205" text-anchor="middle" fill="#216A53" font-size="18" font-family="Menlo, Consolas, monospace">A</text>
+      <path d="M231 180h38v37h-38Z" fill="none" stroke="#9BAEAB" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <path d="M274 180h38v37h-38Z" fill="none" stroke="#9BAEAB" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <path d="M319 199L353 199m-6-5 6 5-6 5" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <rect x="361" y="179" width="40" height="39" rx="5" fill="#E3ECF2"/>
+      <text x="381" y="205" text-anchor="middle" fill="#315570" font-size="18" font-family="Menlo, Consolas, monospace">A</text>
+      <rect x="404" y="179" width="40" height="39" rx="5" fill="#DDEFE5"/>
+      <text x="424" y="205" text-anchor="middle" fill="#216A53" font-size="18" font-family="Menlo, Consolas, monospace">B</text>
+      <path d="M448 180h38v37h-38Z" fill="none" stroke="#9BAEAB" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <path d="M493 199L527 199m-6-5 6 5-6 5" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <rect x="535" y="179" width="40" height="39" rx="5" fill="#E3ECF2"/>
+      <text x="555" y="205" text-anchor="middle" fill="#315570" font-size="18" font-family="Menlo, Consolas, monospace">A</text>
+      <rect x="578" y="179" width="40" height="39" rx="5" fill="#E3ECF2"/>
+      <text x="598" y="205" text-anchor="middle" fill="#315570" font-size="18" font-family="Menlo, Consolas, monospace">B</text>
+      <rect x="621" y="179" width="40" height="39" rx="5" fill="#DDEFE5"/>
+      <text x="641" y="205" text-anchor="middle" fill="#216A53" font-size="18" font-family="Menlo, Consolas, monospace">C</text>
+      <text x="250" y="240" text-anchor="middle" fill="#315570" font-size="15">预留 30 字节</text>
+      <text x="424" y="240" text-anchor="middle" fill="#216A53">追加 B</text>
+      <text x="598" y="240" text-anchor="middle" fill="#216A53" font-size="15">追加 C，旧内容留在原位</text>
+    </g>
+  </g>
+</svg>

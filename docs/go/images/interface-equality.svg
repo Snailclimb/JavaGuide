@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="226" viewBox="0 0 720 226" role="img" lang="zh-CN" aria-labelledby="interface-equality-title interface-equality-desc">
+  <title id="interface-equality-title">两个 any 做相等比较，什么时候返回 false，什么时候 panic？</title>
+  <desc id="interface-equality-desc">比较两个非 nil 的 any。动态类型不同，直接得到 false，即使装的分别是 []int 和 []string。两边都是 []int 时，因切片类型不可比较而 panic。两边都是 int(42) 时，类型相同且值相等，得到 true。</desc>
+  <rect width="720" height="226" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-weight="550" font-size="16" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="interface-equality-header">
+      <text x="22" y="32" fill="#315570" font-size="17" font-family="Menlo, Consolas, monospace" font-weight="650" data-text-role="key">x == y</text>
+      <text x="698" y="32" text-anchor="end" fill="#536360" font-size="15">x、y 都是非 nil 的 any，先看动态类型</text>
+      <path d="M22 47H698" fill="none" stroke="#D3DCD8" stroke-width="1.25"/>
+    </g>
+    <g id="interface-equality-unlike">
+      <rect x="25" y="63" width="190" height="61" rx="7" fill="#E3ECF2"/>
+      <text x="120" y="87" text-anchor="middle" fill="#315570" font-family="Menlo, Consolas, monospace">[]int{42}</text>
+      <text x="120" y="111" text-anchor="middle" fill="#315570" font-family="Menlo, Consolas, monospace">[]string{"42"}</text>
+      <text x="120" y="151" text-anchor="middle" font-size="15">类型不同，跳过值比较</text>
+      <path d="M120 162L120 179m-5-6 5 6 5-6" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <text x="120" y="206" text-anchor="middle" fill="#315570" font-size="19" font-family="Menlo, Consolas, monospace" font-weight="650" data-text-role="key">false</text>
+    </g>
+    <g id="interface-equality-slices">
+      <path d="M240 63V207" fill="none" stroke="#D3DCD8" stroke-width="1.2"/>
+      <rect x="265" y="63" width="190" height="61" rx="7" fill="#F7E3DA"/>
+      <text x="360" y="87" text-anchor="middle" fill="#A14330" font-family="Menlo, Consolas, monospace">[]int{42}</text>
+      <text x="360" y="111" text-anchor="middle" fill="#A14330" font-family="Menlo, Consolas, monospace">[]int{42}</text>
+      <text x="360" y="151" text-anchor="middle" font-size="15">同为 []int，不可比较</text>
+      <path d="M360 162L360 179m-5-6 5 6 5-6" fill="none" stroke="#A14330" stroke-width="1.8"/>
+      <text x="360" y="206" text-anchor="middle" fill="#A14330" font-size="19" font-family="Menlo, Consolas, monospace" font-weight="650" data-text-role="key">panic</text>
+    </g>
+    <g id="interface-equality-numbers">
+      <path d="M480 63V207" fill="none" stroke="#D3DCD8" stroke-width="1.2"/>
+      <rect x="505" y="63" width="190" height="61" rx="7" fill="#DDEFE5"/>
+      <text x="600" y="87" text-anchor="middle" fill="#216A53" font-family="Menlo, Consolas, monospace">int(42)</text>
+      <text x="600" y="111" text-anchor="middle" fill="#216A53" font-family="Menlo, Consolas, monospace">int(42)</text>
+      <text x="600" y="151" text-anchor="middle" font-size="15">同为 int，42 == 42</text>
+      <path d="M600 162L600 179m-5-6 5 6 5-6" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <text x="600" y="206" text-anchor="middle" fill="#216A53" font-size="19" font-family="Menlo, Consolas, monospace" font-weight="650" data-text-role="key">true</text>
+    </g>
+  </g>
+</svg>

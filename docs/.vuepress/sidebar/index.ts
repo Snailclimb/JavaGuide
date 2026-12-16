@@ -65,6 +65,10 @@ export default sidebar({
           text: "⭐后端项目面试怎么讲？",
           link: "backend-project-interview-guide",
         },
+        {
+          text: "前后端交互常见面试题",
+          link: "frontend-backend-interaction-interview-questions",
+        },
         "how-to-handle-interview-nerves",
         "internship-experience",
       ],
@@ -227,6 +231,18 @@ export default sidebar({
             "java25",
           ],
         },
+      ],
+    },
+    {
+      text: "Go",
+      icon: ICONS.CODE,
+      prefix: "go/",
+      collapsible: true,
+      children: [
+        "go-basic-questions",
+        "go-concurrency-questions",
+        "go-runtime-questions",
+        "go-backend-questions",
       ],
     },
     {
@@ -422,6 +438,38 @@ export default sidebar({
           link: "mybatis/mybatis-interview",
         },
         "netty",
+      ],
+    },
+    {
+      text: "全栈开发实战",
+      icon: ICONS.CODE,
+      prefix: "full-stack/",
+      collapsible: true,
+      children: [
+        {
+          text: "后端开发者必知的 JavaScript 和 TypeScript 核心知识",
+          link: "javascript-typescript-for-backend",
+        },
+        {
+          text: "后端开发者需要了解哪些 Vue 和 React 知识？",
+          link: "vue-react-for-backend",
+        },
+        {
+          text: "前后端分离项目部署常见问题总结",
+          link: "frontend-backend-deployment",
+        },
+        {
+          text: "接口如何保证向后兼容？",
+          link: "spring-dto-compatibility",
+        },
+        {
+          text: "如何判断 AI 生成的测试是否有效？",
+          link: "ai-generated-tests",
+        },
+        {
+          text: "接口响应很快，为什么页面打开还是很慢？",
+          link: "frontend-backend-performance",
+        },
       ],
     },
     {

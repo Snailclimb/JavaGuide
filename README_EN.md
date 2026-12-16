@@ -122,6 +122,13 @@ The JVM part mainly refers to the [JVM Specification - Java 8](https://docs.orac
 - [Java 24 New Features Overview](./docs/java/new-features/java24.md)
 - [Java 25 New Features Overview](./docs/java/new-features/java25.md)
 
+## Go
+
+- [Common Interview Questions on Go Fundamentals](./docs/go/go-basic-questions.md)
+- [Common Interview Questions on Concurrency in Go](./docs/go/go-concurrency-questions.md)
+- [Common Interview Questions on the Go Runtime](./docs/go/go-runtime-questions.md)
+- [Common Interview Questions on Backend Development with Go](./docs/go/go-backend-questions.md)
+
 ## Computer Fundamentals
 
 ### Operating Systems

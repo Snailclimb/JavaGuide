@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="612" viewBox="0 0 520 468" role="img" aria-labelledby="request-waterfall-title request-waterfall-desc" lang="zh-CN">
+  <title id="request-waterfall-title">供应商查询提前到了什么时候？</title>
+  <desc id="request-waterfall-desc">三次代表性实测按相同的毫秒刻度，从点击开始计时。条形是发出请求到收完响应，菱形标记详情文字显示。订单返回就查供应商，第三种写法让供应商查询从 760.4 毫秒提前到 188.5 毫秒。</desc>
+  <rect width="520" height="468" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="request-waterfall-heading">
+      <g transform="translate(24 14)" stroke="#315570" fill="none" stroke-width="2"><rect x="1" y="4" width="10" height="5" rx="1" fill="#E4EEF5"/><rect x="1" y="13" width="21" height="5" rx="1" fill="#E4EEF5"/><rect x="15" y="22" width="12" height="5" rx="1" fill="#DCEEE5"/></g>
+      <text x="65" y="37" font-size="22" font-weight="650">查询供应商，得等审批记录吗？</text>
+    </g>
+    <g id="request-waterfall-axis">
+      <rect x="24" y="58" width="28" height="10" rx="3" fill="#315570"/>
+      <text x="61" y="70" font-size="16" font-weight="500" fill="#545F60">请求开始至收完响应</text>
+      <path d="M270 56l8 8-8 8-8-8Z" stroke="#232A2B" stroke-width="1" fill="#232A2B"/>
+      <text x="288" y="70" font-size="16" font-weight="500" fill="#545F60">详情文字显示</text>
+      <text x="499" y="70" font-size="16" font-weight="500" fill="#545F60" text-anchor="end">单位 ms</text>
+      <text x="98" y="104" font-size="16" font-weight="500" fill="#545F60" text-anchor="middle" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="196" y="104" font-size="16" font-weight="500" fill="#545F60" text-anchor="middle" font-family="Menlo, Consolas, monospace">400</text>
+      <text x="294" y="104" font-size="16" font-weight="500" fill="#545F60" text-anchor="middle" font-family="Menlo, Consolas, monospace">800</text>
+      <text x="392" y="104" font-size="16" font-weight="500" fill="#545F60" text-anchor="middle" font-family="Menlo, Consolas, monospace">1200</text>
+      <text x="490" y="104" font-size="16" font-weight="500" fill="#545F60" text-anchor="middle" font-family="Menlo, Consolas, monospace">1600</text>
+      <text x="24" y="104" font-size="16" font-weight="500" fill="#545F60">点击后</text>
+    </g>
+    <g id="request-waterfall-serial">
+      <rect x="16" y="117" width="488" height="107" rx="8" fill="#FFFEFA"/>
+      <text x="25" y="140" font-size="18" font-weight="620">依次发出三个请求</text>
+      <text x="492" y="140" font-size="18" font-weight="650" text-anchor="end" font-family="Menlo, Consolas, monospace">1554.5 ms</text>
+      <path d="M98 150v67" stroke="#D8DFDC" stroke-width="1.3" fill="none" stroke-dasharray="3 4"/>
+      <path d="M196 150v67" stroke="#D8DFDC" stroke-width="1.3" fill="none" stroke-dasharray="3 4"/>
+      <path d="M294 150v67" stroke="#D8DFDC" stroke-width="1.3" fill="none" stroke-dasharray="3 4"/>
+      <path d="M392 150v67" stroke="#D8DFDC" stroke-width="1.3" fill="none" stroke-dasharray="3 4"/>
+      <path d="M490 150v67" stroke="#D8DFDC" stroke-width="1.3" fill="none" stroke-dasharray="3 4"/>
+      <text x="85" y="166" font-size="16" font-weight="560" fill="#545F60" text-anchor="end">订单</text>
+      <rect x="98.51" y="154" width="45.11" height="12" rx="3" fill="#315570"/>
+      <text x="85" y="189" font-size="16" font-weight="560" fill="#545F60" text-anchor="end">审批记录</text>
+      <rect x="144.38" y="177" width="184.63" height="12" rx="3" fill="#718EA5"/>
+      <text x="85" y="212" font-size="16" font-weight="560" fill="#226651" text-anchor="end">供应商</text>
+      <rect x="329.52" y="200" width="135.71" height="12" rx="3" fill="#226651"/>
+      <path d="M478.85 153v62" stroke="#232A2B" stroke-width="1.7" fill="none"/>
+      <path d="M478.85 148l6 6-6 6-6-6Z" stroke="#232A2B" stroke-width="1" fill="#232A2B"/>
+    </g>
+    <g id="request-waterfall-partial">
+      <rect x="16" y="231" width="488" height="107" rx="8" fill="#FFFEFA"/>
+      <text x="25" y="254" font-size="18" font-weight="620">等订单和审批记录都返回</text>
+      <text x="492" y="254" font-size="18" font-weight="650" text-anchor="end" font-family="Menlo, Consolas, monospace">1355.6 ms</text>
+      <path d="M98 264v67" stroke="#D8DFDC" stroke-width="1.3" fill="none" stroke-dasharray="3 4"/>
+      <path d="M196 264v67" stroke="#D8DFDC" stroke-width="1.3" fill="none" stroke-dasharray="3 4"/>
+      <path d="M294 264v67" stroke="#D8DFDC" stroke-width="1.3" fill="none" stroke-dasharray="3 4"/>
+      <path d="M392 264v67" stroke="#D8DFDC" stroke-width="1.3" fill="none" stroke-dasharray="3 4"/>
+      <path d="M490 264v67" stroke="#D8DFDC" stroke-width="1.3" fill="none" stroke-dasharray="3 4"/>
+      <text x="85" y="280" font-size="16" font-weight="560" fill="#545F60" text-anchor="end">订单</text>
+      <rect x="98.59" y="268" width="45.05" height="12" rx="3" fill="#315570"/>
+      <text x="85" y="303" font-size="16" font-weight="560" fill="#545F60" text-anchor="end">审批记录</text>
+      <rect x="98.61" y="291" width="184.83" height="12" rx="3" fill="#718EA5"/>
+      <text x="85" y="326" font-size="16" font-weight="560" fill="#226651" text-anchor="end">供应商</text>
+      <rect x="284.3" y="314" width="135.88" height="12" rx="3" fill="#226651"/>
+      <path d="M430.12 267v62" stroke="#232A2B" stroke-width="1.7" fill="none"/>
+      <path d="M430.12 262l6 6-6 6-6-6Z" stroke="#232A2B" stroke-width="1" fill="#232A2B"/>
+    </g>
+    <g id="request-waterfall-parallel">
+      <rect x="16" y="345" width="488" height="107" rx="8" fill="#FFFEFA"/>
+      <text x="25" y="368" font-size="18" font-weight="620">订单返回就查供应商</text>
+      <text x="492" y="368" font-size="18" font-weight="650" text-anchor="end" font-family="Menlo, Consolas, monospace">808.2 ms</text>
+      <path d="M98 378v67" stroke="#D8DFDC" stroke-width="1.3" fill="none" stroke-dasharray="3 4"/>
+      <path d="M196 378v67" stroke="#D8DFDC" stroke-width="1.3" fill="none" stroke-dasharray="3 4"/>
+      <path d="M294 378v67" stroke="#D8DFDC" stroke-width="1.3" fill="none" stroke-dasharray="3 4"/>
+      <path d="M392 378v67" stroke="#D8DFDC" stroke-width="1.3" fill="none" stroke-dasharray="3 4"/>
+      <path d="M490 378v67" stroke="#D8DFDC" stroke-width="1.3" fill="none" stroke-dasharray="3 4"/>
+      <text x="85" y="394" font-size="16" font-weight="560" fill="#545F60" text-anchor="end">订单</text>
+      <rect x="98.64" y="382" width="45.25" height="12" rx="3" fill="#315570"/>
+      <text x="85" y="417" font-size="16" font-weight="560" fill="#545F60" text-anchor="end">审批记录</text>
+      <rect x="98.64" y="405" width="184.34" height="12" rx="3" fill="#718EA5"/>
+      <text x="85" y="440" font-size="16" font-weight="560" fill="#226651" text-anchor="end">供应商</text>
+      <rect x="144.18" y="428" width="135.49" height="12" rx="3" fill="#226651"/>
+      <path d="M296.01 381v62" stroke="#232A2B" stroke-width="1.7" fill="none"/>
+      <path d="M296.01 376l6 6-6 6-6-6Z" stroke="#232A2B" stroke-width="1" fill="#232A2B"/>
+    </g>
+  </g>
+</svg>

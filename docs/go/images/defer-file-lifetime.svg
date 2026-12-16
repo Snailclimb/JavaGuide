@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="252" viewBox="0 0 720 252" role="img" lang="zh-CN" aria-labelledby="defer-file-lifetime-title defer-file-lifetime-desc">
+  <title id="defer-file-lifetime-title">同样写 defer f.Close()，为什么提取 checkFile 后能及时关文件？</title>
+  <desc id="defer-file-lifetime-desc">以依次成功处理三个文件为例。defer 写在 checkFiles 的循环中时，三个文件都等到 checkFiles 返回前才关闭，最多同时打开三个。逐个调用 checkFile 时，每次返回前就关掉当前文件，最多同时打开一个。</desc>
+  <rect width="720" height="252" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-weight="550" font-size="16" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="defer-file-lifetime-header">
+      <text x="22" y="32" fill="#315570" font-size="17" font-family="Menlo, Consolas, monospace" font-weight="650" data-text-role="key">defer f.Close()</text>
+      <text x="698" y="32" text-anchor="end" fill="#536360" font-size="15">假设依次成功处理 3 个文件</text>
+      <path d="M22 47H698" fill="none" stroke="#D3DCD8" stroke-width="1.25"/>
+    </g>
+      <path d="M360 62V207" fill="none" stroke="#D3DCD8" stroke-width="1.2"/>
+    <g id="defer-file-lifetime-loop">
+      <text x="18" y="76" fill="#315570" font-size="17" font-family="Menlo, Consolas, monospace">checkFiles</text>
+      <text x="342" y="76" text-anchor="end" fill="#315570" font-size="15">返回时关，最多开 3 个</text>
+      <text x="116" y="101" text-anchor="middle" fill="#536360" font-size="14">第 1 轮</text>
+      <text x="18" y="132" fill="#315570" font-size="14">文件 1</text>
+      <rect x="73" y="114" width="266" height="24" rx="5" fill="#E3ECF2"/>
+      <circle cx="85" cy="126" r="3.5" fill="#315570"/>
+      <path d="M323 121l10 10m-10 0 10-10" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <text x="206" y="101" text-anchor="middle" fill="#536360" font-size="14">第 2 轮</text>
+      <text x="18" y="164" fill="#315570" font-size="14">文件 2</text>
+      <rect x="163" y="146" width="176" height="24" rx="5" fill="#E3ECF2"/>
+      <circle cx="175" cy="158" r="3.5" fill="#315570"/>
+      <path d="M323 153l10 10m-10 0 10-10" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <text x="296" y="101" text-anchor="middle" fill="#536360" font-size="14">第 3 轮</text>
+      <text x="18" y="196" fill="#315570" font-size="14">文件 3</text>
+      <rect x="253" y="178" width="86" height="24" rx="5" fill="#E3ECF2"/>
+      <circle cx="265" cy="190" r="3.5" fill="#315570"/>
+      <path d="M323 185l10 10m-10 0 10-10" fill="none" stroke="#315570" stroke-width="1.8"/>
+    </g>
+    <g id="defer-file-lifetime-each">
+      <text x="378" y="76" fill="#216A53" font-size="17" font-family="Menlo, Consolas, monospace">checkFile</text>
+      <text x="702" y="76" text-anchor="end" fill="#216A53" font-size="15">每轮都关，最多开 1 个</text>
+      <text x="476" y="101" text-anchor="middle" fill="#536360" font-size="14">第 1 轮</text>
+      <text x="378" y="132" fill="#216A53" font-size="14">文件 1</text>
+      <rect x="433" y="114" width="86" height="24" rx="5" fill="#DDEFE5"/>
+      <circle cx="445" cy="126" r="3.5" fill="#216A53"/>
+      <path d="M503 121l10 10m-10 0 10-10" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <text x="566" y="101" text-anchor="middle" fill="#536360" font-size="14">第 2 轮</text>
+      <text x="378" y="164" fill="#216A53" font-size="14">文件 2</text>
+      <rect x="523" y="146" width="86" height="24" rx="5" fill="#DDEFE5"/>
+      <circle cx="535" cy="158" r="3.5" fill="#216A53"/>
+      <path d="M593 153l10 10m-10 0 10-10" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <text x="656" y="101" text-anchor="middle" fill="#536360" font-size="14">第 3 轮</text>
+      <text x="378" y="196" fill="#216A53" font-size="14">文件 3</text>
+      <rect x="613" y="178" width="86" height="24" rx="5" fill="#DDEFE5"/>
+      <circle cx="625" cy="190" r="3.5" fill="#216A53"/>
+      <path d="M683 185l10 10m-10 0 10-10" fill="none" stroke="#216A53" stroke-width="1.8"/>
+    </g>
+    <g id="defer-file-lifetime-legend">
+      <path d="M22 215H698" fill="none" stroke="#D3DCD8" stroke-width="1.25"/>
+      <circle cx="202" cy="235" r="3.5" fill="#536360"/>
+      <text x="230" y="240" text-anchor="middle" fill="#536360" font-size="14">打开</text>
+      <rect x="304" y="230" width="29" height="10" rx="3" fill="#D3DCD8"/>
+      <text x="376" y="240" text-anchor="middle" fill="#536360" font-size="14">保持打开</text>
+      <path d="M460 230l10 10m-10 0 10-10" fill="none" stroke="#536360" stroke-width="1.8"/>
+      <text x="500" y="240" text-anchor="middle" fill="#536360" font-size="14">关闭</text>
+    </g>
+  </g>
+</svg>

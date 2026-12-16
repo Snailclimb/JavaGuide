@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="408" viewBox="0 0 520 312" role="img" aria-labelledby="latest-search-title latest-search-desc" lang="zh-CN">
+  <title id="latest-search-title">先搜电脑，再搜电脑包，页面最后显示什么？</title>
+  <desc id="latest-search-desc">示意顺序从左到右。序号 1 的电脑查询先发后回。电脑包查询的序号为 2，先查到 2 条。旧响应到达时，校验序号可以避免 30 条旧数据覆盖最新结果。</desc>
+  <rect width="520" height="312" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="latest-search-heading">
+      <g transform="translate(24 14)" stroke="#315570" fill="none" stroke-width="2"><circle cx="12" cy="12" r="9" fill="#E4EEF5"/><path d="M19 19l8 8"/></g>
+      <text x="65" y="37" font-size="22" font-weight="650">先搜电脑，再搜电脑包</text>
+    </g>
+    <g id="latest-search-sequence">
+      <text x="24" y="76" font-size="16" font-weight="500" fill="#545F60">按发生顺序</text>
+      <path d="M128 70H493" stroke="#545F60" stroke-width="1.45" fill="none"/>
+      <path d="M485 65L493 70l-8 5" stroke="#545F60" stroke-width="1.45" fill="none"/>
+      <path d="M143 103V175" stroke="#CFD5D0" stroke-width="1.2" fill="none" stroke-dasharray="3 5"/>
+      <path d="M460 103V175" stroke="#CFD5D0" stroke-width="1.2" fill="none" stroke-dasharray="3 5"/>
+      <text x="24" y="113" font-size="18" font-weight="650" fill="#315570">A  电脑</text>
+      <path d="M143 107H460" stroke="#315570" stroke-width="4" fill="none"/>
+      <circle cx="143" cy="107" r="6" fill="#FFFEFA" stroke="#315570" stroke-width="2"/>
+      <circle cx="460" cy="107" r="6" fill="#315570"/>
+      <text x="151" y="95" font-size="16" font-weight="500" fill="#315570" text-anchor="middle">发出  #1</text>
+      <text x="453" y="95" font-size="16" font-weight="600" fill="#315570" text-anchor="middle">返回 30 条</text>
+      <text x="24" y="164" font-size="18" font-weight="650" fill="#226651">B  电脑包</text>
+      <path d="M228 158H342" stroke="#226651" stroke-width="4" fill="none"/>
+      <circle cx="228" cy="158" r="6" fill="#FFFEFA" stroke="#226651" stroke-width="2"/>
+      <circle cx="342" cy="158" r="6" fill="#226651"/>
+      <text x="228" y="145" font-size="16" font-weight="500" fill="#226651" text-anchor="middle">发出  #2</text>
+      <text x="342" y="145" font-size="16" font-weight="600" fill="#226651" text-anchor="middle">返回 2 条</text>
+    </g>
+    <g id="latest-search-after">
+      <path d="M24 189H496" stroke="#CFD5D0" stroke-width="1.35" fill="none"/>
+      <text x="24" y="217" font-size="18" font-weight="620">A 返回时，最新的请求序号已经是 2</text>
+      <rect x="24" y="232" width="228" height="61" rx="8" fill="#F8E5DE"/>
+      <circle cx="46" cy="262" r="11" fill="#A34231"/>
+      <path d="M42 258l8 8m0-8-8 8" stroke="#FFFEFA" stroke-width="2.3" fill="none"/>
+      <text x="68" y="255" font-size="16" font-weight="500" fill="#A34231">每次返回都更新</text>
+      <text x="68" y="281" font-size="19" font-weight="650" fill="#A34231">电脑  ·  30 条</text>
+      <rect x="268" y="232" width="228" height="61" rx="8" fill="#DCEEE5"/>
+      <circle cx="290" cy="262" r="11" fill="#226651"/>
+      <path d="M285 262l3.4 3.6 6.9-8" stroke="#FFFEFA" stroke-width="2.3" fill="none"/>
+      <text x="312" y="255" font-size="16" font-weight="500" fill="#226651">只更新最新的查询</text>
+      <text x="312" y="281" font-size="19" font-weight="650" fill="#226651">电脑包  ·  2 条</text>
+    </g>
+  </g>
+</svg>

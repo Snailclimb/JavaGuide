@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="212" viewBox="0 0 720 212" role="img" lang="zh-CN" aria-labelledby="pprof-flat-cum-title pprof-flat-cum-desc">
+  <title id="pprof-flat-cum-title">为什么订单导出函数的 flat 很低，cum 却很高？</title>
+  <desc id="pprof-flat-cum-desc">假设 CPU 采样中，订单导出函数自身耗时 10 毫秒，调用的 JSON 编码和压缩分别耗时 60 毫秒和 30 毫秒。观察订单导出函数时，flat 仅计自身的 10 毫秒，cum 包含它调用的函数，共 100 毫秒。色块宽度表示 CPU 时间占比，不表示执行顺序。</desc>
+  <rect width="720" height="212" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="560" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="pprof-flat-cum-input">
+      <text x="20" y="30" font-size="17" font-weight="640" data-text-role="key">订单导出函数</text>
+      <text x="700" y="30" text-anchor="end" fill="#535957">CPU 采样示例</text>
+      <path d="M20 46H700" fill="none" stroke="#D8D9D1" stroke-width="1.25"/>
+    </g>
+    <g id="pprof-flat-cum-flat">
+      <text x="31" y="72" fill="#315570" font-size="17" font-family="Menlo, Consolas, monospace" font-weight="640" data-text-role="key">flat = 10 ms</text>
+      <text x="690" y="72" text-anchor="end" fill="#315570">只计导出函数自身</text>
+      <path d="M63 79L63 91m-4-5 4 5 4-5" fill="none" stroke="#315570" stroke-width="1.8"/>
+    </g>
+    <g id="pprof-flat-cum-samples">
+      <path d="M36 97H96V143H36q-6 0-6-6v-34q0-6 6-6Z" fill="#315570" stroke="none" stroke-width="0"/>
+      <rect x="96" y="97" width="396" height="46" rx="0" fill="#DDEFE6"/>
+      <path d="M492 97h192q6 0 6 6v34q0 6-6 6H492Z" fill="#F8E9CE" stroke="none" stroke-width="0"/>
+      <path d="M96 97v46M492 97v46" fill="none" stroke="#FAF9F6" stroke-width="2"/>
+      <text x="63" y="126" text-anchor="middle" fill="#FFFEFA" font-size="16">自身</text>
+      <text x="294" y="126" text-anchor="middle" fill="#216A53" font-size="17" font-weight="640" data-text-role="key">JSON 编码　60 ms</text>
+      <text x="591" y="126" text-anchor="middle" fill="#975614" font-size="17" font-weight="640" data-text-role="key">压缩　30 ms</text>
+    </g>
+    <g id="pprof-flat-cum-cumulative">
+      <path d="M30 150v6h322l8 6 8-6h322v-6" fill="none" stroke="#535957" stroke-width="1.6"/>
+      <text x="31" y="190" font-size="17" font-family="Menlo, Consolas, monospace" font-weight="640" data-text-role="key">cum = <tspan fill="#315570">10</tspan> + <tspan fill="#216A53">60</tspan> + <tspan fill="#975614">30</tspan> = 100 ms</text>
+      <text x="690" y="190" text-anchor="end" fill="#535957">计入导出函数及其调用的函数</text>
+    </g>
+  </g>
+</svg>

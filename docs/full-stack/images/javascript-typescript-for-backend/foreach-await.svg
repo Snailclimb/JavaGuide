@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="425" viewBox="0 0 520 325" role="img" lang="zh-CN" aria-labelledby="jg-foreach-await-title jg-foreach-await-desc">
+  <title id="jg-foreach-await-title">打印“执行完毕”时，谁还在等？</title>
+  <desc id="jg-foreach-await-desc">forEach 的两个回调都暂停在 await promise。外层 test 打印了 forEach 的返回值 undefined，执行 await result，恢复后打印“执行完毕”。直到 test 调用 resolve()，两个回调才得以继续，依次打印 1 和 2。</desc>
+  <rect width="520" height="325" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linejoin="round" stroke-linecap="round">
+    <g id="jg-foreach-await-heading">
+      <g transform="translate(24 15)" fill="#E4EEF5" stroke="#315570" stroke-width="2">
+        <rect width="28" height="24" rx="4"/>
+        <path d="m6 7 5 5-5 5m9 0h7" fill="none"/>
+      </g>
+      <text x="66" y="37" font-size="22" font-weight="650">打印“执行完毕”时，谁还在等？</text>
+      <g font-size="19" font-weight="620" fill="#315570">
+        <text x="24" y="76">外层的 test()</text>
+        <text x="385" y="76" text-anchor="middle">forEach 的两个回调</text>
+      </g>
+      <path d="M24 88H496" fill="none" stroke="#CFD5D0" stroke-width="1.5"/>
+    </g>
+    <g id="jg-foreach-await-test">
+      <path d="M36 120V283" fill="none" stroke="#A5BAC8" stroke-width="2.5"/>
+      <g stroke="#315570" stroke-width="2.3" fill="#FFFEFA">
+        <circle cx="36" cy="120" r="5"/>
+        <circle cx="36" cy="161" r="5"/>
+        <circle cx="36" cy="202" r="5"/>
+        <circle cx="36" cy="243" r="5" fill="#315570"/>
+        <circle cx="36" cy="284" r="5"/>
+      </g>
+      <g font-size="19" font-weight="550">
+        <text x="56" y="127">调用 forEach</text>
+        <text x="56" y="168">打印 <tspan font-family="Menlo, Consolas, monospace">undefined</tspan></text>
+        <text x="56" y="209" font-family="Menlo, Consolas, monospace">await result</text>
+        <rect x="49" y="226" width="181" height="34" rx="6" fill="#E4EEF5"/>
+        <text x="56" y="250" fill="#315570" font-size="21" font-weight="650" data-text-role="key">打印“执行完毕”</text>
+        <text x="56" y="291" font-family="Menlo, Consolas, monospace" font-size="21" font-weight="650" fill="#226651" data-text-role="key">resolve()</text>
+      </g>
+      <path d="M196 120H267m-7-5 7 5-7 5" fill="none" stroke="#315570" stroke-width="2.2"/>
+    </g>
+    <g id="jg-foreach-await-pending" text-anchor="middle" fill="#865118">
+      <rect x="274" y="102" width="222" height="154" rx="10" fill="#F8EBCB"/>
+      <g font-family="Menlo, Consolas, monospace" font-size="19" font-weight="600">
+        <text x="385" y="128" font-size="21" data-text-role="key">await promise</text>
+        <text x="335" y="164">n = 1</text>
+        <text x="435" y="164">n = 2</text>
+      </g>
+      <g fill="#FFFEFA" stroke="#986323" stroke-width="1.8">
+        <circle cx="335" cy="194" r="15"/>
+        <circle cx="435" cy="194" r="15"/>
+        <path d="M331 188v12m8-12v12m92-12v12m8-12v12" stroke-width="3.5"/>
+      </g>
+      <text x="385" y="239" font-size="19" font-weight="600">等同一个 Promise</text>
+    </g>
+    <g id="jg-foreach-await-resume" fill="#226651">
+      <path d="M180 284H267m-7-5 7 5-7 5" fill="none" stroke="#226651" stroke-width="2.4"/>
+      <rect x="274" y="266" width="222" height="37" rx="8" fill="#DCEEE5"/>
+      <path d="M299 277l12 7-12 7Z"/>
+      <text x="327" y="292" font-size="21" font-weight="650" data-text-role="key">依次打印 1、2</text>
+    </g>
+  </g>
+</svg>

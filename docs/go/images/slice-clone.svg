@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="229" viewBox="0 0 720 229" role="img" lang="zh-CN" aria-labelledby="slice-clone-title slice-clone-desc">
+  <title id="slice-clone-title">用 slices.Clone 复制二维切片后，为什么修改 b 也会影响 a？</title>
+  <desc id="slice-clone-desc">b 和 a 各有一份外层元素。a[0] 和 b[0] 指向同一个存放 1 和 2 的数组，a[1] 和 b[1] 指向另一个存放 3 和 4 的数组。执行 b[0][0] = 9 改写了第一个数组的首元素，因此 a[0] 也读到 [9 2]。</desc>
+  <rect width="720" height="229" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-weight="550" font-size="16" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="slice-clone-header">
+      <text x="22" y="32" fill="#315570" font-size="17" font-family="Menlo, Consolas, monospace" font-weight="650" data-text-role="key">b := slices.Clone(a)</text>
+      <text x="698" y="32" text-anchor="end" fill="#536360" font-size="15">外层切片独立，内层数组共享</text>
+      <path d="M22 47H698" fill="none" stroke="#D3DCD8" stroke-width="1.25"/>
+    </g>
+      <text x="107" y="73" text-anchor="middle" fill="#315570">原切片 a</text>
+      <text x="613" y="73" text-anchor="middle" fill="#216A53">副本 b</text>
+      <text x="360" y="73" text-anchor="middle" fill="#536360">共享的底层数组</text>
+    <g id="slice-clone-row-0">
+      <rect x="22" y="85" width="170" height="41" rx="7" fill="#E3ECF2"/>
+      <rect x="528" y="85" width="170" height="41" rx="7" fill="#DDEFE5"/>
+      <text x="94" y="111" text-anchor="middle" fill="#315570" font-size="18" font-family="Menlo, Consolas, monospace">a[0]</text>
+      <text x="626" y="111" text-anchor="middle" fill="#216A53" font-size="18" font-family="Menlo, Consolas, monospace">b[0]</text>
+      <circle cx="173" cy="105" r="4" fill="#315570"/>
+      <circle cx="547" cy="105" r="4" fill="#216A53"/>
+      <path d="M173 105L241 105m-6-5 6 5-6 5" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <path d="M547 105L479 105m6-5-6 5 6 5" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <rect x="248" y="85" width="224" height="41" rx="7" fill="#FFFEFA" stroke="#9BAEAB" stroke-width="1.2"/>
+      <rect x="248" y="85" width="112" height="41" rx="7" fill="#F7E3DA"/>
+      <path d="M360 85v41" fill="none" stroke="#9BAEAB" stroke-width="1.25"/>
+      <text x="304" y="112" text-anchor="middle" fill="#A14330" font-size="18" font-family="Menlo, Consolas, monospace">1 → 9</text>
+      <text x="416" y="112" text-anchor="middle" fill="#315570" font-size="18" font-family="Menlo, Consolas, monospace">2</text>
+    </g>
+    <g id="slice-clone-row-1">
+      <rect x="22" y="139" width="170" height="41" rx="7" fill="#E3ECF2"/>
+      <rect x="528" y="139" width="170" height="41" rx="7" fill="#DDEFE5"/>
+      <text x="94" y="165" text-anchor="middle" fill="#315570" font-size="18" font-family="Menlo, Consolas, monospace">a[1]</text>
+      <text x="626" y="165" text-anchor="middle" fill="#216A53" font-size="18" font-family="Menlo, Consolas, monospace">b[1]</text>
+      <circle cx="173" cy="159" r="4" fill="#315570"/>
+      <circle cx="547" cy="159" r="4" fill="#216A53"/>
+      <path d="M173 159L241 159m-6-5 6 5-6 5" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <path d="M547 159L479 159m6-5-6 5 6 5" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <rect x="248" y="139" width="224" height="41" rx="7" fill="#FFFEFA" stroke="#9BAEAB" stroke-width="1.2"/>
+      <path d="M360 139v41" fill="none" stroke="#9BAEAB" stroke-width="1.25"/>
+      <text x="304" y="166" text-anchor="middle" fill="#315570" font-size="18" font-family="Menlo, Consolas, monospace">3</text>
+      <text x="416" y="166" text-anchor="middle" fill="#315570" font-size="18" font-family="Menlo, Consolas, monospace">4</text>
+    </g>
+      <path d="M22 192H698" fill="none" stroke="#D3DCD8" stroke-width="1.25"/>
+      <text x="189" y="216" text-anchor="middle" fill="#A14330" font-size="17" font-family="Menlo, Consolas, monospace">b[0][0] = 9</text>
+      <path d="M304 210L414 210m-6-5 6 5-6 5" fill="none" stroke="#536360" stroke-width="1.8"/>
+      <text x="528" y="216" text-anchor="middle" fill="#315570" font-size="17" font-family="Menlo, Consolas, monospace">a[0] → [9 2]</text>
+  </g>
+</svg>

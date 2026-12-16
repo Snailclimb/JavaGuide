@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="442" viewBox="0 0 520 338" role="img" aria-labelledby="debounce-throttle-title debounce-throttle-desc" lang="zh-CN">
+  <title id="debounce-throttle-title">每隔 100 毫秒输入一个字符，搜 Guide 会查几次？</title>
+  <desc id="debounce-throttle-desc">依次在第 0、100、200、300、400 毫秒输入 G、u、i、d、e。防抖每次重新计时，最后一次输入 300 毫秒后查 Guide。这里的节流首次立即查询，之后距上次查询至少 300 毫秒才再查，结束时不补查，所以只在第 0、300 毫秒查 G 和 Guid。</desc>
+  <rect width="520" height="338" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="debounce-throttle-heading">
+      <g transform="translate(24 14)" stroke="#315570" fill="none" stroke-width="2.5">
+        <circle cx="12" cy="12" r="10" fill="#E4EEF5"/>
+        <path d="M19 19l8 8"/>
+      </g>
+      <text x="65" y="37" font-size="22" font-weight="650">连续输入 Guide，会查几次？</text>
+      <path d="M386 23l11 11m0-11-11 11" stroke="#A34231" stroke-width="3"/>
+      <text x="410" y="36" fill="#545F60" font-size="18">本次不查</text>
+    </g>
+    <g id="debounce-throttle-input">
+      <g font-size="18" font-weight="550">
+        <text x="20" y="76">毫秒</text>
+        <text x="20" y="115">输入</text>
+      </g>
+      <g text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="20" font-weight="600">
+        <text x="96" y="76">0</text>
+        <text x="150" y="76">100</text>
+        <text x="204" y="76">200</text>
+        <text x="258" y="76">300</text>
+        <text x="312" y="76">400</text>
+        <text x="366" y="76">500</text>
+        <text x="420" y="76">600</text>
+        <text x="474" y="76">700</text>
+        <g fill="#E4EEF5" stroke="#B4C8D5" stroke-width="1.2">
+          <rect x="78" y="91" width="36" height="34" rx="6"/>
+          <rect x="132" y="91" width="36" height="34" rx="6"/>
+          <rect x="186" y="91" width="36" height="34" rx="6"/>
+          <rect x="240" y="91" width="36" height="34" rx="6"/>
+          <rect x="294" y="91" width="36" height="34" rx="6"/>
+        </g>
+        <g font-size="23" fill="#315570" data-text-role="key">
+          <text x="96" y="116">G</text>
+          <text x="150" y="116">u</text>
+          <text x="204" y="116">i</text>
+          <text x="258" y="116">d</text>
+          <text x="312" y="116">e</text>
+        </g>
+      </g>
+      <text x="401" y="115" font-size="18" fill="#545F60" text-anchor="middle">停止输入</text>
+      <path d="M96 130V266M150 190V228M204 190V228M258 190V266M312 130V228M474 87V176" fill="none" stroke="#BCC8C6" stroke-dasharray="3 5" stroke-width="1.5"/>
+    </g>
+    <g id="debounce-throttle-debounce">
+      <text x="20" y="189" font-size="21" font-weight="650">防抖</text>
+      <g font-size="18" font-weight="550" text-anchor="middle">
+        <text x="204" y="161" fill="#545F60">每次输入都重新计时</text>
+        <text x="393" y="161" fill="#226651">再等 300 ms</text>
+      </g>
+      <path d="M96 182H312" stroke="#788683" stroke-width="2.5" stroke-dasharray="5 5"/>
+      <path d="M312 182H474" stroke="#226651" stroke-width="4"/>
+      <g fill="#FFFEFA" stroke="#788683" stroke-width="2.5">
+        <circle cx="96" cy="182" r="5"/>
+        <circle cx="150" cy="182" r="5"/>
+        <circle cx="204" cy="182" r="5"/>
+        <circle cx="258" cy="182" r="5"/>
+        <circle cx="312" cy="182" r="5" stroke="#226651"/>
+      </g>
+      <circle cx="474" cy="182" r="8" fill="#226651"/>
+      <text x="496" y="215" text-anchor="end" font-size="21" font-weight="650" fill="#226651" data-text-role="key">查 Guide</text>
+    </g>
+    <g id="debounce-throttle-throttle">
+      <text x="20" y="281" font-size="21" font-weight="650">节流</text>
+      <g font-size="18" font-weight="550" fill="#545F60" text-anchor="middle">
+        <text x="177" y="253">300 ms</text>
+        <text x="339" y="253">300 ms</text>
+      </g>
+      <path d="M96 274H420M420 267V281" stroke="#97A5A3" stroke-width="2.5"/>
+      <g fill="#226651">
+        <circle cx="96" cy="274" r="8"/>
+        <circle cx="258" cy="274" r="8"/>
+      </g>
+      <g stroke="#A34231" stroke-width="3.5">
+        <path d="M144 268l12 12m0-12-12 12"/>
+        <path d="M198 268l12 12m0-12-12 12"/>
+        <path d="M306 268l12 12m0-12-12 12"/>
+      </g>
+      <g font-size="21" font-weight="650" fill="#226651" text-anchor="middle" data-text-role="key">
+        <text x="96" y="312">查 G</text>
+        <text x="258" y="312">查 Guid</text>
+      </g>
+      <text x="420" y="312" font-size="18" text-anchor="middle" fill="#545F60">结束时不补查</text>
+    </g>
+  </g>
+</svg>

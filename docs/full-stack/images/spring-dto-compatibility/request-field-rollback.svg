@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="391" viewBox="0 0 520 299" role="img" aria-labelledby="request-field-rollback-title request-field-rollback-desc" lang="zh-CN">
+  <title id="request-field-rollback-title">后端回滚后，还能读到昵称吗？</title>
+  <desc id="request-field-rollback-desc">旧页面用 name 提交昵称 Guide，新页面用 displayName 提交同一个昵称。后端只认 name 时读不到新页面提交的昵称，只认 displayName 时读不到旧页面提交的昵称。两个名字都支持的版本才能同时处理这两种请求。</desc>
+  <rect width="520" height="299" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="request-field-rollback-heading">
+      <g transform="translate(24 13)" fill="none" stroke="#315570" stroke-width="2.5">
+        <path d="M2 11A13 13 0 1 1 4 22M2 2V11H11"/>
+        <path d="M15 8v8l5 3"/>
+      </g>
+      <text x="65" y="36" font-size="22" font-weight="650">后端回滚后，还能读到昵称吗？</text>
+    </g>
+    <g id="request-field-rollback-pages" font-size="19" font-weight="600" text-anchor="middle">
+      <text x="102" y="78">后端支持的</text>
+      <text x="102" y="105">请求字段</text>
+      <rect x="188" y="54" width="310" height="66" rx="8" fill="#E4EEF5"/>
+      <path d="M328 64V110" stroke="#B9CDD8" stroke-width="1.5"/>
+      <g fill="#315570">
+        <text x="258" y="78">旧页面传</text>
+        <text x="413" y="78">新页面传</text>
+        <g font-family="Menlo, Consolas, monospace" font-size="21" data-text-role="key">
+          <text x="258" y="106">name</text>
+          <text x="413" y="106">displayName</text>
+        </g>
+      </g>
+    </g>
+    <g text-anchor="middle" font-size="21" font-weight="600" data-text-role="key">
+      <g id="request-field-rollback-name">
+        <text x="102" y="155" font-family="Menlo, Consolas, monospace">name</text>
+        <text x="258" y="155" font-family="Menlo, Consolas, monospace">Guide</text>
+        <text x="413" y="155" fill="#A34231">读不到</text>
+      </g>
+      <g id="request-field-rollback-both" fill="#226651">
+        <rect x="22" y="173" width="476" height="53" rx="8" fill="#DCEEE5"/>
+        <text x="102" y="207">两个都支持</text>
+        <g font-family="Menlo, Consolas, monospace">
+          <text x="258" y="207">Guide</text>
+          <text x="413" y="207">Guide</text>
+        </g>
+      </g>
+      <g id="request-field-rollback-display">
+        <text x="102" y="262" font-family="Menlo, Consolas, monospace">displayName</text>
+        <text x="258" y="262" fill="#A34231">读不到</text>
+        <text x="413" y="262" font-family="Menlo, Consolas, monospace">Guide</text>
+      </g>
+    </g>
+  </g>
+</svg>

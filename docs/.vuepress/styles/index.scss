@@ -69,6 +69,12 @@ body {
   height: auto;
 }
 
+#markdown-content img.go-diagram,
+#markdown-content img.article-figure {
+  display: block;
+  margin: 1.25rem auto;
+}
+
 .article-promo-image {
   display: block;
   margin: 1rem auto;
@@ -91,6 +97,13 @@ body {
 // ============================================
 // 沉浸式阅读模式 - 隐藏导航栏、侧边栏和目录
 // ============================================
+
+// 1440px 起目录移到正文右侧。退出沉浸模式时，随可用空间逐步恢复主题的目录间距。
+@media (min-width: 1440px) and (max-width: 1472px) {
+  .vp-toc-placeholder #toc {
+    inset-inline-start: calc(100% - 1rem + (100vw - 1440px));
+  }
+}
 
 // 过渡动画
 .vp-navbar,
@@ -159,6 +172,8 @@ html.layout-hidden {
     padding-right: 0 !important;
 
     .vp-page {
+      // 将两侧留白计入 100% 宽度，避免沉浸模式下整页横向滚动。
+      box-sizing: border-box;
       padding-left: 2rem !important;
       padding-right: 2rem !important;
       padding-top: 1rem !important;

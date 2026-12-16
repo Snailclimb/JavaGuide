@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="266" viewBox="0 0 720 266" role="img" lang="zh-CN" aria-labelledby="channel-alternation-title channel-alternation-desc">
+  <title id="channel-alternation-title">交替打印 1 到 6 时，最后一个信号发给谁？</title>
+  <desc id="channel-alternation-desc">main 先往 odd 发送空结构体。奇数任务每次打印后向 even 发送信号，偶数任务在打印 2 和 4 后向 odd 发送信号。奇数任务打印 5、发出最后一个 even 信号后就结束了。打印完 6 不能再向 odd 发送，因为没有人接收。</desc>
+  <rect width="720" height="266" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" font-size="20" font-weight="580" stroke-linecap="round" stroke-linejoin="round">
+    <g id="channel-alternation-heading" font-size="16">
+      <text x="22" y="31">两个 goroutine 交替打印</text>
+      <text x="698" y="31" text-anchor="end">通知对方用的信号是 <tspan font-family="Menlo, Consolas, monospace">struct{}{}</tspan></text>
+      <path d="M21 48H699M21 217H699" stroke="#D8D9D1" stroke-width="1.3"/>
+    </g>
+    <g id="channel-alternation-printers" font-size="16">
+      <text x="22" y="96" fill="#315570">打印奇数</text>
+      <text x="22" y="182" fill="#216A53">打印偶数</text>
+      <path d="M215 90H587M104 176H677" stroke="#BDBEB7" stroke-width="1.5" stroke-dasharray="3 5"/>
+    </g>
+    <g id="channel-alternation-signals" font-family="Menlo, Consolas, monospace" font-size="15" text-anchor="middle">
+      <text x="126" y="96">main</text>
+      <path d="M153 90h51m-7-5 7 5-7 5" fill="none" stroke="#315570" stroke-width="2"/>
+      <text x="179" y="78" fill="#315570">odd</text>
+      <path d="M244 105l56 56m0-8v8h-8" stroke="#26765D" fill="none" stroke-width="2"/>
+      <rect x="247" y="121" width="50" height="24" fill="#FAF9F6"/>
+      <text x="272" y="138" fill="#216A53">even</text>
+      <path d="M334 161l56-56m-8 0h8v8" stroke="#315570" fill="none" stroke-width="2"/>
+      <rect x="337" y="121" width="50" height="24" fill="#FAF9F6"/>
+      <text x="362" y="138" fill="#315570">odd</text>
+      <path d="M424 105l56 56m0-8v8h-8" stroke="#26765D" fill="none" stroke-width="2"/>
+      <rect x="427" y="121" width="50" height="24" fill="#FAF9F6"/>
+      <text x="452" y="138" fill="#216A53">even</text>
+      <path d="M514 161l56-56m-8 0h8v8" stroke="#315570" fill="none" stroke-width="2"/>
+      <rect x="517" y="121" width="50" height="24" fill="#FAF9F6"/>
+      <text x="542" y="138" fill="#315570">odd</text>
+      <path d="M604 105l56 56m0-8v8h-8" stroke="#26765D" fill="none" stroke-width="2"/>
+      <rect x="607" y="121" width="50" height="24" fill="#FAF9F6"/>
+      <text x="632" y="138" fill="#216A53">even</text>
+    </g>
+    <g id="channel-alternation-output" text-anchor="middle" font-size="19" font-weight="650" data-text-role="key">
+      <circle cx="227" cy="90" r="18" fill="#E3ECF2"/>
+      <text x="227" y="96.5" fill="#315570">1</text>
+      <circle cx="317" cy="176" r="18" fill="#DDEFE5"/>
+      <text x="317" y="182.5" fill="#216A53">2</text>
+      <circle cx="407" cy="90" r="18" fill="#E3ECF2"/>
+      <text x="407" y="96.5" fill="#315570">3</text>
+      <circle cx="497" cy="176" r="18" fill="#DDEFE5"/>
+      <text x="497" y="182.5" fill="#216A53">4</text>
+      <circle cx="587" cy="90" r="18" fill="#E3ECF2"/>
+      <text x="587" y="96.5" fill="#315570">5</text>
+      <circle cx="677" cy="176" r="18" fill="#DDEFE5"/>
+      <text x="677" y="182.5" fill="#216A53">6</text>
+    </g>
+    <text x="360" y="247" text-anchor="middle" font-size="16" data-text-role="key">打印 6 后再发 <tspan fill="#315570" font-family="Menlo, Consolas, monospace">odd</tspan>，<tspan fill="#A54430">没人接收，会阻塞</tspan></text>
+  </g>
+</svg>

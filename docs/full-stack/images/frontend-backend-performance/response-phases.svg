@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="340" viewBox="0 0 520 260" role="img" aria-labelledby="response-phases-title response-phases-desc" lang="zh-CN">
+  <title id="response-phases-title">收到首字节后，浏览器还等了多久？</title>
+  <desc id="response-phases-desc">以点击为计时起点。浏览器在 2.1 毫秒开始发送请求，104.7 毫秒收到首字节，186.2 毫秒收完响应。两个阶段分别用了 102.6 和 81.5 毫秒。这次服务端把 JSON 分两次发送，中间停了 80 毫秒。</desc>
+  <rect width="520" height="260" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="response-phases-heading">
+      <g transform="translate(24 13)" fill="none" stroke="#315570" stroke-width="2">
+        <circle cx="14" cy="16" r="11" fill="#E4EEF5"/>
+        <path d="M10 1h8m-4 0v4m8 3 3-3m-11 5v6l5 3"/>
+      </g>
+      <text x="65" y="37" font-size="22" font-weight="650">收到首字节后，还要等多久？</text>
+      <text x="496" y="36" text-anchor="end" font-size="17" fill="#545F60">从点击开始计时</text>
+    </g>
+    <g id="response-phases-events">
+      <g font-size="18" font-weight="550">
+        <text x="24" y="75">开始发送请求</text>
+        <text x="287.05" y="75" text-anchor="middle">收到首字节</text>
+        <text x="496" y="75" text-anchor="end">收完响应</text>
+      </g>
+      <g font-family="Menlo, Consolas, monospace" font-size="21" font-weight="600" data-text-role="key">
+        <text x="24" y="103">2.1 ms</text>
+        <text x="287.05" y="103" text-anchor="middle">104.7 ms</text>
+        <text x="496" y="103" text-anchor="end">186.2 ms</text>
+      </g>
+    </g>
+    <g id="response-phases-intervals" text-anchor="middle">
+      <path d="M24 124H287.05V194H32Q24 194 24 186Z" fill="#E4EEF5"/>
+      <path d="M287.05 124H496V186Q496 194 488 194H287.05Z" fill="#F9EAD4"/>
+      <path d="M24 124H287.05" stroke="#315570" stroke-width="4"/>
+      <path d="M287.05 124H496" stroke="#99511E" stroke-width="4"/>
+      <g fill="#FAF9F6" stroke="#232A2B" stroke-width="2.5">
+        <circle cx="24" cy="124" r="5"/>
+        <circle cx="287.05" cy="124" r="5"/>
+        <circle cx="496" cy="124" r="5"/>
+      </g>
+      <g font-size="18" font-weight="550">
+        <text x="155.52" y="151" fill="#315570">等待首字节</text>
+        <text x="391.52" y="151" fill="#894613">接收剩余内容</text>
+      </g>
+      <g font-family="Menlo, Consolas, monospace" font-size="23" font-weight="650" data-text-role="key">
+        <text x="155.52" y="181" fill="#315570">102.6 ms</text>
+        <text x="391.52" y="181" fill="#894613">81.5 ms</text>
+      </g>
+    </g>
+    <g id="response-phases-server">
+      <g transform="translate(24 215)" stroke="#545F60" fill="none" stroke-width="1.8">
+        <rect width="26" height="10" rx="2"/>
+        <rect y="13" width="26" height="10" rx="2"/>
+        <path d="M5 5h3m-3 13h3"/>
+      </g>
+      <text x="61" y="233" font-size="18" font-weight="520">服务端分两次发送 JSON，中间停了 <tspan fill="#894613" font-weight="650" font-size="21" data-text-role="key">80 ms</tspan></text>
+    </g>
+  </g>
+</svg>

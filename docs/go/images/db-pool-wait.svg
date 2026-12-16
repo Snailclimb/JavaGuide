@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="228" viewBox="0 0 720 228" role="img" lang="zh-CN" aria-labelledby="db-pool-wait-title db-pool-wait-desc">
+  <title id="db-pool-wait-title">db.Stats() 算出的 400 ms 是哪次请求的等待时间？</title>
+  <desc id="db-pool-wait-desc">示例连接池上限为 20 条，每格表示一条连接。10 点整还空闲 2 条，一分钟后 20 条都在使用，第 21 个请求需要等连接。这一分钟内整个池的累计等待时长从 2 秒增至 42 秒，累计等待次数从 100 次增至 200 次。用增量相除，只能粗估每次等待约 400 毫秒，无法确定某条请求等了多久。</desc>
+  <rect width="720" height="228" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="560" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <defs>
+      <g id="db-pool-wait-slots">
+        <rect width="240" height="28" rx="5" fill="#456984"/>
+        <path d="M12 0v28M24 0v28M36 0v28M48 0v28M60 0v28M72 0v28M84 0v28M96 0v28M108 0v28M120 0v28M132 0v28M144 0v28M156 0v28M168 0v28M180 0v28M192 0v28M204 0v28M216 0v28M228 0v28" stroke="#FAF9F6" stroke-width="2"/>
+      </g>
+    </defs>
+    <g id="db-pool-wait-header">
+      <text x="20" y="30" fill="#315570" font-size="17" font-family="Menlo, Consolas, monospace" font-weight="640" data-text-role="key">db.Stats()</text>
+      <text x="700" y="30" text-anchor="end" font-size="16">连接池上限 20 条</text>
+      <path d="M20 46H700" fill="none" stroke="#D8D9D1" stroke-width="1.25"/>
+      <path d="M360 61V174" fill="none" stroke="#D8D9D1" stroke-width="1.3"/>
+    </g>
+    <g id="db-pool-wait-snapshots">
+      <text x="20" y="83" font-size="14" font-family="Menlo, Consolas, monospace">10:00:00</text>
+      <use href="#db-pool-wait-slots" transform="translate(101 67) scale(.68)"/>
+      <text x="340" y="82" text-anchor="end" fill="#315570">空闲 2 条</text>
+      <text x="20" y="128" font-size="14" font-family="Menlo, Consolas, monospace">10:01:00</text>
+      <use href="#db-pool-wait-slots" transform="translate(101 112) scale(.68)"/>
+      <text x="340" y="127" text-anchor="end" fill="#975614">空闲 0 条</text>
+      <g transform="translate(101 67) scale(.68)">
+      <path d="M217 0h18q5 0 5 5v18q0 5-5 5h-18Z" fill="#FAF9F6" stroke="none" stroke-width="0"/>
+      <rect x="218" y="1" width="8" height="26" rx="2" fill="#FFFEFA" stroke="#7792A6" stroke-width="1.3"/>
+      <rect x="230" y="1" width="8" height="26" rx="2" fill="#FFFEFA" stroke="#7792A6" stroke-width="1.3"/>
+      </g>
+      <path d="M181 138v15q0 6 6 6h10m-5-4 5 4-5 4" fill="none" stroke="#975614" stroke-width="1.7"/>
+      <text x="340" y="164" text-anchor="end" fill="#975614">第 21 个请求等连接</text>
+    </g>
+    <g id="db-pool-wait-deltas">
+      <text x="453" y="81" text-anchor="middle" fill="#315570" font-family="Menlo, Consolas, monospace">WaitDuration</text>
+      <text x="622" y="81" text-anchor="middle" fill="#315570" font-family="Menlo, Consolas, monospace">WaitCount</text>
+      <text x="453" y="111" text-anchor="middle" font-size="16">42 s − 2 s = <tspan fill="#216A53">40 s</tspan></text>
+      <text x="622" y="111" text-anchor="middle" font-size="16">200 − 100 = <tspan fill="#216A53">100 次</tspan></text>
+      <path d="M538 67V113" fill="none" stroke="#D8D9D1" stroke-width="1.3"/>
+      <path d="M453 120L453 133m-4-5 4 5 4-5" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <path d="M622 120L622 133m-4-5 4 5 4-5" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <rect x="378" y="140" width="322" height="35" rx="6" fill="#DDEFE6"/>
+      <text x="539" y="163" text-anchor="middle" fill="#216A53" font-size="16" font-weight="640" data-text-role="key">40 s ÷ 100 次，平均每次约 400 ms</text>
+    </g>
+    <path d="M20 188H700" fill="none" stroke="#D8D9D1" stroke-width="1.25"/>
+    <text x="360" y="213" text-anchor="middle" fill="#535957">这是整个池的估算值，单个请求还得单独计时</text>
+  </g>
+</svg>

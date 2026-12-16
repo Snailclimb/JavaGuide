@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="442" viewBox="0 0 520 338" role="img" aria-labelledby="cors-preflight-title cors-preflight-desc" lang="zh-CN">
+  <title id="cors-preflight-title">跨域提交 JSON 时，哪次请求带了数据？</title>
+  <desc id="cors-preflight-desc">假设没有缓存可用的预检结果。浏览器先用 OPTIONS 询问是否允许 POST 和 Content-Type，服务端返回 204 和相应的允许头。预检通过后，浏览器才发送带 JSON 正文的 POST。</desc>
+  <rect width="520" height="338" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="cors-preflight-heading">
+      <g transform="translate(24 14)" stroke="#315570" fill="none" stroke-width="2"><path d="M2 9h24l-6-6m6 17H2l6 6"/></g>
+      <text x="65" y="37" font-size="22" font-weight="650">跨域提交 JSON，哪次请求带数据？</text>
+    </g>
+    <g id="cors-preflight-peers">
+      <rect x="24" y="58" width="126" height="41" rx="8" fill="#E4EEF5"/>
+      <rect x="370" y="58" width="126" height="41" rx="8" fill="#E4EEF5"/>
+      <rect x="37" y="69" width="24" height="19" rx="3" fill="#FFFEFA" stroke="#315570" stroke-width="1.8"/>
+      <path d="M38 75h22m-18-3h1m4 0h1" stroke="#315570" stroke-width="1.6" fill="none"/>
+      <text x="72" y="85" font-size="18" font-weight="650" fill="#315570">浏览器</text>
+      <rect x="383" y="68" width="22" height="9" rx="2" fill="#FFFEFA" stroke="#315570" stroke-width="1.5"/>
+      <circle cx="400" cy="72.5" r="1.6" fill="#315570"/>
+      <rect x="383" y="80" width="22" height="9" rx="2" fill="#FFFEFA" stroke="#315570" stroke-width="1.5"/>
+      <circle cx="400" cy="84.5" r="1.6" fill="#315570"/>
+      <text x="416" y="85" font-size="18" font-weight="650" fill="#315570">服务端</text>
+      <path d="M87 100V312M433 100V312" stroke="#AAB7B6" stroke-width="1.75" fill="none" stroke-dasharray="4 5"/>
+    </g>
+    <g id="cors-preflight-ask">
+      <text x="260" y="126" font-size="18" font-weight="650" fill="#315570" text-anchor="middle" font-family="Menlo, Consolas, monospace">OPTIONS /api/users</text>
+      <path d="M87 138H433" stroke="#315570" stroke-width="2.25" fill="none"/>
+      <path d="M425 133L433 138l-8 5" stroke="#315570" stroke-width="2.25" fill="none"/>
+      <text x="260" y="162" font-size="17" font-weight="500" fill="#545F60" text-anchor="middle">询问能否用 POST 提交 JSON</text>
+    </g>
+    <g id="cors-preflight-allow">
+      <text x="260" y="195" font-size="18" font-weight="600" fill="#226651" text-anchor="middle">204 ＋ 允许跨域的响应头</text>
+      <path d="M433 207H87" stroke="#226651" stroke-width="2.25" fill="none" stroke-dasharray="6 5"/>
+      <path d="M95 202L87 207l8 5" stroke="#226651" stroke-width="2.25" fill="none"/>
+      <circle cx="87" cy="207" r="11" fill="#226651"/>
+      <path d="M82 207l3.4 3.6 6.9-8" stroke="#FFFEFA" stroke-width="2.3" fill="none"/>
+      <text x="260" y="231" font-size="17" font-weight="500" fill="#545F60" text-anchor="middle">允许 POST 和 Content-Type</text>
+    </g>
+    <g id="cors-preflight-send">
+      <rect x="24" y="251" width="472" height="67" rx="8" fill="#DCEEE5"/>
+      <text x="260" y="277" font-size="18" font-weight="650" fill="#226651" text-anchor="middle" font-family="Menlo, Consolas, monospace">POST /api/users</text>
+      <path d="M87 286H433" stroke="#226651" stroke-width="2.25" fill="none"/>
+      <path d="M425 281L433 286l-8 5" stroke="#226651" stroke-width="2.25" fill="none"/>
+      <text x="260" y="309" font-size="17" font-weight="600" fill="#226651" text-anchor="middle">携带 JSON 正文</text>
+      <circle cx="87" cy="286" r="4.5" fill="#226651"/>
+    </g>
+  </g>
+</svg>

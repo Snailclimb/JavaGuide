@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="236" viewBox="0 0 720 236" role="img" lang="zh-CN" aria-labelledby="go-ctx-title go-ctx-desc">
+  <title id="go-ctx-title">先取消推荐查询，再取消父请求，哪些 Context 会收到取消信号？</title>
+  <desc id="go-ctx-desc">左侧执行 stopRecommend，只有推荐查询取消。右侧执行 stop，父请求的取消信号向下传给价格查询，推荐查询先前已经取消。</desc>
+  <rect width="720" height="236" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" text-anchor="middle">
+      <path d="M20 49H700M360 67V219" stroke="#D5DBD6" stroke-width="1.25" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <g id="go-ctx-recommend-only" transform="translate(0 0)">
+      <text x="20" y="31" fill="#232A2B" font-size="16" font-weight="560" text-anchor="start">先取消推荐查询</text>
+      <text x="340" y="31" fill="#315570" font-size="15" font-weight="560" text-anchor="end" font-family="Menlo, Consolas, monospace">stopRecommend()</text>
+      <rect x="18" y="103" width="109" height="77" rx="9" fill="#E5F1EA"/>
+      <text x="72" y="122" fill="#315570" font-size="14" font-weight="560" text-anchor="middle" font-family="Menlo, Consolas, monospace">parent</text>
+      <text x="72" y="143" fill="#232A2B" font-size="16" font-weight="560" text-anchor="middle">父请求</text>
+      <text x="72" y="163" fill="#26765D" font-size="15" font-weight="560" text-anchor="middle">未取消</text>
+      <path d="M127 140H154M194 103H159Q154 103 154 108V183Q154 188 159 188H194" stroke="#A9B4B2" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="205" cy="103" r="11" fill="#E5F1EA" stroke="#26765D" stroke-width="1.6"/>
+      <circle cx="205" cy="103" r="4" fill="#26765D"/>
+      <text x="226" y="101" fill="#232A2B" font-size="15" font-weight="560" text-anchor="start">价格查询</text>
+      <text x="226" y="122" fill="#26765D" font-size="15" font-weight="560" text-anchor="start">未取消</text>
+      <text x="226" y="80" fill="#315570" font-size="14" font-weight="560" text-anchor="start" font-family="Menlo, Consolas, monospace">price</text>
+      <circle cx="205" cy="188" r="11" fill="#B34D36" stroke="#B34D36" stroke-width="1.6"/>
+      <path d="M201 184l8 8m-8 0 8-8" stroke="#FFFEFA" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="226" y="186" fill="#232A2B" font-size="15" font-weight="560" text-anchor="start">推荐查询</text>
+      <text x="226" y="207" fill="#B34D36" font-size="15" font-weight="560" text-anchor="start">已取消</text>
+      <text x="226" y="165" fill="#315570" font-size="14" font-weight="560" text-anchor="start" font-family="Menlo, Consolas, monospace">recommend</text>
+    </g>
+    <g id="go-ctx-stop-parent" transform="translate(360 0)">
+      <text x="20" y="31" fill="#232A2B" font-size="16" font-weight="560" text-anchor="start">再取消父请求</text>
+      <text x="340" y="31" fill="#315570" font-size="15" font-weight="560" text-anchor="end" font-family="Menlo, Consolas, monospace">stop()</text>
+      <rect x="18" y="103" width="109" height="77" rx="9" fill="#F6E4DC"/>
+      <text x="72" y="122" fill="#315570" font-size="14" font-weight="560" text-anchor="middle" font-family="Menlo, Consolas, monospace">parent</text>
+      <text x="72" y="143" fill="#232A2B" font-size="16" font-weight="560" text-anchor="middle">父请求</text>
+      <text x="72" y="163" fill="#B34D36" font-size="15" font-weight="560" text-anchor="middle">已取消</text>
+      <path d="M127 140H154V108Q154 103 159 103H188m-6-5 6 5-6 5" stroke="#B34D36" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M154 140V183Q154 188 159 188H193" stroke="#A9B4B2" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+      <circle cx="205" cy="103" r="11" fill="#B34D36" stroke="#B34D36" stroke-width="1.6"/>
+      <path d="M201 99l8 8m-8 0 8-8" stroke="#FFFEFA" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="226" y="101" fill="#232A2B" font-size="15" font-weight="560" text-anchor="start">价格查询</text>
+      <text x="226" y="122" fill="#B34D36" font-size="15" font-weight="560" text-anchor="start">已取消</text>
+      <text x="226" y="80" fill="#315570" font-size="14" font-weight="560" text-anchor="start" font-family="Menlo, Consolas, monospace">price</text>
+      <circle cx="205" cy="188" r="11" fill="#F6E4DC" stroke="#B34D36" stroke-width="1.6"/>
+      <path d="M201 184l8 8m-8 0 8-8" stroke="#B34D36" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="226" y="186" fill="#232A2B" font-size="15" font-weight="560" text-anchor="start">推荐查询</text>
+      <text x="226" y="207" fill="#B34D36" font-size="15" font-weight="560" text-anchor="start">此前已取消</text>
+      <text x="226" y="165" fill="#315570" font-size="14" font-weight="560" text-anchor="start" font-family="Menlo, Consolas, monospace">recommend</text>
+    </g>
+  </g>
+</svg>

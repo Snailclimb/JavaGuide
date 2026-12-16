@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="244" viewBox="0 0 720 244" role="img" lang="zh-CN" aria-labelledby="gctrace-pauses-title gctrace-pauses-desc">
+  <title id="gctrace-pauses-title">gctrace 里的三个耗时，哪两个算全局停顿？</title>
+  <desc id="gctrace-pauses-desc">这次 GC 的三个阶段按耗时比例排列。清扫收尾暂停 0.016 毫秒，并发标记的 0.046 毫秒内业务可运行，最后标记收尾再暂停 0.002 毫秒。三个阶段合计 0.064 毫秒，两次 STW 合计约 0.018 毫秒。</desc>
+  <rect width="720" height="244" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="600" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="gctrace-pauses-log">
+      <rect x="20" y="16" width="680" height="42" rx="7" fill="#243642"/>
+      <path d="M36 30l7 7-7 7m11 0h9" fill="none" stroke="#D6E5EF" stroke-width="2"/>
+      <text x="72" y="43" fill="#F6F7F6" font-size="17" font-family="Menlo, Consolas, monospace"><tspan fill="#FFBA9A">0.016</tspan>+<tspan fill="#9FE4C6">0.046</tspan>+<tspan fill="#FFBA9A">0.002</tspan> ms clock</text>
+      <text x="678" y="43" text-anchor="end" fill="#F6F7F6" font-size="16">总耗时 0.064 ms</text>
+    </g>
+    <g transform="translate(-8 -2) scale(.85)" font-size="20" id="gctrace-pauses-phases" text-anchor="middle" font-weight="620" data-text-role="key">
+      <g fill="#973F2B">
+        <text x="92" y="111">清扫收尾</text>
+        <text x="433" y="111">标记收尾</text>
+      </g>
+      <text x="277" y="111" fill="#20694F">并发标记</text>
+      <g fill="none" stroke-width="2">
+        <path d="M92 120v17M433 120v7h44v10" stroke="#B4573A"/>
+        <path d="M277 120v17" stroke="#26765D"/>
+      </g>
+      <!-- 0.064 ms 对应 448 个单位，三段分别宽 112、322、14。 -->
+      <path d="M44 137h104v48H44q-8 0-8-8v-32q0-8 8-8Z" fill="#B34D36"/>
+      <rect x="148" y="137" width="322" height="48" fill="#DDEFE6"/>
+      <path d="M470 137h6q8 0 8 8v32q0 8-8 8h-6Z" fill="#B34D36"/>
+      <path d="M57 153v16m8-16v16" stroke="#FFFEFA" stroke-width="4"/>
+      <text x="104" y="169" fill="#FFFEFA">STW</text>
+      <path d="M225 152l14 9-14 9Z" fill="#26765D"/>
+      <text x="319" y="169" fill="#20694F">业务可运行</text>
+      <path d="M474.5 154v14m5-14v14" stroke="#FFFEFA" stroke-width="2.4"/>
+    </g>
+    <g id="gctrace-pauses-sum">
+      <path d="M70 159v33h103M398 159v33H276" fill="none" stroke="#A44230" stroke-width="2"/>
+      <path d="M166 186l7 6-7 6m117-12-7 6 7 6" fill="none" stroke="#A44230" stroke-width="2"/>
+      <text x="225" y="198" text-anchor="middle" fill="#A44230" font-size="17">两次 STW</text>
+      <path d="M429 81V221" fill="none" stroke="#D8D9D1" stroke-width="1.3"/>
+      <text x="564" y="99" text-anchor="middle" font-size="17">首尾两段才是全局停顿</text>
+      <text x="564" y="135" text-anchor="middle" fill="#535957" font-size="17" font-family="Menlo, Consolas, monospace">0.016 + 0.002</text>
+      <rect x="469" y="159" width="190" height="45" rx="7" fill="#F7E5DC"/>
+      <text x="564" y="188" text-anchor="middle" fill="#A44230" font-size="19" font-family="Menlo, Consolas, monospace" data-text-role="key">≈ 0.018 ms</text>
+    </g>
+  </g>
+</svg>

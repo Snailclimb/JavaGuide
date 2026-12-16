@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="425" viewBox="0 0 512 320" role="img" lang="zh-CN" aria-labelledby="html-revalidation-title html-revalidation-desc">
+  <title id="html-revalidation-title">第二次请求，index.html 还要再传一遍吗？</title>
+  <desc id="html-revalidation-desc">分别从空缓存开始，文件未变。第一次响应指定 no-cache 并提供 ETag，浏览器再次请求时带上 If-None-Match，收到 304 后使用本地正文。第一次响应指定 no-store 时，浏览器没有保存文件，再次普通请求收到 200 和 HTML 正文。</desc>
+  <rect width="512" height="320" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linejoin="round" stroke-linecap="round">
+    <g id="html-revalidation-heading">
+      <path d="M20 12h17l9 9v19H20zM37 12v10h9M26 28h14M26 34h9" fill="#E4EEF5" stroke="#315570" stroke-width="2"/>
+      <text x="58" y="35" font-size="22" font-weight="650">文件没变，第二次还要传 HTML 正文吗？</text>
+    </g>
+    <g text-anchor="middle" font-size="18" font-weight="550">
+      <g id="html-revalidation-endpoints" fill="#315570" font-size="19" font-weight="650">
+        <text x="82" y="72">浏览器</text>
+        <text x="428" y="72">服务器</text>
+      </g>
+      <g id="html-revalidation-no-cache">
+        <rect x="12" y="85" width="140" height="97" rx="9" fill="#DDEEE6"/>
+        <text x="82" y="112" font-size="20" font-weight="650" font-family="Menlo, Consolas, monospace" fill="#226651">no-cache</text>
+        <text x="82" y="141">有本地副本</text>
+        <text x="82" y="168" font-family="Menlo, Consolas, monospace">ETag: "v1"</text>
+        <text x="294" y="101" font-family="Menlo, Consolas, monospace" fill="#315570" font-size="20">GET</text>
+        <path d="M161 108H427m-8-6 8 6-8 6" stroke="#315570" stroke-width="2.4" fill="none"/>
+        <text x="294" y="131" font-size="18" font-family="Menlo, Consolas, monospace" fill="#315570">If-None-Match: "v1"</text>
+        <path d="M427 151H325M255 151H161" stroke="#226651" stroke-width="2.4" stroke-dasharray="6 5" fill="none"/>
+        <path d="M169 145l-8 6 8 6" fill="none" stroke="#226651" stroke-width="2.4"/>
+        <text x="290" y="158" font-size="22" font-weight="700" fill="#226651" data-text-role="key">304</text>
+        <text x="291" y="181" fill="#226651" font-size="19" font-weight="600">复用本地正文</text>
+      </g>
+      <path d="M16 195H496" stroke="#D3D9D4" stroke-width="1.5"/>
+      <g id="html-revalidation-no-store">
+        <rect x="12" y="209" width="140" height="97" rx="9" fill="#E4EEF5"/>
+        <text x="82" y="239" font-family="Menlo, Consolas, monospace" font-size="20" font-weight="650" fill="#315570">no-store</text>
+        <text x="82" y="273">无本地副本</text>
+        <text x="294" y="230" font-family="Menlo, Consolas, monospace" fill="#315570" font-size="20">GET</text>
+        <path d="M161 237H427m-8-6 8 6-8 6" stroke="#315570" stroke-width="2.4" fill="none"/>
+        <path d="M427 275H325M255 275H161" stroke="#88521F" stroke-dasharray="6 5" stroke-width="2.4" fill="none"/>
+        <path d="M169 269l-8 6 8 6" fill="none" stroke="#88521F" stroke-width="2.4"/>
+        <text x="290" y="282" font-size="22" font-weight="700" fill="#88521F" data-text-role="key">200</text>
+        <text x="291" y="305" fill="#88521F" font-size="19" font-weight="600">重新传输正文</text>
+      </g>
+    </g>
+  </g>
+</svg>

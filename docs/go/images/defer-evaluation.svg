@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="220" viewBox="0 0 720 220" role="img" lang="zh-CN" aria-labelledby="defer-evaluation-title defer-evaluation-desc">
+  <title id="defer-evaluation-title">先注册的 defer 为什么最后才打印 1？</title>
+  <desc id="defer-evaluation-desc">n 初值为 1。先注册的 fmt.Println 立即保存参数值 1。后注册的闭包引用外层 n。n 改成 2 后函数返回，先调用闭包，读到 2，再调用 fmt.Println 输出已保存的 1。</desc>
+  <rect width="720" height="220" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-weight="550" font-size="16" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="defer-evaluation-header">
+      <text x="22" y="32" fill="#315570" font-size="17" font-family="Menlo, Consolas, monospace" font-weight="650" data-text-role="key">defer</text>
+      <text x="698" y="32" text-anchor="end" fill="#536360" font-size="15">按顺序注册，返回前逆序执行</text>
+      <path d="M22 47H698" fill="none" stroke="#D3DCD8" stroke-width="1.25"/>
+    </g>
+    <g id="defer-evaluation-register">
+      <text x="149" y="75" text-anchor="middle" fill="#315570" font-size="17" font-family="Menlo, Consolas, monospace">n := 1</text>
+      <rect x="22" y="89" width="254" height="44" rx="7" fill="#E3ECF2"/>
+      <text x="149" y="116.44" text-anchor="middle" fill="#315570">① fmt.Println 保存参数 1</text>
+      <rect x="22" y="145" width="254" height="44" rx="7" fill="#DDEFE5"/>
+      <text x="149" y="172.44" text-anchor="middle" fill="#216A53">② 闭包引用外层变量 n</text>
+    </g>
+    <g id="defer-evaluation-change">
+      <path d="M285 139L311 139m-6-5 6 5-6 5" fill="none" stroke="#536360" stroke-width="1.8"/>
+      <rect x="320" y="118" width="80" height="42" rx="7" fill="#F9EBCF"/>
+      <text x="360" y="144.78" text-anchor="middle" fill="#8D5117" font-size="17" font-family="Menlo, Consolas, monospace">n = 2</text>
+      <path d="M409 139L435 139m-6-5 6 5-6 5" fill="none" stroke="#536360" stroke-width="1.8"/>
+    </g>
+    <g id="defer-evaluation-invoke">
+      <text x="571" y="75" text-anchor="middle" fill="#536360">函数返回前</text>
+      <rect x="444" y="89" width="254" height="44" rx="7" fill="#DDEFE5"/>
+      <rect x="444" y="145" width="254" height="44" rx="7" fill="#E3ECF2"/>
+      <text x="463" y="117" fill="#216A53" font-size="15">② 读取此时的 n</text>
+      <text x="679" y="117" text-anchor="end" fill="#216A53" font-size="17" font-weight="650" data-text-role="key">闭包 2</text>
+      <text x="463" y="173" fill="#315570" font-size="15">① 使用已存参数</text>
+      <text x="679" y="173" text-anchor="end" fill="#315570" font-size="17" font-weight="650" data-text-role="key">参数 1</text>
+    </g>
+  </g>
+</svg>

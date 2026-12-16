@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="408" viewBox="0 0 520 312" role="img" lang="zh-CN" aria-labelledby="jg-react-queue-title jg-react-queue-desc">
+  <title id="jg-react-queue-title">点击一次，React 如何处理 3 次更新？</title>
+  <desc id="jg-react-queue-desc">初始 count 为 0。在同一次点击中，3 次 setCount(count + 1) 都传入 1，依次把值设为 1、1、1。传入 3 个更新函数时，每次都在前一次的结果上加 1，依次算出 1、2、3。中间值是队列的计算过程，按钮只显示最后的结果。</desc>
+  <rect width="520" height="312" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="jg-react-queue-heading">
+      <g transform="translate(24 13)" fill="none" stroke="#315570" stroke-width="2.2">
+        <path d="M9 9l17 8-8 2-2 8Z" fill="#E4EEF5"/>
+        <path d="M6 5 3 2M12 4l1-4M4 11l-4 1M6 16l-3 3M18 6l3-3"/>
+      </g>
+      <text x="66" y="37" font-size="22" font-weight="650">点击一次，React 如何处理 3 次更新？</text>
+    </g>
+    <g id="jg-react-queue-replace">
+      <rect x="22" y="55" width="476" height="38" rx="8" fill="#E4EEF5"/>
+      <text x="36" y="81" font-size="20" font-weight="650" fill="#315570" font-family="Menlo, Consolas, monospace" data-text-role="key">setCount(count + 1)</text>
+      <text x="483" y="81" text-anchor="end" font-size="19" font-weight="570" fill="#315570">传入数值</text>
+      <g transform="translate(0 137)" text-anchor="middle" fill="#315570" data-text-role="key">
+        <g fill="none" stroke="#315570" stroke-width="2.3">
+          <path d="M77 0h72m-7-5 7 5-7 5M201 0h72m-7-5 7 5-7 5M325 0h72m-7-5 7 5-7 5"/>
+          <circle cx="51" r="20" stroke="#B6C9D6" fill="#FFFEFA"/>
+          <circle cx="175" r="20" fill="#FFFEFA"/>
+          <circle cx="299" r="20" fill="#FFFEFA"/>
+        </g>
+        <g font-size="20" font-weight="550">
+          <text x="113" y="-11">设为 1</text>
+          <text x="237" y="-11">设为 1</text>
+          <text x="361" y="-11">设为 1</text>
+        </g>
+        <g font-size="24" font-weight="650">
+          <text x="51" y="8" fill="#545F60">0</text>
+          <text x="175" y="8">1</text>
+          <text x="299" y="8">1</text>
+        </g>
+        <rect x="404" y="-22" width="94" height="44" rx="9" fill="#315570"/>
+        <text x="451" y="8" font-size="21" font-weight="650" fill="#FFFEFA">显示 1</text>
+      </g>
+    </g>
+    <g id="jg-react-queue-increment">
+      <rect x="22" y="177" width="476" height="38" rx="8" fill="#DCEEE5"/>
+      <text x="36" y="203" font-size="20" font-weight="650" fill="#226651" font-family="Menlo, Consolas, monospace" data-text-role="key">setCount((n) =&gt; n + 1)</text>
+      <text x="483" y="203" text-anchor="end" font-size="19" font-weight="570" fill="#226651">传入更新函数</text>
+      <g transform="translate(0 259)" text-anchor="middle" fill="#226651" data-text-role="key">
+        <g fill="none" stroke="#226651" stroke-width="2.3">
+          <path d="M77 0h72m-7-5 7 5-7 5M201 0h72m-7-5 7 5-7 5M325 0h72m-7-5 7 5-7 5"/>
+          <circle cx="51" r="20" stroke="#A8BFAD" fill="#FFFEFA"/>
+          <circle cx="175" r="20" fill="#FFFEFA"/>
+          <circle cx="299" r="20" fill="#FFFEFA"/>
+        </g>
+        <g font-size="20" font-weight="550" font-family="Menlo, Consolas, monospace">
+          <text x="113" y="-11">0 + 1</text>
+          <text x="237" y="-11">1 + 1</text>
+          <text x="361" y="-11">2 + 1</text>
+        </g>
+        <g font-size="24" font-weight="650">
+          <text x="51" y="8" fill="#545F60">0</text>
+          <text x="175" y="8">1</text>
+          <text x="299" y="8">2</text>
+        </g>
+        <rect x="404" y="-22" width="94" height="44" rx="9" fill="#226651"/>
+        <text x="451" y="8" font-size="21" font-weight="650" fill="#FFFEFA">显示 3</text>
+      </g>
+    </g>
+  </g>
+</svg>

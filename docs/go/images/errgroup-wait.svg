@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="315" viewBox="0 0 720 315" role="img" lang="zh-CN" aria-labelledby="go-eg-title go-eg-desc">
+  <title id="go-eg-title">商品查询在 10 ms 时失败，g.Wait() 何时返回？</title>
+  <desc id="go-eg-desc">商品和库存查询并发执行。商品查询先报错，errgroup 取消派生的 ctx。库存查询响应取消时可以提前结束，否则可能继续查到约 3 秒。两种情况下，g.Wait() 都等库存任务退出后才返回商品查询的错误。图中时间不按比例绘制。</desc>
+  <rect width="720" height="315" rx="12" fill="#FAF9F6"/>
+  <defs>
+    <g id="go-eg-stock" fill="#EDF1F3" stroke="#315570" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M0 10 13 1 26 10V25H0Z"/>
+      <path d="M5 25V12H21V25M5 16H21M5 20H21" fill="none"/>
+    </g>
+  </defs>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="570" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="go-eg-time">
+      <text x="21" y="30" fill="#232A2B" font-size="17" font-weight="610" text-anchor="start" font-family="Menlo, Consolas, monospace">errgroup.WithContext</text>
+      <text x="619" y="30" fill="#535957" font-size="14" font-weight="560" text-anchor="end">时间（不按比例）</text>
+      <path d="M635 24h63m-6-5 6 5-6 5" stroke="#535957" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="go-eg-failure" data-text-role="key">
+      <g transform="translate(23 50) scale(.78)" fill="#EDF1F3" stroke="#315570" stroke-width="1.8">
+        <path d="M0 6 13 0 26 6V20L13 26 0 20Z"/>
+        <path d="M0 6 13 12 26 6M13 12V26M7 3 20 9V15" fill="none"/>
+      </g>
+      <text x="55" y="66" fill="#232A2B" font-size="16" font-weight="560" text-anchor="start">查商品</text>
+      <path d="M153 60H268" stroke="#315570" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="153" cy="60" r="4" fill="#315570"/>
+      <path d="M268 70V250" stroke="#CC9486" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+      <circle cx="268" cy="60" r="10" fill="#FBEAE4" stroke="#B34D36" stroke-width="1.6"/>
+      <path d="M264 56l8 8m0-8-8 8" stroke="#B34D36" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="288" y="66" fill="#A54430" font-size="16" font-weight="640" text-anchor="start">10 ms 报错</text>
+      <path d="M389 60h52m-6-5 6 5-6 5" stroke="#B34D36" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="458" y="66" fill="#A54430" font-size="16" font-weight="560" text-anchor="start">取消 ctx</text>
+    </g>
+    <g id="go-eg-responsive" data-text-role="key">
+      <use href="#go-eg-stock" transform="translate(23 89) scale(.78)"/>
+      <text x="55" y="105" fill="#232A2B" font-size="16" font-weight="560" text-anchor="start">查库存</text>
+      <path d="M153 99H268" stroke="#315570" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="153" cy="99" r="4" fill="#315570"/>
+      <text x="377" y="105" fill="#26765D" font-size="16" font-weight="560" text-anchor="start">响应取消，提前结束</text>
+      <text x="22" y="144" fill="#232A2B" font-size="16" font-weight="560" text-anchor="start" font-family="Menlo, Consolas, monospace">g.Wait()</text>
+      <path d="M153 138H353" stroke="#F6E8CF" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M153 138H353" stroke="#A85F14" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+      <path d="M268 99H353V132Q353 138 359 138H407m-6-5 6 5-6 5" stroke="#26765D" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="353" cy="99" r="5" fill="#26765D"/>
+      <text x="422" y="144" fill="#26765D" font-size="16" font-weight="640" text-anchor="start">返回</text>
+    </g>
+      <path d="M22 160H698" stroke="#D8D9D1" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <g id="go-eg-unresponsive" data-text-role="key">
+      <use href="#go-eg-stock" transform="translate(23 194) scale(.78)"/>
+      <text x="55" y="210" fill="#232A2B" font-size="16" font-weight="560" text-anchor="start">查库存</text>
+      <path d="M153 204H440M462 204H584" stroke="#315570" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="153" cy="204" r="4" fill="#315570"/>
+      <text x="288" y="191" fill="#96550F" font-size="16" font-weight="560" text-anchor="start">不响应取消</text>
+      <text x="584" y="191" fill="#315570" font-size="16" font-weight="560" text-anchor="middle">约 3 秒结束</text>
+      <text x="22" y="249" fill="#232A2B" font-size="16" font-weight="560" text-anchor="start" font-family="Menlo, Consolas, monospace">g.Wait()</text>
+      <path d="M153 243H437M465 243H584" stroke="#F6E8CF" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M153 243H440M462 243H584" stroke="#A85F14" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+      <path d="M452 197l-8 14m15-14-8 14M452 236l-8 14m15-14-8 14" stroke="#697470" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="288" y="228" fill="#96550F" font-size="15" font-weight="560" text-anchor="start">继续等</text>
+      <path d="M584 204V237Q584 243 590 243H636m-6-5 6 5-6 5" stroke="#26765D" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="584" cy="204" r="5" fill="#26765D"/>
+      <text x="651" y="249" fill="#26765D" font-size="16" font-weight="640" text-anchor="start">返回</text>
+    </g>
+    <g id="go-eg-result" data-text-role="key">
+      <rect x="22" y="266" width="676" height="34" rx="7" fill="#EDF1F3"/>
+      <text x="360" y="289" fill="#232A2B" font-size="16" font-weight="630" text-anchor="middle">两种情况下，返回的都是<tspan fill="#A54430">商品查询的错误</tspan></text>
+    </g>
+  </g>
+</svg>

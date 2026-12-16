@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="271" viewBox="0 0 720 271" role="img" lang="zh-CN" aria-labelledby="green-tea-bitmap-title green-tea-bitmap-desc">
+  <title id="green-tea-bitmap-title">Green Tea GC 怎么从同一个 span 中挑出待扫描的回单？</title>
+  <desc id="green-tea-bitmap-desc">这里截取同一个 span 中 6 个带指针的回单对象。A 和 F 已扫描，C 尚未发现。B、D、E 对应的已发现位是 1，已扫描位是 0，本次可以放在一起扫描。</desc>
+  <rect width="720" height="271" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="600" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="green-tea-bitmap-header">
+      <text x="22" y="32" fill="#315570" font-size="18" font-family="Menlo, Consolas, monospace">Green Tea GC</text>
+      <text x="698" y="32" text-anchor="end" fill="#535957" font-size="15">同一个 span 中的 6 个回单对象</text>
+      <path d="M22 48H698" fill="none" stroke="#D8D9D1" stroke-width="1.3"/>
+    </g>
+    <g transform="translate(5 5) scale(.81)" font-size="20" id="green-tea-bitmap-span">
+      <text x="22" y="100">回单对象</text>
+      <rect x="136" y="70" width="360" height="44" rx="7" fill="#E3ECF2"/>
+      <path d="M196 70v44m60-44v44m60-44v44m60-44v44m60-44v44" stroke="#A1B5B2" stroke-width="1.5"/>
+      <g font-family="Menlo, Consolas, monospace" text-anchor="middle" font-size="23" fill="#315570">
+        <text x="166" y="100">A</text>
+        <text x="226" y="100">B</text>
+        <text x="286" y="100">C</text>
+        <text x="346" y="100">D</text>
+        <text x="406" y="100">E</text>
+        <text x="466" y="100">F</text>
+      </g>
+    </g>
+    <g transform="translate(5 5) scale(.81)" font-size="20" id="green-tea-bitmap-bits">
+      <text x="22" y="159">已发现</text>
+      <text x="22" y="211">已扫描</text>
+      <rect x="136" y="125" width="360" height="104" rx="7" fill="#FFFEFA"/>
+      <path d="M196 125h60v104h-60ZM316 125h120v104H316Z" fill="#DDEFE5"/>
+      <g stroke="#A1B5B2" stroke-width="1.5" fill="none">
+        <rect x="136" y="125" width="360" height="104" rx="7"/>
+        <path d="M136 177h360M196 125v104m60-104v104m60-104v104m60-104v104m60-104v104"/>
+      </g>
+      <g font-family="Menlo, Consolas, monospace" text-anchor="middle" font-size="24" data-text-role="key">
+        <g fill="#535957">
+          <text x="166" y="159">1</text>
+          <text x="286" y="159">0</text>
+          <text x="466" y="159">1</text>
+          <text x="166" y="211">1</text>
+          <text x="286" y="211">0</text>
+          <text x="466" y="211">1</text>
+        </g>
+        <g fill="#216A53">
+          <text x="226" y="159">1</text>
+          <text x="346" y="159">1</text>
+          <text x="406" y="159">1</text>
+          <text x="226" y="211">0</text>
+          <text x="346" y="211">0</text>
+          <text x="406" y="211">0</text>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(5 5) scale(.81)" font-size="20" id="green-tea-bitmap-scan" fill="#216A53" data-text-role="key">
+      <path d="M226 236v19m-6-7 6 7 6-7M346 236v19m-6-7 6 7 6-7M406 236v19m-6-7 6 7 6-7" stroke="#26765D" stroke-width="2.5" fill="none"/>
+      <text x="22" y="291">本次扫描</text>
+      <g fill="#DDEFE5">
+        <rect x="203" y="263" width="46" height="40" rx="6"/>
+        <rect x="323" y="263" width="46" height="40" rx="6"/>
+        <rect x="383" y="263" width="46" height="40" rx="6"/>
+      </g>
+      <g text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="23">
+        <text x="226" y="291">B</text>
+        <text x="346" y="291">D</text>
+        <text x="406" y="291">E</text>
+      </g>
+    </g>
+    <g id="green-tea-bitmap-filter">
+      <path d="M433 69V250" fill="none" stroke="#D8D9D1" stroke-width="1.3"/>
+      <text x="576" y="91" text-anchor="middle" fill="#216A53" font-size="17">已发现 = 1 且已扫描 = 0</text>
+      <rect x="455" y="116" width="97" height="35" rx="7" fill="#E8EBE8"/>
+      <text x="503" y="139" text-anchor="middle" fill="#535957" font-size="16">A、F</text>
+      <text x="573" y="139" fill="#535957" font-size="16">已经扫描</text>
+      <rect x="455" y="162" width="97" height="35" rx="7" fill="#E8EBE8"/>
+      <text x="503" y="185" text-anchor="middle" fill="#535957" font-size="16">C</text>
+      <text x="573" y="185" fill="#535957" font-size="16">尚未发现</text>
+      <rect x="455" y="208" width="97" height="35" rx="7" fill="#DDEFE5"/>
+      <text x="503" y="231" text-anchor="middle" fill="#216A53" font-size="16">B、D、E</text>
+      <text x="573" y="231" fill="#216A53" font-size="16">本次一起扫描</text>
+    </g>
+  </g>
+</svg>

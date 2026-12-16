@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="408" viewBox="0 0 520 312" role="img" aria-labelledby="remark-update-title remark-update-desc" lang="zh-CN">
+  <title id="remark-update-title">为什么保存后，原来的备注又回来了？</title>
+  <desc id="remark-update-desc">在这个修改资料的接口中，传入 remark 为 null 表示清空备注，不传这个字段表示保留原备注。前端准备清空备注时，如果公共请求方法过滤掉 null，实际发送的请求体就变成了空对象。</desc>
+  <rect width="520" height="312" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="remark-update-heading">
+      <g transform="translate(24 14)" stroke="#315570" stroke-width="2" fill="none">
+        <path d="M15 4H4Q1 4 1 7V23Q1 26 4 26H20Q23 26 23 23V14"/>
+        <path d="M8 19l2-6L22 1l4 4-12 12Z" fill="#E4EEF5"/>
+        <path d="m19 4 4 4"/>
+      </g>
+      <text x="65" y="37" font-size="22" font-weight="650">点了保存，原来的备注怎么还在？</text>
+    </g>
+    <g id="remark-update-input">
+      <rect x="74" y="56" width="372" height="46" rx="8" fill="#E4EEF5"/>
+      <text x="93" y="85" font-size="18" font-weight="600" fill="#315570">页面传入</text>
+      <text x="427" y="86" font-family="Menlo, Consolas, monospace" font-size="21" font-weight="600" fill="#315570" text-anchor="end" data-text-role="key">{"remark": null}</text>
+    </g>
+    <g id="remark-update-requests" text-anchor="middle">
+      <g stroke-width="2.2" fill="none">
+        <path d="M260 103V119" stroke="#315570"/>
+        <path d="M260 119H136V128M136 160V177m-5-7 5 7 5-7" stroke="#226651"/>
+        <path d="M260 119H384V128M384 160V177m-5-7 5 7 5-7" stroke="#99511E"/>
+        <circle cx="260" cy="119" r="3" fill="#315570"/>
+      </g>
+      <text x="136" y="151" fill="#226651" font-size="21" font-weight="620" data-text-role="key">原样发送</text>
+      <text x="384" y="151" fill="#894613" font-size="21" font-weight="620" data-text-role="key">过滤掉 null</text>
+      <rect x="24" y="181" width="224" height="48" rx="8" fill="#DCEEE5"/>
+      <rect x="272" y="181" width="224" height="48" rx="8" fill="#F9EAD4"/>
+      <g font-family="Menlo, Consolas, monospace" font-size="21" font-weight="600" data-text-role="key">
+        <text x="136" y="212" fill="#226651">{"remark": null}</text>
+        <text x="384" y="212" fill="#894613">{}</text>
+      </g>
+    </g>
+    <g id="remark-update-result" data-text-role="key">
+      <g fill="#FFFEFA" stroke-width="1.8">
+        <rect x="58" y="251" width="49" height="35" rx="5" stroke="#226651"/>
+        <rect x="295" y="251" width="49" height="35" rx="5" stroke="#99511E"/>
+        <path d="M303 261h33m-33 8h33m-33 8h20" stroke="#99511E" stroke-width="2.3"/>
+      </g>
+      <g font-size="22" font-weight="650">
+        <text x="121" y="276" fill="#226651">清空备注</text>
+        <text x="358" y="276" fill="#894613">保留原备注</text>
+      </g>
+    </g>
+  </g>
+</svg>

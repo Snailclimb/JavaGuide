@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="391" viewBox="0 0 520 299" role="img" aria-labelledby="score-boundary-title score-boundary-desc" lang="zh-CN">
+  <title id="score-boundary-title">两个分支都跑了，为什么还会漏掉 60 分？</title>
+  <desc id="score-boundary-desc">整数分数为 59 和 61 时，两种条件都分别返回 false 和 true。分支覆盖率都是 100%。只有输入 60，严格大于才会错误返回 false。</desc>
+  <rect width="520" height="299" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="score-boundary-heading">
+      <g transform="translate(24 14)" stroke="#315570" fill="none" stroke-width="2"><path d="M5 4v17q0 4 4 4h13M5 19l14-14" /><circle cx="5" cy="4" r="3" fill="#FAF9F6"/><circle cx="23" cy="25" r="3" fill="#FAF9F6"/><circle cx="20" cy="4" r="3" fill="#FAF9F6"/></g>
+      <text x="65" y="37" font-size="22" font-weight="650">两个分支都跑了，漏了哪一分？</text>
+    </g>
+    <g id="score-boundary-inputs">
+      <rect x="268" y="54" width="108" height="180" rx="10" fill="#F8EBCB"/>
+      <text x="24" y="86" font-size="18" font-weight="600" fill="#545F60">测试输入</text>
+      <text x="206" y="86" font-size="21" font-weight="650" text-anchor="middle">59 分</text>
+      <text x="322" y="86" font-size="21" font-weight="650" fill="#865118" text-anchor="middle">60 分</text>
+      <text x="438" y="86" font-size="21" font-weight="650" text-anchor="middle">61 分</text>
+      <path d="M24 101H496" stroke="#CFD5D0" stroke-width="1.4" fill="none"/>
+    </g>
+    <g id="score-boundary-bug">
+      <text x="24" y="143" font-size="17" font-weight="600" fill="#A34231" font-family="Menlo, Consolas, monospace">score &gt; 60</text>
+      <path d="M178 137H466" stroke="#CFD5D0" stroke-width="2" fill="none"/>
+      <rect x="164" y="120" width="84" height="34" rx="17" fill="#FFFEFA" stroke="#CFD5D0" stroke-width="1.5"/>
+      <text x="206" y="143" font-size="18" font-weight="600" text-anchor="middle" font-family="Menlo, Consolas, monospace">false</text>
+      <rect x="280" y="120" width="84" height="34" rx="17" fill="#A34231"/>
+      <text x="322" y="143" font-size="18" font-weight="600" fill="#FFFEFA" text-anchor="middle" font-family="Menlo, Consolas, monospace">false</text>
+      <rect x="396" y="120" width="84" height="34" rx="17" fill="#FFFEFA" stroke="#CFD5D0" stroke-width="1.5"/>
+      <text x="438" y="143" font-size="18" font-weight="600" text-anchor="middle" font-family="Menlo, Consolas, monospace">true</text>
+    </g>
+    <g id="score-boundary-rule">
+      <text x="24" y="205" font-size="17" font-weight="600" fill="#226651" font-family="Menlo, Consolas, monospace">score &gt;= 60</text>
+      <path d="M178 199H466" stroke="#CFD5D0" stroke-width="2" fill="none"/>
+      <rect x="164" y="182" width="84" height="34" rx="17" fill="#FFFEFA" stroke="#CFD5D0" stroke-width="1.5"/>
+      <text x="206" y="205" font-size="18" font-weight="600" text-anchor="middle" font-family="Menlo, Consolas, monospace">false</text>
+      <rect x="280" y="182" width="84" height="34" rx="17" fill="#226651"/>
+      <text x="322" y="205" font-size="18" font-weight="600" fill="#FFFEFA" text-anchor="middle" font-family="Menlo, Consolas, monospace">true</text>
+      <rect x="396" y="182" width="84" height="34" rx="17" fill="#FFFEFA" stroke="#CFD5D0" stroke-width="1.5"/>
+      <text x="438" y="205" font-size="18" font-weight="600" text-anchor="middle" font-family="Menlo, Consolas, monospace">true</text>
+    </g>
+    <g id="score-boundary-conclusion">
+      <path d="M24 242H496" stroke="#CFD5D0" stroke-width="1.4" fill="none"/>
+      <circle cx="40" cy="267" r="12" fill="#865118"/>
+      <text x="40" y="273" font-size="18" font-weight="700" fill="#FFFEFA" text-anchor="middle">!</text>
+      <text x="65" y="274" font-size="17" font-weight="580">只测 59 和 61，两种写法的分支覆盖率都是 100%。</text>
+    </g>
+  </g>
+</svg>

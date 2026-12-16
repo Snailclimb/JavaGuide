@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="425" viewBox="0 0 520 325" role="img" lang="zh-CN" aria-labelledby="jg-ignore-request-title jg-ignore-request-desc">
+  <title id="jg-ignore-request-title">切换到 B，改的是哪个 ignore？</title>
+  <desc id="jg-ignore-request-desc">查询用户 A 时，A 的 ignore 初始为 false。切换到 B，清理函数把 A 的 ignore 改成 true，B 有自己的一份 ignore，初始为 false。B 的响应先返回，页面显示 B。A 的响应后返回，被忽略。</desc>
+  <rect width="520" height="325" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linejoin="round" stroke-linecap="round">
+    <g id="jg-ignore-request-heading">
+      <g transform="translate(24 14)" fill="none" stroke="#315570" stroke-width="2.1">
+        <path d="M1 8h25l-6-6M27 20H2l6 6"/>
+      </g>
+      <text x="66" y="37" font-size="22" font-weight="650">切换到 B，改的是哪个 ignore？</text>
+      <g font-size="19" font-weight="620" fill="#315570">
+        <text x="24" y="78">执行顺序</text>
+        <text x="245" y="78" text-anchor="middle">A 的 ignore</text>
+        <text x="423" y="78" text-anchor="middle">B 的 ignore</text>
+      </g>
+      <path d="M24 90H496" fill="none" stroke="#CFD5D0" stroke-width="1.5"/>
+    </g>
+    <g id="jg-ignore-request-events">
+      <path d="M36 120V285" stroke="#A5BAC8" stroke-width="2.5" fill="none"/>
+      <g stroke="#315570" stroke-width="2.3" fill="#FFFEFA">
+        <circle cx="36" cy="120" r="5"/>
+        <circle cx="36" cy="185" r="5" fill="#315570"/>
+        <circle cx="36" cy="235" r="5"/>
+        <circle cx="36" cy="285" r="5"/>
+      </g>
+      <g font-size="19" font-weight="580">
+        <text x="55" y="127">查询 A</text>
+        <text x="55" y="192" fill="#315570" font-weight="650">切换到 B</text>
+        <text x="55" y="242">B 先返回</text>
+        <text x="55" y="292">A 后返回</text>
+      </g>
+      <path d="M153 185H485" stroke="#9BAEBA" stroke-width="1.8" stroke-dasharray="4 5" fill="none"/>
+    </g>
+    <g id="jg-ignore-request-a" text-anchor="middle">
+      <rect x="176" y="103" width="138" height="34" rx="7" fill="#E4EEF5"/>
+      <text x="245" y="127" fill="#315570" font-size="21" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">false</text>
+      <path d="M245 138v26m-5-7 5 7 5-7" stroke="#A34231" stroke-width="2.2" fill="none"/>
+      <text x="263" y="158" text-anchor="start" font-size="18" font-weight="550" fill="#A34231">清理函数</text>
+      <rect x="176" y="168" width="138" height="34" rx="7" fill="#F8E5DE"/>
+      <text x="245" y="192" fill="#A34231" font-family="Menlo, Consolas, monospace" font-size="21" font-weight="650" data-text-role="key">true</text>
+      <path d="M245 203v60m-5-7 5 7 5-7" fill="none" stroke="#A34231" stroke-width="2.2"/>
+      <rect x="176" y="267" width="138" height="36" rx="7" fill="#F8E5DE"/>
+      <circle cx="202" cy="285" r="10" fill="#A34231"/>
+      <path d="m198 281 8 8m0-8-8 8" fill="none" stroke="#FFFEFA" stroke-width="2.2"/>
+      <text x="260" y="292" fill="#A34231" font-size="21" font-weight="650" data-text-role="key">忽略 A</text>
+    </g>
+    <g id="jg-ignore-request-b" text-anchor="middle" fill="#226651" font-size="21" font-weight="650" data-text-role="key">
+      <rect x="354" y="168" width="138" height="34" rx="7" fill="#DCEEE5"/>
+      <text x="423" y="192" font-family="Menlo, Consolas, monospace">false</text>
+      <path d="M423 203v11m-5-6 5 6 5-6" stroke="#226651" stroke-width="2.2" fill="none"/>
+      <rect x="354" y="217" width="138" height="36" rx="7" fill="#DCEEE5"/>
+      <circle cx="380" cy="235" r="10"/>
+      <path d="m375 235 3.5 3.5 6.5-7" fill="none" stroke="#FFFEFA" stroke-width="2.2"/>
+      <text x="438" y="242">显示 B</text>
+    </g>
+  </g>
+</svg>

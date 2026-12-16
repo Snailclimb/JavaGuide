@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="241" viewBox="0 0 720 241" role="img" lang="zh-CN" aria-labelledby="go-wt-title go-wt-desc">
+  <title id="go-wt-title">HTTP 写入超时后，订单还会提交吗？</title>
+  <desc id="go-wt-desc">这个普通 HTTP/1.1 请求读完请求头时开始计时。两秒后写响应的期限已到，下单函数仍可继续执行，示例中第三秒提交了事务。数据库已有订单，客户端却可能收不到响应。</desc>
+  <rect width="720" height="241" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="560" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="write-timeout-request">
+      <g transform="translate(5 1) scale(.75)" stroke="#315570" stroke-width="2" fill="#E2ECF3">
+        <rect x="20" y="18" width="35" height="27" rx="4"/>
+        <path d="M20 27H55M26 22.5H28M33 22.5H35M28 35H45M28 40H39" fill="none"/>
+      </g>
+      <text x="58" y="30" font-size="17" font-weight="640" data-text-role="key">HTTP/1.1 下单</text>
+      <text x="700" y="30" text-anchor="end" fill="#A54430" font-size="16" font-family="Menlo, Consolas, monospace" font-weight="640" data-text-role="key">WriteTimeout = 2 s</text>
+      <path d="M20 46H700" fill="none" stroke="#D8D9D1" stroke-width="1.25"/>
+    </g>
+    <g id="write-timeout-clock">
+      <path d="M120 89H694m-5-4 5 4-5 4" fill="none" stroke="#99A4A2" stroke-width="1.6"/>
+      <text x="120" y="75" text-anchor="middle">读完请求头 · 0 s</text>
+      <path d="M120 85v9" fill="none" stroke="#99A4A2" stroke-width="1.6"/>
+      <text x="300" y="75" text-anchor="middle" fill="#535957">1 s</text>
+      <path d="M300 85v9" fill="none" stroke="#99A4A2" stroke-width="1.6"/>
+      <text x="480" y="75" text-anchor="middle" fill="#A54430">写入截止 · 2 s</text>
+      <path d="M480 85v9" fill="none" stroke="#99A4A2" stroke-width="1.6"/>
+      <text x="660" y="75" text-anchor="middle" fill="#216A53">提交 · 3 s</text>
+      <path d="M660 85v9" fill="none" stroke="#99A4A2" stroke-width="1.6"/>
+    </g>
+    <g id="write-timeout-lanes">
+      <text x="21" y="123">写响应</text>
+      <path d="M128 101H480V134H128Q120 134 120 126V109Q120 101 128 101Z" fill="#E3ECF2" stroke="none" stroke-width="0"/>
+      <path d="M480 101H652Q660 101 660 109V126Q660 134 652 134H480Z" fill="#F7E4DF" stroke="none" stroke-width="0"/>
+      <text x="300" y="123" text-anchor="middle" fill="#315570" font-size="16">业务处理也占时间</text>
+      <text x="570" y="123" text-anchor="middle" fill="#A54430" font-size="16">已超时</text>
+      <text x="21" y="168">下单函数</text>
+      <rect x="120" y="146" width="540" height="33" rx="6" fill="#DDEFE6"/>
+      <text x="300" y="168" text-anchor="middle" fill="#216A53" font-size="16">处理订单</text>
+      <text x="570" y="168" text-anchor="middle" fill="#216A53" font-size="16">继续执行</text>
+      <path d="M480 89V139" fill="none" stroke="#A54430" stroke-width="2.2"/>
+      <path d="M480 141V184" fill="none" stroke="#A54430" stroke-width="1.7" stroke-dasharray="3 4"/>
+      <circle cx="660" cy="162" r="11" fill="#216A53"/>
+      <path d="M654 162l4 4 8-9" fill="none" stroke="#FFFEFA" stroke-width="2.1"/>
+      <path d="M20 193H700" fill="none" stroke="#D8D9D1" stroke-width="1.25"/>
+    </g>
+    <g id="write-timeout-result">
+      <g transform="translate(5 1) scale(.75)" stroke="#963F2C" stroke-width="2.2" fill="none">
+        <rect x="21" y="271" width="31" height="22" rx="3"/>
+        <path d="M36 294v5m-9 0h19m-9-23v7m0 5h.1"/>
+      </g>
+      <text x="56" y="223" fill="#A54430" font-size="16" font-weight="640" data-text-role="key">客户端可能没收到响应</text>
+      <g transform="translate(331 4) scale(.75)" stroke="#26765D" stroke-width="2" fill="#E2F0E8">
+        <path d="M297 274v20c0 8 30 8 30 0v-20"/>
+        <ellipse cx="312" cy="274" rx="15" ry="5"/>
+        <path d="M297 284c0 8 30 8 30 0" fill="none"/>
+      </g>
+      <text x="700" y="223" text-anchor="end" fill="#216A53" font-size="16" font-weight="640" data-text-role="key">数据库已有订单</text>
+    </g>
+  </g>
+</svg>

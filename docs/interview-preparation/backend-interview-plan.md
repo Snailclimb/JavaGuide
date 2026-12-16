@@ -78,6 +78,8 @@ head:
 
 顺着项目里的每项技术继续列问题。例如使用 Redis 缓存商品信息，至少要准备 Key 设计、过期策略、缓存未命中、数据一致性和 Redis 不可用时的处理；写了线程池，就要能解释任务类型、核心参数、队列、拒绝策略以及下游承载能力。
 
+简历上写了前后端联调，可以从[前后端交互常见面试题](./frontend-backend-interaction-interview-questions.md)里挑一个和项目有关的问题，结合一次请求讲清楚排查过程。写了用 AI 独立完成管理后台，还可以试着[找出订单筛选时重复发起查询的两行代码](../full-stack/vue-react-for-backend.md)，再解释[刷新详情页为什么会报 404](../full-stack/frontend-backend-deployment.md)。
+
 项目结果可以量化，但数字必须有来源。没有生产指标时，可以在测试环境补测，并注明机器配置、数据量、并发模型和测试时长。不要给练手项目编造生产 QPS，也不要把只看过的模块写成自己负责。
 
 没有实习或正式项目也可以准备。跟着课程完成的项目、二次开发的开源项目、课程设计和比赛项目都能写，重点是自己做过哪些改动：增加功能、调整表结构、补测试、修复缺陷或比较过不同方案。可以继续阅读[项目经验指南](./project-experience-guide.md)、[校招没有实习经历怎么办？](./internship-experience.md)和[Java 优质开源实战项目](../open-source-project/practical-project.md)。

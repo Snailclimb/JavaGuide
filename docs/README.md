@@ -45,10 +45,12 @@ footer: |-
 
 - **后端面试路径**：[Java 后端面试通关计划](./interview-preparation/backend-interview-plan.md)、[Java 学习路线（2026 最新版）](./interview-preparation/java-roadmap.md)、[Java 后端面试重点总结](./interview-preparation/key-points-of-interview.md)。不知道从哪里开始复习时，优先看这一组。
 - **Java 与数据库高频题**：[Java 基础](./java/basis/java-basic-questions-01.md)、[Java 集合](./java/collection/java-collection-questions-01.md)、[Java 并发](./java/concurrent/java-concurrent-questions-01.md)、[JVM](./java/jvm/README.md)、[MySQL](./database/mysql/mysql-questions-01.md)、[Redis](./database/redis/redis-questions-01.md)。适合集中刷语言、运行时和数据存储相关的核心问题。
+- **Go 后端面试题** 从 [Go 基础](./go/go-basic-questions.md)和[并发编程](./go/go-concurrency-questions.md)入手，再看 [Go 运行时](./go/go-runtime-questions.md)如何调度 goroutine，最后结合[后端开发](./go/go-backend-questions.md)里的下单接口，练习排查请求超时和数据库事务问题。
 - **架构与中间件高频题**：[分布式](./distributed-system/distributed-system-interview-questions.md)、[微服务](./distributed-system/microservices-interview-questions.md)、[消息队列](./high-performance/message-queue/message-queue-interview-questions.md)、[高性能](./high-performance/high-performance-system-interview-questions.md)、[高可用](./high-availability/high-availability-system-interview-questions.md)、[系统设计](./system-design/system-design-questions.md)。适合准备社招、中高级岗位和项目场景追问。
 - **计算机基础补强**：[计算机网络](./cs-basics/network/other-network-questions.md)、[操作系统](./cs-basics/operating-system/operating-system-basic-questions-01.md)、[进程和线程](./cs-basics/operating-system/process-and-thread.md)、[数据结构与算法](./cs-basics/algorithms/)。适合补齐校招、社招和大厂面试都绕不开的基础能力。
 - **AI 应用开发进阶**：[AI 应用开发与 Agent 学习路线（2026 最新版）](./roadmap/java-to-ai-roadmap.md)、[后端转 AI Agent 学习建议（2026 最新版）](./roadmap/backend-to-ai-agent-roadmap.md)、[AI 应用开发知识体系](./ai/)、[LLM API 工程实践](./ai/llm-basis/llm-api-engineering.md)、[RAG 基础概念](./ai/rag/rag-basis.md)、[AI 应用系统设计](./ai/system-design/ai-application-architecture.md)。适合后端开发者先明确学习路径，再从模型调用走向可上线的 AI 应用。
 - **AI 编程效率提升**：[AI 编程实战指南](./ai-coding/)、[Claude Code 使用指南](./ai-coding/practices/claudecode-tips.md)、[Codex 使用指南](./ai-coding/practices/codex-best-practices.md)、[AI IDE 选型与实践](./ai-coding/practices/ai-ide.md)。适合把 AI 编程工具真正接入日常开发、重构和排障流程。
+- **[全栈开发实战](./home.md#全栈开发实战)** 想借助 AI 给自己的后端项目写个管理页面，可以先看看 [JavaScript 和 TypeScript 核心知识](./full-stack/javascript-typescript-for-backend.md)，再根据项目选学 [Vue 或 React](./full-stack/vue-react-for-backend.md)。已经写好了页面，还可以看看[怎么检查 AI 生成的测试](./full-stack/ai-generated-tests.md)、[前后端分离项目怎么部署](./full-stack/frontend-backend-deployment.md)。
 
 ## 关于 JavaGuide
 

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="225" viewBox="0 0 720 225" role="img" lang="zh-CN" aria-labelledby="timeout-budget-title timeout-budget-desc">
+  <title id="timeout-budget-title">800 ms 的时间预算，查价格和库存还剩多久？</title>
+  <desc id="timeout-budget-desc">假设查商品用了 300 ms，查价格和查库存可以并行，共用从 300 到 700 ms 的约 400 ms 窗口。最后为拼装和写回响应预留 100 ms。各段长度按预算比例绘制，不代表实测耗时。</desc>
+  <rect width="720" height="225" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="560" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="timeout-budget-axis">
+      <g transform="translate(21 11) scale(.77)" fill="none" stroke="#315570" stroke-width="2.2">
+        <circle cx="13" cy="16" r="12" fill="#EDF1F3"/>
+        <path d="M9 0h8m-4 0v4m8 3 3-3M13 9v7l5 3"/>
+      </g>
+      <text x="54" y="30" font-size="17" font-weight="640" data-text-role="key">接口预算 800 ms</text>
+      <text x="700" y="30" text-anchor="end" fill="#975614">预留 100 ms 拼装和写回</text>
+      <path d="M20 46H700" fill="none" stroke="#D8D9D1" stroke-width="1.25"/>
+      <path d="M40 81H680" fill="none" stroke="#9DA7A7" stroke-width="1.4"/>
+      <path d="M40 77v9" fill="none" stroke="#9DA7A7" stroke-width="1.4"/>
+      <text x="40" y="70" text-anchor="middle" fill="#535957" font-family="Menlo, Consolas, monospace">0</text>
+      <path d="M120 78v3" fill="none" stroke="#9DA7A7" stroke-width="1.25"/>
+      <path d="M200 78v3" fill="none" stroke="#9DA7A7" stroke-width="1.25"/>
+      <path d="M280 77v9" fill="none" stroke="#9DA7A7" stroke-width="1.4"/>
+      <text x="280" y="70" text-anchor="middle" fill="#535957" font-family="Menlo, Consolas, monospace">300</text>
+      <path d="M360 78v3" fill="none" stroke="#9DA7A7" stroke-width="1.25"/>
+      <path d="M440 78v3" fill="none" stroke="#9DA7A7" stroke-width="1.25"/>
+      <path d="M520 78v3" fill="none" stroke="#9DA7A7" stroke-width="1.25"/>
+      <path d="M600 77v9" fill="none" stroke="#9DA7A7" stroke-width="1.4"/>
+      <text x="600" y="70" text-anchor="middle" fill="#216A53" font-family="Menlo, Consolas, monospace" font-weight="640" data-text-role="key">700</text>
+      <path d="M680 77v9" fill="none" stroke="#9DA7A7" stroke-width="1.4"/>
+      <text x="680" y="70" text-anchor="middle" fill="#535957" font-family="Menlo, Consolas, monospace">800</text>
+    </g>
+    <g id="timeout-budget-product">
+      <path d="M48 93H280V163H48q-8 0-8-8v-54q0-8 8-8Z" fill="#E3ECF2" stroke="none" stroke-width="0"/>
+      <text x="160" y="123" text-anchor="middle" fill="#315570" font-size="16" font-weight="640" data-text-role="key">查商品</text>
+      <text x="160" y="146" text-anchor="middle" fill="#315570">已用 300 ms</text>
+    </g>
+    <g id="timeout-budget-parallel">
+      <rect x="280" y="93" width="320" height="31" rx="0" fill="#DDEFE6"/>
+      <rect x="280" y="132" width="320" height="31" rx="0" fill="#DDEFE6"/>
+      <path d="M284 108L388 108m-5-4 5 4-5 4" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <text x="440" y="114" text-anchor="middle" fill="#216A53" font-size="16" font-weight="640" data-text-role="key">查价格</text>
+      <path d="M490 108H596" fill="none" stroke="#216A53" stroke-width="1.7" stroke-dasharray="3 5"/>
+      <path d="M284 147L388 147m-5-4 5 4-5 4" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <text x="440" y="153" text-anchor="middle" fill="#216A53" font-size="16" font-weight="640" data-text-role="key">查库存</text>
+      <path d="M490 147H596" fill="none" stroke="#216A53" stroke-width="1.7" stroke-dasharray="3 5"/>
+      <path d="M280 86V168" fill="none" stroke="#749A8A" stroke-width="1.4" stroke-dasharray="4 4"/>
+      <path d="M280 172v6h152l8 6 8-6h152v-6" fill="none" stroke="#216A53" stroke-width="1.6"/>
+      <text x="440" y="207" text-anchor="middle" fill="#216A53" font-size="17" font-weight="640" data-text-role="key">并行，共用约 400 ms</text>
+    </g>
+    <g id="timeout-budget-reserve">
+      <path d="M600 93h72q8 0 8 8v54q0 8-8 8h-72Z" fill="#F8E9CE" stroke="none" stroke-width="0"/>
+      <path d="M600 81V168" fill="none" stroke="#216A53" stroke-width="2"/>
+      <text x="640" y="123" text-anchor="middle" fill="#975614" font-size="16">拼装</text>
+      <text x="640" y="146" text-anchor="middle" fill="#975614" font-size="16">写回</text>
+    </g>
+  </g>
+</svg>

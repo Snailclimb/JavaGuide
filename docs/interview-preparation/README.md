@@ -58,6 +58,7 @@ head:
 - [程序员简历编写指南](./resume-guide.md)：从简历筛选逻辑出发，讲清简历结构、技能描述、项目经历和模板选择。
 - [项目经验指南](./project-experience-guide.md)：帮助没有项目或项目平淡的同学补强项目亮点，学会复盘和表达。
 - [后端项目面试怎么讲？](./backend-project-interview-guide.md)：准备 30 秒和 3 分钟项目介绍，并围绕个人职责、核心链路、技术选型、量化指标和线上故障应对项目深挖。
+- [后端开发者必知的前后端交互常见面试题](./frontend-backend-interaction-interview-questions.md)从 AI 生成的页面入手，教你对照浏览器请求和后端日志定位联调问题、验证修复效果。
 - [校招没有实习经历怎么办？实习经历怎么写？](./internship-experience.md)：讲清实习缺失时如何通过项目、简历和技术面试弥补短板。
 
 ### 技术重点与资料

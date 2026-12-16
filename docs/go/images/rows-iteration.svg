@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="250" viewBox="0 0 720 250" role="img" lang="zh-CN" aria-labelledby="rows-iteration-title rows-iteration-desc">
+  <title id="rows-iteration-title">rows.Next() 返回 false，100 个订单号都读完了吗？</title>
+  <desc id="rows-iteration-desc">pendingIDs 查询 100 个订单号，每格表示 10 行。正常读完和读到 20 行后连接中断都会让 rows.Next() 返回 false。正常读完时 rows.Err() 为 nil，返回全部订单号。连接中断时报错，按示例返回 nil 和错误，不把前 20 行当作全部结果。</desc>
+  <rect width="720" height="250" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="15" font-weight="560" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="rows-iteration-query">
+      <text x="20" y="31" font-size="17" font-weight="640" data-text-role="key">查询 100 个订单号</text>
+      <text x="700" y="30" text-anchor="end" fill="#535957">每格 10 行</text>
+      <path d="M20 46H700" fill="none" stroke="#D8D9D1" stroke-width="1.25"/>
+      <path d="M360 62V112M360 171V232" fill="none" stroke="#D8D9D1" stroke-width="1.3"/>
+    </g>
+    <g id="rows-iteration-complete">
+      <text x="185" y="75" text-anchor="middle" fill="#216A53" font-size="16" font-weight="640" data-text-role="key">正常读完 100 行</text>
+      <rect x="45" y="87" width="280" height="24" rx="5" fill="#216A53"/>
+      <path d="M73 87v24" fill="none" stroke="#FAF9F6" stroke-width="1.75"/>
+      <path d="M101 87v24" fill="none" stroke="#FAF9F6" stroke-width="1.75"/>
+      <path d="M129 87v24" fill="none" stroke="#FAF9F6" stroke-width="1.75"/>
+      <path d="M157 87v24" fill="none" stroke="#FAF9F6" stroke-width="1.75"/>
+      <path d="M185 87v24" fill="none" stroke="#FAF9F6" stroke-width="1.75"/>
+      <path d="M213 87v24" fill="none" stroke="#FAF9F6" stroke-width="1.75"/>
+      <path d="M241 87v24" fill="none" stroke="#FAF9F6" stroke-width="1.75"/>
+      <path d="M269 87v24" fill="none" stroke="#FAF9F6" stroke-width="1.75"/>
+      <path d="M297 87v24" fill="none" stroke="#FAF9F6" stroke-width="1.75"/>
+      <path d="M185 116L185 128m-4-5 4 5 4-5" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <text x="185" y="188" text-anchor="middle" fill="#216A53" font-size="16" font-family="Menlo, Consolas, monospace" font-weight="640" data-text-role="key">rows.Err() == nil</text>
+      <rect x="45" y="198" width="280" height="34" rx="6" fill="#DDEFE6"/>
+      <text x="185" y="221" text-anchor="middle" fill="#216A53" font-size="16" font-family="Menlo, Consolas, monospace" font-weight="640" data-text-role="key">return ids, nil</text>
+    </g>
+    <g id="rows-iteration-interrupted">
+      <text x="535" y="75" text-anchor="middle" fill="#A54430" font-size="16" font-weight="640" data-text-role="key">读完 20 行后断线</text>
+      <rect x="395" y="87" width="280" height="24" rx="5" fill="#FFFEFA" stroke="#A6B4B5" stroke-width="1.3"/>
+      <path d="M400 87h51v24h-51q-5 0-5-5V92q0-5 5-5Z" fill="#315570" stroke="none" stroke-width="0"/>
+      <path d="M423 87v24" fill="none" stroke="#FAF9F6" stroke-width="1.75"/>
+      <path d="M451 87v24" fill="none" stroke="#A6B4B5" stroke-width="1.15"/>
+      <path d="M479 87v24" fill="none" stroke="#A6B4B5" stroke-width="1.15"/>
+      <path d="M507 87v24" fill="none" stroke="#A6B4B5" stroke-width="1.15"/>
+      <path d="M535 87v24" fill="none" stroke="#A6B4B5" stroke-width="1.15"/>
+      <path d="M563 87v24" fill="none" stroke="#A6B4B5" stroke-width="1.15"/>
+      <path d="M591 87v24" fill="none" stroke="#A6B4B5" stroke-width="1.15"/>
+      <path d="M619 87v24" fill="none" stroke="#A6B4B5" stroke-width="1.15"/>
+      <path d="M647 87v24" fill="none" stroke="#A6B4B5" stroke-width="1.15"/>
+      <path d="M460 94l10 10m0-10-10 10" fill="none" stroke="#A54430" stroke-width="2.3"/>
+      <path d="M535 116L535 128m-4-5 4 5 4-5" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <text x="535" y="188" text-anchor="middle" fill="#A54430" font-size="16" font-family="Menlo, Consolas, monospace" font-weight="640" data-text-role="key">rows.Err() != nil</text>
+      <rect x="395" y="198" width="280" height="34" rx="6" fill="#F7E4DF"/>
+      <text x="535" y="221" text-anchor="middle" fill="#A54430" font-size="16" font-family="Menlo, Consolas, monospace" font-weight="640" data-text-role="key">return nil, err</text>
+    </g>
+    <g id="rows-iteration-stop">
+      <rect x="45" y="134" width="630" height="32" rx="6" fill="#E3ECF2"/>
+      <text x="360" y="156" text-anchor="middle" fill="#315570" font-size="16" font-family="Menlo, Consolas, monospace" font-weight="640" data-text-role="key">rows.Next() == false</text>
+    </g>
+  </g>
+</svg>

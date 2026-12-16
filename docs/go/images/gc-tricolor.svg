@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="262" viewBox="0 0 720 262" role="img" lang="zh-CN" aria-labelledby="gc-tricolor-title gc-tricolor-desc">
+  <title id="gc-tricolor-title">GC 怎样从全局缓存找到回单的字节数组？</title>
+  <desc id="gc-tricolor-desc">全局缓存指向回单对象，回单的 Data 字段指向字节数组。扫描缓存后，回单为灰色，字节数组仍为白色。扫描回单后，回单为黑色，字节数组因不含指针可以直接标黑。另有一对相互引用的普通对象 X 和 Y，从根不可达，标记结束时仍是白色，可以回收。</desc>
+  <rect width="720" height="262" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="600" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="gc-tricolor-roots">
+      <text x="24" y="32" fill="#315570" font-size="17">从根出发，沿 Data 找到字节数组</text>
+      <text x="682" y="32" text-anchor="end" fill="#535957" font-size="16">另两个对象从根不可达</text>
+      <path d="M22 47H698" fill="none" stroke="#D8D9D1" stroke-width="1.3"/>
+      <path d="M431 64V242" fill="none" stroke="#D8D9D1" stroke-width="1.3"/>
+    </g>
+    <g transform="translate(7 50) scale(.785)" font-size="20" id="gc-tricolor-refs" fill="#315570" text-anchor="middle">
+      <g fill="#E3ECF2">
+        <rect x="22" y="32" width="116" height="48" rx="8"/>
+        <rect x="182" y="32" width="116" height="48" rx="8"/>
+        <rect x="380" y="32" width="118" height="48" rx="8"/>
+      </g>
+      <text x="80" y="64">全局缓存</text>
+      <text x="240" y="64">回单对象</text>
+      <text x="439" y="64">字节数组</text>
+      <path d="M145 56h30m-7-6 7 6-7 6M305 56h68m-7-6 7 6-7 6" fill="none" stroke="#315570" stroke-width="2.6"/>
+      <text x="339" y="43" font-size="20" font-family="Menlo, Consolas, monospace">Data</text>
+    </g>
+    <g transform="translate(7 50) scale(.785)" font-size="20" id="gc-tricolor-states" data-text-role="key">
+      <text x="22" y="131">扫描缓存后</text>
+      <text x="22" y="195">扫描回单后</text>
+      <circle cx="191" cy="123" r="16" fill="#B9C0BD" stroke="#798381" stroke-width="1.7"/>
+      <text x="220" y="131">待扫描</text>
+      <circle cx="390" cy="123" r="16" fill="#FFFEFA" stroke="#858E8B" stroke-width="1.7"/>
+      <text x="419" y="131">未发现</text>
+      <path d="M191 145v20m-5-6 5 6 5-6M390 145v20m-5-6 5 6 5-6" stroke="#535957" stroke-width="2.2" fill="none"/>
+      <circle cx="191" cy="187" r="16"/>
+      <text x="220" y="195">已扫描</text>
+      <circle cx="390" cy="187" r="16"/>
+      <text x="419" y="195">已标黑</text>
+      <text x="498" y="241" text-anchor="end" font-size="20" fill="#216A53">字节数组不含指针，发现后直接标黑</text>
+    </g>
+    <g id="gc-tricolor-cycle">
+      <circle cx="505" cy="113" r="23" fill="#FFFEFA" stroke="#858E8B" stroke-width="1.6"/>
+      <circle cx="623" cy="113" r="23" fill="#FFFEFA" stroke="#858E8B" stroke-width="1.6"/>
+      <text x="505" y="119" text-anchor="middle" font-size="19" font-family="Menlo, Consolas, monospace">X</text>
+      <text x="623" y="119" text-anchor="middle" font-size="19" font-family="Menlo, Consolas, monospace">Y</text>
+      <path d="M534 105H594m-6-5 6 5-6 5" fill="none" stroke="#535957" stroke-width="2"/>
+      <path d="M594 121H534m6-5-6 5 6 5" fill="none" stroke="#535957" stroke-width="2"/>
+      <text x="564" y="170" text-anchor="middle" font-size="16">X 和 Y 虽互相引用</text>
+      <text x="564" y="201" text-anchor="middle" fill="#535957" font-size="15">标记结束时仍为白色</text>
+      <text x="564" y="237" text-anchor="middle" fill="#216A53" font-size="16">可在清扫阶段回收</text>
+    </g>
+  </g>
+</svg>
