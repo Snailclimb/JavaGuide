@@ -1,5 +1,6 @@
 import { defineClientConfig } from "vuepress/client";
 import { defineAsyncComponent, h } from "vue";
+import AuthorLink from "./components/AuthorLink.vue";
 import DeferredLayoutToggle from "./components/DeferredLayoutToggle.vue";
 import ClickImagePreview from "./components/ClickImagePreview.vue";
 import LazyMermaid from "./components/LazyMermaid.vue";
@@ -17,6 +18,7 @@ const getCurrentLocation = (): string =>
 
 export default defineClientConfig({
   enhance({ app, router }) {
+    app.component("AuthorLink", AuthorLink);
     app.component("Mermaid", LazyMermaid);
     app.component("UnlockContent", UnlockContent);
 

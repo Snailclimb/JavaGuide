@@ -4,6 +4,64 @@ body {
   }
 }
 
+// 给站名旁的作者入口留出空间，优先保留栏目文字和搜索按钮。
+@media (min-width: 720px) {
+  .vp-navbar {
+    column-gap: 8px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .vp-navbar .DocSearch-Button-Keys,
+  .vp-nav-links > .vp-nav-item > .auto-link > .vp-icon,
+  .vp-nav-links .vp-dropdown-title > .vp-icon {
+    display: none;
+  }
+}
+
+@media (max-width: 1079px) {
+  .vp-navbar .vp-site-name {
+    display: none;
+  }
+
+  .vp-navbar .vp-nav-logo {
+    margin-inline-end: 0;
+  }
+}
+
+@media (max-width: 959px) {
+  .vp-navbar {
+    padding-inline: 8px;
+
+    .DocSearch-Button-Placeholder {
+      display: none;
+    }
+
+    .DocSearch-Button {
+      justify-content: center;
+      padding: 0;
+    }
+  }
+
+  .vp-nav-links {
+    font-size: 13px;
+
+    > .vp-nav-item {
+      margin-inline: 0;
+    }
+  }
+}
+
+@media (max-width: 359px) {
+  .vp-navbar .vp-toggle-sidebar-button {
+    padding-inline-end: 4px;
+  }
+
+  .vp-navbar .vp-nav-logo {
+    height: 36px;
+  }
+}
+
 #markdown-content img,
 .vp-content img,
 .theme-hope-content img {
