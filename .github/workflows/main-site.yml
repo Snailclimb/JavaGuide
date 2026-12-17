@@ -7,7 +7,7 @@ on:
       operation:
         description: 操作
         type: choice
-        options: [status, check-build, publish, rollback, rehearse]
+        options: [status, check-build, publish, rollback, rehearse, submit-bing]
         default: status
         required: true
       target:
@@ -68,7 +68,7 @@ jobs:
                   -o UserKnownHostsFile="$sshdir/known_hosts" -o ConnectTimeout=20
                   -o ServerAliveInterval=15 -i "$sshdir/key" "javaguide-deploy@$SSH_HOST")
           case "$OPERATION" in
-            status) "${remote[@]}" status ;;
+            status|submit-bing) "${remote[@]}" status | tee "$RUNNER_TEMP/site-status" ;;
             check-build) "${remote[@]}" check-build < "$RUNNER_TEMP/build/site.tar.gz" ;;
             publish) "${remote[@]}" "publish $SITE_VERSION" < "$RUNNER_TEMP/build/site.tar.gz" ;;
             rehearse)
@@ -84,6 +84,10 @@ jobs:
 
           case "$OPERATION" in
             publish) version=$SITE_VERSION ;;
+            submit-bing)
+              version=$(sed -n 's/^Current version: //p' "$RUNNER_TEMP/site-status")
+              [[ "$version" =~ ^build-[0-9]+-[0-9a-f]{40}$ ]]
+              ;;
             rollback) version=$TARGET ;;
             rehearse) version=rehearsal-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT ;;
             *) exit 0 ;;
@@ -91,30 +95,34 @@ jobs:
           mkdir "$RUNNER_TEMP/search-source"
           "${remote[@]}" "export-search-source $version" | tar -xz -C "$RUNNER_TEMP/search-source"
           echo "search_version=$version" >> "$GITHUB_OUTPUT"
+          if [[ "$OPERATION" != submit-* ]]; then
+            echo "docsearch=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Checkout the release tooling
+        id: tooling
         if: steps.site.outputs.search_version != ''
         uses: actions/checkout@v6
         with:
           persist-credentials: false
 
       - name: Install pnpm
-        if: steps.site.outputs.search_version != ''
+        if: steps.site.outputs.docsearch == 'true'
         uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320
 
       - name: Set up Node.js
-        if: steps.site.outputs.search_version != ''
+        if: steps.site.outputs.docsearch == 'true'
         uses: actions/setup-node@v6
         with:
           node-version: 22
           cache: pnpm
 
       - name: Install indexing dependencies
-        if: steps.site.outputs.search_version != ''
+        if: steps.site.outputs.docsearch == 'true'
         run: pnpm install --frozen-lockfile --ignore-scripts
 
       - name: Synchronize the live DocSearch index
-        if: steps.site.outputs.search_version != ''
+        if: steps.site.outputs.docsearch == 'true'
         env:
           DOCSEARCH_APP_ID: ${{ vars.DOCSEARCH_APP_ID }}
           DOCSEARCH_INDEX_NAME: ${{ vars.DOCSEARCH_INDEX_NAME }}
@@ -122,3 +130,16 @@ jobs:
         run: |
           : "${DOCSEARCH_INDEX_NAME:?Missing production search index name}"
           DOCSEARCH_SOURCE_DIR="$RUNNER_TEMP/search-source" pnpm docsearch:index
+
+      - name: Submit live URLs to Bing IndexNow
+        if: >-
+          !cancelled() && steps.tooling.outcome == 'success' &&
+          (inputs.operation == 'publish' || inputs.operation == 'submit-bing')
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          INDEXNOW_ENDPOINT: https://www.bing.com/indexnow
+        run: |
+          set -euo pipefail
+          : "${INDEXNOW_KEY:?Missing production IndexNow key}"
+          export INDEXNOW_SITEMAP_PATH="$RUNNER_TEMP/search-source/sitemap.xml"
+          node scripts/indexnow-submit.mjs --sitemap | tee -a "$GITHUB_STEP_SUMMARY"

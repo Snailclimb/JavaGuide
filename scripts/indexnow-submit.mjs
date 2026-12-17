@@ -32,7 +32,8 @@ const normalizeUrls = (urls) =>
   );
 
 const readSitemapUrls = async () => {
-  const sitemapPath = path.join(cwd, "dist", "sitemap.xml");
+  const sitemapPath =
+    process.env.INDEXNOW_SITEMAP_PATH || path.join(cwd, "dist", "sitemap.xml");
   const sitemap = await readFile(sitemapPath, "utf8");
 
   return extractUrlsFromSitemap(sitemap);
@@ -60,6 +61,8 @@ const submit = async (urls) => {
 
   const response = await fetch(endpoint, {
     method: "POST",
+    signal: AbortSignal.timeout(30000),
+    redirect: "error",
     headers: {
       "Content-Type": "application/json; charset=utf-8",
     },
@@ -71,14 +74,17 @@ const submit = async (urls) => {
     }),
   });
 
-  if (!response.ok) {
-    const body = await response.text();
+  if (![200, 202].includes(response.status)) {
     throw new Error(
-      `IndexNow submission failed: ${response.status} ${response.statusText}\n${body}`,
+      `IndexNow submission failed: ${response.status} ${response.statusText}`,
     );
   }
 
-  console.log(`Submitted ${urlList.length} URL(s) to IndexNow.`);
+  const status =
+    response.status === 202 ? "key verification pending" : "accepted";
+  console.log(
+    `IndexNow: ${urlList.length} URL(s), HTTP ${response.status} (${status}).`,
+  );
 };
 
 const sitemapUrls = shouldReadSitemap ? await readSitemapUrls() : [];
