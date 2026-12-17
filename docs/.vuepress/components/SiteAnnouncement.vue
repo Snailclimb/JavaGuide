@@ -78,6 +78,11 @@ onUnmounted(() => {
     --navbar-height: calc(var(--nav-row-height) + var(--announcement-height));
     --header-offset: var(--navbar-height);
 
+    // 首次打开锚点时，正文顶部须立即为公告留出空间，避免定位后标题继续下移。
+    .vp-page {
+      transition-property: transform, opacity, margin, padding-inline, width;
+    }
+
     .vp-navbar {
       --navbar-line-height: calc(
         var(--nav-row-height) - 2 * var(--navbar-padding-y)

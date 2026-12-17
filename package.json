@@ -6,6 +6,9 @@
   "license": "MIT",
   "author": "Guide",
   "pnpm": {
+    "patchedDependencies": {
+      "vuepress-theme-hope@2.0.0-rc.112": "patches/vuepress-theme-hope@2.0.0-rc.112.patch"
+    },
     "overrides": {
       "vite": "8.3.8",
       "undici": "7.29.0",

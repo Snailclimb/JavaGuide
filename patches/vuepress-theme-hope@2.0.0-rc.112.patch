@@ -1,0 +1,11 @@
+diff --git a/dist/node/index.js b/dist/node/index.js
+--- a/dist/node/index.js
++++ b/dist/node/index.js
+@@ -3899,2 +3899,7 @@
+       if (savedPosition) return savedPosition;
++      // VuePress already handles same-page hash changes and respects
++      // withoutScrollRestoration() from active-header-links. Keep duplicate
++      // clicks on the current anchor here because they do not change the route.
++      if (to.path === _from.path && to.hash !== _from.hash && to.fullPath !== _from.fullPath)
++        return false;
+       if (to.hash) return { el: to.hash };
