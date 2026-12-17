@@ -132,7 +132,7 @@ location /api/ {
 
 **明明配置了反向代理，为什么浏览器还是报跨域错误？** 我建议大家先打开浏览器开发者工具的 Network 面板，看一下这条请求的 Request URL。假如前端代码里把接口地址写成了第三种，浏览器就直接去访问 `b.test` 了，给 `a.test` 配置的 `location /api/` 根本没用上。
 
-项目确实需要跨域访问接口的话，可以在网关或后端配置 [CORS](https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Guides/CORS)。关于预检请求、Cookie 等问题，可以看一下[前后端交互常见面试题](../interview-preparation/frontend-backend-interaction-interview-questions.md#跨域与登录状态)。
+项目确实需要跨域访问接口的话，可以在网关或后端配置 [CORS](https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Guides/CORS)。关于预检请求、Cookie 等问题，可以看一下[前后端交互常见面试题](./frontend-backend-interaction-interview-questions.md#跨域与登录状态)。
 
 ### Nginx 的 proxy_pass 后面加不加斜杠有什么区别？
 

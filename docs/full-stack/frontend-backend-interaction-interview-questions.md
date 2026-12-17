@@ -1,7 +1,10 @@
 ---
 title: 后端开发者必知的前后端交互常见面试题
 description: 整理后端开发者需要了解的前后端交互面试题，涵盖 Fetch 和 Axios、Spring MVC 参数绑定、Long 精度丢失、跨域、Cookie、请求乱序、接口幂等性，以及如何检查 AI 生成的前端代码和 Mock 数据。
-category: 面试准备
+permalink: /interview-preparation/frontend-backend-interaction-interview-questions.html
+redirectFrom:
+  - /full-stack/frontend-backend-interaction-interview-questions.html
+category: 全栈开发实战
 tag:
   - 后端面试
   - 全栈开发
@@ -317,7 +320,7 @@ loadUsers(params);
 
 第一行就已经把 `query.page` 的值复制给了 `params.page`。第二行把 `query.page` 改成了 1，分页组件跟着变了，传给 `loadUsers` 的 `params.page` 却还是 3。
 
-构造查询参数的时候直接指定 `page: 1` 即可。分页组件和请求方法都使用这次更新后的参数。至于为什么有时候改完页码反而发了两次请求，可以看一下 [Vue 3 和 React 中处理分页查询的例子](../full-stack/vue-react-for-backend.md#只点了一次筛选-为什么后端收到了两次请求)。
+构造查询参数的时候直接指定 `page: 1` 即可。分页组件和请求方法都使用这次更新后的参数。至于为什么有时候改完页码反而发了两次请求，可以看一下 [Vue 3 和 React 中处理分页查询的例子](./vue-react-for-backend.md#只点了一次筛选-为什么后端收到了两次请求)。
 
 ### 防抖和节流有什么区别？
 
@@ -485,7 +488,7 @@ Access-Control-Expose-Headers: Content-Disposition
 
 Mock HTTP 接口时，可以直接用完整的响应体，响应拦截器会帮咱们取出 `data`。假如 Mock 的是页面调用的查询方法，响应拦截器就没机会执行了。再把整段 JSON 返回给页面，`res.records` 拿到的就是 `undefined`。
 
-如果 AI 为了让前端跑通，顺手把后端的 `records` 改成了 `items`，那还得考虑[旧版本的页面能不能正常使用](../full-stack/spring-dto-compatibility.md)。
+如果 AI 为了让前端跑通，顺手把后端的 `records` 改成了 `items`，那还得考虑[旧版本的页面能不能正常使用](./spring-dto-compatibility.md)。
 
 ### 如何让 AI 帮忙排查前后端联调问题？
 
@@ -517,6 +520,6 @@ Mock HTTP 接口时，可以直接用完整的响应体，响应拦截器会帮�
 
 还有一种验证方法，大家在让 AI 修复 Bug 的时候可以试试。**拿同一份回归测试，分别跑一下修复前后的代码。** 修复前应该能复现问题，修复后测试应该通过。如果修复前就能通过，就得看看这条测试有没有覆盖到出问题的那段代码了。
 
-感兴趣的朋友可以在浏览器控制台跑一下[核对导出订单号的代码](../full-stack/ai-generated-tests.md#下载了文件-怎么判断文件里的数据是对的)。`["3", "2", "1"]`、`["1", "2", "4"]` 和 `["1", "2", "2"]` 都有 3 条记录，为什么只有第一组能通过？
+感兴趣的朋友可以在浏览器控制台跑一下[核对导出订单号的代码](./ai-generated-tests.md#下载了文件-怎么判断文件里的数据是对的)。`["3", "2", "1"]`、`["1", "2", "4"]` 和 `["1", "2", "2"]` 都有 3 条记录，为什么只有第一组能通过？
 
 <!-- @include: @article-footer.snippet.md -->

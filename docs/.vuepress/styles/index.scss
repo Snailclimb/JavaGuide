@@ -4,6 +4,12 @@ body {
   }
 }
 
+.vp-nav-links
+  .vp-dropdown-wrapper:has(.route-link-active)
+  > .vp-dropdown-title {
+  color: var(--vp-c-accent);
+}
+
 // 给站名旁的作者入口留出空间，优先保留栏目文字和搜索按钮。
 @media (min-width: 720px) {
   .vp-navbar {

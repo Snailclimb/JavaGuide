@@ -78,7 +78,7 @@ head:
 
 顺着项目里的每项技术继续列问题。例如使用 Redis 缓存商品信息，至少要准备 Key 设计、过期策略、缓存未命中、数据一致性和 Redis 不可用时的处理；写了线程池，就要能解释任务类型、核心参数、队列、拒绝策略以及下游承载能力。
 
-简历上写了前后端联调，可以从[前后端交互常见面试题](./frontend-backend-interaction-interview-questions.md)里挑一个和项目有关的问题，结合一次请求讲清楚排查过程。写了用 AI 独立完成管理后台，还可以试着[找出订单筛选时重复发起查询的两行代码](../full-stack/vue-react-for-backend.md)，再解释[刷新详情页为什么会报 404](../full-stack/frontend-backend-deployment.md)。
+简历上写了前后端联调，可以从[前后端交互常见面试题](../full-stack/frontend-backend-interaction-interview-questions.md)里挑一个和项目有关的问题，结合一次请求讲清楚排查过程。写了用 AI 独立完成管理后台，还可以试着[找出订单筛选时重复发起查询的两行代码](../full-stack/vue-react-for-backend.md)，再解释[刷新详情页为什么会报 404](../full-stack/frontend-backend-deployment.md)。
 
 项目结果可以量化，但数字必须有来源。没有生产指标时，可以在测试环境补测，并注明机器配置、数据量、并发模型和测试时长。不要给练手项目编造生产 QPS，也不要把只看过的模块写成自己负责。
 

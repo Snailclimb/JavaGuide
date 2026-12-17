@@ -1,6 +1,7 @@
 import { createRequire } from "node:module";
 import { viteBundler } from "@vuepress/bundler-vite";
 import { defineUserConfig } from "vuepress";
+import { announcementInit } from "./announcement.js";
 import { getArticleImageSize } from "./articleImageSizes.js";
 import theme from "./theme.js";
 
@@ -38,6 +39,7 @@ export default defineUserConfig({
     //   },
     // ],
     ["meta", { name: "apple-mobile-web-app-capable", content: "yes" }],
+    ["script", {}, announcementInit],
     // 添加百度统计 - 异步加载避免阻塞渲染
     [
       "script",

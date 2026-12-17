@@ -15,7 +15,7 @@
 按[共用尺寸表](../../Notes/阅读写作/写作模板和通用规范/技术文章绘图规范.md#按信息量确定正文配图的显示尺寸)选择图宽。VuePress 在以下范围内按 3∶2 手绘图的默认尺寸预留空间，只需登记例外。
 
 - **Go 系列**包括 `docs/go/` 直属文章。图片取自 `https://oss.javaguide.cn/github/javaguide/go/`，截图用 `screenshot-` 前缀。
-- **全栈系列**包括 `docs/full-stack/` 直属文章、[全栈学习路线](docs/roadmap/full-stack-roadmap.md)和[前后端交互面试题](docs/interview-preparation/frontend-backend-interaction-interview-questions.md)。图片取自对应的 `full-stack/`、`roadmap/` 或 `interview-preparation/` 栏目。截图前缀为 `console-`、`network-`、`performance-` 或 `screenshot-`。
+- **全栈系列**包括 `docs/full-stack/` 直属文章和[全栈学习路线](docs/roadmap/full-stack-roadmap.md)。图片取自对应的 `full-stack/` 或 `roadmap/` 栏目，[前后端交互面试题](docs/full-stack/frontend-backend-interaction-interview-questions.md)沿用 `interview-preparation/` 下的 OSS 图片。截图前缀为 `console-`、`network-`、`performance-` 或 `screenshot-`。
 
 自动规则只匹配对应 OSS 栏目目录直属的 WebP，排除上述截图前缀。它按路径和文件名识别，无法检测原图比例。**信息密集、比例不同于 3∶2 或需要单独指定尺寸的图**，在 [articleImageSizes.ts](docs/.vuepress/articleImageSizes.ts) 中按文章路径（相对于 `docs/`）和图片文件名（含扩展名）登记 `[显示宽度, 等比高度]`。高度按 `显示宽度 × 原图高度 ÷ 原图宽度` 四舍五入。换图或改名时核对文件名和比例。
 

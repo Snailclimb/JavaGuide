@@ -37,7 +37,6 @@ JavaGuide 是一份系统化的 **Java 面试指南** 和**后端通用面试复
 - [Java 学习路线（最新版，4w+ 字）](./interview-preparation/java-roadmap.md)
 - [程序员简历编写指南](./interview-preparation/resume-guide.md)
 - [项目经验指南](./interview-preparation/project-experience-guide.md)
-- [后端开发者必知的前后端交互常见面试题](./interview-preparation/frontend-backend-interaction-interview-questions.md)
 - [面试太紧张怎么办？](./interview-preparation/how-to-handle-interview-nerves.md)
 - [校招没有实习经历怎么办？实习经历怎么写？](./interview-preparation/internship-experience.md)
 
@@ -239,10 +238,11 @@ JVM 这部分内容主要参考 [JVM 虚拟机规范-Java8](https://docs.oracle.
 
 ## 全栈开发实战
 
-准备后端面试，可以先从[前后端交互常见面试题](./interview-preparation/frontend-backend-interaction-interview-questions.md)里挑几道和自己项目有关的题。想借助 AI 给自己的项目写个前端页面，可以先了解一下 JavaScript 和 TypeScript，再根据项目选学 Vue 或 React。
+准备后端面试，可以先从前后端交互常见面试题里挑几道和自己项目有关的题。想借助 AI 给自己的项目写个前端页面，可以先了解一下 JavaScript 和 TypeScript，再根据项目选学 Vue 或 React。
 
 - [后端开发者必知的 JavaScript 和 TypeScript 核心知识](./full-stack/javascript-typescript-for-backend.md)
 - [后端开发者需要了解哪些 Vue 和 React 知识？](./full-stack/vue-react-for-backend.md)
+- [后端开发者必知的前后端交互常见面试题](./full-stack/frontend-backend-interaction-interview-questions.md)
 - [前后端分离项目部署常见问题总结](./full-stack/frontend-backend-deployment.md)
 - [接口如何保证向后兼容？](./full-stack/spring-dto-compatibility.md)
 - [如何判断 AI 生成的测试是否有效？](./full-stack/ai-generated-tests.md)

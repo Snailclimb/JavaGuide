@@ -208,7 +208,7 @@ head:
 - 用户连续搜索两次，第二次请求先返回，页面最终显示哪次的结果？
 - 如果用 AI 写过页面，你发现过什么问题？哪条测试能证明它修好了？
 
-可以对照[后端开发者必知的前后端交互常见面试题](./frontend-backend-interaction-interview-questions.md)，从自己的项目里选一次操作，讲清楚浏览器发了什么、服务端怎么处理、用户最后看到了什么。
+可以对照[后端开发者必知的前后端交互常见面试题](../full-stack/frontend-backend-interaction-interview-questions.md)，从自己的项目里选一次操作，讲清楚浏览器发了什么、服务端怎么处理、用户最后看到了什么。
 
 ### 数据库和缓存
 

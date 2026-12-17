@@ -57,7 +57,7 @@ head:
 
 大家也可以拿自己项目中的一个查询接口试一下，切换筛选条件之后，对照一下页面上显示的页码和实际发给后端的页码。
 
-**如果只是为了准备后端面试，学到这里可以先停一下。** 看看[后端开发者必知的前后端交互常见面试题](../interview-preparation/frontend-backend-interaction-interview-questions.md)，结合自己的项目，试着回答下面几个问题。
+**如果只是为了准备后端面试，学到这里可以先停一下。** 看看[后端开发者必知的前后端交互常见面试题](../full-stack/frontend-backend-interaction-interview-questions.md)，结合自己的项目，试着回答下面几个问题。
 
 - Postman 调用正常，换成浏览器就报跨域错误，业务请求到底发出去没有？
 - 登录接口返回了 200，为什么后面的请求还是提示未登录？

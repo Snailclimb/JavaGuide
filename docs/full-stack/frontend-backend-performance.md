@@ -87,7 +87,7 @@ head:
 
 **同一个接口出现了两次，是不是重复调用了？**
 
-先看请求方法。一次 `OPTIONS` 加一次 `GET`，前者可能是[跨域预检请求](../interview-preparation/frontend-backend-interaction-interview-questions.md#浏览器为什么会先发送一个-options-请求)。如果是两次 `GET`，再去对比请求参数和调用栈，看看是不是[事件处理函数和侦听器各调了一次](./vue-react-for-backend.md#只点了一次筛选-为什么后端收到了两次请求)。
+先看请求方法。一次 `OPTIONS` 加一次 `GET`，前者可能是[跨域预检请求](./frontend-backend-interaction-interview-questions.md#浏览器为什么会先发送一个-options-请求)。如果是两次 `GET`，再去对比请求参数和调用栈，看看是不是[事件处理函数和侦听器各调了一次](./vue-react-for-backend.md#只点了一次筛选-为什么后端收到了两次请求)。
 
 ### 如何通过 Performance 面板排查页面渲染慢的问题？
 

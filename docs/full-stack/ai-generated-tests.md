@@ -127,7 +127,7 @@ mockMvc.perform(patch("/users/1")
 
 ### 下载了文件，怎么判断文件里的数据是对的？
 
-之前在[前后端交互常见面试题](../interview-preparation/frontend-backend-interaction-interview-questions.md#如何判断-ai-生成的测试用例是否有效)中提到过，测试导出功能时，可以把文件中的订单号取出来，和预期的订单号分别排序后逐一比较。
+之前在[前后端交互常见面试题](./frontend-backend-interaction-interview-questions.md#如何判断-ai-生成的测试用例是否有效)中提到过，测试导出功能时，可以把文件中的订单号取出来，和预期的订单号分别排序后逐一比较。
 
 **不排序可以吗？** 假设每个订单只应该出现一次，导出顺序没有要求。应该导出的是 1、2、3 号订单，实际拿到的却是 1、2、2。光看条数还真发现不了。
 

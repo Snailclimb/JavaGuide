@@ -68,7 +68,7 @@ value = 123;
 console.log(typeof value); // "number"
 ```
 
-平时咱们用到的整数和小数，比如 `10` 和 `3.14`，在 JavaScript 中都是 `number` 类型。关于 Java 的 `Long` 传到前端可能丢失精度的问题，之前在[前后端交互常见面试题](../interview-preparation/frontend-backend-interaction-interview-questions.md)中介绍过，这里就不重复了。
+平时咱们用到的整数和小数，比如 `10` 和 `3.14`，在 JavaScript 中都是 `number` 类型。关于 Java 的 `Long` 传到前端可能丢失精度的问题，之前在[前后端交互常见面试题](./frontend-backend-interaction-interview-questions.md)中介绍过，这里就不重复了。
 
 通过 `typeof` 可以判断一个值的类型，不过有几个结果需要注意。
 

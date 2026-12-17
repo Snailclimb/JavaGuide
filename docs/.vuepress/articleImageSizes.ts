@@ -1,5 +1,8 @@
 type ImageSize = [width: number, height: number];
 
+const interactionPage =
+  "full-stack/frontend-backend-interaction-interview-questions.md";
+
 // 按 docs/ 下的文章路径和原图文件名配置例外，优先于系列默认值。
 // 高度按原图比例四舍五入，供加载前预留空间（CSS px）。
 export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
@@ -30,7 +33,7 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "html-revalidation.svg": [480, 300],
     "rolling-assets.svg": [520, 390],
   },
-  "interview-preparation/frontend-backend-interaction-interview-questions.md": {
+  [interactionPage]: {
     "network-name-payload.webp": [380, 263],
     "long-id-precision.svg": [450, 225],
     "cors-preflight.svg": [480, 312],
@@ -69,12 +72,6 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
   },
 };
 
-// 两篇全栈配套文章的图片分别保存在各自栏目对应的 OSS 目录下。
-const fullStackCompanions = new Set([
-  "roadmap/full-stack-roadmap.md",
-  "interview-preparation/frontend-backend-interaction-interview-questions.md",
-]);
-
 export function getArticleImageSize(
   page: string,
   src: string,
@@ -87,13 +84,16 @@ export function getArticleImageSize(
   if (!filename.endsWith(".webp") || filename.startsWith("screenshot-")) return;
 
   const isFullStack =
-    /^full-stack\/[^/]+\.md$/.test(page) || fullStackCompanions.has(page);
+    /^full-stack\/[^/]+\.md$/.test(page) ||
+    page === "roadmap/full-stack-roadmap.md";
   if (!isFullStack && !/^go\/[^/]+\.md$/.test(page)) return;
 
   // 全栈系列的开发者工具截图即使没有指定尺寸，也不套用手绘图的比例。
   if (isFullStack && /^(console|network|performance)-/.test(filename)) return;
 
-  const section = page.split("/", 1)[0];
+  // 前后端交互面试题迁入全栈目录后，仍沿用原来的 OSS 图片地址。
+  const section =
+    page === interactionPage ? "interview-preparation" : page.split("/", 1)[0];
   if (
     path === `https://oss.javaguide.cn/github/javaguide/${section}/${filename}`
   ) {

@@ -5,15 +5,13 @@ import { ai } from "./ai.js";
 import { aiCoding } from "./ai-coding.js";
 import { books } from "./books.js";
 import { csBasics } from "./cs-basics.js";
+import { fullStack, interactionArticle } from "./full-stack.js";
 import { highQualityTechnicalArticles } from "./high-quality-technical-articles.js";
+import { languageSidebars } from "./languages.js";
 import { openSourceProject } from "./open-source-project.js";
 import { roadmap } from "./roadmap.js";
 import { zhuanlan } from "./zhuanlan.js";
-import {
-  ICONS,
-  createImportantSection,
-  createSourceCodeSection,
-} from "./constants.js";
+import { ICONS, createImportantSection } from "./constants.js";
 
 export default sidebar({
   // 应该把更精确的路径放置在前边
@@ -21,6 +19,9 @@ export default sidebar({
   "/ai/": ai,
   "/roadmap/": roadmap,
   "/cs-basics/": csBasics,
+  ...languageSidebars,
+  "/full-stack/": fullStack,
+  [`${interactionArticle}.html`]: fullStack,
   "/open-source-project/": openSourceProject,
   "/books/": books,
   "/about-the-author/": aboutTheAuthor,
@@ -65,184 +66,8 @@ export default sidebar({
           text: "⭐后端项目面试怎么讲？",
           link: "backend-project-interview-guide",
         },
-        {
-          text: "前后端交互常见面试题",
-          link: "frontend-backend-interaction-interview-questions",
-        },
         "how-to-handle-interview-nerves",
         "internship-experience",
-      ],
-    },
-    {
-      text: "Java",
-      icon: ICONS.JAVA,
-      collapsible: true,
-      prefix: "java/",
-      children: [
-        {
-          text: "Java 知识体系",
-          link: "/java/",
-        },
-        {
-          text: "基础",
-          prefix: "basis/",
-          icon: ICONS.BASIC,
-          children: [
-            {
-              text: "⭐Java 基础常见面试题（上）",
-              link: "java-basic-questions-01",
-            },
-            {
-              text: "⭐Java 基础常见面试题（中）",
-              link: "java-basic-questions-02",
-            },
-            {
-              text: "⭐Java 基础常见面试题（下）",
-              link: "java-basic-questions-03",
-            },
-            createImportantSection([
-              "why-there-only-value-passing-in-java",
-              "serialization",
-              "generics-and-wildcards",
-              "reflection",
-              "proxy",
-              "bigdecimal",
-              {
-                text: "Java 金额类型选择",
-                link: "money-long-vs-bigdecimal",
-              },
-              "unsafe",
-              "spi",
-              "syntactic-sugar",
-            ]),
-          ],
-        },
-        {
-          text: "集合",
-          prefix: "collection/",
-          icon: ICONS.CONTAINER,
-          children: [
-            {
-              text: "⭐Java 集合常见面试题（上）",
-              link: "java-collection-questions-01",
-            },
-            {
-              text: "⭐Java 集合常见面试题（下）",
-              link: "java-collection-questions-02",
-            },
-            "java-collection-precautions-for-use",
-            createSourceCodeSection([
-              "arraylist-source-code",
-              "linkedlist-source-code",
-              "hashmap-source-code",
-              "concurrent-hash-map-source-code",
-              "linkedhashmap-source-code",
-              "copyonwritearraylist-source-code",
-              "arrayblockingqueue-source-code",
-              "priorityqueue-source-code",
-              "delayqueue-source-code",
-            ]),
-          ],
-        },
-        {
-          text: "并发编程",
-          prefix: "concurrent/",
-          icon: ICONS.PERFORMANCE,
-          children: [
-            {
-              text: "⭐Java 并发常见面试题（上）",
-              link: "java-concurrent-questions-01",
-            },
-            {
-              text: "⭐Java 并发常见面试题（中）",
-              link: "java-concurrent-questions-02",
-            },
-            {
-              text: "⭐Java 并发常见面试题（下）",
-              link: "java-concurrent-questions-03",
-            },
-            createImportantSection([
-              { text: "Java 锁详解", link: "java-lock" },
-              "optimistic-lock-and-pessimistic-lock",
-              "cas",
-              "jmm",
-              "java-thread-pool-summary",
-              "java-thread-pool-best-practices",
-              "java-concurrent-collections",
-              "aqs",
-              "atomic-classes",
-              "threadlocal",
-              "completablefuture-intro",
-              "virtual-thread",
-            ]),
-          ],
-        },
-        {
-          text: "IO",
-          prefix: "io/",
-          icon: ICONS.CODE,
-          collapsible: true,
-          children: ["io-basis", "io-design-patterns", "io-model", "nio-basis"],
-        },
-        {
-          text: "JVM",
-          prefix: "jvm/",
-          icon: ICONS.VIRTUAL_MACHINE,
-          collapsible: true,
-          children: [
-            {
-              text: "⭐JVM 常见面试题总结",
-              link: "jvm-interview-questions",
-            },
-            "memory-area",
-            "jvm-garbage-collection",
-            "class-file-structure",
-            "class-loading-process",
-            "classloader",
-            "jvm-parameters-intro",
-            "jdk-monitoring-and-troubleshooting-tools",
-            {
-              text: "Java 后端线上问题排查",
-              link: "jvm-in-action",
-            },
-          ],
-        },
-        {
-          text: "新特性",
-          prefix: "new-features/",
-          icon: ICONS.FEATURED,
-          collapsible: true,
-          children: [
-            "java8-common-new-features",
-            "java8-tutorial-translate",
-            "java9",
-            "java10",
-            "java11",
-            "java12-13",
-            "java14-15",
-            "java16",
-            "java17",
-            "java18",
-            "java19",
-            "java20",
-            "java21",
-            "java22-23",
-            "java24",
-            "java25",
-          ],
-        },
-      ],
-    },
-    {
-      text: "Go",
-      icon: ICONS.CODE,
-      prefix: "go/",
-      collapsible: true,
-      children: [
-        "go-basic-questions",
-        "go-concurrency-questions",
-        "go-runtime-questions",
-        "go-backend-questions",
       ],
     },
     {
@@ -438,38 +263,6 @@ export default sidebar({
           link: "mybatis/mybatis-interview",
         },
         "netty",
-      ],
-    },
-    {
-      text: "全栈开发实战",
-      icon: ICONS.CODE,
-      prefix: "full-stack/",
-      collapsible: true,
-      children: [
-        {
-          text: "后端开发者必知的 JavaScript 和 TypeScript 核心知识",
-          link: "javascript-typescript-for-backend",
-        },
-        {
-          text: "后端开发者需要了解哪些 Vue 和 React 知识？",
-          link: "vue-react-for-backend",
-        },
-        {
-          text: "前后端分离项目部署常见问题总结",
-          link: "frontend-backend-deployment",
-        },
-        {
-          text: "接口如何保证向后兼容？",
-          link: "spring-dto-compatibility",
-        },
-        {
-          text: "如何判断 AI 生成的测试是否有效？",
-          link: "ai-generated-tests",
-        },
-        {
-          text: "接口响应很快，为什么页面打开还是很慢？",
-          link: "frontend-backend-performance",
-        },
       ],
     },
     {

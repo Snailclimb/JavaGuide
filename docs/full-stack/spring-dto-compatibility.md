@@ -108,7 +108,7 @@ properties:
 
 ### 把数字类型的 ID 改成字符串有什么影响？
 
-为了避免 Java 的 `Long` 类型传给前端时出现[精度丢失](../interview-preparation/frontend-backend-interaction-interview-questions.md)，有些项目会把 ID 转成字符串返回。
+为了避免 Java 的 `Long` 类型传给前端时出现[精度丢失](./frontend-backend-interaction-interview-questions.md)，有些项目会把 ID 转成字符串返回。
 
 新接口可以直接这么约定。已经被其他人使用的接口，就得看看原来的代码怎么写的了。
 
