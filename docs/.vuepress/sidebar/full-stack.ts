@@ -11,7 +11,6 @@ export const fullStack = arraySidebar([
     icon: ICONS.CODE,
     prefix: "/full-stack/",
     children: [
-      { text: "后端开发者全栈学习路线", link: "/roadmap/full-stack-roadmap" },
       {
         text: "JavaScript 与 TypeScript 基础",
         link: "javascript-typescript-for-backend",

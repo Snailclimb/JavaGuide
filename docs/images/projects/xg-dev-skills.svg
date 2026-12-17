@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="xg-dev-skills">
+  <title>xg-dev-skills</title>
+  <defs>
+    <linearGradient id="terminal" x1=".2" y1="0" x2=".8" y2="1">
+      <stop stop-color="#2A415F"/>
+      <stop offset="1" stop-color="#122139"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="31" fill="url(#terminal)"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="13">
+    <path stroke="#64E5CE" d="m26 36 26 27-26 27"/>
+    <path stroke="#FFF" d="m64 78 13 13 26-31"/>
+  </g>
+</svg>

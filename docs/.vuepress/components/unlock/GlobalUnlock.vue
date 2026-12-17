@@ -1,471 +1,264 @@
 <template>
-  <div v-if="isClientReady && isLockedPage && !isUnlocked">
-    <Teleport v-if="teleportTargetSelector" :to="teleportTargetSelector">
-      <div class="read-more-anchor">
-        <div class="read-more-mask" />
-        <button class="read-more-btn" @click="showDialog = true">
-          阅读全文
-        </button>
-      </div>
-    </Teleport>
-
-    <Teleport to="body">
-      <transition name="unlock-fade">
-        <div
-          v-if="showDialog"
-          class="unlock-modal-mask"
-          @click.self="showDialog = false"
-        >
-          <div class="unlock-modal">
-            <div class="unlock-modal-header">
-              <h3 class="lock-title">人机验证</h3>
-              <button class="close-btn" @click="showDialog = false">×</button>
-            </div>
-
-            <p class="lock-reason">
-              为保障正常阅读体验，本站部分内容已开启一次性验证。验证后全站解锁。
-            </p>
-
-            <div class="qr-container">
-              <img
-                :src="config.qrCodeUrl"
-                alt="公众号二维码"
-                class="qr-image"
-              />
-              <p class="qr-tip">
-                扫码/微信搜索关注
-                <span class="highlight">“JavaGuide”</span>
-              </p>
-              <p class="qr-tip">回复 <span class="highlight">“验证码”</span></p>
-            </div>
-
-            <div class="input-wrapper">
-              <input
-                v-model="inputCode"
-                type="text"
-                placeholder="输入验证码"
-                class="unlock-input"
-                maxlength="4"
-                @keyup.enter="handleUnlock"
-              />
-              <button class="unlock-btn" @click="handleUnlock">立即解锁</button>
-            </div>
-
-            <transition name="shake">
-              <p v-if="showError" class="error-msg">验证码错误，请重试</p>
-            </transition>
-          </div>
-        </div>
-      </transition>
-    </Teleport>
-  </div>
+  <Teleport v-if="anchor" :to="anchor">
+    <div class="read-more-anchor">
+      <button
+        class="read-more-btn"
+        type="button"
+        aria-haspopup="dialog"
+        @click="openDialog()"
+      >
+        阅读全文
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <path
+            d="m3 6 5 5 5-5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+    </div>
+  </Teleport>
+  <UnlockDialog v-if="showDialog" @close="closeDialog" @unlock="unlock" />
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref, watch } from "vue";
-import { usePageData } from "vuepress/client";
-import {
-  PREVIEW_HEIGHT,
-  unlockConfig as config,
-} from "../../features/unlock/config";
+import { tryDecodeURIComponent } from "@vuepress/helper/shared";
+import { nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from "vue";
+import { onContentUpdated, usePageData, useRouter } from "vuepress/client";
+import { unlockConfig as config } from "../../features/unlock/config";
+import { findPreviewEnd, previewHeight } from "../../features/unlock/preview";
+import UnlockDialog from "./UnlockDialog.vue";
 
-const STYLE_ID = "unlock-global-style";
-const DATA_ATTR = "data-unlock-target";
-
-const pageData = usePageData();
-const isClientReady = ref(false);
-const isUnlocked = ref(false);
-const inputCode = ref("");
-const showError = ref(false);
+const page = usePageData();
+const router = useRouter();
+const storageKey = `javaguide_site_unlocked_${config.unlockVersion ?? "v1"}`;
+const anchor = shallowRef<HTMLElement | null>(null);
 const showDialog = ref(false);
-const hasAppliedLock = ref(false);
-const teleportTargetSelector = ref<string | null>(null);
-const globalUnlockKey = `javaguide_site_unlocked_${config.unlockVersion ?? "v1"}`;
+let pendingHeading: HTMLElement | null = null;
+let unlockedInMemory = false;
+let content: HTMLElement | null = null;
+let boundary: Element | null = null;
+let observer: ResizeObserver | undefined;
+let frame = 0;
 
-const normalizePath = (path: string) =>
-  path.replace(/\/$/, "").replace(".html", "").toLowerCase();
-
-const isPathInPrefix = (currentPath: string, prefix: string) => {
-  return currentPath === prefix || currentPath.startsWith(`${prefix}/`);
-};
-
-const isLockedPage = computed(() => {
-  const currentPath = normalizePath(pageData.value.path);
-  const byExactPath = Object.keys(config.protectedPaths)
-    .map((p) => normalizePath(p))
-    .includes(currentPath);
-  if (byExactPath) return true;
-
-  const prefixes = Object.keys(config.protectedPrefixes ?? {}).map((p) =>
-    normalizePath(p),
-  );
-  return prefixes.some((prefix) => isPathInPrefix(currentPath, prefix));
-});
-
-const visibleHeight = computed(() => {
-  const currentPath = normalizePath(pageData.value.path);
-  const matchedPath = Object.keys(config.protectedPaths).find(
-    (p) => normalizePath(p) === currentPath,
-  );
-  if (matchedPath) return config.protectedPaths[matchedPath];
-
-  const matchedPrefix = Object.keys(config.protectedPrefixes ?? {}).find(
-    (prefix) => isPathInPrefix(currentPath, normalizePath(prefix)),
-  );
-  if (matchedPrefix) return config.protectedPrefixes[matchedPrefix];
-
-  return PREVIEW_HEIGHT.LONG;
-});
-
-const toPx = (value: string) => {
-  const px = Number.parseInt(value, 10);
-  return Number.isFinite(px) ? px : 1000;
-};
-
-const readUnlockState = () => {
-  if (typeof window === "undefined") return;
-  const persisted = localStorage.getItem(globalUnlockKey) === "true";
-  isUnlocked.value = config.forceLock ? false : persisted;
-};
-
-const findContentEl = (): HTMLElement | null => {
-  return (
-    document.getElementById("markdown-content") ??
-    (document.querySelector(".vp-page-content") as HTMLElement | null) ??
-    (document.querySelector(".theme-hope-content") as HTMLElement | null)
-  );
-};
-
-const ensureStyleEl = () => {
-  let styleEl = document.getElementById(STYLE_ID) as HTMLStyleElement | null;
-  if (!styleEl) {
-    styleEl = document.createElement("style");
-    styleEl.id = STYLE_ID;
-    document.head.appendChild(styleEl);
+function isUnlocked() {
+  if (config.forceLock) return false;
+  if (unlockedInMemory) return true;
+  try {
+    return localStorage.getItem(storageKey) === "true";
+  } catch {
+    return false;
   }
-  return styleEl;
-};
+}
 
-const buildLockCSS = (height: string) => `
-  [${DATA_ATTR}="true"] {
-    max-height: ${height} !important;
-    overflow: hidden !important;
-    position: relative !important;
-  }
-`;
+function openDialog(heading: HTMLElement | null = null) {
+  pendingHeading = heading;
+  showDialog.value = true;
+}
 
-const clearLockStyle = () => {
-  teleportTargetSelector.value = null;
-  if (!hasAppliedLock.value) return;
+function closeDialog() {
+  showDialog.value = false;
+  pendingHeading = null;
+}
 
-  document.querySelectorAll(`[${DATA_ATTR}]`).forEach((el) => {
-    el.removeAttribute(DATA_ATTR);
-  });
-  document.getElementById(STYLE_ID)?.remove();
-  hasAppliedLock.value = false;
-};
-
-const applyLockStyle = async () => {
-  if (typeof document === "undefined" || !isClientReady.value) return;
-
-  if (!isLockedPage.value || isUnlocked.value) {
-    clearLockStyle();
+function handleTocClick(event: MouseEvent) {
+  if (
+    !boundary ||
+    !(event.target instanceof Element) ||
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.altKey ||
+    event.shiftKey
+  )
     return;
-  }
 
-  clearLockStyle();
+  const link = event.target.closest<HTMLAnchorElement>(
+    '#toc .vp-toc-link[href^="#"]',
+  );
+  if (!link || link.target === "_blank") return;
+
+  const heading = document.getElementById(
+    tryDecodeURIComponent(link.hash.slice(1)),
+  );
+  if (!heading || !content?.contains(heading)) return;
+  const position = boundary.compareDocumentPosition(heading);
+  if (!(position & Node.DOCUMENT_POSITION_FOLLOWING)) return;
+
+  // 让主题继续收起移动端目录，等验证通过后再执行锚点跳转。
+  event.preventDefault();
+  openDialog(heading);
+}
+
+function clearPreview() {
+  boundary?.removeAttribute("data-preview-end");
+  boundary = null;
+  content?.style.removeProperty("--preview-height");
+  anchor.value = null;
+  closeDialog();
+}
+
+function detach() {
+  cancelAnimationFrame(frame);
+  observer?.disconnect();
+  document.removeEventListener("click", handleTocClick, true);
+  clearPreview();
+  content = null;
+}
+
+async function reveal() {
+  const heading = pendingHeading;
+  detach();
+  if (!heading) return;
 
   await nextTick();
-  const contentEl = findContentEl();
-  if (!contentEl) {
-    clearLockStyle();
-    return;
+  if (!heading.isConnected) return;
+  const { path, query, hash } = router.currentRoute.value;
+  const target = `#${heading.id}`;
+  if (hash === target) heading.scrollIntoView();
+  else await router.push({ path, query, hash: target });
+}
+
+function unlock() {
+  try {
+    localStorage.setItem(storageKey, "true");
+  } catch {
+    // 浏览器禁用持久存储时，当前标签页仍可继续阅读和切换文章。
+    unlockedInMemory = true;
   }
+  void reveal();
+}
 
-  // 路由切换期间节点可能已卸载，避免 hydration 阶段异常
-  if (!document.contains(contentEl)) {
-    clearLockStyle();
-    return;
+function syncUnlock(event: StorageEvent) {
+  if (
+    !config.forceLock &&
+    event.key === storageKey &&
+    event.newValue === "true"
+  )
+    void reveal();
+}
+
+function measure() {
+  const target = previewHeight(page.value.path);
+  if (!content || !target) return;
+  const end = findPreviewEnd(content, target);
+  if (!end) return clearPreview();
+
+  const height = Math.ceil(
+    end.getBoundingClientRect().bottom - content.getBoundingClientRect().top,
+  );
+  if (boundary !== end) {
+    boundary?.removeAttribute("data-preview-end");
+    end.setAttribute("data-preview-end", "");
+    boundary = end;
   }
+  content.style.setProperty("--preview-height", `${height}px`);
+  anchor.value = content.parentElement;
+}
 
-  // 内容不够长时不加锁、不展示按钮
-  if (contentEl.scrollHeight <= toPx(visibleHeight.value)) {
-    clearLockStyle();
-    return;
-  }
+function scheduleMeasure() {
+  cancelAnimationFrame(frame);
+  frame = requestAnimationFrame(measure);
+}
 
-  const styleEl = ensureStyleEl();
-  contentEl.setAttribute(DATA_ATTR, "true");
-  styleEl.innerHTML = buildLockCSS(visibleHeight.value);
-  hasAppliedLock.value = true;
-  if (!contentEl.id) {
-    contentEl.id = "unlock-content-root";
-  }
-  teleportTargetSelector.value = `#${contentEl.id}`;
-};
+function attach() {
+  const article = document.getElementById("markdown-content");
+  if (article && article === content) return scheduleMeasure();
+  detach();
+  if (!article || !previewHeight(page.value.path) || isUnlocked()) return;
 
-const handleUnlock = () => {
-  if (inputCode.value === config.code) {
-    isUnlocked.value = true;
-    localStorage.setItem(globalUnlockKey, "true");
-    showDialog.value = false;
-    showError.value = false;
-    applyLockStyle();
-    return;
-  }
+  content = article;
+  measure();
+  document.addEventListener("click", handleTocClick, true);
+  // 正文被限高后，图片、字体或图表加载仍可能改变内部各块的高度。
+  observer = new ResizeObserver(scheduleMeasure);
+  observer.observe(article);
+  for (const block of article.children) observer.observe(block);
+}
 
-  showError.value = true;
-  inputCode.value = "";
-  setTimeout(() => {
-    showError.value = false;
-  }, 1800);
-};
-
-onMounted(() => {
-  isClientReady.value = true;
-  if (!isLockedPage.value) return;
-
-  readUnlockState();
-  nextTick(() => {
-    applyLockStyle();
-    // 再补一帧，等主题异步渲染完成
-    requestAnimationFrame(() => applyLockStyle());
-    setTimeout(applyLockStyle, 300);
-  });
+onContentUpdated((reason) => {
+  if (reason === "beforeUnmount") detach();
+  else attach();
 });
-
-watch(
-  () => pageData.value.path,
-  async () => {
-    if (!isClientReady.value) return;
-
-    if (!isLockedPage.value) {
-      showDialog.value = false;
-      clearLockStyle();
-      return;
-    }
-
-    readUnlockState();
-    showDialog.value = false;
-    await applyLockStyle();
-    setTimeout(applyLockStyle, 300);
-  },
-);
+onMounted(() => {
+  attach();
+  window.addEventListener("storage", syncUnlock);
+});
+onBeforeUnmount(() => {
+  detach();
+  window.removeEventListener("storage", syncUnlock);
+});
 </script>
 
-<style>
+<style lang="scss">
+#markdown-content:has(> [data-preview-end]) {
+  max-height: var(--preview-height);
+  overflow: clip;
+
+  // 保留布局供主题目录和重排测量使用，隐藏部分不参与键盘导航。
+  > [data-preview-end] ~ * {
+    visibility: hidden;
+  }
+}
+
 .read-more-anchor {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 190px;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
-  padding-bottom: 24px;
-  z-index: 10;
-  pointer-events: none;
-}
+  gap: 1.25rem;
+  padding: 1.75rem 0 1rem;
 
-.read-more-mask {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0),
-    var(--bg-color, #fff) 72%
-  );
-  pointer-events: none;
-}
+  &::before,
+  &::after {
+    content: "";
+    flex: 1;
+    max-width: 12rem;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--vp-c-border));
+  }
 
-[data-theme="dark"] .read-more-mask {
-  background: linear-gradient(
-    to bottom,
-    rgba(29, 30, 32, 0),
-    var(--bg-color, #1d1e20) 72%
-  );
+  &::after {
+    transform: scaleX(-1);
+  }
 }
 
 .read-more-btn {
-  position: relative;
-  z-index: 11;
-  pointer-events: auto;
-  min-width: 132px;
-  padding: 0.56rem 1.35rem;
-  border: 1px solid rgba(62, 175, 124, 0.45);
-  border-radius: 999px;
-  background: var(--bg-color, #fff);
-  color: #3eaf7c;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: 0 8px 20px rgba(62, 175, 124, 0.16);
-  transition: all 0.2s ease;
-}
-
-.read-more-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 10px 24px rgba(62, 175, 124, 0.2);
-}
-
-.unlock-modal-mask {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: rgba(15, 23, 42, 0.45);
-  backdrop-filter: blur(2px);
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
-}
-
-.unlock-modal {
-  width: min(92vw, 500px);
-  padding: 1.2rem;
-  border-radius: 14px;
-  border: 1px solid var(--border-color, #e5e7eb);
-  background: var(--bg-color, #fff);
-  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.18);
-  text-align: center;
-}
-
-.unlock-modal-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 0.75rem;
-}
-
-.close-btn {
-  width: 28px;
-  height: 28px;
-  border: 0;
-  border-radius: 999px;
-  background: #f1f5f9;
-  color: #334155;
-  font-size: 18px;
-  line-height: 28px;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--vp-c-accent) 30%, transparent);
+  border-radius: 2rem;
+  background: var(--vp-c-accent-soft);
+  color: var(--vp-c-accent);
+  font:
+    600 1rem/1.4 system-ui,
+    sans-serif;
   cursor: pointer;
-  flex-shrink: 0;
-}
 
-.lock-title {
-  margin: 0;
-  font-size: 1.16rem;
-}
-
-.lock-reason {
-  margin: 0 0 1rem;
-  color: #64748b;
-  line-height: 1.6;
-  font-size: 0.9rem;
-}
-
-.qr-container {
-  margin: 0 auto 1rem;
-  padding: 0.8rem;
-  max-width: 300px;
-  border: 1px dashed #3eaf7c;
-  border-radius: 10px;
-  background: #f8fafc;
-}
-
-.qr-image {
-  width: 180px;
-  height: 180px;
-}
-
-.qr-tip {
-  margin: 0.45rem 0 0;
-  font-size: 0.96rem;
-}
-
-.highlight {
-  color: #3eaf7c;
-  font-weight: 700;
-}
-
-.input-wrapper {
-  display: flex;
-  justify-content: center;
-  gap: 0.55rem;
-}
-
-.unlock-input {
-  width: 125px;
-  padding: 0.5rem 0.75rem;
-  border-radius: 8px;
-  border: 1px solid #d1d5db;
-  font-size: 1rem;
-  text-align: center;
-  outline: none;
-}
-
-.unlock-input:focus {
-  border-color: #3eaf7c;
-}
-
-.unlock-btn {
-  padding: 0.5rem 1rem;
-  border: 0;
-  border-radius: 8px;
-  background: #3eaf7c;
-  color: #fff;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.error-msg {
-  margin: 0.45rem 0 0;
-  color: #dc2626;
-  font-size: 0.85rem;
-}
-
-.unlock-fade-enter-active,
-.unlock-fade-leave-active {
-  transition: opacity 0.2s ease;
-}
-
-.unlock-fade-enter-from,
-.unlock-fade-leave-to {
-  opacity: 0;
-}
-
-.shake-enter-active {
-  animation: shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
-}
-
-@keyframes shake {
-  10%,
-  90% {
-    transform: translate3d(-1px, 0, 0);
-  }
-  20%,
-  80% {
-    transform: translate3d(2px, 0, 0);
-  }
-  30%,
-  50%,
-  70% {
-    transform: translate3d(-3px, 0, 0);
-  }
-  40%,
-  60% {
-    transform: translate3d(3px, 0, 0);
-  }
-}
-
-@media (max-width: 576px) {
-  .input-wrapper {
-    flex-direction: column;
-    align-items: center;
+  &:hover {
+    background: color-mix(in srgb, var(--vp-c-accent) 19%, transparent);
   }
 
-  .unlock-input,
-  .unlock-btn {
-    width: min(220px, 80vw);
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    svg {
+      transition: transform 0.16s ease;
+    }
+
+    &:hover svg {
+      transform: translateY(2px);
+    }
   }
 }
 </style>

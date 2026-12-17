@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="XG Tech Diagrams">
+<title>xg-tech-diagrams</title>
+<rect x="9" y="9" width="36" height="36" rx="10" fill="#0C493B"/>
+<circle cx="101" cy="101" r="19" fill="#138462"/>
+<g transform="translate(64 64) rotate(-45)">
+<path fill="#0C493B" d="M-8-52H8V-21H-8Z"/>
+<path fill="#138462" d="M-8 21H8V52H-8Z"/>
+<path fill="#FFC33E" d="M-46-14H53Q64-14 64-3V3Q64 14 53 14H-46Z"/>
+<path fill="#F59A18" d="M-46 0H64V3Q64 14 53 14H-46Z"/>
+<path fill="#0C493B" d="M-52-14L-70-3Q-75 0-70 3L-52 14Z"/>
+</g>
+</svg>

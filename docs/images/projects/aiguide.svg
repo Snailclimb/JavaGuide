@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="AIGuide">
+  <title>AIGuide</title>
+  <defs>
+    <linearGradient id="cover" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#287DE8"/>
+      <stop offset="1" stop-color="#1642A6"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="31" fill="url(#cover)"/>
+  <path fill="#FFF" d="M20 37a4 4 0 0 1 4-4c15 0 27 4 36 12v56c-10-8-22-12-36-12a4 4 0 0 1-4-4Z"/>
+  <path fill="#96E5FF" d="M68 45q3-3 8-5c8 3 11 8 13 18 1 6 9 6 10 0q2-8 5-11v38a4 4 0 0 1-4 4c-13 0-23 4-32 12Z"/>
+  <path fill="#FFDA69" d="M94 15c3 13 6 16 19 19-13 3-16 6-19 19-3-13-6-16-19-19 13-3 16-6 19-19Z"/>
+</svg>

@@ -1,0 +1,127 @@
+#markdown-content .home-projects {
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 16px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+    isolation: isolate;
+    margin: 0;
+    padding: 17px 19px 17px 76px;
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 12px;
+    color: var(--vp-c-text-mute);
+    font:
+      15px/1.6 -apple-system,
+      "PingFang SC",
+      system-ui,
+      sans-serif;
+    text-align: start;
+    text-wrap: balance;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+
+    &:hover,
+    &:focus-within {
+      border-color: var(--vp-c-accent);
+      background: var(--vp-c-accent-soft);
+    }
+  }
+
+  // 首个链接覆盖整张卡片，教程和配图风格库保留独立的点击区域。
+  li > a:first-child {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 4px;
+    color: var(--vp-c-text);
+    font-size: 17px;
+    font-weight: 650;
+    line-height: 1.4;
+    text-decoration: none;
+    text-wrap: pretty;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    &::after {
+      flex: none;
+      width: 16px;
+      height: 16px;
+      margin-inline-start: auto;
+      background-color: var(--vp-c-text-subtle);
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: var(--vp-c-accent);
+    }
+  }
+
+  img {
+    position: absolute;
+    top: 20px;
+    left: 19px;
+    width: 42px;
+  }
+
+  // XG Focus 的 macOS 图标四周自带约 10% 的透明留白。
+  .focus-logo {
+    transform: scale(1.24);
+  }
+
+  li > a ~ a {
+    position: relative;
+    z-index: 2;
+    padding-block: 4px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    li {
+      transition:
+        transform 0.18s,
+        border-color 0.18s,
+        background-color 0.18s;
+
+      &:hover {
+        transform: translateY(-2px);
+      }
+    }
+  }
+
+  @media (max-width: 880px) {
+    ul {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+  }
+
+  @media (max-width: 580px) {
+    li {
+      padding: 13px 14px;
+      font-size: 14px;
+    }
+
+    li > a:first-child {
+      margin-bottom: 7px;
+      font-size: 16px;
+    }
+
+    img {
+      position: static;
+      flex: none;
+      width: 29px;
+    }
+  }
+}

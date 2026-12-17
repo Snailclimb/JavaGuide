@@ -44,19 +44,23 @@ footer: |-
 
 ## 我的其他项目和产品
 
+<div class="home-projects">
+
 ### 开源项目
 
-- **[InterviewGuide](https://github.com/Snailclimb/interview-guide)** 是我用 Spring AI 做的模拟面试平台。你可以让 AI 根据简历和复习笔记出题、追问，面试结束后再看逐题反馈。想自己动手做一个，可以看[配套教程](https://javaguide.cn/zhuanlan/interview-guide.html)。
-- **[AIGuide](https://github.com/Snailclimb/AIGuide)** 记录了我怎么用 Java 开发 AI 应用、怎么用 AI 写代码。准备面试时，可以从 RAG、Agent 和 MCP 的常见问题读起。
-- **[xg-dev-skills](https://github.com/Snailclimb/xg-dev-skills)** 是我给 Codex 和 Claude Code 写的一组中文 Skills，用来排查 Bug、设计测试用例和评审代码。
-- **[xg-tech-diagrams](https://github.com/Snailclimb/xg-tech-diagrams)** 收录了我给技术文章配图时用的三套 Skills，优化完善了很久，效果真的特别好。你可以从[配图风格库](https://draw.javaguide.cn/)里挑选画风，也可以生成方便修改的 draw.io 流程图，还可以直出清晰美观的 SVG 配图。
+- [<img src="./images/projects/interview-guide.svg" width="42" height="42" alt="" /> InterviewGuide](https://github.com/Snailclimb/interview-guide) AI 智能面试辅助平台实战项目。[配套教程](https://javaguide.cn/zhuanlan/interview-guide.html)
+- [<img src="./images/projects/aiguide.svg" width="42" height="42" alt="" /> AIGuide](https://github.com/Snailclimb/AIGuide) AI 应用开发、AI 编程实战与面试指南。
+- [<img src="./images/projects/xg-tech-diagrams.svg" width="42" height="42" alt="" /> xg-tech-diagrams](https://github.com/Snailclimb/xg-tech-diagrams) 为技术文章生成插画、draw.io 流程图和 SVG。[配图风格库](https://draw.javaguide.cn/)
+- [<img src="./images/projects/xg-dev-skills.svg" width="42" height="42" alt="" /> xg-dev-skills](https://github.com/Snailclimb/xg-dev-skills) AI 编程开发 Skills，帮你查 Bug、评审代码、设计方案。
 
 ### 实用工具
 
-- **[DeepSeek Harness 插件导航](https://dshnav.com/)** 可以按用途查找插件，对比它们需要的运行环境和安装条件。
-- **[XG Focus](https://github.com/Snailclimb/xg-focus)** 是我给 Mac 做的番茄钟。写代码时，它会定时提醒你让眼睛歇一歇。
+- [<img src="./images/projects/dshnav.png" width="42" height="42" alt="" /> DeepSeek Harness 插件导航](https://dshnav.com/) 按用途查找插件，对比运行环境和安装条件。
+- [<img class="focus-logo" src="./images/projects/xg-focus.svg" width="42" height="42" alt="" /> XG Focus](https://github.com/Snailclimb/xg-focus) Mac 番茄钟，定时提醒你休息、放松眼睛。
 
-想看看了解我的故事，欢迎来逛逛[小 G 的宇宙](https://me.javaguide.cn/)。
+</div>
+
+想了解我的故事，欢迎来逛逛[小 G 的宇宙](https://me.javaguide.cn/)。
 
 ## 关于 JavaGuide
 

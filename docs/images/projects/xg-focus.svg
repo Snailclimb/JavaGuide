@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title">
+  <title id="title">XG Focus</title>
+  <defs>
+    <linearGradient id="rim" x1=".25" y1="0" x2="0.48" y2="0.96">
+      <stop offset="0" stop-color="#668C91"/>
+      <stop offset="0.33" stop-color="#203D46"/>
+      <stop offset="0.67" stop-color="#0A1D28"/>
+      <stop offset="1" stop-color="#09141C"/>
+    </linearGradient>
+    <linearGradient id="glass" x1=".25" y1="0" x2="0.7" y2="0.96">
+      <stop offset="0" stop-color="#24474F"/>
+      <stop offset="0.33" stop-color="#12323C"/>
+      <stop offset="0.67" stop-color="#0C232E"/>
+      <stop offset="1" stop-color="#071923"/>
+    </linearGradient>
+    <radialGradient id="sky" cx="0.2" cy="-0.12" r="0.85">
+      <stop offset="0" stop-color="#BCFFF8" stop-opacity="0.22"/>
+      <stop offset="0.55" stop-color="#61D3D0" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#437D81" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="0.65" cy="0.85" r="0.52">
+      <stop offset="0" stop-color="#01C8BB" stop-opacity="0.2"/>
+      <stop offset="0.74" stop-color="#008885" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#00686C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="edge" x1=".25" y1="0" x2="0.4" y2="0.96">
+      <stop offset="0" stop-color="#48CCBD"/>
+      <stop offset="0.5" stop-color="#057F7E"/>
+      <stop offset="1" stop-color="#035C5C"/>
+    </linearGradient>
+    <linearGradient id="jade" x1=".25" y1="0" x2="0.62" y2="0.96">
+      <stop offset="0" stop-color="#9BFFDD"/>
+      <stop offset="0.33" stop-color="#57E9CF"/>
+      <stop offset="0.67" stop-color="#27CDBC"/>
+      <stop offset="1" stop-color="#16A99F"/>
+    </linearGradient>
+    <linearGradient id="sunEdge" x1=".25" y1="0" x2="0.75" y2="0.96">
+      <stop offset="0" stop-color="#FFB263"/>
+      <stop offset="0.5" stop-color="#EF4C29"/>
+      <stop offset="1" stop-color="#AD291D"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.29" cy="0.04" r="1">
+      <stop offset="0" stop-color="#FFAC65"/>
+      <stop offset="0.48" stop-color="#FF7648"/>
+      <stop offset="0.86" stop-color="#F85032"/>
+      <stop offset="1" stop-color="#E34123"/>
+    </radialGradient>
+    <radialGradient id="mint" cx="0.36" cy="0.08" r="1.04">
+      <stop offset="0" stop-color="#F1FFD0"/>
+      <stop offset="0.56" stop-color="#B7FF92"/>
+      <stop offset="1" stop-color="#6DE7B3"/>
+    </radialGradient>
+    <radialGradient id="shade" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#020D12" stop-opacity="0.44"/>
+      <stop offset="0.68" stop-color="#030C11" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#030C11" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g id="tile">
+    <path fill="url(#rim)" d="M512 100H641C738 100 786 100 831 125C861 141 883 163 899 193C924 238 924 286 924 383V641C924 738 924 786 899 831C883 861 861 883 831 899C786 924 738 924 641 924H383C286 924 238 924 193 899C163 883 141 861 125 831C100 786 100 738 100 641V383C100 286 100 238 125 193C141 163 163 141 193 125C238 100 286 100 383 100Z"/>
+    <g transform="translate(512 511.65) scale(0.989) translate(-512 -512)">
+      <path fill="url(#glass)" d="M512 100H641C738 100 786 100 831 125C861 141 883 163 899 193C924 238 924 286 924 383V641C924 738 924 786 899 831C883 861 861 883 831 899C786 924 738 924 641 924H383C286 924 238 924 193 899C163 883 141 861 125 831C100 786 100 738 100 641V383C100 286 100 238 125 193C141 163 163 141 193 125C238 100 286 100 383 100Z"/>
+      <path fill="url(#sky)" d="M512 100H641C738 100 786 100 831 125C861 141 883 163 899 193C924 238 924 286 924 383V641C924 738 924 786 899 831C883 861 861 883 831 899C786 924 738 924 641 924H383C286 924 238 924 193 899C163 883 141 861 125 831C100 786 100 738 100 641V383C100 286 100 238 125 193C141 163 163 141 193 125C238 100 286 100 383 100Z"/>
+      <path fill="url(#glow)" d="M512 100H641C738 100 786 100 831 125C861 141 883 163 899 193C924 238 924 286 924 383V641C924 738 924 786 899 831C883 861 861 883 831 899C786 924 738 924 641 924H383C286 924 238 924 193 899C163 883 141 861 125 831C100 786 100 738 100 641V383C100 286 100 238 125 193C141 163 163 141 193 125C238 100 286 100 383 100Z"/>
+    </g>
+  </g>
+
+  <g transform="translate(512 508) scale(2.64) translate(-128 -96)">
+    <g id="eye">
+      <path fill="none" stroke="#010E14" stroke-width="38" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.055" transform="translate(0 6)" d="M152.3 23.89C144.48 21.99 136.37 21 128 21C82 21 44 51 18 96C44 141 82 171 128 171C174 171 212 141 238 96C229.99 82.14 220.85 69.7 210.68 59.13"/>
+      <path fill="none" stroke="#010E14" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.085" transform="translate(0 5)" d="M152.3 23.89C144.48 21.99 136.37 21 128 21C82 21 44 51 18 96C44 141 82 171 128 171C174 171 212 141 238 96C229.99 82.14 220.85 69.7 210.68 59.13"/>
+      <path fill="none" stroke="#010E14" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.16" transform="translate(0 4)" d="M152.3 23.89C144.48 21.99 136.37 21 128 21C82 21 44 51 18 96C44 141 82 171 128 171C174 171 212 141 238 96C229.99 82.14 220.85 69.7 210.68 59.13"/>
+      <path fill="none" stroke="url(#edge)" stroke-width="25.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 2)" d="M152.3 23.89C144.48 21.99 136.37 21 128 21C82 21 44 51 18 96C44 141 82 171 128 171C174 171 212 141 238 96C229.99 82.14 220.85 69.7 210.68 59.13"/>
+      <path fill="none" stroke="url(#jade)" stroke-width="25" stroke-linecap="round" stroke-linejoin="round" d="M152.3 23.89C144.48 21.99 136.37 21 128 21C82 21 44 51 18 96C44 141 82 171 128 171C174 171 212 141 238 96C229.99 82.14 220.85 69.7 210.68 59.13"/>
+      <path fill="none" stroke="#C6FFF5" stroke-width="24.35" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.24" transform="translate(0 -0.58)" d="M152.3 23.89C144.48 21.99 136.37 21 128 21C82 21 44 51 18 96C44 141 82 171 128 171C174 171 212 141 238 96C229.99 82.14 220.85 69.7 210.68 59.13"/>
+      <path fill="none" stroke="url(#jade)" stroke-width="24.44" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 0.4)" d="M152.3 23.89C144.48 21.99 136.37 21 128 21C82 21 44 51 18 96C44 141 82 171 128 171C174 171 212 141 238 96C229.99 82.14 220.85 69.7 210.68 59.13"/>
+    </g>
+    <g id="next-break">
+      <circle cx="185.1" cy="41.7" r="20.145" fill="url(#shade)"/>
+      <circle cx="185.1" cy="39.7" r="12.75" fill="#20947D"/>
+      <circle cx="185.1" cy="38" r="12.75" fill="url(#mint)"/>
+    </g>
+    <g id="timer">
+      <circle cx="128" cy="102.3" r="60.300000000000004" fill="url(#shade)"/>
+      <circle cx="128" cy="98.4" r="45" fill="url(#sunEdge)"/>
+      <circle cx="128" cy="95.8" r="44.9" fill="#FFC699"/>
+      <circle cx="128" cy="96.53" r="44.72" fill="url(#sun)"/>
+      <g transform="translate(0 1.2)"><path d="M128 96L148 75.69" fill="none" stroke="#CC4024" stroke-width="13" stroke-linecap="round"/><circle cx="128" cy="96" r="10.5" fill="#CC4024"/></g>
+      <g transform="translate(0 0)"><path d="M128 96L148 75.69" fill="none" stroke="#FFFDF7" stroke-width="13" stroke-linecap="round"/><circle cx="128" cy="96" r="10.5" fill="#FFFDF7"/></g>
+    </g>
+  </g>
+</svg>

@@ -1,6 +1,6 @@
 ---
 title: Java 后端学习路线（2026 最新版）
-description: Java 后端学习路线 2026 最新版，覆盖 Java 基础、数据库、框架、工具、JVM、并发、分布式、高并发、高可用、微服务、AI 应用开发和项目实践，适合 Java 后端系统学习和求职准备。
+description: 面向初学者和准备面试的 Java 后端开发者，介绍 Java 基础、数据库、常用框架和开发工具的学习顺序，推荐并发、JVM、分布式和微服务等进阶学习资料。
 category: 学习路线
 head:
   - - meta
@@ -8,97 +8,51 @@ head:
       content: Java学习路线,Java后端学习路线,2026Java学习路线,Java后端,Java面试,Spring Boot,MySQL,Redis,JVM,Java并发,分布式,微服务,AI应用开发
 ---
 
-这是 Java 学习路线的 2026 最新版，每年都会根据当下 Java 后端求职和招聘的最新要求进行全面的优化和改进。
+<!-- markdownlint-configure-file { "MD033": { "allowed_elements": ["span"] } } -->
 
-这篇文章可能是你所见过的最用心、最全面的 Java 后端学习路线，共 4w+ 字。不过，也不用担心内容太多学不完，我会按照学习难度给出找一份小厂工作必学的内容以及适合循序渐进提高 Java 后端开发能力的学习路线。
-
-对于初学者，你可以按照这篇文章推荐的学习路线和资料进行系统性的学习；对于有经验的开发者，你可以根据这篇文章更进一步地深入学习 Java 后端开发，提升个人竞争力。
-
-为了保证内容不至于太杂，这篇文章不会展开讲学习方法和成长建议，这部分可以看 JavaGuide「程序人生」里的几篇文章：
-
-- [程序员如何快速学习新技术](https://javaguide.cn/high-quality-technical-articles/advanced-programmer/programmer-quickly-learn-new-technology.html)
-- [程序员的技术成长战略](https://javaguide.cn/high-quality-technical-articles/advanced-programmer/the-growth-strategy-of-the-technological-giant.html)
-- [给想成长为高级别开发同学的七条建议](https://javaguide.cn/high-quality-technical-articles/advanced-programmer/seven-tips-for-becoming-an-advanced-programmer.html)
-
-这篇文章也不会涉及到计算机基础的内容，关于计算机基础知识的学习可以参考我的网站上的分享：[计算机基础书籍推荐](https://javaguide.cn/books/cs-basics.html)。
-
-多说一句：对于编程初学者，我不太建议上来通过做项目学习。实践确实很重要，如果你没有编程基础的话，直接上手实战，很容易最后学个四不像。建议你在学习编程的初期尽量多看一些优质视频。跟着视频一步一步走，可以让你少踩很多坑，学习编程的信心也会增加。
+这篇文章按知识点整理了我推荐的 Java 后端学习资料，包括书籍、视频教程以及 JavaGuide 里对应的文章和面试题。
 
 ## Java 后端学习路线概览
 
-我画了一张图，先简单带大家看看 Java 后端学习路线的全貌以及我所推荐的学习顺序。
+如果你是零基础，我建议先学 [Java 基础和集合](#java-基础)，接着学 [MySQL](#mysql) 和 JDBC，再学 [Spring Boot](#常用框架) 和 [MyBatis](#mybatis)。**不用等到学完并发和 JVM 才开始做项目。**
 
-下图中涉及到的每一个知识点都会在下文中详细介绍（附带学习资源推荐）。
+[IDEA](#idea)、[Git](#git)、[Maven](#maven) 这些工具平时写代码就会用到，边用边学就行。等到要部署项目了，再花点时间熟悉 [Linux](#linux) 和 [Docker](#docker)。
+
+已经做过项目、准备找工作的朋友，建议重点复习 [Java 并发](./java-roadmap.md#java-并发-进阶)、[JVM](./java-roadmap.md#jvm-进阶)、MySQL 索引和事务、[Redis](#redis)。至于微服务、消息队列、分库分表，结合项目和目标岗位的要求选着学就好。
+
+下面这张图整理了 Java 后端开发涉及的主要知识点，可以用来查漏补缺。
 
 ![Java 后端学习路线概览](https://oss.javaguide.cn/github/javaguide/interview-preparation/java-learning-route/java-learning-route-2024.png)
 
-上面这张图片的原图+PDF 版本，可以在公众号**「JavaGuide」**后台回复“**学习路线**”获取。
+在 **JavaGuide** 公众号后台回复“**学习路线**”，可以获取原图和 PDF 版本。
 
 ![JavaGuide 官方公众号](https://oss.javaguide.cn/github/javaguide/gongzhonghaoxuanchuan.png)
 
-**内容比较多？劝退？** 如果你只想找到一份小厂的开发工作的话，建议你把重心放在 Java 基础、数据库、常用框架、常用工具上。
+网络、操作系统、数据结构和算法也要抽时间学，可以配合项目里遇到的问题看[计算机基础书籍推荐](../books/cs-basics.md)。关于学习方法和技术成长，我另外推荐几篇文章。
 
-像 JVM、分布式、高并发、高可用、微服务这些知识点，如果你想进大厂或者说让自己在求职的时候更有竞争力，那你就也是要多花一点时间来学习的。
+- [程序员如何快速学习新技术](../high-quality-technical-articles/advanced-programmer/programmer-quickly-learn-new-technology.md)
+- [程序员的技术成长战略](../high-quality-technical-articles/advanced-programmer/the-growth-strategy-of-the-technological-giant.md)
+- [给想成长为高级别开发同学的七条建议](../high-quality-technical-articles/advanced-programmer/seven-tips-for-becoming-an-advanced-programmer.md)
 
-现在面试很卷，想要找到一个好工作的话，就需要你去多学一点，多练习一点。虽然，你目前学的很多知识，在你工作之后可能用不到，但是，面试的筛选就需要你会这些。毕竟，很多岗位是很多人一起竞争，为了达到筛选效果，面试难度通常都会比较大的。这也就是所谓的：“面试造火箭，入职拧螺丝”。
+<span id="已经淘汰的-java-技术"></span>
 
-## 已经淘汰的 Java 技术
+## 旧教程里的哪些内容可以跳过？
 
-[已经淘汰的 Java 技术，不要再学了！](https://javaguide.cn/about-the-author/deprecated-java-technologies.html)这篇文章提到了在 Java 开发领域中已经被淘汰的技术，一定一定一定不要再学了！谁推荐你学下面这些技术，直接甩他两耳光子。
+翻到一套几年前的 Java 教程，前半部分讲集合、异常，后半部分要花好几天学 JSP、Struts。还有必要从头跟到尾吗？
 
-**JSP**
+如果你的目标是写 Spring Boot 后端接口，我建议这样取舍。
 
-- **原因**：JSP 已经过时，无法满足现代 Web 开发需求；前后端分离成为主流。
-- **替代方案**：模板引擎（如 Thymeleaf、Freemarker）在传统全栈开发中更流行；而在前后端分离架构中，React、Vue、Angular 等现代前端框架已取代 JSP 的角色。
-- **注意**：一些国企和央企的老项目可能仍然在使用 JSP，但这种情况越来越少见。
+- 学 **Java Web** 时，保留 HTTP 和 [Servlet](#servlet) 相关的内容，页面用 JSP 怎么写、Struts 怎么配，等维护这类项目时再补。学习构建工具也一样，先选 Maven 或 Gradle，暂时用不上 Ant 就跳过。
+- 做**企业应用**，先用 Spring 管理对象和事务，学会设计和调用 HTTP 接口。遇到需要对接的系统，再按它的要求了解 EJB、SOAP、JAX-WS 或 RMI。
+- Swing、JavaFX 用来做**桌面应用**，和这条后端路线关系不大。旧书里用 Java Applet 写浏览器小程序的例子也可以直接跳过。
 
-**Struts（尤其是 1.x）**
-
-- **原因**：配置繁琐、开发效率低，且存在严重的安全漏洞（如世界著名的 Apache Struts 2 漏洞）。此外，社区维护不足，生态逐渐萎缩。
-- **替代方案**：Spring MVC 和 Spring WebFlux 提供了更简洁的开发体验、更强大的功能以及完善的社区支持，完全取代了 Struts。
-
-**EJB (Enterprise JavaBeans)**
-
-- **原因**：EJB 过于复杂，开发成本高，学习曲线陡峭，在实际项目中逐步被更轻量化的框架取代。
-- **替代方案**：Spring/Spring Boot 提供了更加简洁且功能强大的企业级开发解决方案，几乎已经成为 Java 企业开发的事实标准。此外，国产的 Solon 和云原生友好的 Quarkus 等框架也非常不错。
-
-**Java Applets**
-
-- **原因**：现代浏览器（如 Chrome、Firefox、Edge）早已全面移除对 Java Applets 的支持，同时 Applets 存在严重的安全性问题。
-- **替代方案**：HTML5、WebAssembly 以及现代 JavaScript 框架（如 React、Vue）可以实现更加安全、高效的交互体验，无需插件支持。
-
-**SOAP / JAX-WS**
-
-- **原因**：SOAP 和 JAX-WS 过于复杂，数据格式冗长（XML），对开发效率和性能不友好。
-- **替代方案**：RESTful API 和 RPC 更轻量、高效，是现代微服务架构的首选。
-
-**RMI（Remote Method Invocation）**
-
-- **原因**：RMI 是一种早期的 Java 远程调用技术，但兼容性差、配置繁琐，且性能较差。
-- **替代方案**：RESTful API 和 RPC 提供了更简单、高效的远程调用解决方案，完全取代了 RMI。
-
-**Swing / JavaFX**
-
-- **原因**：桌面应用在开发领域的份额大幅减少，Web 和移动端成为主流。Swing 和 JavaFX 的生态不如现代跨平台框架丰富。
-- **替代方案**：跨平台桌面开发框架（如 Flutter Desktop、Electron）更具现代化体验。
-- **注意**：一些国企和央企的老项目可能仍然在使用 Swing / JavaFX，但这种情况越来越少见。
-
-**Ant**
-
-- **原因**：Ant 是一种基于 XML 配置的构建工具，缺乏易用性，配置繁琐。
-- **替代方案**：Maven 和 Gradle 提供了更高效的项目依赖管理和构建功能，成为现代构建工具的首选。
+我在[已经淘汰的 Java 技术，不要再学了！](../about-the-author/deprecated-java-technologies.md)里也聊过这个话题。如果你接手的项目还在用其中某项技术，能看懂现有代码、定位问题，当然就值得花时间学。
 
 ## 面试题自测
 
-纸上学来终觉浅，躬行此事要知难。为了帮助你更好地将知识内化，我特别准备了一份与该学习路线完全匹配的高频面试题集：[Java 后端学习路线配套高频面试题集](https://t.zsxq.com/0eM78gbAr)（[JavaGuide 知识星球](https://javaguide.cn/about-the-author/zhishixingqiu-two-years.html)专属）。
+学完一块知识，可以挑几道对应的面试题，试着用自己的话讲一遍。比如，学完集合后，能不能解释清楚 `HashSet` 是怎么判断两个对象是否重复的？
 
-**这份资源可以帮你：**
-
-- **自我检测：** 系统性地检验自己对各个知识点的掌握情况。
-- **查漏补缺：** 及时发现自己的薄弱环节，进行针对性巩固。
-- **模拟面试：** 提前熟悉面试节奏和高频考点。
-
-强烈推荐大家通过自测的方式，把学习推向更深的层次。
+各节都附了相关的学习资料。想集中复习的话，我还整理了一份 [Java 后端学习路线配套高频面试题集](https://t.zsxq.com/0eM78gbAr)（[JavaGuide 知识星球](https://javaguide.cn/about-the-author/zhishixingqiu-two-years.html)专属）。
 
 ## Java 核心
 
@@ -138,23 +92,9 @@ head:
 
 ![《Java编程的逻辑》](https://oss.javaguide.cn/github/javaguide/books/image-20230721153650488.png)
 
-学完 Java 基础之后，你可以用自己学的东西实现一个简单的 Java 程序，也可以尝试用 Java 解决一些编程问题，以此来将自己学到的东西付诸于实践。
+Java 基础部分，除了语法和面向对象，建议大家多花点时间在异常、泛型和集合上。尤其是集合，平时写代码经常要在 `List`、`Set`、`Map` 之间做选择。先把常用方法和各自适用的场景搞清楚，等用熟了再去看源码。
 
-不太建议在学习 Java 基础之后通过做游戏来巩固。为什么培训班喜欢通过这种方式呢？说白点就是为了找到你的 G 点。新手学习完 Java 基础后做游戏一般是不太现实的，还不如找一些简单的程序问题解决一下比如简单的算法题。
-
-记得多总结！打好基础！把自己重要的东西都记录下来。 API 文档放在自己可以看到的地方，以备自己可以随时查阅。为了能让自己写出更优秀的代码，《Effective Java》、《重构》 这两本书没事也可以看。
-
-学完这部分内容之后，务必确保自己掌握下面知识点：
-
-- 基本语法、基本数据类型
-- 对象、类、接口
-- 继承、泛型
-- 方法
-- 异常、断言
-- 集合
-- ……
-
-学习的过程中，强烈建议配合上我总结的常见问题和重要知识点（顺便还能准备一下面试常见问题）：
+上面几本书选一本适合自己的就行。有一定编码经验后，再翻翻《Effective Java》和《重构》。复习时可以配合下面这几篇文章。
 
 - **Java 基础**：
 
@@ -171,7 +111,9 @@ head:
 
 ### Java 并发（进阶）
 
-并发或者说多线程这部分内容稍微会比较难以理解和实践。如果你刚学完 Java 基础的话，我建议你学习并发这部分内容的时候，可以先简单地了解一下基础知识比如线程和进程的对比。到了后面，你对于 Java 了解的更深了之后，再回来仔细看看这部分的内容。
+刚学完 Java 基础，先了解进程和线程的区别、什么是共享变量就行。等你写过接口，再回头学线程安全、锁、线程池和并发集合。
+
+比如，`ConcurrentHashMap` 是线程安全的。先用 `containsKey()` 判断一个键是否存在，不存在就调用 `put()`，这两步合在一起还能保证原子性吗？可以对照 `putIfAbsent()` 的用法想一想。
 
 Java 并发书籍的话，挺多写的还不错的，比如《实战 Java 高并发程序设计》、《Java 并发编程之美》、《Java 并发实现原理：JDK 源码剖析》。
 
@@ -181,7 +123,7 @@ Java 并发书籍的话，挺多写的还不错的，比如《实战 Java 高并
 
 ![《Java 并发实现原理：JDK 源码剖析》-豆瓣](https://oss.javaguide.cn/github/javaguide/books/0b1b046af81f4c94a03e292e66dd6f7d.png)
 
-想要系统学习的话，还是找从里面找一本认真阅读一下。当然，你也可以多选几本结合起来一起看，遇到不懂的知识点再去看看别的书籍的讲解或者找对应的博客讲解。
+这几本书选一本认真读就行，遇到不懂的地方再对照其他资料看。
 
 视频的话，还是推荐尚硅谷周阳老师讲的：[Java 并发编程视频教程](https://www.bilibili.com/video/BV1ar4y1x727/)。
 
@@ -197,13 +139,9 @@ Java 并发书籍的话，挺多写的还不错的，比如《实战 Java 高并
 
 ### JVM（进阶）
 
-JVM 属于是比并发更高阶一些的内容，学习顺序可以适当延后，比如你可以在框架知识学完之后再回过头来看 JVM。并且，JVM 相关的知识点，一般是大厂（例如美团、阿里）和一些不错的中厂（例如携程、顺丰、招银网络）面试才会问到，面试国企、差一点的中厂和小厂就没必要准备了。
+JVM 可以放到学完常用框架之后。先搞清楚对象分配在哪里、什么时候能被回收、类是怎么加载的，再学排查问题用得到的工具。
 
-不过，我个人建议如果你学有余力的话，还是抽时间学习一下，还是有用的。正所谓只有搞懂了 JVM 才有可能真正把 Java 语言“吃透”。
-
-实际工作中，中小厂一般不会做 JVM 调优，但万一遇到类似 OOM 的问题，你如果知道如何去排查和解决，岂不是更好？
-
-学习 JVM 这部分的内容，一定要注意要实战和理论结合。
+比如，批量导出数据时，程序报了 `OutOfMemoryError: Java heap space`。可以在本地把一次性加载全部记录改成分批读取、分批写出，比较两种写法的堆内存占用。带着这个问题再去看对象的生命周期和垃圾回收，会更有体会。
 
 书籍的话，《深入理解 Java 虚拟机》 这本书是首先要推荐的。
 
@@ -253,11 +191,11 @@ JVM 属于是比并发更高阶一些的内容，学习顺序可以适当延后�
 
 ## 数据库
 
-### 基础（可选）
+<span id="基础-可选"></span>
 
-数据库基础知识点的话，其实是可选择性学习的。对于计算机专业的同学来说，大学的时候应该也学习过。不过，绝大部分学了之后也相当于没学，没学过的也不用担心哈！
+### 数据库系统原理（可选）
 
-这里还是提供一些学习资料给想要学习数据库基础知识的同学吧！
+表、主键、索引、事务这些概念，学 MySQL 时就会用到。想先动手的朋友，可以直接看[下一节](#mysql)，遇到问题再翻教材。
 
 书籍的话，强烈推荐《数据库系统概念》，这本书涵盖了数据库系统的全套概念，知识体系清晰，是学习数据库系统非常经典的教材！不是参考书！
 
@@ -273,26 +211,17 @@ JVM 属于是比并发更高阶一些的内容，学习顺序可以适当延后�
 
 ![](https://oss.javaguide.cn/github/javaguide/books/up-11de8cb239aa7201cc8d78fa28928b9ec7d.png)
 
-纸上学来终觉浅 绝知此事要躬行！强烈推荐 CS 专业的小伙伴一定要多多实践！！！
-
 ### MySQL
 
-对于 Java 开发来说，虽然 PostgreSQL 也挺火，但 MySQL 是主流，国内的绝大部分企业还是用的 MySQL。
+初学时先选一种关系型数据库就好。下面我用 MySQL 举例，如果你手头的项目用的是 PostgreSQL，直接拿它练习也可以。
 
 MySQL 入门可以找一些视频看看，比如黑马的[《MySQL 数据库入门到精通》](https://www.bilibili.com/video/BV1Kr4y1i7ru/)。看视频的过程中，可以配套一本 MySQL 入门类的书籍比如[《MySQL 必知必会》](https://book.douban.com/subject/3354490/)。
 
-初期不需要学太深了，搞清楚下面这些知识点即可：
+入门先掌握[常用 SQL 语法](../database/sql/sql-syntax-summary.md)，会建表、增删改查、多表连接和分组统计。主键、外键、唯一约束分别有什么用，事务怎么提交和回滚，最好自己在数据库里操作几次。
 
-1. MySQL 常用命令 ：
+学 MyBatis 之前，建议先用 JDBC 写一次数据库查询。用 Maven 引入 MySQL 驱动，获取连接，用 [`PreparedStatement`](https://docs.oracle.com/javase/tutorial/jdbc/basics/prepared.html) 传参并执行 SQL，再把查询结果转成 Java 对象。这样学 MyBatis 的时候，就知道框架替你做了哪些事情。
 
-   - 安全：登录、增加/删除用户、备份数据和还原数据
-   - 数据库操作： 建库建表/删库删表、用户权限分配
-   - ……
-
-2. MySQL 中常用的数据类型、字符集编码
-3. MySQL 简单查询、条件查询、模糊查询、多表查询以及如何对查询结果排序、过滤、分组……
-4. MySQL 中使用索引、视图、存储过程、游标、触发器
-5. ……
+视图、存储过程、游标和触发器可以等项目用到时再学。准备面试的话，建议多花些时间看索引和事务，学会用 [`EXPLAIN` 看执行计划](../database/mysql/mysql-query-execution-plan.md)。
 
 更进一步的话，可以找一些优秀的书籍来学习底层原理和性能优化，比如[《高性能 MySQL》](https://book.douban.com/subject/23008813/)和[《MySQL 技术内幕》](https://book.douban.com/subject/24708143/)。
 
@@ -302,12 +231,12 @@ MySQL 入门可以找一些视频看看，比如黑马的[《MySQL 数据库入�
 
 ![](https://oss.javaguide.cn/github/javaguide/csdn/20210703120643370.png)
 
-如果你想让自己更加了解 MySQL ，同时也是为了准备面试的话，下面这些知识点要格外注意：
+复习 MySQL 时，我建议重点看下面这几项。
 
-1. 索引：索引优缺点、B 树和 B+树、聚集索引与非聚集索引、覆盖索引
-2. 事务：事务、数据库事务、ACID、并发事务、事务隔离级别
-3. 存储引擎（MyISAM 和 InnoDB）
-4. 锁机制与 InnoDB 锁算法
+1. 索引的代价、B 树和 B+ 树、聚簇索引和二级索引、覆盖索引
+2. 事务的 ACID 特性、并发事务可能出现的问题、事务隔离级别
+3. InnoDB 的多版本并发控制（MVCC）
+4. 记录锁、间隙锁和临键锁的作用
 
 学习的过程中，强烈建议配合上我总结的常见问题和重要知识点：
 
@@ -324,27 +253,25 @@ MySQL 入门可以找一些视频看看，比如黑马的[《MySQL 数据库入�
 
 ![](https://oss.javaguide.cn/github/javaguide/books/image-20220702144954370.png)
 
-客观来说，PostgreSQL 确实比 MySQL 优秀。不过，目前国内 MySQL 还是主流，PostgreSQL 是可选择性学习的。
-
-PostgreSQL 中文文档建议看看：[PostgreSQL 14 中文文档](http://www.postgres.cn/docs/14/index.html)。另外，PostgreSQL 书籍的话，看这里的推荐即可：[数据库书籍推荐：PostgreSQL](https://javaguide.cn/books/database.html#postgresql)。
+学过 MySQL 的朋友，可以把自己写过的建表和查询语句放到 PostgreSQL 里试试。看看自增主键怎么定义，同一条查询的执行计划又有什么不同。查语法时，建议在 [PostgreSQL 官方文档](https://www.postgresql.org/docs/)里选择和项目对应的版本，书籍可以看[数据库书籍推荐](../books/database.md#postgresql)。
 
 ### Redis
 
-后端项目如果用到分布式缓存的话，一般用的都是 Redis。不过，Redis 不仅仅能做缓存，还能用作分布式锁、延时队列、消息队列等等。
+第一次学 Redis，先熟悉常用数据类型和命令，再结合项目学缓存。建议重点搞清楚三个问题。哪些数据适合缓存？缓存的过期时间怎么定？数据库里的数据更新了，怎样避免一直读到旧数据？
 
-免费的视频教程的话，推荐 GeekHour 的 [一小时Redis教程](https://www.imooc.com/learn/839)（非常推荐，通俗易懂，简单介绍了 Redis 中涉及到的绝大部分知识点） 和尚硅谷的 [《Redis 7 系列最新视频》](https://www.bilibili.com/video/BV13R4y1v7sP/)（阳哥出品，内容更全面，Redis 版本更新，强烈推荐）。
+视频可以看 GeekHour 的[《一小时 Redis 教程》](https://www.bilibili.com/video/BV1Jj411D7oG/)和尚硅谷的[《Redis 7 系列教程》](https://www.bilibili.com/video/BV13R4y1v7sP/)。前者适合快速入门，后者讲得更细。
 
-书籍的话，强烈推荐 [《Redis 设计与实现》](https://book.douban.com/subject/25900156/)和 《Redis 核心原理与实践》 这两本书。[《Redis 核心原理与实践》](https://book.douban.com/subject/26612779/)这本书出版日期相对近一些，主要是结合源码来分析 Redis 的重要知识点比如各种数据结构和高级特性。
+想了解数据结构和底层实现，可以看[《Redis 设计与实现》](https://book.douban.com/subject/25900156/)和《Redis 核心原理与实践》。更喜欢结合应用场景练习的话，可以看看[《Redis 实战》](https://book.douban.com/subject/26612779/)。这些书出版都有一段时间了，命令的具体用法记得对照 [Redis 命令文档](https://redis.io/docs/latest/commands/)核实。
 
-![《Redis 设计与实现》和《Redis 设计与实现》](https://oss.javaguide.cn/github/javaguide/books/redis-books.png)
+![Redis 参考书](https://oss.javaguide.cn/github/javaguide/books/redis-books.png)
 
 付费专栏的话，推荐一个极客时间的[《Redis 核心技术与实战》](https://time.geekbang.org/column/intro/100056701?utm_campaign=geektime_search&utm_content=geektime_search&utm_medium=geektime_search&utm_source=geektime_search&utm_term=geektime_search)，虽然未涉及到太多新版 Redis 的内容，但胜在内容全面且清晰易懂。我当时看这个专栏确实学了不少东西，尤其是评论区有很多大佬的精彩的评论。
 
 学习的过程中，强烈建议配合上我总结的常见问题和重要知识点：
 
 - [缓存基础常见面试题总结](https://javaguide.cn/database/redis/cache-basics.html)
-- [Redis 常见面试题总结（上）](https://javaguide.cn/database/redis/redis-questions-01.html)
-- [Redis 常见面试题总结（下）](https://javaguide.cn/database/redis/redis-questions-01.html)
+- [Redis 常见面试题总结（上）](../database/redis/redis-questions-01.md)
+- [Redis 常见面试题总结（下）](../database/redis/redis-questions-02.md)
 - [Redis 5 种基本数据类型详解](https://javaguide.cn/database/redis/redis-data-structures-01.html)
 - [Redis 3 种特殊数据类型详解](https://javaguide.cn/database/redis/redis-data-structures-02.html)
 - [Redis 持久化机制详解](https://javaguide.cn/database/redis/redis-persistence.html)
@@ -361,25 +288,13 @@ MongoDB 作为 Java 后端开发来说，是可选择性学习的，用的不多
 
 ## 常用开发工具
 
-非常重要！非常重要！特别是 Git 和 Docker。
-
-除了下面这些工具之外，我强烈建议你一定要搞懂 Github 的使用。一些使用 Github 的小技巧，你可以看[Github 小技巧](https://javaguide.cn/tools/git/github-tips.html)这篇文章。
+这些工具可以边写代码边学。写第一个程序就用 IDEA 调试，用 Git 保存改动。需要引入第三方依赖时学 Maven，部署服务时再学 Docker。如果你打算把练习放到 GitHub 上，可以看看 [GitHub 使用技巧](../tools/git/github-tips.md)。
 
 ### IDEA
 
-俗话说：“工欲善其事，必先利其器 !”。选择一款好的开发工具对于我们高效率编码非常有帮助！
+我个人比较喜欢用 IntelliJ IDEA。初学先掌握运行程序、打断点、单步执行和查看变量。遇到一段看不懂的代码，可以打个断点，跟着程序一步一步看变量的值是怎么变的。
 
-常用的 Java 开发工具就 Eclipse 和 IDEA。就我个人而言 IDEA 是最适合 Java 开发者的 IDE ，没有之一（勿杠，你喜欢的就是最好的）。
-
-除了 IDEA 自身对编码优秀的支持（比如智能上下文提示）之外，IDEA 中还有丰富的插件来帮助我们高效开发。
-
-近几年，像 Cursor 这样的 AI 编程 IDE 兴起，确实对 IDEA 有了一定冲击。但整体来看，IDEA 依然难以被取代。无论是开发体验还是代码重构能力，IDEA 都有着无与伦比的优势。当然，在 AI 辅助编程这一块，IDEA 的表现的确有些落后。要知道，过去代码智能提示可是它的拿手好戏。
-
-[IntelliJ IDEA 官方中文文档今年正式上线了](https://mp.weixin.qq.com/s/GT-zQHLOBB25ZRf1nyyt2Q)，强烈推荐以这个为第一手资料。
-
-**IDEA 官方中文文档入口**： **<https://www.jetbrains.com/zh-cn/help/idea/getting-started.html>**
-
-另外，[「IDEA 高效使用指南」](https://idea.javaguide.cn/)是我创建的一个网站，上面包含了下面这些内容：
+具体操作可以查 [IntelliJ IDEA 官方中文文档](https://www.jetbrains.com/zh-cn/help/idea/getting-started.html)。另外，我还创建了一个 [IDEA 高效使用指南](https://idea.javaguide.cn/)网站，主要分享下面这些内容。
 
 - IDEA 使用技巧
 - IDEA 必备插件
@@ -387,15 +302,11 @@ MongoDB 作为 Java 后端开发来说，是可选择性学习的，用的不多
 - 使用 IDEA 进行重构的小技巧
 - 使用 IDEA 进行源码阅读的技巧
 
-![「IDEA 高效使用指南网站首页](https://oss.javaguide.cn/github/awesome-idea-tutorial/awesome-idea-tutorial-website-homepage%20%20%20%20%20%20.png)
+![IDEA 高效使用指南网站首页](https://oss.javaguide.cn/github/awesome-idea-tutorial/awesome-idea-tutorial-website-homepage%20%20%20%20%20%20.png)
 
 ### Maven
 
-Maven 其实使用起来挺简单的，一两天时间就能入门基本使用了。不过，想要用好还是挺难的，初期的时候会基本使用就好了。
-
-多提一句：学习常用框架之前可以提前花时间学习一下 Maven 的使用，千万不要 到处找 Jar 包，下载 Jar 包（如果你做的项目没用上包管理工具，那请你尽快换一个新点的教程看）。
-
-Maven 这里不用推荐什么视频或者书籍了，直接看下面这篇文章即可：
+入门 Maven，先学会在 `pom.xml` 中引入依赖，再试着脱离 IDE，进入项目根目录用 `mvn test` 跑测试、用 `mvn package` 打包。项目自带 [Maven Wrapper](https://maven.apache.org/tools/wrapper/) 的话，也可以用 `./mvnw`（Windows 下用 `mvnw.cmd`）代替 `mvn`。
 
 - [Maven 核心概念总结](https://javaguide.cn/tools/maven/maven-core-concepts.html)
 - [Maven 最佳实践](https://javaguide.cn/tools/maven/maven-best-practices.html)
@@ -410,7 +321,7 @@ Maven 这里不用推荐什么视频或者书籍了，直接看下面这篇文�
 
 ### Git
 
-Git 技能对于程序员来说也是必备的！试着在学习的过程中将自己的代码托管在 Github 上，有一个漂亮的 Github 主页在求职面试中是十分加分的。并且，现在的企业都是基于 Git 在 GitHub 或 GitLab 平台上做版本控制。
+每完成一个小功能，就用 `git diff` 看看改了什么，确认好要提交的文件再提交。接着学会创建分支、合并分支和解决冲突。
 
 学习 Git 的话，强烈推荐给大家一个可以交互式学习 Git 的网站 [Learn Git Branching](https://learngitbranching.js.org/ "Learn Git Branching")。效果真的非常非常棒，通过游戏的方式让你学习 Git 的常见操作。
 
@@ -438,13 +349,9 @@ Git 技能对于程序员来说也是必备的！试着在学习的过程中将�
 
 ### Docker
 
-传统的开发流程中，我们的项目通常需要使用 MySQL、Redis、FastDFS 等等环境，这些环境都是需要我们手动去进行下载并配置的，安装配置流程极其复杂，而且不同系统下的操作也不一样。
+第一次用 Docker，可以先只启动一个 MySQL 容器，Java 程序仍然在本机运行。搞清楚端口映射、数据卷和环境变量各有什么用，再把 Java 程序也打成镜像。
 
-Docker 的出现完美地解决了这一问题，我们可以在容器中安装 MySQL、Redis 等软件环境，使得应用和环境架构分开，它的优势在于：
-
-1. 一致的运行环境，能够更轻松地迁移
-2. 对进程进行封装隔离，容器与容器之间互不影响，更高效地利用系统资源
-3. 可以通过镜像复制多个一致的容器
+给自己留一个排错练习。原来 JDBC 连接地址里的 `localhost` 能连上 MySQL，把应用和数据库放到两个独立的容器里之后，为什么就连不上了？试着用 [Docker Compose](https://docs.docker.com/compose/how-tos/networking/) 把它们放到同一个网络里，改用数据库的服务名和容器内的端口连接。
 
 Docker 常见概念解读，可以看 JavaGuide 的这篇[Docker 基本概念解读](https://javaguide.cn/tools/docker/docker-intro.html) ，从零到上手实战可以看[Docker 从入门到上手干事](https://javaguide.cn/tools/docker/docker-in-action.html)这篇文章，内容非常详细！
 
@@ -460,15 +367,11 @@ Docker 常见概念解读，可以看 JavaGuide 的这篇[Docker 基本概念解
 
 ## 设计模式
 
-软件开发中有一个概念叫做“**软件复用**”。简单来说，软件复用就是我们在构建一个新的软件的时候，不需要从零开始，通过复用已有的一些轮子（框架、第三方库等）、**设计模式**、设计原则等等现成的物料，我们可以更快地构建出一个满足要求的软件。
+什么时候学设计模式比较合适？我建议等自己写过一些业务代码，动手改过几次需求之后再看。
 
-软件复用需要设计模式的帮助。因为，在软件开发中，设计模式可以通过封装变化来提高代码的可扩展性和可维护性！
+刚开始可以先了解单例、工厂、代理、策略这几种常用的设计模式。学到代理模式时，回头看看 Spring AOP 是怎么实现的，比单独背一遍定义更容易理解。
 
-在我们平时工作的业务开发中，如果你不会设计模式，你或许也可以完成项目的功能需求。但是！单纯 CRUD 多没意思啊！我们要思考如何写出质量更高的业务代码。另外，各种框架比如 Spring、MyBatis 中都大量使用了设计模式。如果，你想要搞懂他们的原理，设计模式也是你的必备利器。
-
-设计模式不光需要我们学习，最重要的还是要不断去实践体会。但是！设计模式不是银弹，**不要为了用设计模式而用设计模式**。
-
-想要看书学习设计模式的话，首推 《重学 Java 设计模式》 。有趣的例子，配合形象的图片，通过实战案例讲解设计模式的方式妙极了！文中的每一个细节无不透露着作者的用心！每一种设计模式实际都不难理解，大部分读者最需要的还是设计模式的实战经验。如果你能细心思考实践《重学 Java 设计模式》 中的每一个案例，我相信，你对设计模式的理解一定会更上一层楼！
+看书的话，我推荐《重学 Java 设计模式》。选一个跟自己手头需求相近的案例，读完再回来改自己的代码，看看下次增加新规则时，要改的地方有没有变少。
 
 ![](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/b4da6f8cc0cf4a8e8238d3d8671e0462~tplv-k3u1fbpfcp-watermark.image)
 
@@ -480,7 +383,7 @@ Docker 常见概念解读，可以看 JavaGuide 的这篇[Docker 基本概念解
 
 ## Linux
 
-对于 Java 程序员来说， 我们需要掌握 Linux 基本的使用，尤其是各种常用的命令比如：目录切换命令、目录操作命令、文件的操作命令、压缩或者解压文件的命令等等。像 Linux 内核架构、底层原理这些底层内容，不是必需的，可以根据自身情况来决定是否学习。
+刚接触 Linux，先学会切换目录、查看文件、管理进程、检查端口和查日志。比如启动 Spring Boot 服务时发现 8080 端口被占用了，怎么查出是哪个进程在监听？项目启动了却连不上数据库，从哪儿看完整的异常信息？
 
 对于想要快速入门 Linux 的同学来说，建议阅读我写的 [Linux 基础知识总结](https://javaguide.cn/cs-basics/operating-system/linux-intro.html)这篇文章，里面介绍了 Java 程序员必知的 Linux 的一些概念以及常见命令。
 
@@ -490,62 +393,35 @@ Docker 常见概念解读，可以看 JavaGuide 的这篇[Docker 基本概念解
 
 ![](https://oss.javaguide.cn/github/javaguide/books/linux-private-kitchen-basic-learning.png)
 
-不要忘记学习一下 Shell 编程了，这个也是必须要掌握的，快速入门可以阅读我写的 [Shell 编程基础知识总结](https://javaguide.cn/cs-basics/operating-system/shell-intro.html)这篇文章，总结了 Shell 变量、基本运算符、流程控制、函数这些重要的知识点。
+如果每次部署都要重复敲好几条命令，可以试着写成 Shell 脚本。变量、条件判断、循环和函数的用法，可以看我写的 [Shell 编程基础知识总结](../cs-basics/operating-system/shell-intro.md)。
 
 ## 前端基础
 
-笔者主要从事 Java 后端开发的，对于前端的了解属于皮毛，刚刚入门的状态（当过一年全栈），这里只是简单聊聊自己的看法。
+准备 Java 后端面试，我建议先学会跟前端联调。用户点了查询按钮，在浏览器的 Network 面板里能看到什么？请求发往哪个地址、用什么方法、传了哪些参数，服务端返回的 [HTTP 状态码](../cs-basics/network/http-status-codes.md)和响应体分别是什么？
 
-前端框架更新换代的很快，目前比较流行的是 Vue 和 React 。对于国内的同学，Vue 更适合投入精力学习，因为国内用 Vue 的公司更多一些。不过，前端框架并不是必学的，可以根据自身情况来决定是否学习。
+如果你还想自己写页面，可以按[后端开发者全栈学习路线](./full-stack-roadmap.md)补 HTML、CSS、JavaScript，再根据项目选 Vue 或 React。打算借助 AI 写页面的朋友，可以先看[后端开发者必知的 JavaScript 和 TypeScript 核心知识](../full-stack/javascript-typescript-for-backend.md)，再挑几道[前后端交互常见面试题](../full-stack/frontend-backend-interaction-interview-questions.md)练练手。
 
-不过，不管前端这些技术怎么变，前端三剑客（HTML、CSS、JavaScript ）是不会变的，也是必学的。
-
-HTML 和 CSS 相对 JS 来说就比较简单了。你可以在 [W3school](http://www.w3school.com.cn/) 上学习一些关于 HTML、CSS、JS 的基础知识。然后，通过一个简单的前端项目来实战一下。比如你可以做一个个人简历或者模仿某某官网写个类似的网页。
-
-JavaScript 的水更深，也是前端面试中的重心。
-
-如果你想借助 AI 给自己的后端项目加个管理页面，可以先看[后端开发者必知的 JavaScript 和 TypeScript 核心知识](../full-stack/javascript-typescript-for-backend.md)，再挑几道[前后端交互常见面试题](../full-stack/frontend-backend-interaction-interview-questions.md)练练手。
-
-学习 JS 的话，[MDN](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript) 上的 JS 相关的内容是必须要看的！上面的内容很全面，质量非常高！
-
-除此之外，开源的 JS 教程[《The Modern JavaScript Tutorial》](https://javascript.info/)非常赞！目前的话，这个系列的教程还被翻译成了多国的语言。
+查 JavaScript 语法和 API，我推荐用 [MDN](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript)。想系统学一遍的话，可以看开源教程[《The Modern JavaScript Tutorial》](https://javascript.info/)。
 
 ![](https://oss.javaguide.cn/github/javaguide/interview-preparation/java-learning-route/20210409151045407.png)
 
-这个教程的内容分为 3 部分
+先看教程里的语言基础，再看浏览器相关的章节，练习读取表单内容、处理点击事件和更新页面。
 
-1. JavaScript 编程语言 ： JavaScript 入门，还会介绍 OOP 等相关高级概念。
-2. 浏览器（文档，事件，接口） ： 学习如何管理浏览器页面
-3. 其他文章 ： 按需学习其他 JavaScript 高级知识。
+再试着用浏览器的 `fetch` 调用一个自己写的接口，把返回的数据显示在页面上。需要实时更新数据时，再了解轮询、SSE 和 WebSocket 各自适合什么场景。
 
-另外，除了一些老项目之外，现在一般都是前后端分离开发，也就是前端和后端可以独立开发、测试和部署，两者之间通过 API 进行通信。因此，后端程序员还需要掌握：
+<span id="j2ee-基础"></span>
 
-- HTTP 协议（计算机网络部分的内容，这里再多提一下）
-- RESTful API 的设计和使用
-- 前后端通信的常见方式：比如 Ajax（短连接）、WebSocket（长连接，双向的）
-
-## J2EE 基础
+## Java Web 基础
 
 ### Servlet
 
-`Servlet` 属于比较古老的技术了，现在你几乎不会直接使用到 `Servlet` 相关的 API。不过，学习 `Servlet` 有助于我们搞清各种封装的比较好的 Web 框架的原理，比如 `Spring MVC` 不过就是对 `Servlet` 的封装，它的底层还是依赖于 `Servlet`。
+学 Spring MVC 时，可以顺着一次请求看看 [`DispatcherServlet`](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-servlet.html) 的作用。它是 Spring MVC 处理请求的统一入口。Spring MVC 怎么根据请求路径和 HTTP 方法找到你写的 Controller 方法？返回的 Java 对象又是怎么变成 JSON 的？
 
-在 Java Web 程序中，`Servlet` 主要负责接收用户请求 `HttpServletRequest`,在`doGet()`,`doPost()`中做相应的处理，并将响应`HttpServletResponse`反馈给用户。
-
-你可以通过书籍《Head First Servlets & JSP（中文版）》或者《Servlet 和 JSP 学习指南》来学习 Servlet 基础知识。
-
-**注意**：JSP 就不要学了，过时的技术，已经被淘汰了！
+《Head First Servlets & JSP（中文版）》和《Servlet 和 JSP 学习指南》里的 Servlet 部分可以用来了解基本概念。书里用到的 API 和你手头项目不一定一样，动手时以项目版本为准。
 
 ### Web 服务器
 
-Tomcat 是 Apache 基金会下的一个项目，主要用作 Web 服务器。
-
-如果你直接学习 Spring Boot 的话，不学习 Tomcat 也没什么影响（建议还是学一学）。因为 Spring Boot （`spring-boot-starter-web`）使用 Tomcat 作为默认的嵌入式 `Servlet` 容器, 你使用起来是无感知的。
-
-简单来说，Tomcat 主要实现了 2 个核心功能：
-
-1. 处理 `Socket` 连接，负责网络字节流与 `Request` 和 `Response` 对象的转化。
-2. 加载和管理 `Servlet`，以及具体处理 `Request` 请求。
+使用 Spring Boot 开发 Spring MVC 项目时，可以直接用[内嵌的 Tomcat](https://docs.spring.io/spring-boot/how-to/webserver.html)，不用单独安装。Tomcat 负责处理网络连接，解析 HTTP 请求，把请求交给对应的 Servlet 处理，再把响应发回客户端。
 
 如果你要深入研究 Tomcat 的话，首选极客时间的 [《深入拆解 Tomcat & Jetty》](http://gk.link/a/10r1C) 这个专栏。这是我看过讲解 Tomcat 底层原理最好的资料，强烈推荐！
 
@@ -553,72 +429,63 @@ Tomcat 是 Apache 基金会下的一个项目，主要用作 Web 服务器。
 
 ![](https://oss.javaguide.cn/github/javaguide/interview-preparation/java-learning-route/20210512202540785.png)
 
-除了 Tomcat 之外，Nginx 也是必须要学习的！
-
-Nginx 是一个高性能的 HTTP 和反向代理服务器，经常被拿来做反向代理和负载均衡。
+部署项目时，还可以用 Nginx 做反向代理和负载均衡。比如把网页请求交给 Nginx 直接处理，把 `/api/` 开头的请求转发到后端服务。
 
 如果你要学习 Nginx 的话，可以看看[《Nginx 核心知识 150 讲》](http://gk.link/a/10r1D) 。内容很全面，从概念、代码再到实战，从 HTTP 到 OpenResty 。
 
 ## 常用框架
 
-实际面试中，框架类知识问的不多，学习常用框架更多地是为了满足项目开发需要以及工作要求。
+<span id="spring-springboot"></span>
 
-### Spring/SpringBoot
+### Spring 和 Spring Boot
 
-**没有学习 Spring 可以直接上手学习 SpringBoot 吗？**
+**没系统学过 Spring，能不能直接学 Spring Boot？** 可以。我建议先跟着[官方入门示例](https://spring.io/guides/gs/rest-service/)写一个返回 JSON 的接口。用 [Spring Initializr](https://start.spring.io/) 创建项目时，选 Java、Maven，添加 Spring Web 依赖。注意核对[所选 Spring Boot 版本对 JDK 和构建工具的要求](https://docs.spring.io/spring-boot/system-requirements.html)。
 
-明确的说，必须可以！目前绝大部分企业都是用的 SpringBoot ，Spring 也并不是学习 Spring Boot 的前置基础，相比于 Spring 来说，Spring Boot 要更容易上手一些！如果你只是想使用 Spring Boot 来做项目的话，直接学 Spring Boot 就可以了。
+跑通示例之后，建议先掌握 Spring MVC 的请求映射、参数绑定、参数校验和统一异常处理，再接上数据库，写几个完整的增删改查接口。
 
-不过，个人还是建议提前搞懂 Spring AOP 和 IoC 这俩比较重要的概念之后再去学习 SpringBoot。除此之外，准备面试的话，Spring 中 bean 的作用域与生命周期、SpringMVC 工作原理详解等等知识点都是非常重要的，一定要搞懂。推荐阅读这篇文章：[Spring 常见面试题总结](https://javaguide.cn/system-design/framework/spring/spring-knowledge-and-questions-summary.html)。
+写接口时，顺便把 [Spring IoC 和 AOP](../system-design/framework/spring/ioc-and-aop.md) 学了。比如，Controller 里用到的 Service 对象是谁创建和注入的？给 Service 的方法加上 `@Transactional`，谁来开启和提交事务？带着这些问题去看 [Spring 常见面试题总结](../system-design/framework/spring/spring-knowledge-and-questions-summary.md)，再补 Bean 的作用域、生命周期和 Spring MVC 的工作原理。
 
-学习 Spring Boot 的话，还是建议可以多看看 [**《Spring Boot 的官方文档》**](https://spring.io/projects/spring-boot#learn)，写的很详细。
-
-像 SpringBoot 和一些常见技术的整合你也要知道怎么做，比如 SpringBoot 整合 MyBatis、 ElasticSearch、SpringSecurity、Redis 等等。尽量还是实践一下，写一些 Demo。到了后期，甚至可以独立做一些小项目把这些知识都应用上。
-
-书籍的话，个人其实并没有什么特别好的推荐，毕竟是框架类知识，更新换代的比较快，很多书籍的内容都已经过时了。
-
-考虑到很多同学比较喜欢阅读书籍，我这里还是简单推荐几本吧！
-
-对于想要实战的同学，我强烈不推荐看书，直接看尚硅谷的实战项目即可。这篇文章可以获取到最新的视频且对尚硅谷的实战项目做了介绍：[【最新整理】尚硅谷 Java 后端全套教程 & 实战项目](https://mp.weixin.qq.com/s/jkZthmOSDgTF1PrCeNus_A)（推荐）。
+喜欢跟着视频做项目的同学，可以看看我整理的[尚硅谷 Java 后端全套教程和实战项目](https://mp.weixin.qq.com/s/jkZthmOSDgTF1PrCeNus_A)。
 
 ![](https://oss.javaguide.cn/github/javaguide/books/88714e9becd0485aae247772b6ed9949.png)
 
-对于专研 Spring Boot 底层原理同学，可以看看 **[《Spring Boot 编程思想（核心篇）》](https://book.douban.com/subject/33390560/)**。
+想深入学习 Spring Boot 底层原理的同学，可以看看 **[《Spring Boot 编程思想（核心篇）》](https://book.douban.com/subject/33390560/)**。
 
 ![《Spring Boot 编程思想（核心篇）》-豆瓣](https://oss.javaguide.cn/github/javaguide/books/image-20220424113546513.png)
 
 这本书稍微有点啰嗦，不过，原理介绍的比较清楚（不适合初学者）。
 
-如果你比较喜欢看视频的话，推荐尚硅谷雷神的[**《2023 版 Spring Boot3 零基础入门》**](https://www.bilibili.com/video/BV1Es4y1q7Bf/) 。这可能是全网质量最高并且免费的 Spring Boot 教程了，好评爆炸！
+视频可以看尚硅谷雷神的[《2023 版 Spring Boot 3 零基础入门》](https://www.bilibili.com/video/BV1Es4y1q7Bf/)。跟着旧版课程练习，遇到依赖或配置不一致，记得查对应版本的 [Spring Boot 官方文档](https://spring.io/projects/spring-boot#learn)。
 
-另外，Spring Boot 这块还有很多优质的开源教程，我已经整理好放到 [Java 优质开源技术教程](https://javaguide.cn/open-source-project/tutorial.html#springboot) 中了。
+我还整理了几个 [Spring 官方代码示例](../open-source-project/tutorial.md#spring-代码示例)，遇到问题可以拿来跟自己的项目对照。
 
 ![](https://oss.javaguide.cn/github/javaguide/open-source-project/open-source-project-springboot-technical-course.png)
 
 ### MyBatis
 
-MyBatis 是国内使用最多的 ORM 框架。在学习 Spring/Spring Boot 的时候，你就要顺带去学习 MyBatis，这个我在上面也提到过。
+如果你之前用 JDBC 写过查询，可以挑一条 SQL，试试用 [MyBatis](../system-design/framework/mybatis/mybatis-interview.md) 的 Mapper 接口实现。对照两版代码，看看参数绑定、结果映射和资源释放这些工作分别由谁负责。引入依赖前，先查 [MyBatis 官方兼容性表](https://mybatis.org/spring-boot-starter/mybatis-spring-boot-autoconfigure/zh_CN/index.html)，选和 Spring Boot 匹配的 Starter 版本。
 
-另外，建议你还要掌握至少一个 MyBatis 增强框架，这里推荐两个国产的：
+除了会写 SQL，还要知道怎么处理 Mapper 方法的返回值。比如，**活动只剩一个名额，两个人同时报名，怎么保证只有一个人成功？**
 
-1. [MyBatis-Plus](https://baomidou.com/)：简称 MP，在 MyBatis 的基础上只做增强不做改变，为简化开发、提高效率而生。
-2. [MyBatis-Flex](https://mybatis-flex.com/)：非常轻量、同时拥有极高的性能与灵活性的 MyBatis 增强框架。
+假设活动表 `activity` 的主键是 `id`，剩余名额用 `remaining` 表示。可以把名额判断和扣减放在同一条 SQL 里。
 
-对于做项目的同学，也可以直接选择学习使用 MyBatis 增强框架。
+```sql
+UPDATE activity
+SET remaining = remaining - 1
+WHERE id = #{activityId} AND remaining > 0
+```
+
+让 Mapper 方法返回更新行数。更新了 1 行，才继续插入报名记录。更新了 0 行，说明活动不存在或名额已满。
+
+如果还要求每人每场只能报一次，可以给报名表的活动 ID 和用户 ID 加联合唯一约束。扣减名额和插入记录要放在同一个事务里，插入失败时让整个事务[回滚](https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/rolling-back.html)，避免多扣名额。
+
+常用的增删改查写熟了，再根据项目需要选用 [MyBatis-Plus](https://baomidou.com/) 或 [MyBatis-Flex](https://mybatis-flex.com/) 简化开发。
 
 ### 单元测试
 
-对于单测来说，目前常用的单测框架有：JUnit、Mockito、Spock、PowerMock、JMockit、TestableMock 等等。
+初学可以先用 JUnit，掌握常用断言、参数化测试和异常测试。需要模拟外部依赖时再用 Mockito。项目用的是 Spock，就跟着项目学。
 
-JUnit 几乎是默认选择，但是其不支持 Mock，因此我们还需要选择一个 Mock 工具。Mockito 和 Spock 是最主流的两款 Mock 工具，一般都是在这两者中选择。
-
-究竟是选择 Mockito 还是 Spock 呢？我这里做了一些简单的对比分析：
-
-1. Spock 没办法 Mock 静态方法和私有方法，Mockito 3.4.0 以后，支持静态方法的 Mock，具体可以看这个 issue：[mockito/mockito#1013](https://github.com/mockito/mockito/issues/1013)，具体教程可以看这篇文章：[Mocking Static Methods With Mockito](https://www.baeldung.com/mockito-mock-static-methods)。
-2. Spock 基于 Groovy，写出来的测试代码更清晰易读，比较规范(自带 given-when-then 的常用测试结构规范)。Mockito 没有具体的结构规范，需要项目组自己约定一个或者遵守比较好的测试代码实践。通常来说，同样的测试用例，Spock 的代码要更简洁。
-3. Mockito 使用的人群更广泛，稳定可靠。并且，Mockito 是 SpringBoot Test 默认集成的 Mock 工具。
-
-Mockito 和 Spock 都是非常不错的 Mock 工具，相对来说，Mockito 的适用性更强一些。
+比如，判断当前时间是否在报名时间范围内，写单元测试就能验证。要验证重复报名时事务有没有回滚，就得连上测试数据库做集成测试，同时检查报名记录和剩余名额。
 
 这里顺带推荐一些测试相关的学习资料：
 
@@ -626,19 +493,13 @@ Mockito 和 Spock 都是非常不错的 Mock 工具，相对来说，Mockito 的
 2. [单元测试到底是什么？应该怎么做？](https://javaguide.cn/system-design/basis/unit-test.html)
 3. [Integration Testing in Spring](https://www.baeldung.com/integration-testing-in-spring)
 4. [Testing the Web Layer](https://spring.io/guides/gs/testing-web/)
-5. [可能是全网最好的 Spock 单测入门文章:](https://mp.weixin.qq.com/s/axNE8OjFh9V9SGgaCZVgOw)
+5. [Spock 单测入门](https://mp.weixin.qq.com/s/axNE8OjFh9V9SGgaCZVgOw)
 6. [单元测试框架 Mockito 落地实践分享](https://mp.weixin.qq.com/s/6s_5XSzKp8fckKuojSvXUw)
 7. [如何写出有效的单元测试](https://mp.weixin.qq.com/s/Y75fSX92kysSmYrhEH6QFQ)
 
 ### Netty（可选）
 
-Netty 是 Java 网络编程最热门的框架，大家可以根据个人需要决定是否进行学习，实际企业开发中用的不多。
-
-不过，个人建议学有余力的同学还是抽时间认真学习一下，对个人开发能力的提升还是很有帮助的。
-
-1. Netty 基于 NIO （NIO 是一种同步非阻塞的 I/O 模型，在 Java 1.4 中引入了 NIO ）。使用 Netty 可以极大地简化 TCP 和 UDP 套接字服务器等网络编程,并且性能以及安全性等很多方面都非常优秀。
-2. 我们平常经常接触的 Dubbo、RocketMQ、Elasticsearch、gRPC、Spark、Elasticsearch 等等热门开源项目都用到了 Netty。
-3. 大部分微服务框架底层涉及到网络通信的部分都是基于 Netty 来做的，比如说 Spring Cloud 生态系统中的网关 Spring Cloud Gateway 。
+如果你只想写普通的 HTTP 接口，可以先跳过 Netty。等你要实现即时聊天、自己设计通信协议，或者想读懂 Dubbo、RocketMQ 这类项目的网络通信代码时，再从 Java NIO 学起，试着用 Netty 写一个能收发消息的客户端和服务端。
 
 下面是一些比较推荐的书籍/专栏。
 
@@ -668,27 +529,23 @@ Netty 是 Java 网络编程最热门的框架，大家可以根据个人需要�
 
 ### 工作流（可选）
 
-国内用的比较多的开源工作流引擎是 Flowable 和 Activiti 这两个，参考资料也蛮多的。Camunda 也不错，更轻量，功能也很完善，性能和稳定性也很不错。关于开源流程引擎的选择，可以参考这篇文章：[开源流程引擎选型参考](https://zhuanlan.zhihu.com/p/369761832)。
+如果项目涉及多级审批、任务转交、驳回和重新提交，可以了解 Flowable、Activiti、Camunda 这类工作流引擎。选型时先看自己要处理哪些任务，再对照[开源流程引擎选型参考](https://zhuanlan.zhihu.com/p/369761832)了解几种方案。
 
-ps：Flowable 和 Camunda 都是 Activiti5 的一个分支发展而来， 三者的理念有所差别。
-
-国内比较火的工作流引擎 [LiteFlow](https://liteflow.cc/) 只做基于逻辑的流转，而不做基于角色任务的流转。如果你想做基于角色任务的流转，推荐使用 Flowable 和 Activiti 这两个框架。也就是说，像审批流（A 审批完应该是 B 审批，然后再流转到 C 角色）这种 LiteFlow 就不适合了。LiteFlow 适用于拥有复杂逻辑的业务，比如说价格引擎，下单流程等，这些业务往往都拥有很多步骤，这些步骤完全可以按照业务粒度拆分成一个个独立的组件，进行装配复用变更。
-
-这里就不推荐学习资料了，感兴趣的同学可以自己去找一下。
+如果只是想把资格校验、价格计算等业务逻辑拆成能组合复用的步骤，可以了解 [LiteFlow](https://liteflow.cc/)。简单的业务流程，直接写 Java 方法就够了。
 
 ## 搜索引擎
 
-搜索引擎用于提高搜索效率，功能和浏览器搜索引擎类似。比较常见的搜索引擎是 Elasticsearch（推荐） 和 Solr。
+按 ID 查详情、按时间筛选数据，直接用数据库就够了。等你需要对大量文档做全文检索、按相关性排序时，再考虑 Elasticsearch 或 Solr。
 
 如果你要学习 Elasticsearch 的话，[Elastic 中文社区](http://www.elasticsearch.cn/)以及 [Elastic 官方博客](https://www.elastic.co/cn/blog/)都是非常不错的资源，上面会分享很多具体的实践案例。
 
-视频教程可以看看尚硅谷的 [《ElasticSearch 入门到精通》](https://www.bilibili.com/video/BV1hh411D7sb/)，前面基于 ElasticSearch 7.x 讲解，后面加更了 Elasticsearch8.x 新特性。
+视频教程可以看看尚硅谷的[《Elasticsearch 入门到精通》](https://www.bilibili.com/video/BV1hh411D7sb/)，前面基于 Elasticsearch 7.x 讲解，后面补充了 8.x 的新特性。
 
-书籍可以看看《一本书讲透Elasticsearch：原理、进阶与工程实践》。这本书基于 8.x 版本编写，目前全网最新的 Elasticsearch 讲解书籍。内容覆盖 Elastic 官方认证的核心知识点，源自真实项目案例和企业级问题解答。
+书籍可以看看《一本书讲透 Elasticsearch：原理、进阶与工程实践》。这本书基于 8.x 版本编写。内容覆盖 Elastic 官方认证的核心知识点，源自真实项目案例和企业级问题解答。
 
 ![](https://oss.javaguide.cn/github/javaguide/books/one-book-guide-to-elasticsearch.png)
 
-最后，再推荐一些 ElasticSearch 相关的优秀文章和专辑来帮助你学习和更好的使用 ElasticSearch：
+学习 Elasticsearch 时还可以看看下面几篇文章和专辑。
 
 - [Elasticsearch 常见面试题总结 - JavaGuide](https://javaguide.cn/database/elasticsearch/elasticsearch-questions-01.html)
 - [Elasticsearch 基础入门详文 - 腾讯技术工程](https://mp.weixin.qq.com/s/GG_zrQlaiP2nfPOxzx_j9w)
@@ -698,9 +555,9 @@ ps：Flowable 和 Camunda 都是 Activiti5 的一个分支发展而来， 三者
 
 ## 分布式&微服务（进阶）
 
-这部分内容涉及到的知识点比较多，我这里只列举比较重要的部分比如分布式算法和协议、配置中心、分布式事务。
+做第一个项目时，用一个 Spring Boot 应用就够了。想学微服务，可以先把发送通知的功能拆成一个独立的服务。
 
-学习分布式知识，个人比较建议阅读书籍和博客。当然了，如果比较喜欢看视频的话，也可以找一些不错的教程视频或者公开课来看，用适合自己的学习方式去学习即可！
+原来调用一个 Java 方法就能完成的事，现在得先找到通知服务，再通过网络调用它。通知服务迟迟不响应，调用方要跟着等多久？如果其实已经发出了通知，只是响应丢了，再调用一次会不会发两条？带着这两个问题，先看[远程调用](#远程调用)、[服务注册与发现](#服务注册与发现)和[超时重试](#超时和重试机制)，再按需看后面的资料。
 
 **书籍推荐（理论向）**：
 
@@ -718,7 +575,7 @@ ps：Flowable 和 Camunda 都是 Activiti5 的一个分支发展而来， 三者
 
 **公开课推荐（理论向）**：
 
-MIT6.824: Distributed System 这门公开课挺经典的。这门课每节课都会精读一篇分布式系统领域的经典论文，并由此传授分布式系统设计与实现的重要原则和关键技术。
+MIT 的 [6.5840 Distributed Systems](https://pdos.csail.mit.edu/6.824/)（原 6.824）是门经典的分布式系统课程。想深入理解分布式系统的设计和实现，推荐配合课程读论文、做实验。
 
 - [如何才能更好地学习 MIT6.824 分布式系统课程？](https://www.zhihu.com/question/29597104)
 - [MIT6.824: Distributed System（中文翻译 wiki）](https://mit-public-courses-cn-translatio.gitbook.io/mit6-824/)
@@ -726,7 +583,7 @@ MIT6.824: Distributed System 这门公开课挺经典的。这门课每节课都
 
 **视频推荐（实战向）**：
 
-视频可以直接学习尚硅谷的 [2024 最新版 Spring Cloud 教程](https://www.bilibili.com/video/BV1gW421P7RD/)，这门课程介绍了 SpringCloud 和 SpringCloud Alibaba 中目前最主流的组件。学完了这门课程之后，就可以直接上手为微服务项目的开发实战了。
+视频可以看尚硅谷的 [2024 版 Spring Cloud 教程](https://www.bilibili.com/video/BV1gW421P7RD/)，这门课程介绍了 Spring Cloud 和 Spring Cloud Alibaba 的常用组件。
 
 ![](https://oss.javaguide.cn/github/javaguide/interview-preparation/java-learning-route/shangguigu-springcloud.png)
 
@@ -743,14 +600,11 @@ MIT6.824: Distributed System 这门公开课挺经典的。这门课每节课都
 
 ### 远程调用
 
-不同服务之间的调用一般有两种方法：
+给通知服务提供一个 HTTP 接口，其他服务就能通过 HTTP 客户端调用它。也可以用 Dubbo 把发送通知定义成一个远程方法。这里很容易搞混，HTTP 是通信协议，RPC 是远程调用方式，RPC 也可以基于 HTTP 实现。具体可以看看[有了 HTTP 协议，为什么还要 RPC？](../cs-basics/network/http-vs-rpc.md)
 
-- RPC：RPC（Remote Procedure Call） 即远程过程调用，通过 RPC 可以帮助我们调用远程计算机上某个服务的方法，这个过程就像调用本地方法一样简单。Dubbo 是一款国产的 RPC 框架，由阿里开源，国内用的最多。
-- HTTP 客户端 ：通过 HTTP 协议调用其他服务的 RESTful API。Feign 和 OpenFeign（Spring Cloud 官方基于 Feign 开发的，用于替代已经进入停更维护状态的 Feign） 是目前最常用的 HTTP 客户端。
+用 Spring 写新项目，想通过声明 Java 接口来调用 HTTP 服务，可以先看 [Spring HTTP Service Clients](https://docs.spring.io/spring-framework/reference/integration/rest-clients.html)。如果你维护的项目在用 [Spring Cloud OpenFeign](https://docs.spring.io/spring-cloud-openfeign/reference/)，继续学它就行。Spring 团队已将其定位为功能完备，后续主要修复问题，并建议迁移到 Spring HTTP Service Clients。
 
-OpenFeign 和 Dubbo 都是目前广泛应用于微服务架构的远程调用框架，但两者实现方式不同（OpenFeign 基于 HTTP 协议，Dubbo 支持多种协议，还可以自定义协议），适合的场景也略有区别。Spring Cloud 微服务项目现在用的比较多的是基于 Rest 风格的调用方式的 OpenFeign，个人比较建议学习这个。
-
-不过，如果你跟着教程做的项目用的是 Dubbo 或者工作需要用到 Dubbo 的话，那你可以主要学习 Dubbo。推荐一下我写的总结：
+如果工作中要用到 Dubbo，可以先看看这两篇文章。
 
 - [RPC 基础知识总结](https://javaguide.cn/distributed-system/rpc/rpc-intro.html)
 - [Dubbo 常见问题总结](https://javaguide.cn/distributed-system/rpc/dubbo.html)
@@ -759,11 +613,7 @@ OpenFeign 和 Dubbo 都是目前广泛应用于微服务架构的远程调用框
 
 ### 服务注册与发现
 
-Eureka、Zookeeper、Consul、Nacos 都可以提供服务注册与发现的功能。
-
-个人比较建议学习 Nacos，国内用的比较多，功能也更强大！除了提供服务注册与发现功能之外，还可以作为配置中心使用。
-
-学习 Nacos 的话，官方文档是一定要看的：<https://nacos.io/zh-cn/docs/v2/quickstart/quick-start.html> 。
+Eureka、ZooKeeper、Consul、Nacos 都能提供服务注册与发现功能。我个人建议先学 [Nacos](https://nacos.io/docs/latest/quickstart/quick-start/)，还可以顺便练习配置管理。比如，启动两个通知服务实例，看看注册中心里多了哪些信息。停掉一个实例，再观察调用方什么时候不再把请求发给它。
 
 另外，再推荐一些我觉得还不错的学习资料：
 
@@ -781,7 +631,7 @@ Eureka、Zookeeper、Consul、Nacos 都可以提供服务注册与发现的功�
 
 关于 API 网关的基础知识和技术选型推荐阅读我写的 [API 网关基础知识总结](https://javaguide.cn/distributed-system/api-gateway.html)这篇文章。
 
-Spring Cloud 微服务项目比较推荐使用 Spring Cloud Gateway 作为 API 网关，这是 Spring Cloud 的一个全新项目，为了取代 Netflix Zuul。为了提升网关的性能，SpringCloud Gateway 是基于 WebFlux 实现。Spring Cloud Gateway 的目标是不仅提供统一的路由方式，并且基于 Filter 链的方式提供了网关基本的功能，例如：安全，监控/指标，和限流。
+使用 Spring Cloud 的项目，可以选 [Spring Cloud Gateway](https://docs.spring.io/spring-cloud-gateway/reference/)。它支持 WebFlux 和 Web MVC 两种技术栈，跟着教程操作时要注意区分。刚开始先配一条路由，按路径把请求转发给后端服务，再试试用过滤器添加请求头。
 
 下面这些是我觉得还不错的学习资料：
 
@@ -793,15 +643,9 @@ Spring Cloud 微服务项目比较推荐使用 Spring Cloud Gateway 作为 API �
 
 ### 配置中心
 
-微服务下，业务的发展一般会导致服务数量的增加，进而导致程序配置（服务地址、数据库参数等等）增多。
+一个服务只有一份配置文件时，改个参数很简单。如果同一个服务部署了十几个实例，怎么知道哪几个实例已经用上新配置了？配置填错了又怎么回退？
 
-传统的配置文件的方式已经无法满足当前需求，主要有两点原因：一是安全性得不到保障（配置放在代码库中容易泄露）；二是时效性不行 （修改配置需要重启服务才能生效）。
-
-Spring Cloud Config、Nacos 、Apollo、K8s ConfigMap 都可以用来做配置中心。
-
-Apollo 和 Nacos 我个人更喜欢。Nacos 使用起来更加顺手，还能顺便作为注册中心使用，Apollo 在配置管理方面做的更加全面。
-
-个人还是更建议学习 Nacos ,学习资料在上面的服务注册与发现已经推荐过了。
+可以接着用前面学过的 Nacos，把通知服务的超时时间放进配置中心。修改后，实际发个请求看看新值什么时候生效。重点是搞清楚应用什么时候读取配置、如何刷新，以及配置中心暂时不可用时会怎样。项目里也可能用到 Spring Cloud Config、Apollo 或 Kubernetes ConfigMap。
 
 ### 分布式 ID
 
@@ -833,22 +677,16 @@ ID 是数据的唯一标识，分布式 ID 是分布式系统下的 ID。
 
 常用分布式事务解决方案有 Seata 和 Hmily。
 
-1. [Seata](https://seata.io/zh-cn/index.html "Seata")：Seata 是一款开源的分布式事务解决方案，致力于在微服务架构下提供高性能和简单易用的分布式事务服务。
+1. [Apache Seata](https://seata.apache.org/zh-cn/)：Seata 是一款开源的分布式事务解决方案，致力于在微服务架构下提供高性能和简单易用的分布式事务服务。
 2. [Hmily](https://gitee.com/shuaiqiyu/hmily "Hmily")：金融级分布式事务解决方案。
 
 目前国内用的比较多的是 Seata，建议学习这个。
 
 ### 分布式链路追踪
 
-不同于单体架构，在分布式架构下，请求需要在多个服务之间调用，排查问题会非常麻烦。我们需要分布式链路追踪系统来解决这个痛点。
+接口响应慢，到底是查数据库慢，还是在等通知服务？可以按 [Spring Boot 的链路追踪示例](https://docs.spring.io/spring-boot/reference/actuator/tracing.html)接入 Micrometer Tracing，在 Zipkin 里找到同一次请求经过的服务，看看时间都花在了哪一步。
 
-目前分布式链路追踪系统基本都是根据谷歌的《Dapper 大规模分布式系统的跟踪系统》这篇论文发展而来，主流的有 Pinpoint，Skywalking ，CAT（当然也有其他的例如 Zipkin，Jaeger 等产品，不过总体来说不如前面选取的 3 个完成度高）等。
-
-Zipkin 是 Twitter 公司开源的一个分布式链路追踪工具，Spring Cloud Sleuth 实际是基于 Zipkin 的。
-
-SkyWalking 是国人吴晟（华为）开源的一款分布式追踪，分析，告警的工具，现在是 Apache 旗下开源项目。
-
-目前国内用的比较多的是 SkyWalking，建议学习这个。
+这类工具选一种动手就好。比如，你所在的团队用的是 [Apache SkyWalking](https://skywalking.apache.org/)，就先学会用它根据 Trace ID 查找一次请求，再对照日志定位异常。
 
 ## 高性能（进阶）
 
@@ -860,14 +698,9 @@ CDN 就是将静态资源分发到多个不同的地方以实现就近访问，�
 
 ### 消息队列
 
-消息队列在分布式系统中主要是为了异步、解耦和削峰。
+通知晚到几秒钟可以接受的话，可以考虑把发送通知改成异步处理。接入消息队列之后，还有两个问题值得动手验证。数据库事务提交了，消息却没发出去，怎么补发？同一条消息被重复消费，怎么避免发两次通知？
 
-常用的消息队列如下：
-
-1. [RocketMQ](https://github.com/apache/rocketmq "RocketMQ") ：阿里巴巴开源的一款高性能、高吞吐量的分布式消息中间件。
-2. [Kafka](https://github.com/apache/kafka "Kafaka"): Kafka 是一种分布式的，基于发布 / 订阅的消息系统。
-3. [RabbitMQ](https://github.com/rabbitmq "RabbitMQ") :基于 Erlang 开发的、基于 AMQP（Advanced Message Queue 高级消息队列协议）协议实现的消息队列。
-4. [Pulsar](https://github.com/apache/pulsar)：下一代云原生分布式消息流平台。
+常见的消息队列有 [RocketMQ](https://github.com/apache/rocketmq)、[Kafka](https://github.com/apache/kafka)、[RabbitMQ](https://github.com/rabbitmq/rabbitmq-server) 和 [Pulsar](https://github.com/apache/pulsar)。
 
 建议选择 RocketMQ 和 Kafka 其中的一个进行深入学习，其他消息队列了解即可。
 
@@ -877,49 +710,35 @@ Kafka、RocketMQ、RabbitMQ 学习资源推荐请看[知识星球](https://javag
 
 ### 读写分离&分库分表（掌握概念和原理即可）
 
-读写分离主要是为了将数据库的读和写操作分配到不同的数据库节点上。主服务器负责写，从服务器负责读。另外，一主一从或者一主多从都可以。
-
-读写分离可以大幅提高读性能，小幅提高写的性能。因此，读写分离更适合单机并发读请求比较多的场景。
+读写分离可以把一部分查询分给只读副本，减轻主库的读压力。要特别留意[主从复制](https://dev.mysql.com/doc/refman/8.4/en/replication.html)的延迟。比如，用户刚改完昵称，刷新页面时请求发到了还没同步的从库，就可能又看到旧昵称。需要立即读到最新结果的查询，可以考虑走主库。
 
 ![读写分离示意图](https://oss.javaguide.cn/github/javaguide/high-performance/read-and-write-separation-and-library-subtable/read-and-write-separation.png)
 
-分库分表是为了解决由于库、表数据量过大，而导致数据库性能持续下降的问题。
-
-常见的分库分表工具有：sharding-jdbc（当当）、TSharding（蘑菇街）、MyCAT（基于 Cobar）、Cobar（阿里巴巴）...。 推荐使用 sharding-jdbc。 因为，sharding-jdbc 是一款轻量级 Java 框架，以 jar 包形式提供服务，不要我们做额外的运维工作，并且兼容性也很好。
+如果单表数据量或单库压力越来越大，先检查慢查询和索引，确认瓶颈在哪，再评估分库分表。比如订单表按用户 ID 拆分后，查询某个用户的订单很方便，但按商家查询订单就可能要访问多张表。可以结合 [Apache ShardingSphere](https://shardingsphere.apache.org/document/current/cn/overview/) 了解分片和路由。
 
 ![分库分表](https://oss.javaguide.cn/java-guide-blog/662ea3bda90061d0b40177e3a46fefc3.jpg)
 
-现在很多公司都是用的类似于 TiDB 这种分布式关系型数据库，不需要我们手动进行分库分表，因此我们只需要掌握读写分离&分库分表的常见概念和原理即可，不需要花费太多时间去实践，推荐阅读我写的 [读写分离&分库分表常见问题总结](https://javaguide.cn/high-performance/read-and-write-separation-and-library-subtable.html)这篇文章。
+入门阶段先把这些取舍搞清楚，具体可以看看[读写分离和分库分表常见问题总结](../high-performance/read-and-write-separation-and-library-subtable.md)。
 
 ### 负载均衡
 
-负载均衡系统通常用于将任务比如用户请求处理分配到多个服务器处理以提高网站、应用或者数据库的性能和可靠性。
-
-开发过程中，我们接触到的负载均衡可以简单分为 **服务端负载均衡** 和 **客户端负载均衡** 这两种。服务端负载均衡可以通过硬件（比如 F5、A10、Array ）或者软件（比如 LVS、Nginx、HAproxy ）实现。Java 领域主流的微服务框架 Dubbo、Spring Cloud 等都内置了开箱即用的客户端负载均衡实现。Dubbo 属于是默认自带了负载均衡功能，Spring Cloud 是通过组件的形式实现的负载均衡，属于可选项，比较常用的是 Spring Cloud Load Balancer（官方，推荐） 和 Ribbon（Netflix，已被弃用）。
-
-个人建议学习一下 Nginx 和 Spring Cloud Load Balancer。
+启动同一个服务的两个实例，给每个实例的日志打上不同的标记。通过 Nginx 多次请求同一个接口，观察请求落到了哪个实例上。这是服务端负载均衡。如果由调用方拿到实例列表，自己选择一个实例发请求，就是客户端负载均衡，可以用 [Spring Cloud LoadBalancer](https://docs.spring.io/spring-cloud-commons/reference/spring-cloud-commons/loadbalancer.html) 练习。
 
 负载均衡的常见概念、算法和技术方案可以看看这篇文章：[负载均衡常见问题总结](https://javaguide.cn/high-performance/load-balancing.html)。
 
 ## 高可用（进阶）
 
-高可用描述的是一个系统在大部分时间都是可用的，可以为我们提供服务的。高可用代表系统即使在发生硬件故障或者系统升级的时候，服务仍然是可用的 。
+比如，电商大促期间访问量突然上涨，商品推荐服务也频繁超时，怎么尽量保证用户还能正常下单？
 
 ### 限流&降级&熔断
 
-限流是从用户访问压力的角度来考虑如何应对系统故障。限流为了对服务端的接口接受请求的频率进行限制，防止服务挂掉。比如某一接口的请求限制为 100 个每秒, 对超过限制的请求放弃处理或者放到队列中等待处理。限流可以有效应对突发请求过多。
+- **限流**可以控制单位时间内放行的请求量。比如，超过下单接口处理能力的请求直接拒绝，提醒用户稍后再试。
+- **降级**可以暂时关闭次要功能。比如，商品详情页先不展示推荐商品，保留下单入口。
+- **熔断**可以在推荐服务持续超时、失败率过高时，暂时停止调用它，过一段时间再尝试恢复。熔断后，页面就可以采用上面的降级方案。
 
 关于服务限流的介绍推荐阅读我写的[服务限流详解](https://javaguide.cn/high-availability/limit-request.html)这篇文章，里面有介绍常见的限流算法以及单机限流和分布式限流的技术方案。
 
-降级是从系统功能优先级的角度考虑如何应对系统故障。服务降级指的是当服务器压力剧增的情况下，根据当前业务情况及流量对一些服务和页面有策略的降级，以此释放服务器资源以保证核心任务的正常运行。
-
-熔断和降级是两个比较容易混淆的概念，两者的含义并不相同。降级的目的在于应对系统自身的故障，而熔断的目的在于应对当前系统依赖的外部系统或者第三方系统的故障。
-
-Netflix 开源的[Hystrix](https://github.com/Netflix/Hystrix "Hystrix") 和阿里开源的 [Sentinel](https://github.com/alibaba/Sentinel "Sentinel") 都能实现限流、降级、熔断。不过，Hystrix 已经停止维护了，更建议使用功能更为强大的 Sentinel。另外，Sentinel 的 Wiki 中对比了常用限流降级组件，感兴趣的可以看看，传送门：[常用限流降级组件对比](https://github.com/alibaba/Sentinel/wiki/常用限流降级组件对比)。
-
-[Sentinel 的 wiki 中已经详细描述了其与 Hystrix 的区别](https://github.com/alibaba/Sentinel/wiki/Sentinel-与-Hystrix-的对比)，你可以看看。
-
-学习 Sentinel 的话，官方文档是一定要看的：<https://sentinelguard.io/zh-cn/docs/introduction.html> 。
+想动手试试，可以看 [Sentinel 官方文档](https://sentinelguard.io/zh-cn/docs/introduction.html)里的流量控制和[熔断降级](https://sentinelguard.io/zh-cn/docs/circuit-breaking.html)。老项目里如果用到 [Hystrix](https://github.com/Netflix/Hystrix)，可以对照 [Sentinel 与 Hystrix 的区别](https://github.com/alibaba/Sentinel/wiki/Sentinel-与-Hystrix-的对比)和[常用限流降级组件对比](https://github.com/alibaba/Sentinel/wiki/常用限流降级组件对比)来看。
 
 另外，再推荐一些我觉得还不错的学习资料：
 
@@ -929,40 +748,27 @@ Netflix 开源的[Hystrix](https://github.com/Netflix/Hystrix "Hystrix") 和阿�
 
 ### 排队
 
-另类的一种限流，类比于现实世界的排队。玩过英雄联盟的小伙伴应该有体会，每次一有活动，就要经历一波排队才能进入游戏。
-
-实现排队的方法有很多种，比如我们可以借助消息队列、JDK 中的各种阻塞队列。
+如果请求可以稍后处理，就可以用阻塞队列或消息队列暂存一部分请求。试着限制队列长度，观察队列排满后，新请求要等多久，什么时候应该拒绝。
 
 ### 集群
 
-相同的服务部署多份，避免单点故障。
+把相同的服务部署到不同机器上。试着停掉一个实例，观察负载均衡器多久能发现故障，其他实例能不能接住请求。
 
 ### 超时和重试机制
 
-**一旦用户的请求超过某个时间得不到响应就结束此次请求并抛出异常。** 如果不进行超时设置可能会导致请求响应速度慢，甚至导致请求堆积进而让系统无法再处理请求。
+**调用超时，只能说明调用方没能按时收到结果。** 比如，订单已经创建成功，响应却在网络中丢了。用户再次提交同一笔请求时，服务端要能识别出重复请求，避免多创建一笔订单。
 
-另外，重试的次数一般设为 3 次，再多次的重试没有好处，反而会加重服务器压力（部分场景使用失败重试机制会不太适合）。
+先想清楚调用能否安全重试。参数错误，原样再发一次也没用。遇到短暂的网络故障，确认操作具备[幂等性](../high-availability/idempotency.md)后，再根据整次请求还剩多少时间，决定[重试次数和间隔](../high-availability/timeout-and-retry.md)。网关、调用方和客户端库各自重试，很容易让下游在最忙的时候收到更多请求。
 
 ## 云原生（可选）
 
-> **提示**：云原生开发对能力要求很高，Java 后端岗位通常也不会要求云原生开发技能。因此，这部分内容不推荐对云原生开发不感兴趣或者不了解的同学学习，可以选择跳过。
+如果你还没独立部署过 Java 服务，先回到 [Docker](#docker) 这一节。想进一步学习云原生，可以用自己熟悉的服务练习部署、更新和回滚。
 
-云原生就是在云中构建、运行应用程序的一套完整的技术体系和方法论。这里的技术体系和方法论就目前来说指的是 微服务+DevOps+持续交付+容器化。
+1. 把应用打成镜像，用 [Kubernetes Deployment](https://kubernetes.io/zh-cn/docs/concepts/workloads/controllers/deployment/) 部署两个副本，停掉一个 Pod，看它怎么补齐副本。
+2. 更新镜像，观察滚动更新期间接口是否可用。试着发布一个有问题的版本，用事件和日志定位问题，再回滚到上个可用版本。
+3. 把跑测试、构建镜像和部署测试环境的步骤放入 CI/CD 流水线，验证测试失败时会不会继续部署。
 
-越来越多的编程语言、框架开始拥抱云原生，例如 Spring 推出了面向云原生的技术 Spring Native、RedHat 开源了 Java 云原生服务框架 Quarkus。
-
-如果你对云原生领域比较感兴趣的话，建议你重点关注下面这些技术：
-
-1. 微服务：SpringCloud 或者 SpringCloud Alibaba 其实是不用学习的，云原生下一般基于后面提到的 Kubernetes 来构建微服务。
-2. 网关：网关是整个微服务架构的流量入口，负责认证授权、请求分发、认证授权、限流、API 管理、负载均衡等工作，是微服务架构中非常重要的一个组件。因此，我这里专门单独将网关拿出来提一嘴。
-3. 日志和监控告警：Metrics（借助它我们可以在 Grafana 中绘制出各种直观的面板，可以更加全面的了解我们系统的运行状态）、Trace（借助它我们可以构建出系统调用的全貌）、Logs（一些必要的日志记录）。
-4. 容器：容器技术是云原生发展的基石，以 Docker 为首的容器工具提出了“一次构建，到处运行”的口号。
-5. Kubernetes：K8s 被称为云原生时代的操作系统，云原生应用的优势与其提供的功能息息相关。
-6. DevOps：DevOps 关注的是如何实现应用程序的全生命周期（开发，测试，运维）自动化管理，从而实现更快速、更高质量、更频繁、更稳定的软件交付。DevOps 团队通常会使用微服务架构来构建应用程序，借助于持续集成和持续部署（CI/CD）来实施 DevOps。
-7. ServiceMesh：你可以将 Service Mesh 看作是为了简化开发工作专门抽象出来的一层，通常作为透明的一层接入到现有的分布式应用程序里。
-8. ……
-
-其中，比较重要的是 Kubernetes。如果你做项目的话，建议优先考虑 Kubernetes 相关的项目。
+已经在做微服务的朋友，还可以关注网关、监控告警和 Service Mesh。具体学哪些，结合项目怎么部署、怎么排查线上问题来定。
 
 我之前写过一篇文章来介绍云原生，可以看看： [云原生时代，程序员应该掌握哪些能力？](https://mp.weixin.qq.com/s/ZVbwNnvRwXxQqk7A-OA27g) 。
 
@@ -970,24 +776,18 @@ Netflix 开源的[Hystrix](https://github.com/Netflix/Hystrix "Hystrix") 和阿�
 
 ## AI 应用开发（拓展路线）
 
-AI 已经成为 Java 后端能力体系的一部分，但不建议一开始就把它塞进 Java 主线里硬学。更稳的节奏是：先把 Java 基础、Spring、数据库、缓存、分布式和项目实战打牢，再按下面这条路线系统补 AI 应用开发。
+如果你能独立开发和测试后端接口，想做 AI 应用，就可以试着接入大模型 API。下面几篇文章可以按需阅读。
 
 - [Java/Go 开发者 AI 应用开发与 Agent 学习路线（2026 最新版）](./java-to-ai-roadmap.md)：面向后端开发者，按大模型基础、LLM API、Prompt、RAG、Agent、工程化和项目实战拆解学习路径。
 - [后端开发者转型 AI Agent 学习建议（2026 最新版）](./backend-to-ai-agent-roadmap.md)：如果你不确定要不要转 AI、Java AI 和 Python AI 怎么选、能投什么岗位，可以先看这篇。
 - [AI 应用开发知识体系](../ai/)：学习路线之外的系统文章入口，覆盖大模型基础、Agent、RAG、MCP、Prompt 工程、评测和 AI 系统设计。
 - [AI 编程实践指南](../ai-coding/)：日常编码提效路线，重点看 Claude Code、Codex、AI IDE、CLI Agent、上下文管理和 AI 辅助开发工作流。
 
-如果你只是在准备 Java 后端面试，AI 这部分可以先了解基本概念；如果目标是 AI 应用开发、Agent 工程师，建议直接按照上面的 AI 应用开发学习路线推进。
-
 ## 总结
 
-这是一份非常详细的学习路线，把上面的内容学完之后，找到一份比较好的工作已经比较容易。
+这篇文章列了不少书籍、视频和面试题。同一个知识点，选一份适合自己的资料先学起来就行。比如，跟着视频学了 Spring Boot，就没必要再找一套入门视频从头看一遍了。
 
-另外，我在上面也说了，如果你觉得内容比较多自己学不完或者如果你只想找到一份小厂的开发工作的话，建议你把重心放在 Java 基础、数据库、常用框架、常用工具上。
-
-像 JVM、分布式、高并发、高可用、微服务这些知识点，如果你想进大厂或者说让自己在求职的时候更有竞争力，那你就也是要多花一点时间来学习的。
-
-现在面试很卷，想要找到一个好工作的话，就需要你去多学一点，多练习一点。虽然，你目前学的很多知识，在你工作之后可能用不到，但是，面试的筛选就需要你会这些。毕竟，很多岗位是很多人一起竞争，为了达到筛选效果，面试难度通常都会比较大的。这也就是所谓的：“面试造火箭，入职拧螺丝”。
+有了基础之后，建议大家多花点时间写代码。可以从[开源实战项目](../open-source-project/practical-project.md)里挑一个自己感兴趣的项目，先把它跑起来，再试着独立改一个功能。改的过程中遇到问题，回头查对应的文档和源码，印象会深得多。
 
 ## 公众号(推荐)
 
