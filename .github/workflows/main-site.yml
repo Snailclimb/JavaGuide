@@ -7,7 +7,14 @@ on:
       operation:
         description: 操作
         type: choice
-        options: [status, check-build, publish, rollback, rehearse, submit-bing]
+        options:
+          - status
+          - check-build
+          - publish
+          - rollback
+          - rehearse
+          - submit-bing
+          - submit-google
         default: status
         required: true
       target:
@@ -29,6 +36,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment: javaguide-production
+    outputs:
+      google_sitemap: ${{ steps.sitemap.outputs.url }}
     env:
       OPERATION: ${{ inputs.operation }}
       TARGET: ${{ inputs.target }}
@@ -68,7 +77,7 @@ jobs:
                   -o UserKnownHostsFile="$sshdir/known_hosts" -o ConnectTimeout=20
                   -o ServerAliveInterval=15 -i "$sshdir/key" "javaguide-deploy@$SSH_HOST")
           case "$OPERATION" in
-            status|submit-bing) "${remote[@]}" status | tee "$RUNNER_TEMP/site-status" ;;
+            status|submit-bing|submit-google) "${remote[@]}" status | tee "$RUNNER_TEMP/site-status" ;;
             check-build) "${remote[@]}" check-build < "$RUNNER_TEMP/build/site.tar.gz" ;;
             publish) "${remote[@]}" "publish $SITE_VERSION" < "$RUNNER_TEMP/build/site.tar.gz" ;;
             rehearse)
@@ -84,7 +93,7 @@ jobs:
 
           case "$OPERATION" in
             publish) version=$SITE_VERSION ;;
-            submit-bing)
+            submit-bing|submit-google)
               version=$(sed -n 's/^Current version: //p' "$RUNNER_TEMP/site-status")
               [[ "$version" =~ ^build-[0-9]+-[0-9a-f]{40}$ ]]
               ;;
@@ -101,7 +110,7 @@ jobs:
 
       - name: Checkout the release tooling
         id: tooling
-        if: steps.site.outputs.search_version != ''
+        if: steps.site.outputs.search_version != '' && inputs.operation != 'submit-google'
         uses: actions/checkout@v6
         with:
           persist-credentials: false
@@ -143,3 +152,68 @@ jobs:
           : "${INDEXNOW_KEY:?Missing production IndexNow key}"
           export INDEXNOW_SITEMAP_PATH="$RUNNER_TEMP/search-source/sitemap.xml"
           node scripts/indexnow-submit.mjs --sitemap | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Verify the public sitemap for Google
+        id: sitemap
+        if: >-
+          !cancelled() && steps.site.outputs.search_version != '' &&
+          (inputs.operation == 'publish' || inputs.operation == 'submit-google')
+        env:
+          VERSION: ${{ steps.site.outputs.search_version }}
+          PROVIDER: ${{ vars.GSC_WORKLOAD_IDENTITY_PROVIDER }}
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^build-([0-9]+)-[0-9a-f]{40}$ ]]
+          build=${BASH_REMATCH[1]}
+          base=https://javaguide.cn/sitemap.xml
+          # Some CDN nodes keep the previous XML after a release.
+          for url in "$base" "$base?release=$build"; do
+            if curl -fsS --compressed --max-time 20 --retry 2 "$url" -o "$RUNNER_TEMP/public.xml" &&
+               cmp -s "$RUNNER_TEMP/public.xml" "$RUNNER_TEMP/search-source/sitemap.xml"; then
+              echo "Verified $url" | tee -a "$GITHUB_STEP_SUMMARY"
+              if [[ -z "$PROVIDER" ]]; then
+                echo "::warning::Google submission disabled. Configure GSC_WORKLOAD_IDENTITY_PROVIDER."
+                [[ "$OPERATION" != submit-google ]] || exit 1
+              else
+                echo "url=$url" >> "$GITHUB_OUTPUT"
+              fi
+              exit 0
+            fi
+          done
+          echo "::error::Neither public sitemap matches $VERSION"
+          exit 1
+
+  google:
+    needs: site
+    if: ${{ !cancelled() && needs.site.outputs.google_sitemap != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: javaguide-production
+    permissions:
+      id-token: write
+    steps:
+      - name: Obtain a short-lived Search Console token
+        id: auth
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        with:
+          workload_identity_provider: ${{ vars.GSC_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: sitemap-publisher@javaguide-search-console.iam.gserviceaccount.com
+          create_credentials_file: false
+          export_environment_variables: false
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/webmasters
+          access_token_lifetime: 300s
+
+      - name: Submit the verified sitemap to Google Search Console
+        env:
+          SITEMAP: ${{ needs.site.outputs.google_sitemap }}
+          ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: |
+          set -euo pipefail
+          site=$(jq -rn --arg url 'https://javaguide.cn/' '$url|@uri')
+          file=$(jq -rn --arg url "$SITEMAP" '$url|@uri')
+          status=$(curl -fsS --max-time 30 --retry 2 -X PUT -o /dev/null -w '%{http_code}' \
+            -H "Authorization: Bearer $ACCESS_TOKEN" \
+            "https://www.googleapis.com/webmasters/v3/sites/$site/sitemaps/$file")
+          [[ "$status" == 2?? ]]
+          echo "Google Search Console: $SITEMAP (HTTP $status)" | tee -a "$GITHUB_STEP_SUMMARY"
