@@ -153,6 +153,7 @@ icon: "mdi:palette-swatch-outline"
 
 - [SkyWalking](https://github.com/apache/skywalking "skywalking")：面向分布式、微服务和云原生系统的应用性能监控与可观测性平台。
 - [OpenTelemetry Java](https://github.com/open-telemetry/opentelemetry-java)：OpenTelemetry 的 Java API 与 SDK，用于生成和导出 Trace、Metric 和 Log 遥测数据。它负责埋点与采集，不等同于后端存储和可视化平台。
+- [LogBrew Java SDK](https://github.com/LogBrewCo/sdk/tree/main/java)：MIT 协议开源的 Java 与 Spring Boot 可观测性 SDK（[文档](https://docs.logbrew.co/guides/java)），支持自动错误采集、结构化日志、OpenTelemetry 链路追踪与指标导出，发布于 [Maven Central](https://central.sonatype.com/artifact/co.logbrew/logbrew-sdk)。
 
 ### 分布式锁
 
