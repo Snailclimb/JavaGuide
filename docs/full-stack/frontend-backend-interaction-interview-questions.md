@@ -19,27 +19,19 @@ head:
       content: 前后端交互面试题,前后端联调,后端面试,全栈面试,AI辅助开发,Fetch,Axios,Long精度丢失,CORS,跨域,Cookie,请求乱序,接口幂等性
 ---
 
-最近有不少朋友反馈，明明面试的是后端开发岗位，面试官还问了不少前端相关的问题。
+假设你用 Spring Boot 写好了审批接口，让 AI 帮忙写了个订单详情页。点一下“审批”，页面提示“审批成功”。刷新一下，订单怎么还是“待审批”？
 
-我个人觉得，即使平时很少写前端代码，前后端交互这块的知识还是有必要掌握的。就比如说，自己用 Postman 测试接口一切正常，前端一调用就报跨域错误，这个问题该怎么排查呢？
+查了一下后端日志，原来这个用户没有审批权限。打开浏览器开发者工具的 Network（网络）面板一看，审批接口确实返回了 403。
 
-现在有了 AI，咱们自己写个简单的页面也方便了很多。不过，接口明明返回了 403，AI 写的页面却提示操作成功。遇到这种情况，你能看出来是哪几行代码写错了吗？
-
-这里整理了一些前后端交互相关的面试题，希望对大家有帮助。
+**那页面上的“审批成功”是哪儿来的？**
 
 ## 请求与响应
 
-### 前端常用哪些方式发送 HTTP 请求？
-
-浏览器原生提供了 `XMLHttpRequest`（简称 XHR）和 [Fetch API](https://developer.mozilla.org/zh-CN/docs/Web/API/Fetch_API/Using_Fetch)。除此之外，还可以使用 [Axios](https://axios-http.com/docs/intro) 这类 HTTP 客户端库。
-
-**那咱们经常说的 Ajax 又是什么呢？**
-
-Ajax（Asynchronous JavaScript and XML）指的是一种在不刷新整个页面的情况下，异步地和服务端交换数据并更新部分页面内容的技术。早期实现 Ajax 主要用的是 `XMLHttpRequest`，现在用 `fetch` 同样可以实现。虽说名字里有 XML，不过平时用得比较多的还是 JSON。
-
 ### Fetch 和 Axios 有什么区别？
 
-两者都支持 Promise，也都可以配合 `async/await` 使用。假设接口返回的是 JSON 数据，用 `res` 表示 `await` 拿到的响应，咱们对比一下两者的默认行为。
+拿刚才的 403 来说，在 `try` 里调用 `await axios.post(url)`，默认会进入 `catch`。换成 `await fetch(url, { method: "POST" })` 呢？
+
+假设接口返回 JSON 数据，`res` 表示 `await` 拿到的响应。
 
 | 对比项               | Fetch                        | Axios            |
 | -------------------- | ---------------------------- | ---------------- |
@@ -48,17 +40,13 @@ Ajax（Asynchronous JavaScript and XML）指的是一种在不刷新整个页面
 | 收到 404、500 等响应 | 仍然可以拿到 `Response` 对象 | 默认进入 `catch` |
 | 请求和响应拦截器     | 需要自己封装                 | 内置支持         |
 
-**项目中用的是 Axios，接口返回 404 就一定会进入 `catch` 吗？**
-
-也不一定。Axios 默认将 200～299 的状态码视为成功。假如项目中把 [`validateStatus`](https://axios-http.com/docs/req_config) 配置成了 `status => status < 500`，那么 404 就会进入成功分支，500 才会进入 `catch`。
-
-另外，很多项目会在响应拦截器中统一处理异常。接手一个已有的项目，我建议大家先看一下项目中是怎么封装请求方法的。
+**项目里用了 Axios，收到 404 就一定会进入 `catch` 吗？** 假如项目把 `validateStatus` 配置成了 `status => status < 500`，404 就会进入成功分支。接手已有项目时，我建议大家先看看请求方法用的是哪个 Axios 实例，实例上配了哪些拦截器。
 
 ### fetch 请求返回 404、500 会进入 catch 吗？
 
-**不会。** `fetch` 不会因为 HTTP 状态码是 404 或者 500 就抛出异常。
+`fetch` 不会因为 HTTP 状态码是 404 或者 500 就抛出异常。
 
-大家看下面这段代码，有什么问题？
+举个例子。打开订单详情页时，你还有审批权限。过了一会儿，管理员收回了权限，你没刷新页面，“审批”按钮还在。点一下这个按钮，下面的代码会提示什么？
 
 ```js
 try {
@@ -69,70 +57,53 @@ try {
 }
 ```
 
-假如当前用户没有审批权限，后端返回了 403，`await fetch(...)` 依然可以拿到一个 `Response` 对象，接下来就会执行 `showSuccess("审批成功")`。
+后端做了[权限校验](../system-design/security/design-of-authority-system.md)，拒绝了这次审批，返回 403。可 `await fetch(...)` 依然能拿到一个 `Response` 对象，下一行就执行了 `showSuccess("审批成功")`。
 
-那什么情况下会进入 `catch` 呢？网络异常、请求被取消、浏览器的跨域检查失败等都可能导致 `fetch` 返回的 Promise 被拒绝。
+遇到断网、请求被取消、浏览器的跨域检查失败等情况，`fetch` 返回的 Promise 可能会被拒绝。这时 `await fetch(...)` 就会抛出异常，进入 `catch`。
 
 ![服务器返回 403 时，fetch 仍能拿到 ok 为 false 的 Response。断网导致请求失败时，await fetch 会抛出异常，进入 catch](https://oss.javaguide.cn/github/javaguide/interview-preparation/fetch-http-vs-network.webp)
 
-**那怎样才能让上面的代码在收到 403 时也进入 `catch` 呢？**
-
-可以判断一下 `Response` 对象的 `ok` 属性。响应状态码在 200～299 之间，`ok` 的值为 `true`。咱们把这个判断放到公共的请求方法中，遇到 `ok` 为 `false` 的情况就主动抛出异常。
+想让 403 也进入 `catch`，可以在公共请求方法中检查 `response.ok`。只有 HTTP 状态码在 200～299 之间，它的值才是 `true`。
 
 ```js
 async function requestJSON(url, options) {
   const response = await fetch(url, options);
   if (!response.ok) {
-    throw new Error("HTTP " + response.status);
+    throw Object.assign(new Error("HTTP " + response.status), {
+      status: response.status,
+    });
   }
-  if (response.status === 204) {
-    return;
-  }
+  if (response.status === 204) return;
   return response.json();
 }
 ```
 
-这样，调用 `await requestJSON(url, { method: "POST" })` 时，如果接口返回 403，就会抛出异常，进入 `catch`。
+把 `fetch` 换成 `requestJSON`，收到 403 时就会抛出异常。调用方可以根据 `error.status` 提示“没有审批权限”，重新获取当前用户的权限，隐藏审批按钮。要是点击按钮时前端就把“待审批”改成了“已通过”，还得重新查一下订单，把状态也更新过来。
 
-这里为什么要单独判断一下 204？`204 No Content` 表示请求成功，响应没有正文。这个时候再调用 `response.json()`，解析空字符串反而会报错。
+这里约定成功时返回 JSON，没内容时返回 204，所以遇到 204 就直接返回。假如接口返回的是 200，响应体却是空的，调用 `response.json()` 反而会报错。
 
-**那返回 200 就一定有 JSON 数据吗？** 大家看一下下一道题中的 `addUser` 方法，返回类型是 `void`。把它放在 `@RestController` 中，默认情况下，添加成功后返回的是 200，响应体却是空的。用上面的 `requestJSON` 调用，用户添加成功了，前端反倒会收到一个 [`SyntaxError`](https://developer.mozilla.org/zh-CN/docs/Web/API/Response/json)。
+**再把刚才的审批接口改一下。** 假设项目约定 HTTP 状态码和响应体里的 `code` 都是 200 才算成功。现在 HTTP 状态码是 200，响应体如下。
 
-上面的封装约定，除了 204，其他成功响应都返回 JSON。如果添加成功后不需要返回数据，后端可以在方法上加上 `@ResponseStatus(HttpStatus.NO_CONTENT)`，明确返回 204。
+```json
+{ "code": 403, "message": "没有审批权限" }
+```
 
-有些项目还会在响应体中定义自己的业务状态码。即使 HTTP 状态码为 200，也得根据接口约定判断业务是否执行成功。
+这次 `requestJSON` 可以正常解析 JSON。要是紧接着就调用 `showSuccess("审批成功")`，开头的问题又出现了。
+
+我会找一个能正确提示审批失败的页面，顺着它调用的方法看看，项目在哪儿判断业务状态码。假如 Axios 响应拦截器已经统一处理了，直接复用那个实例就行。有时候，[文件开头的 `import` 改了一行](./javascript-typescript-for-backend.md#只改了一行-import-为什么列表就空了)，原来的拦截器就用不上了。
 
 ### 前端明明传了参数，为什么 Spring Boot 接收不到？
 
-举个例子，后端用 Spring MVC 提供了这样一个接口。
+前端提交了 `{"name":"Guide"}`，后端用 `@RequestParam("name") String name` 接收，结果提示缺少必填的 `name` 参数。**参数名都对上了，怎么还会报错？**
 
-```java
-@PostMapping("/users")
-public void addUser(@RequestParam("name") String name) {
-    // ...
-}
-```
-
-前端通过 POST 请求，在请求体中传了 `{"name":"Guide"}`，`Content-Type` 为 `application/json`。后端却提示缺少必填的 `name` 参数。
-
-**参数名都对上了，为什么还会报错呢？**
-
-我在本地发了两次 POST 请求。打开浏览器开发者工具的 [Network（网络）面板](https://developer.chrome.com/docs/devtools/network/reference?hl=zh-cn)，分别点开这两条请求，切换到 Payload。两次传的 `name` 值都是 `Guide`，大家留意一下 `name` 所在的位置。
+我在本地发了两次 POST 请求。打开 Network，分别点开这两条请求，切换到 Payload。两次传的值都是 `Guide`，大家留意一下 `name` 在哪儿。
 
 ![两次 POST 请求的 Payload 对比，上面的 name 在 URL 查询参数里，下面的 name 在 JSON 请求体里](https://oss.javaguide.cn/github/javaguide/interview-preparation/network-name-payload.webp)
 
-图中上半部分对应的是 `POST /users?name=Guide`，`name` 在 Query string parameters（查询参数）下面。Spring MVC 中的 [`@RequestParam`](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/requestparam.html) 可以获取 URL 中的查询参数、表单参数等，这次就能接收到 `name`。
+- 上面是 `POST /users?name=Guide`。`name` 在 Query string parameters（查询参数）里，`@RequestParam("name")` 能拿到。
+- 下面这次，`name` 在 Request payload（请求体）的 JSON 里。点开 Headers，`Content-Type` 是 `application/json`。`@RequestParam("name")` 不会去 JSON 里找这个字段。
 
-下半部分的 `name` 在 Request payload（请求体）的 JSON 里。点开这条请求的 Headers，可以看到 `Content-Type` 是 `application/json`。这就和开头报错的情况一样了，`@RequestParam("name")` 不会去 JSON 里找这个字段。
-
-如果约定使用 JSON 传参，可以定义一个包含 `name` 属性的 `UserDTO`，通过 [`@RequestBody`](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/requestbody.html) 将请求体中的 JSON 数据转换成 Java 对象。
-
-```java
-@PostMapping("/users")
-public void addUser(@RequestBody UserDTO user) {
-    // ...
-}
-```
+接口约定传查询参数，就把 `name` 放到 URL 里。约定传 JSON，就看后端有没有用 [`@RequestBody` 接收请求体](../system-design/framework/spring/spring-common-annotations.md#参数绑定)。前端做过表单校验，后端收到参数后依然要[校验数据](../system-design/security/data-validation.md)。
 
 ### Java 的 Long 传给前端为什么可能丢失精度？
 
@@ -155,23 +126,7 @@ console.log(data.id); // 9007199254740992
 
 如果这个字段只是用来标识一条记录，比如使用[雪花算法](../distributed-system/distributed-id.md)生成的 ID，后端可以直接以字符串的形式返回 `{"id":"9007199254740993"}`，前端也用字符串接收。
 
-### TypeScript 已经定义好了类型，为什么还可能拿到 undefined？
-
-```ts
-interface User {
-  id: string;
-  name: string;
-}
-
-const user = JSON.parse('{"name":"Guide"}') as User;
-console.log(user.id); // undefined
-```
-
-明明规定了 `id` 是必填的，类型为 `string`，这段代码竟然可以编译通过。
-
-这是因为 `as User` 属于 [TypeScript 的类型断言](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#type-assertions)，编译成 JavaScript 之后就被移除了。`JSON.parse` 只负责解析 JSON，并不会帮咱们检查 `id` 字段是否存在。需要保证 `id` 是字符串的话，就要在运行时校验，比如判断 `typeof user.id === "string"`。
-
-同理，AI 帮你把 `id: number` 改成了 `id: string`，后端返回的 JSON 数据会跟着变吗？打开 Network 看一下原始响应，数字两边有没有双引号，一目了然。
+**只让 AI 把前端的 `id: number` 改成 `id: string` 呢？** 打开 Network，点开请求的 Response，看看原始响应里 ID 两边有没有双引号。改 TypeScript 类型不会改变后端返回的 JSON。就算少了 `id` 字段，写上 `as User` 也发现不了。可以参考[用 `unknown` 接收并校验接口数据的例子](./javascript-typescript-for-backend.md#any-和-unknown-有什么区别)。
 
 ## 跨域与登录状态
 
@@ -188,41 +143,27 @@ console.log(user.id); // undefined
 | `http://a.test/x`       | 否       | 协议和默认端口不同 |
 | `https://a.test:8080/x` | 否       | 端口不同           |
 
-[同源策略（Same-Origin Policy，SOP）](https://developer.mozilla.org/zh-CN/docs/Web/Security/Same-origin_policy)是浏览器的一种安全机制，限制了一个源的文档或脚本与另一个源的资源进行交互。
+假如你已经登录了 A 网站，又打开了 B 网站，B 网站的 JavaScript 能随意读取 A 网站返回给你的个人信息吗？浏览器的**同源策略**就限制了这类读取操作。
 
-举个例子，你已经登录了 A 网站，又打开了 B 网站。假如 B 网站的 JavaScript 代码可以随意读取 A 网站返回给你的个人信息，那就麻烦了。
+**前端和后端不同源，怎么让前端读取接口返回的数据呢？**
 
-### 什么是 CORS？
+可以用 [CORS（跨源资源共享）](https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Guides/CORS)。举个例子，页面在 `http://localhost:5173`，接口在 `http://localhost:8080`。在 Network 里点开这次跨域的 `fetch` 请求，对照一下 Headers 中的两行内容。
 
-[CORS（Cross-Origin Resource Sharing，跨源资源共享）](https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Guides/CORS) 允许服务端通过 HTTP 响应头告诉浏览器，哪些源的页面可以读取响应。
+- 浏览器发送的请求头是 `Origin: http://localhost:5173`。
+- 假设服务端允许这个页面读取响应，可以返回 `Access-Control-Allow-Origin: http://localhost:5173`。
 
-比如，前端项目运行在 `http://localhost:5173`，后端项目运行在 `http://localhost:8080`。前端通过 `fetch` 跨域请求后端接口，浏览器会在请求头中加上 `Origin`，表示这个请求来自哪里。
-
-```http
-Origin: http://localhost:5173
-```
-
-后端允许该来源访问的话，可以在响应头中加上下面这行。
-
-```http
-Access-Control-Allow-Origin: http://localhost:5173
-```
-
-注意，这里填的是**前端页面的源**。如果把 `http://localhost:8080` 填进去了，依然会报跨域错误。
+这里填的是**前端页面的源**。如果把后端的 `http://localhost:8080` 填进去了，依然会报跨域错误。
 
 ### 浏览器为什么会先发送一个 OPTIONS 请求？
 
 明明前端代码只发了一次 POST 请求，打开 Network 一看，怎么还有一个 OPTIONS 请求呢？
 
-这个 OPTIONS 请求是浏览器自动发送的，称为**预检请求（Preflight Request）**。浏览器先问一下服务端，是否允许当前页面使用指定的请求方法和请求头跨域访问该资源。
+这是浏览器自动发送的**预检请求（Preflight Request）**，用来确认服务端是否允许当前页面使用指定的方法和请求头跨域访问这个资源。
 
-**所有的跨域请求都需要预检吗？** 满足一定条件的跨域请求可以直接发送，咱们通常称这类请求为**简单请求**。判断一个请求是否为简单请求，除了看请求方法，还要看请求头等信息。
+**所有的跨域请求都需要预检吗？** 满足一定条件的简单请求可以直接发出去。假设还没有缓存预检结果，咱们改一下请求头试试。
 
-举几个常见的例子，假设还没有缓存预检结果。
-
-- 普通的 GET 请求，不额外设置请求头，一般不需要预检。
-- 同样是 GET 请求，手动加上了 `Authorization` 请求头，就需要预检。
-- POST 请求只提交普通的 `application/x-www-form-urlencoded` 表单数据，没有额外的自定义请求头，一般不需要预检。将 `Content-Type` 换成 `application/json`，就需要预检了。
+- 普通的 GET 请求一般不需要预检，手动加上 `Authorization` 请求头就需要了。
+- POST 请求只提交普通的 `application/x-www-form-urlencoded` 表单数据，没有额外的自定义请求头，一般也不需要预检。把 `Content-Type` 换成 `application/json` 就需要了。
 
 以跨域提交 JSON 数据为例，预检请求的部分内容如下。
 
@@ -255,7 +196,7 @@ Access-Control-Max-Age: 600
 
 遇到跨域问题，建议大家先打开 Network 看一下，**真正的业务请求发出去了吗？**
 
-- **只有 OPTIONS 请求，返回了 401**。预检请求不带登录 Cookie，也不会带上业务请求中 `Authorization` 的值。你在 `Access-Control-Request-Headers` 中看到的 `authorization` 只是[请求头的名字](https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Reference/Headers/Access-Control-Request-Headers)。如果先校验登录状态，预检请求就可能被拦截。用 Spring Security 的朋友可以看一下 [CORS 和认证过滤器的执行顺序](https://docs.spring.io/spring-security/reference/servlet/integrations/cors.html)。
+- **只有 OPTIONS 请求，返回了 401**。预检请求不带登录 Cookie。`Access-Control-Request-Headers` 里的 `authorization` 也只是请求头的名字，里面没有 Token。先看看预检请求是不是被登录校验拦住了。
 - **OPTIONS 返回了 204，后续的 POST 请求没发出去**。再看一下响应头。比如，前端请求中带了 `Authorization`，服务端返回的 `Access-Control-Allow-Headers` 却只允许 `Content-Type`。
 - **POST 请求已经发出去了，甚至返回了 200**。检查 POST 请求的响应头中有没有正确设置 `Access-Control-Allow-Origin`。只给 OPTIONS 请求加上这个响应头是不够的。
 
@@ -263,18 +204,16 @@ Access-Control-Max-Age: 600
 
 ### 登录成功了，为什么后续请求没有携带 Cookie？
 
-这里假设项目使用 Cookie 保存 Session ID。
-
-建议大家分两步排查。
+假设项目用 Cookie 保存 Session ID。我会先看登录请求，再看登录后的第一条业务请求。
 
 1. **浏览器有没有保存 Cookie？** 在 Network 中找到登录请求，看响应头中有没有 `Set-Cookie`。再打开 Application → Cookies，看看浏览器有没有存下来。如果没存下来，可以在登录请求的 Cookies 选项卡中查看被拦截的原因。
 2. **浏览器有没有发送 Cookie？** 点开后续的业务请求，看请求头中有没有 `Cookie`。如果没有，检查请求的域名、路径、协议等是否满足 Cookie 的 [`Domain`、`Path`、`Secure`、`SameSite` 等属性](https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Reference/Headers/Set-Cookie)的要求。
 
 **前后端只有端口不同，发送 Cookie 还需要额外配置吗？**
 
-如果通过 `fetch` 直接跨源请求并且要携带 Cookie，就需要。比如页面在 `http://localhost:5173`，接口在 `http://localhost:8080`，这两个地址虽然同站，但不同源。判断是否同站时，通常看协议和可注册域名，不比较端口。原生 `fetch` 的 [`credentials`](https://developer.mozilla.org/zh-CN/docs/Web/API/Request/credentials) 默认值为 `same-origin`。
+页面在 `http://localhost:5173`，接口在 `http://localhost:8080`，这两个地址虽然同站，但端口不同，依然跨源。原生 `fetch` 的 `credentials` 默认值为 `same-origin`。
 
-如果登录和获取用户信息都要跨源请求，登录时要让浏览器接受服务端设置的 Cookie，后续请求又要带上 Cookie，这两处都需要配置 `credentials: "include"`。使用 Axios 的话，可以设置 `withCredentials: true`。
+假如登录和获取用户信息都要跨源请求，**这两次请求都得配置 `credentials: "include"`**。第一次要让浏览器接受服务端设置的 Cookie，第二次要带上它。用 Axios 的话，可以设置 `withCredentials: true`。
 
 服务端也需要允许携带凭证的跨域请求。这时 `Access-Control-Allow-Origin` 不能配置为 `*`，要明确指定允许的源。
 
@@ -289,7 +228,19 @@ Access-Control-Allow-Credentials: true
 
 可以。`HttpOnly` 限制的是 JavaScript 通过 `document.cookie` 等方式读取 Cookie。只要满足发送条件，浏览器依然会自动带上它。
 
-## 接口联调与异常处理
+### 用 Token 登录，为什么一刷新页面就返回 401？
+
+假设项目约定通过 `Authorization: Bearer <token>` 传递访问令牌。登录后第一次查询用户列表能拿到数据，按一下刷新，还是这个接口，却返回了 401。Token 这么快就过期了？
+
+在 Network 里勾选 Preserve log（保留日志），对比刷新前后两次 `GET /api/users` 的请求头。假如第一次有 `Authorization`，第二次压根就没带，先看看前端是从哪里取 Token 的。
+
+比如，登录成功后把 Token 赋给了模块里的一个变量，请求拦截器每次都从这个变量里取。页面内切换菜单时，这个变量还在。刷新之后，JavaScript 重新执行，变量又变成了初始值。还有一种情况，项目中明明有恢复登录状态的逻辑，查询列表的时候却还没执行完。
+
+**假如返回 401 的是 `OPTIONS` 呢？** 这时要先排查前面讲过的跨域预检，看看业务请求发出去了没有。假如返回 401 的是 `GET`，请求头里也带了 `Authorization`，再结合后端的认证日志看看 Token 有没有过期。
+
+如果项目用的是 JWT，确认令牌已经过期之后，可以再看看后端是怎么处理 [JWT 续签](../system-design/security/advantages-and-disadvantages-of-jwt.md#jwt-的续签问题)的。
+
+## 分页和搜索
 
 ### 分页接口明明有数据，为什么列表是空的？
 
@@ -320,7 +271,34 @@ loadUsers(params);
 
 第一行就已经把 `query.page` 的值复制给了 `params.page`。第二行把 `query.page` 改成了 1，分页组件跟着变了，传给 `loadUsers` 的 `params.page` 却还是 3。
 
+![先复制参数再重置页码，分页控件显示第 1 页，实际请求的仍是第 3 页。筛选后共 7 条，每页 10 条，第 3 页为空](./images/frontend-backend-interaction-interview-questions/page-snapshot.svg)
+
 构造查询参数的时候直接指定 `page: 1` 即可。分页组件和请求方法都使用这次更新后的参数。至于为什么有时候改完页码反而发了两次请求，可以看一下 [Vue 3 和 React 中处理分页查询的例子](./vue-react-for-backend.md#只点了一次筛选-为什么后端收到了两次请求)。
+
+### 清空筛选条件，为什么反倒查不到数据？
+
+把“已启用”切换回“全部”，页码也回到了 1，结果列表又空了。大家看看下面两条请求，后端收到的参数一样吗？
+
+```http
+GET /api/users?page=1&pageSize=10 HTTP/1.1
+GET /api/users?page=1&pageSize=10&status= HTTP/1.1
+```
+
+假设后端用 `@RequestParam(name = "status", required = false) String status` 接收参数，没有配置把空字符串转成 `null` 的逻辑。第一条请求没传 `status`，拿到的是 `null`。第二条传了，值是空字符串。
+
+如果后端的判断是 `status == null || status.equals(user.status())`，第一条请求不限制用户状态，第二条却要找状态为空字符串的用户。哪有这样的用户呢？
+
+再看看前端。下拉框用空字符串表示“全部”，直接把表单里的值交给 `URLSearchParams`，它会自动帮咱们去掉这个参数吗？
+
+```js
+const params = new URLSearchParams({ page: 1, pageSize: 10, status: "" });
+console.log(params.toString()); // page=1&pageSize=10&status=
+
+params.delete("status");
+console.log(params.toString()); // page=1&pageSize=10
+```
+
+如果接口约定查询全部时不传 `status`，就在选中“全部”时去掉这个参数。假如 AI 顺手改了公共请求方法，拼接 URL 之前只保留 `if (value)` 判断为真的参数，会怎么样？另一个页面传入 `{ enabled: false }`，想查已禁用的用户，结果连这个条件也被过滤掉了。
 
 ### 防抖和节流有什么区别？
 
@@ -382,25 +360,23 @@ A 的序号是 1，最后一次查询的序号已经是 2 了。**只有两个�
 
 如果要求输入内容一变化，之前的查询结果就失效，那就要在输入的时候更新序号。等防抖时间到了再更新，这段时间内旧请求依然可以更新列表。使用 `fetch` 的话，还可以借助 [`AbortController`](https://developer.mozilla.org/zh-CN/docs/Web/API/AbortController/abort) 取消之前的请求。
 
+## 提交和导出
+
 ### 如何避免重复提交？前端禁用按钮就够了吗？
 
-不够。禁用按钮可以避免用户连续点击提交按钮。假如后端已经处理成功了，响应却由于网络原因没有到达客户端，用户等了一会儿又提交了一次，怎么办？
+禁用按钮可以防止连点。假如 7 号用户点了一次“下单”，订单已经写进数据库，响应却丢了。页面提示超时，用户点了一次“重试”，会不会再下一单？
 
-这就涉及到[接口的幂等性](../high-availability/idempotency.md)了。对于同一个操作，执行一次和执行多次对系统产生的影响应该是一样的。
-
-举个例子，创建订单时，可以在第一次提交之前生成一个唯一的请求号。后端可以给用户 ID 和请求号加一个联合唯一索引，避免重复创建订单。收到重复请求时，还要核对请求参数。参数相同，返回已有的处理结果或提示正在处理中。同一个请求号对应的参数变了，就应该拒绝。
-
-假如 7 号用户下单时用的请求号是 A，订单已经写入数据库了，响应却丢了。商品、数量都没变，重试时把请求号换成 B，刚才加的唯一索引还能拦住吗？
+假设下单接口用请求号做[幂等性校验](../high-availability/idempotency.md)，用户 ID 和请求号上有联合唯一索引。第一次下单用的请求号是 A。商品、数量都没变，重试时前端却生成了一个新的请求号 B。这个索引还能拦住吗？
 
 ![第一次下单已经写入了 (7, A)。重试时沿用 A 会命中原记录，改用 B 得到的 (7, B) 不受原记录的唯一性约束，可能再下一单](./images/frontend-backend-interaction-interview-questions/retry-request-id.svg)
 
-数据库里已经有一条 `(7, A)`，再插入一条 `(7, B)` 当然没问题。所以，**同一次操作的重试要复用原来的请求号**。
+数据库里已经有了 `(7, A)`，再插入 `(7, B)` 当然没问题。**同一次操作的重试要复用原来的请求号**。打开 Network 对照两次请求，假如请求号变了，看看 AI 写的拦截器是不是每发一次请求就生成一个新的请求号。
 
-另外，**请求超时并不代表后端处理失败**。对于创建订单这类操作，在没有确认接口具备幂等性，也无法确定上一次请求是否生效的情况下，不建议在公共请求方法里配置[自动重试](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2)。
+请求超时只能说明没能及时拿到结果。还不清楚下单接口能不能安全重试，就别在公共请求方法里加上自动重试。
 
 ::: details 两个人同时审批同一张订单，靠请求号能解决吗？
 
-两位审批人的请求号各不相同，两个请求都能通过请求号的唯一性校验。假设同一轮审批只允许一人通过，可以在更新的时候加上审批轮次和状态这两个条件。
+不能。两个人用的是不同的请求号。假设同一轮审批只允许一人通过，更新订单时可以加上审批轮次和状态两个条件。
 
 ```sql
 UPDATE purchase_order
@@ -408,32 +384,35 @@ SET status = 'approved', approver_id = ?
 WHERE id = ? AND approval_round = ? AND status = 'pending';
 ```
 
-用 MySQL 8.4.8、InnoDB、`REPEATABLE READ` 做了个简单的测试。两个事务都查到了同一轮待审批的订单，第一个事务先更新，等第二个事务的更新被阻塞之后再提交第一个事务。
+用 MySQL 8.4.8、InnoDB、`REPEATABLE READ` 做了个简单的测试。两个事务都查到了同一轮待审批的订单。第一个事务先更新，等第二个事务的更新被阻塞后再提交第一个事务。
 
-- 只根据订单 ID 更新，两个事务各更新了 1 行，订单上最终保存的是第二位审批人的 ID。
-- 加上轮次和状态，第一个事务更新了 1 行，第二个事务更新了 0 行。等第二个事务拿到锁，订单的状态已经不满足 `status = 'pending'` 这个条件了。
+- 只根据订单 ID 更新，两个事务各更新了 1 行，最后保存的是第二位审批人的 ID。
+- 加上轮次和状态，第二个事务拿到锁时，订单已经不满足 `status = 'pending'`，更新了 0 行。加上轮次还能防止订单退回重提后，上一轮的审批请求又生效。
 
-只有更新成功才写入审批通过记录的话，两种写法分别会产生 2 条和 1 条记录。假如测试只判断订单最终是不是已通过，两种写法都能通过测试。
-
-为什么还要判断审批轮次呢？订单被退回后重新提交，状态又变成了待审批，这时上一轮的请求就不能再审批这张订单了。
+只在更新成功时写入审批通过记录，两种写法分别会产生 2 条和 1 条记录。假如只看页面上的“已通过”，能看出区别吗？
 
 :::
 
-### 前端已经做了表单校验，后端还需要校验吗？
+### 点击导出全部，为什么只导出了第 2 页？
 
-当然需要！前端校验可以及时给用户反馈，减少不必要的请求。但后端收到的请求不一定来自咱们写的页面。
+订单列表里明明有 23 条，点“导出全部”，文件里却只有第 2 页的 10 条。假设接口约定，导出全部筛选结果时只传关键词和订单状态。
 
-就拿修改密码来说，前端可以判断两次输入的新密码是否一致、长度是否符合要求。后端同样要校验新密码是否符合要求，还要验证当前用户的身份。
+打开 Network，先翻到第 2 页，再点“导出全部”。分别点开列表和导出请求，对比 Payload 里的 Query string parameters。假如两次请求的 URL 是这样的，大家能看出来哪里有问题吗？
 
-关于[前后端数据校验](../system-design/security/data-validation.md)，之前专门写过一篇文章介绍，这里就不多说了。
+```http
+GET /api/orders?keyword=Java&status=paid&page=2&pageSize=10 HTTP/1.1
+GET /api/orders/export?keyword=Java&status=paid&page=2&pageSize=10 HTTP/1.1
+```
 
-### 前端已经做了按钮权限控制，后端还需要校验权限吗？
+导出请求也带上了 `page=2&pageSize=10`。后端沿用列表的分页查询，拿到的自然只有第 2 页。如果导出接口用 JSON 传参，记得看 Request payload 里的内容。
 
-需要。页面打开的时候用户还有权限，过了一会儿管理员把权限收回了，页面没有刷新，按钮还在。
+让 AI 去掉分页参数，再点一次“导出全部”。**这次发出去的请求里还剩哪些参数？**
 
-另外，**有审批权限就可以审批所有人的申请吗？** 假如规定部门负责人只能审批本部门员工提交的申请，后端除了校验当前用户有没有审批权限，还要判断这份申请是否属于他所管理的部门。
+- `page` 和 `pageSize` 还在，看看 AI 是不是[只改了 TypeScript 类型](./javascript-typescript-for-backend.md#pick-和-omit-可以删除对象中的属性吗)。
+- 一个参数都没了，原来选的关键词和订单状态也就丢了。
+- 只剩下 `keyword=Java&status=paid`，文件里却还是只有 10 条，就得接着查后端有没有默认分页。
 
-这也是做[权限校验](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)时比较容易遗漏的地方。只检查了用户能不能调用这个接口，没检查用户能不能操作这条数据。
+至于文件里恰好有 23 条，怎么知道导出的就是要找的那 23 条？大家可以试试[逐一核对导出的订单号](./ai-generated-tests.md#下载了文件-怎么判断文件里的数据是对的)。
 
 ### 文件下载成功了，为什么打开之后是一段错误信息？
 
@@ -453,14 +432,11 @@ Access-Control-Expose-Headers: Content-Disposition
 
 ### 让 AI 根据后端接口生成前端页面，需要提供哪些信息？
 
-假如项目中已经有一个类似的页面，我建议优先让 AI 参考这个页面，尤其是看一下它用到了哪些公共组件、怎么调用后端接口、怎么处理异常。
+我会找一个类似的页面，让 AI 沿用它调用接口和处理异常的方式。再给它一份接口文档和实际的请求、响应示例。有后端代码的话，还可以让它对照一下 Controller、DTO 和接口测试。
 
-除此之外，还有两类信息需要提供给 AI。
+**后端代码都能看了，还有哪些信息需要自己补充呢？**
 
-- **接口是怎么定义的？** 可以提供 OpenAPI 文档、请求和响应示例。如果 AI 能读取后端代码，还可以让它看一下对应的 Controller、DTO 和接口测试。
-- **页面要实现什么功能？** 比如点击导出按钮，是导出当前页、勾选的数据，还是所有符合筛选条件的数据？这几种需求对应的代码差别就挺大的。
-
-分页接口的页码从 0 还是从 1 开始，这个问题可以从接口文档或代码里找到答案。切换筛选条件之后，要不要回到第一页，翻遍后端代码也未必找得到答案。
+分页接口的页码从 0 还是从 1 开始，翻一下后端代码就知道了。可用户在第 3 页勾选“只看已启用”的时候，页面该不该马上发请求？查第 3 页还是回到第 1 页？这些就得咱们把需求说清楚了。
 
 ### 前端页面和 Mock 数据都是 AI 生成的，怎么判断和真实接口是否一致？
 
@@ -492,11 +468,11 @@ Mock HTTP 接口时，可以直接用完整的响应体，响应拦截器会帮�
 
 ### 如何让 AI 帮忙排查前后端联调问题？
 
-同一个接口，Postman 调用正常，浏览器调用失败。只告诉 AI“接口调不通”，它也只能猜。
+同一个接口，Postman 调用正常，浏览器调用失败。我建议把两次请求的方法、URL、请求头、参数和响应都提供给 AI，让它对照后端日志找一下区别。
 
-可以把两次请求的方法、URL、请求头、参数和响应内容放在一起对比，再结合对应的后端日志来排查。比如，两次都是 POST 请求，一次使用表单提交，另一次传的是 JSON。让 AI 找到对应的 Controller 方法，看看后端是怎么接收参数的，往往就能找到原因。
+比如，浏览器只发出了 `OPTIONS`，后端日志里压根没有那条 `POST` 请求。这时候让 AI 去改 Controller 接收参数的方式，有用吗？
 
-有一点需要提醒大家，浏览器中复制出来的 cURL 命令可能包含 `Cookie`、`Authorization` 等敏感信息。发给 AI 之前记得脱敏。排查登录问题时，可以保留请求头名称，注明有没有携带 Cookie、Token，具体的值去掉即可。
+浏览器里复制出来的 cURL 命令可能包含 `Cookie`、`Authorization` 等敏感信息，发给 AI 之前记得脱敏。排查登录问题时，可以保留请求头名称，去掉 Cookie 和 Token 的具体值。
 
 ### 怎么判断 AI 把前端的 Bug 改对了？
 
@@ -504,22 +480,18 @@ Mock HTTP 接口时，可以直接用完整的响应体，响应拦截器会帮�
 
 **那我要是搜索一个根本不存在的用户名呢？** 第 1 页也是空的，照这个逻辑写下去，页面就有可能一直发请求。
 
-我建议大家打开 Network，除了看页面上有没有数据，再看一下发了几次请求，每次请求带的页码是多少。切换筛选条件应该直接查第 1 页，查不到数据就展示空列表。再找一个有多页数据的筛选条件，点一下第 2 页，看看这次请求带的是不是 `page=2`。要是 AI 把所有查询的页码都写死成了 1，只测切换筛选条件还真发现不了。
+只用这 7 条数据还有个问题。假如 AI 把重置页码的条件写成了“只要传了 `status`，就查第 1 页”，筛选之后压根就没有第 2 页，怎么发现这个问题呢？
 
-### 如何判断 AI 生成的测试用例是否有效？
+咱们换一组数据。25 个用户，编号从 31 到 55，按编号升序排列。偶数编号的 12 个用户已启用，每页显示 10 人。打开 Network，翻到第 3 页，等数据出来之后清空请求记录。
 
-举个例子，需求是导出所有符合筛选条件的采购订单。符合条件的订单一共有 23 条，每页展示 10 条，点击导出之后，文件里却只有 10 条。
+| 怎么操作     | 还要检查什么                                                                 |
+| ------------ | ---------------------------------------------------------------------------- |
+| 选择“已启用” | 只查一次，带上 `status=active` 和 `page=1`。返回 10 条记录，页面显示共 12 人 |
+| 点“下一页”   | 请求里仍有 `status=active`，页码变成 2。页面上只有 52 号和 54 号用户         |
+| 切换回“全部” | 查询第 1 页，按前面的约定不传 `status`，总人数恢复到 25                      |
 
-看一下请求参数，原来 AI 把列表查询的 `page=2` 和 `pageSize=10` 一并传给了导出接口，后端也沿用了分页查询，结果就只导出了第 2 页。如果测试只判断文件有没有下载成功，这个 Bug 就发现不了。
+**最后再让查询失败一次。** 假如 AI 在 `catch` 里返回了 `{ records: [], total: 0 }`，上面几步都能通过。
 
-**那我判断一下导出的订单是不是有 23 条，总可以了吧？**
-
-假如少导出了一条本部门的订单，多导出了一条其他部门的订单，数量还是 23 条。
-
-可以在测试数据里额外放入 3 条不应该导出的订单，每条只改一个条件。一条状态不符，一条关键词不匹配，还有一条属于其他部门。用只能查看本部门订单的账号，在第 2 页点击导出，读出文件中的订单号，和事先准备好的 23 个订单号分别排序后逐一比较。
-
-还有一种验证方法，大家在让 AI 修复 Bug 的时候可以试试。**拿同一份回归测试，分别跑一下修复前后的代码。** 修复前应该能复现问题，修复后测试应该通过。如果修复前就能通过，就得看看这条测试有没有覆盖到出问题的那段代码了。
-
-感兴趣的朋友可以在浏览器控制台跑一下[核对导出订单号的代码](./ai-generated-tests.md#下载了文件-怎么判断文件里的数据是对的)。`["3", "2", "1"]`、`["1", "2", "4"]` 和 `["1", "2", "2"]` 都有 3 条记录，为什么只有第一组能通过？
+先搜一个不存在的用户名，接口返回 200，`records` 是空数组，`total` 为 0。页面提示“暂无数据”，没问题。再让测试里的接口返回一次 500，页面怎么还提示“暂无数据”？到底有没有符合条件的用户，咱们根本就不知道。这时候应该提示查询失败，让用户稍后重试。
 
 <!-- @include: @article-footer.snippet.md -->

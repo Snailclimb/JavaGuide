@@ -21,11 +21,13 @@ head:
 
 咱们平时修改接口的时候，既要看原来的请求能不能正常处理，也要看返回的数据能不能被原来的调用方正确使用。
 
+文中的 Spring Boot 接口测试用的是 JDK 21、Spring Boot 4.1.3 和 Jackson Databind 3.1.8。为了少写点代码，下面有几个例子用 `record` 定义了请求和响应对象。自己的项目还在用 JDK 8 或者 11 的朋友，可以在原来的 Java 类上试试文中的 Jackson 注解。
+
 ## 请求参数和响应字段
 
 ### 如何给接口增加一个请求参数？
 
-假设列表接口原来每页固定返回 10 条数据，现在想让前端自己指定每页返回多少条。用 Spring MVC 的 [`@RequestParam`](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/web/bind/annotation/RequestParam.html) 接收这个参数，下面两种写法有什么区别？
+假设列表接口原来每页固定返回 10 条数据，现在想让前端自己指定每页返回多少条。用 Spring MVC 的 `@RequestParam` 接收这个参数，下面两种写法有什么区别？
 
 ```java
 // 写法一
@@ -51,22 +53,13 @@ head:
 
 ### 响应中增加一个字段，一定能向后兼容吗？
 
-一般情况下没什么问题。比如下面这段 JavaScript 代码，接口多返回了一个 `age`，不影响咱们获取用户的昵称。
+假设接口原来只返回 `{"name":"Guide"}`，现在多返回了一个 `age`。页面上用 `user.name` 取昵称，还能拿到 `"Guide"`。要是调用方用 JSON Schema 校验响应，只声明了 `name`，还设置了 `additionalProperties: false`，多出来的 `age` 就会让校验失败。
 
-```js
-const user = { name: "Guide", age: 18 };
-console.log(user.name); // Guide
-```
+**同一份 JSON，两个 Java 服务拿到之后，怎么一个能读，另一个报错了？**
 
-不过，有些客户端会严格校验返回的 JSON。比如客户端使用 JSON Schema 校验响应，只声明了 `name` 属性，并且设置了 [`additionalProperties: false`](https://json-schema.org/understanding-json-schema/reference/object#additionalproperties)，多出来的 `age` 就会导致校验失败。
+我直接用 `new ObjectMapper()` 把 `{"name":"Guide","age":18}` 转成 `record User(String name) {}`，Jackson 2.17.0 抛出了 `UnrecognizedPropertyException`，Jackson 3.1.8 则正常拿到了 `User[name=Guide]`。
 
-**假如调用方也是一个 Java 服务呢？** 用 Jackson 把 `{"name":"Guide","age":18}` 反序列化成 `record User(String name) {}`，多出来的 `age` 会被忽略吗？
-
-我直接用 `new ObjectMapper()` 试了一下。Jackson 2.17.0 抛出了 `UnrecognizedPropertyException`，Jackson 3.1.8 则正常拿到了 `User[name=Guide]`。
-
-这是因为 [Jackson 3.0](https://github.com/FasterXML/jackson/wiki/Jackson-Release-3.0) 把 `FAIL_ON_UNKNOWN_PROPERTIES` 的默认值从 `true` 改成了 `false`。如果项目中用的是 Spring Boot 自动配置的 `ObjectMapper`，记得看一下这个选项实际有没有开启。
-
-**那删除一个响应字段呢？** 假如旧页面还在用这个字段，当然就有问题了。尤其是提供给其他系统调用的接口，你在自己项目里全局搜索一下，发现已经没地方用了，能说明其他系统也没用到吗？
+排查时得看调用方实际用的 `ObjectMapper` 有没有开启 `FAIL_ON_UNKNOWN_PROPERTIES`。比如，Spring Boot 3.5 自动配置的 `ObjectMapper` 默认就关闭了这个选项，哪怕用的是 Jackson 2，也会忽略多出来的 `age`。
 
 ### 字段可以为 null 和字段可以不返回有什么区别？
 
@@ -104,11 +97,13 @@ properties:
 
 修改备注没问题，想清空备注却怎么都清不掉。打开浏览器开发者工具的 Network 面板看看，发给后端的请求体里压根就没有 `remark` 这个字段。
 
+还有一种情况，公共请求方法没过滤任何字段，前端传入的却是 `{ remark: undefined }`。大家可以在控制台执行一下 `JSON.stringify({ remark: undefined })`，对照 [`null` 和 `undefined` 转成 JSON 后的区别](./javascript-typescript-for-backend.md#null-和-undefined-有什么区别)看看。
+
 ## 字段类型、枚举值和业务含义
 
 ### 把数字类型的 ID 改成字符串有什么影响？
 
-为了避免 Java 的 `Long` 类型传给前端时出现[精度丢失](./frontend-backend-interaction-interview-questions.md)，有些项目会把 ID 转成字符串返回。
+为了避免 Java 的 `Long` 类型传给前端时出现[精度丢失](./frontend-backend-interaction-interview-questions.md#java-的-long-传给前端为什么可能丢失精度)，有些项目会把 ID 转成字符串返回。
 
 新接口可以直接这么约定。已经被其他人使用的接口，就得看看原来的代码怎么写的了。
 
@@ -158,35 +153,21 @@ function getStatusText(status) {
 
 ## Spring Boot 中如何兼容新旧字段名？
 
-### @JsonProperty 和 @JsonAlias 有什么区别？
+### 加了 @JsonAlias，为什么旧页面还是读不到昵称？
 
-假设前后端约定用 `name` 表示用户的昵称。现在想把 Java 中的属性名改成 `displayName`，接口返回的 JSON 保持不变，应该用哪个注解？
-
-用 [`@JsonProperty`](https://github.com/FasterXML/jackson-annotations/blob/2.x/src/main/java/com/fasterxml/jackson/annotation/JsonProperty.java) 就可以了。它可以指定 Java 属性对应的 JSON 属性名。
+假设昵称原来叫 `name`，现在想把 Java 里的属性名改成 `displayName`。只改 Java 代码，接口还得返回 `{"name":"Guide"}`，用 `@JsonProperty` 指定对外的字段名就行。
 
 ```java
 public record UserVO(@JsonProperty("name") String displayName) {}
 ```
 
-Java 中通过 `user.displayName()` 取值，Jackson 把 `new UserVO("Guide")` 序列化成 JSON，得到的还是 `{"name":"Guide"}`。
-
-前端同学如果也想换个变量名，直接在解构的时候重命名就可以了。
-
-```js
-const user = { name: "Guide" };
-const { name: displayName } = user;
-console.log(displayName); // Guide
-```
-
-**那 [`@JsonAlias`](https://github.com/FasterXML/jackson-annotations/blob/2.x/src/main/java/com/fasterxml/jackson/annotation/JsonAlias.java) 有什么用呢？**
-
-假如之前前端提交的是 `{"name":"Guide"}`，现在改成了 `{"displayName":"Guide"}`，希望后端两种格式都能接收，就可以用到这个注解。
+假如前端也在改，旧页面提交 `{"name":"Guide"}`，新页面提交 `{"displayName":"Guide"}`，后端两种请求体都得认。可以给接收请求的对象加个 `@JsonAlias`。
 
 ```java
 public record UpdateUserRequest(@JsonAlias("name") String displayName) {}
 ```
 
-在 Controller 中用 `@RequestBody` 接收这个对象，上面两种 JSON 都能让 `request.displayName()` 拿到 `"Guide"`。那把这个对象再转成 JSON，会多出一个 `name` 字段吗？
+两种请求都能让 `request.displayName()` 拿到 `"Guide"`。把这个对象再转成 JSON，还能看到 `name` 吗？
 
 ![加上 JsonAlias 后，name 和 displayName 都能读入，序列化时仍只输出 displayName](./images/spring-dto-compatibility/json-alias.svg)
 
@@ -207,26 +188,16 @@ public record UserVO(String displayName) {
 }
 ```
 
-这样一来，两个字段的值只需要维护一份，返回的 JSON 如下。
+这次 `@JsonProperty("name")` 加在了单独的 `name()` 方法上，原来的 `displayName` 还在。两个字段共用一份昵称，页面拿到的是 `{"displayName":"Guide","name":"Guide"}`。
 
-```json
-{ "displayName": "Guide", "name": "Guide" }
-```
+下面是我用 MockMvc 测出来的结果。两种注解都指定了旧字段名 `name`，没有额外配置字段命名和空值过滤规则。
 
-大家可能会问，前面也用了 `@JsonProperty("name")`，怎么那次只有一个字段，这次有两个？
-
-前面是给 `displayName` 指定了一个对外使用的名字 `name`。这里保留了原来的 `displayName`，又给 Jackson 提供了一个读取 `name` 的方法。
-
-下面是用 JDK 21、Spring Boot 4.1.3、Jackson Databind 3.1.8 在本地通过 [MockMvc](https://docs.spring.io/spring-framework/reference/testing/mockmvc.html) 测试的结果，没有额外配置字段命名规则和空值过滤规则。
-
-旧字段是 `name`，新字段是 `displayName`。两种注解都指定了旧字段名 `"name"`。
-
-| Java 中的写法      | 返回旧字段 | 返回新字段 |
-| ------------------ | ---------- | ---------- |
-| 属性直接改名       | 否         | 是         |
-| 加 `@JsonAlias`    | 否         | 是         |
-| 加 `@JsonProperty` | 是         | 否         |
-| 增加 `name()` 方法 | 是         | 是         |
+| Java 中的写法              | 返回 `name` | 返回 `displayName` |
+| -------------------------- | ----------- | ------------------ |
+| 属性直接改名               | 否          | 是                 |
+| 加 `@JsonAlias`            | 否          | 是                 |
+| 加 `@JsonProperty`         | 是          | 否                 |
+| 增加带注解的 `name()` 方法 | 是          | 是                 |
 
 ## 灰度发布和回滚
 
@@ -303,7 +274,17 @@ console.log(getDisplayName({ displayName: null })); // null
 
 如果是请求参数，服务端可以统计还有哪些调用方在传 `name`。如果是响应字段，查了一周的访问日志，发现大家请求的都是 `GET /api/users/1`，你能知道哪些页面还在读 `name` 吗？
 
-仅凭这个请求地址看不出来。可以结合客户端版本、各个调用方的升级情况、约定的兼容期限以及可能回滚到的版本来判断。只要还可能把前端单独回滚到只读 `name` 的版本，后端就得继续返回 `name`。
+仅凭这个请求地址看不出来。可以结合客户端版本、各个调用方的升级情况、约定的兼容期限以及可能回滚到的版本来判断。
+
+**假如 AI 在前端代码里搜了一遍，已经找不到读取 `user.name` 的地方了，还得看哪一版代码？**
+
+假设前端有 3 个版本。v1 只读 `name`，v2 用上面的 `getDisplayName` 兼容两个字段，v3 只读 `displayName`。现在线上用的是 v3，后端准备删掉 `name`。
+
+在测试环境里，先让接口只返回 `{"displayName":"Guide"}`，再按项目的[前端回滚步骤](./frontend-backend-deployment.md#前端项目怎么回滚)退回上一版。退到 v2 还能看到 Guide。假如发布时跳过了 v2，实际能退回去的只有 v1 呢？页面能打开，接口也返回了 200，昵称却变成了“暂无昵称”。
+
+![接口只返回 displayName 时，前端从 v3 退回 v2 还能显示 Guide，退回只读 name 的 v1 就会显示暂无昵称](./images/spring-dto-compatibility/response-rollback.svg)
+
+只要还得支持单独回滚到 v1，后端就得继续返回 `name`。
 
 确实没法兼容的改动，比如返回的数据结构发生了很大的变化，可以考虑单独提供一个新版本的接口，原来的版本继续维护一段时间。
 

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="374" viewBox="0 0 520 286" role="img" aria-labelledby="settled-http-status-title settled-http-status-desc" lang="zh-CN">
+  <title id="settled-http-status-title">两次 fulfilled，HTTP 都成功了吗？</title>
+  <desc id="settled-http-status-desc">模拟的三个 Promise 中，HTTP 200 和 403 都有响应，因此两项的 r.status 都是 fulfilled。只有 200 的 r.value.ok 为 true。超时的那一项是 rejected，只有 reason，没有可读的 Response。</desc>
+  <rect width="520" height="286" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="settled-http-status-heading">
+      <g transform="translate(24 14)">
+        <path d="M1 3H27L17 15V23L11 26V15Z" fill="#E4EEF5" stroke="#315570" stroke-width="2"/>
+      </g>
+      <text x="64" y="36" font-size="22" font-weight="650">两次 fulfilled，HTTP 都成功了吗？</text>
+    </g>
+    <g id="settled-http-status-labels">
+      <text x="85" y="80" text-anchor="middle" font-size="18" font-weight="600" fill="#315570" font-family="Menlo, Consolas, monospace">r.status</text>
+      <text x="272" y="80" text-anchor="middle" font-size="18" font-weight="600" fill="#315570" font-family="Menlo, Consolas, monospace">r.value.status</text>
+      <text x="443" y="80" text-anchor="middle" font-size="18" font-weight="600" fill="#315570" font-family="Menlo, Consolas, monospace">r.value.ok</text>
+      <path d="M20 92H500" fill="none" stroke="#CFD5D0" stroke-width="1.5"/>
+    </g>
+    <g id="settled-http-status-responses">
+      <rect x="20" y="102" width="130" height="83" rx="7" fill="#E4EEF5"/>
+      <rect x="194" y="103" width="306" height="36" rx="7" fill="#DCEEE5"/>
+      <rect x="194" y="149" width="306" height="36" rx="7" fill="#F9EAD4"/>
+      <text x="85" y="127" text-anchor="middle" font-size="18.5" font-weight="550" fill="#315570" font-family="Menlo, Consolas, monospace">fulfilled</text>
+      <path d="M159 121H185m-6 -5 6 5 -6 5" fill="none" stroke="#315570" stroke-width="2"/>
+      <text x="272" y="128" text-anchor="middle" font-size="21" font-weight="650" fill="#226651" font-family="Menlo, Consolas, monospace">200</text>
+      <path d="M345 121H371m-6 -5 6 5 -6 5" fill="none" stroke="#226651" stroke-width="2"/>
+      <text x="443" y="128" text-anchor="middle" font-size="20" font-weight="600" fill="#226651" font-family="Menlo, Consolas, monospace">true</text>
+      <text x="85" y="173" text-anchor="middle" font-size="18.5" font-weight="550" fill="#315570" font-family="Menlo, Consolas, monospace">fulfilled</text>
+      <path d="M159 167H185m-6 -5 6 5 -6 5" fill="none" stroke="#315570" stroke-width="2"/>
+      <text x="272" y="174" text-anchor="middle" font-size="21" font-weight="650" fill="#92501A" font-family="Menlo, Consolas, monospace">403</text>
+      <path d="M345 167H371m-6 -5 6 5 -6 5" fill="none" stroke="#92501A" stroke-width="2"/>
+      <text x="443" y="174" text-anchor="middle" font-size="20" font-weight="600" fill="#92501A" font-family="Menlo, Consolas, monospace">false</text>
+    </g>
+    <g id="settled-http-status-timeout">
+      <text x="85" y="218" text-anchor="middle" font-size="18.5" font-weight="550" fill="#A34231" font-family="Menlo, Consolas, monospace">rejected</text>
+      <path d="M159 211H180M177 205l10 12m0-12-10 12" fill="none" stroke="#A34231" stroke-width="2"/>
+      <text x="204" y="218" font-size="17.5" font-weight="520" fill="#A34231">请求超时，没有 HTTP 响应</text>
+    </g>
+    <g id="settled-http-status-count">
+      <path d="M20 234H500" fill="none" stroke="#CFD5D0" stroke-width="1.5"/>
+      <text x="104" y="268" text-anchor="middle" font-size="20" font-weight="650" fill="#315570" data-text-role="key">收到 2 个响应</text>
+      <path d="M190 261H232m-6 -5 6 5 -6 5" fill="none" stroke="#545F60" stroke-width="2"/>
+      <text x="372" y="268" text-anchor="middle" font-size="19.5" font-weight="650" fill="#226651" data-text-role="key">只有 1 个响应的 ok 为 true</text>
+    </g>
+  </g>
+</svg>

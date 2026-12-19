@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="357" viewBox="0 0 520 273" role="img" aria-labelledby="early-assertion-title early-assertion-desc" lang="zh-CN">
+  <title id="early-assertion-title">测试通过了，页面怎么又变了？</title>
+  <desc id="early-assertion-desc">先发出 A，再发出 B。服务端对 B 只等 90 毫秒就返回，对 A 要等 2.4 秒。测试等 1 秒后看到 B 就通过了，A 随后返回，把页面上的 B 覆盖了。横向仅表示先后顺序。</desc>
+  <rect width="520" height="273" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="early-assertion-heading">
+      <g transform="translate(24 14)" stroke="#315570" fill="none" stroke-width="2">
+        <circle cx="14" cy="14" r="12" fill="#E4EEF5"/>
+        <path d="M14 6v8l6 3"/>
+      </g>
+      <text x="65" y="37" font-size="22" font-weight="650">测试通过了，页面怎么又变了？</text>
+      <text x="458" y="35" text-anchor="end" font-size="17" fill="#545F60">先后顺序</text>
+      <path d="M468 29h28m-6-5 6 5-6 5" stroke="#545F60" stroke-width="1.8" fill="none"/>
+    </g>
+    <g id="early-assertion-requests" font-size="18" font-weight="550">
+      <text x="24" y="98">请求 A</text>
+      <text x="24" y="152">请求 B</text>
+      <g id="early-assertion-slow">
+        <path d="M102 92H382" stroke="#315570" stroke-width="5"/>
+        <circle cx="102" cy="92" r="5" stroke="#315570" stroke-width="2.5" fill="#FFFEFA"/>
+        <text x="111" y="77" fill="#315570">等待 2.4 秒</text>
+        <circle cx="382" cy="92" r="6" fill="#315570"/>
+        <text x="398" y="98" fill="#315570">A 后返回</text>
+        <path d="M382 100V176m-5-6 5 6 5-6" stroke="#315570" stroke-width="2" fill="none" data-connector="true"/>
+      </g>
+      <g id="early-assertion-fast">
+        <path d="M128 146H198" stroke="#226651" stroke-width="5"/>
+        <circle cx="128" cy="146" r="5" stroke="#226651" stroke-width="2.5" fill="#FFFEFA"/>
+        <text x="163" y="131" text-anchor="middle" fill="#226651">等待 90 ms</text>
+        <circle cx="198" cy="146" r="6" fill="#226651"/>
+        <text x="212" y="152" fill="#226651">B 先返回</text>
+        <path d="M198 154V176m-5-6 5 6 5-6" stroke="#226651" stroke-width="2" fill="none" data-connector="true"/>
+      </g>
+    </g>
+    <g id="early-assertion-page">
+      <text x="24" y="209" font-size="18" font-weight="550">页面</text>
+      <path d="M102 202H198" fill="none" stroke="#BCC8C6" stroke-width="1.8" stroke-dasharray="4 5"/>
+      <path d="M198 181H382V223H198Z" fill="#DCEEE5"/>
+      <path d="M382 181H489Q496 181 496 188V216Q496 223 489 223H382Z" fill="#F8E4DC"/>
+      <g text-anchor="middle" font-size="20" font-weight="650" data-text-role="key">
+        <text x="249" y="209" fill="#226651">显示 B</text>
+        <text x="439" y="209" fill="#983F26">被 A 覆盖</text>
+      </g>
+    </g>
+    <g id="early-assertion-check" fill="#226651">
+      <text x="315" y="77" text-anchor="middle" font-size="18" font-weight="600">等 1 秒后检查</text>
+      <path d="M315 83V187" stroke="#226651" stroke-width="2" stroke-dasharray="4 5" fill="none"/>
+      <circle cx="315" cy="202" r="12" fill="#226651"/>
+      <path d="M309 202l4 4 8-9" stroke="#FFFEFA" stroke-width="2.8" fill="none"/>
+      <text x="315" y="252" text-anchor="middle" font-size="20" font-weight="650" data-text-role="key">测试通过</text>
+    </g>
+  </g>
+</svg>

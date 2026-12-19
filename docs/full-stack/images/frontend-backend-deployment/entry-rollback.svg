@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="408" viewBox="0 0 520 312" role="img" aria-labelledby="entry-rollback-title entry-rollback-desc" lang="zh-CN">
+  <title id="entry-rollback-title">换回旧入口，静态文件和订单也回滚了吗？</title>
+  <desc id="entry-rollback-desc">这个例子里两版各有 9 个静态文件，其中 8 个相同，另外两个是分别属于 v1 和 v2 的入口脚本。只换回 v1 的 HTML，入口重新指向 v1 的脚本，服务器仍然保留全部 10 个文件。21 号订单在 v2 中审批通过，换回 v1 后仍为 approved。</desc>
+  <rect width="520" height="312" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="entry-rollback-heading">
+      <g transform="translate(24 14)">
+        <path d="M1 22V6Q1 3 4 3H10L14 7H24Q27 7 27 10V22Q27 25 24 25H4Q1 25 1 22Z" fill="#E4EEF5" stroke="#315570" stroke-width="2"/>
+        <path d="M1 12H27" fill="none" stroke="#315570" stroke-width="2"/>
+      </g>
+      <text x="64" y="36" font-size="22" font-weight="650">换回 v1 的入口，哪些东西变了？</text>
+    </g>
+    <g id="entry-rollback-entry">
+      <text x="22" y="76" font-size="17" font-weight="540" fill="#545F60">入口 HTML</text>
+      <text x="22" y="106" font-size="17" font-weight="540" fill="#545F60">引用的脚本</text>
+      <text x="222" y="76" text-anchor="middle" font-size="18.5" font-weight="610" fill="#315570">回滚前 · v2</text>
+      <rect x="134" y="89" width="176" height="43" rx="7" fill="#E4EEF5"/>
+      <text x="222" y="116" text-anchor="middle" font-size="16.3" font-weight="580" fill="#315570" font-family="Menlo, Consolas, monospace">index-DUkY022W.js</text>
+      <text x="410" y="76" text-anchor="middle" font-size="18.5" font-weight="610" fill="#226651">回滚后 · v1</text>
+      <rect x="322" y="89" width="176" height="43" rx="7" fill="#DCEEE5"/>
+      <text x="410" y="116" text-anchor="middle" font-size="16.3" font-weight="580" fill="#226651" font-family="Menlo, Consolas, monospace">index-B59bsV6j.js</text>
+      <path d="M278 69H349m-6 -5 6 5 -6 5" fill="none" stroke="#315570" stroke-width="2"/>
+    </g>
+    <g id="entry-rollback-assets">
+      <path d="M22 149H498" fill="none" stroke="#CFD5D0" stroke-width="1.5"/>
+      <text x="22" y="181" font-size="17" font-weight="550" fill="#545F60">服务器保留</text>
+      <text x="22" y="216" font-size="20" font-weight="650" data-text-role="key">10 个文件</text>
+      <g id="entry-rollback-file-1" transform="translate(138 166)">
+        <path d="M1 0H16L25 9V32H1Z" fill="#FFFEFA" stroke="#545F60" stroke-width="1.6"/>
+        <path d="M16 0V9H25" fill="none" stroke="#545F60" stroke-width="1.6"/>
+        <path d="M7 15H19M7 21H15" fill="none" stroke="#545F60" stroke-width="1.5"/>
+      </g>
+      <g id="entry-rollback-file-2" transform="translate(174 166)">
+        <path d="M1 0H16L25 9V32H1Z" fill="#FFFEFA" stroke="#545F60" stroke-width="1.6"/>
+        <path d="M16 0V9H25" fill="none" stroke="#545F60" stroke-width="1.6"/>
+        <path d="M7 15H19M7 21H15" fill="none" stroke="#545F60" stroke-width="1.5"/>
+      </g>
+      <g id="entry-rollback-file-3" transform="translate(210 166)">
+        <path d="M1 0H16L25 9V32H1Z" fill="#FFFEFA" stroke="#545F60" stroke-width="1.6"/>
+        <path d="M16 0V9H25" fill="none" stroke="#545F60" stroke-width="1.6"/>
+        <path d="M7 15H19M7 21H15" fill="none" stroke="#545F60" stroke-width="1.5"/>
+      </g>
+      <g id="entry-rollback-file-4" transform="translate(246 166)">
+        <path d="M1 0H16L25 9V32H1Z" fill="#FFFEFA" stroke="#545F60" stroke-width="1.6"/>
+        <path d="M16 0V9H25" fill="none" stroke="#545F60" stroke-width="1.6"/>
+        <path d="M7 15H19M7 21H15" fill="none" stroke="#545F60" stroke-width="1.5"/>
+      </g>
+      <g id="entry-rollback-file-5" transform="translate(282 166)">
+        <path d="M1 0H16L25 9V32H1Z" fill="#FFFEFA" stroke="#545F60" stroke-width="1.6"/>
+        <path d="M16 0V9H25" fill="none" stroke="#545F60" stroke-width="1.6"/>
+        <path d="M7 15H19M7 21H15" fill="none" stroke="#545F60" stroke-width="1.5"/>
+      </g>
+      <g id="entry-rollback-file-6" transform="translate(318 166)">
+        <path d="M1 0H16L25 9V32H1Z" fill="#FFFEFA" stroke="#545F60" stroke-width="1.6"/>
+        <path d="M16 0V9H25" fill="none" stroke="#545F60" stroke-width="1.6"/>
+        <path d="M7 15H19M7 21H15" fill="none" stroke="#545F60" stroke-width="1.5"/>
+      </g>
+      <g id="entry-rollback-file-7" transform="translate(354 166)">
+        <path d="M1 0H16L25 9V32H1Z" fill="#FFFEFA" stroke="#545F60" stroke-width="1.6"/>
+        <path d="M16 0V9H25" fill="none" stroke="#545F60" stroke-width="1.6"/>
+        <path d="M7 15H19M7 21H15" fill="none" stroke="#545F60" stroke-width="1.5"/>
+      </g>
+      <g id="entry-rollback-file-8" transform="translate(390 166)">
+        <path d="M1 0H16L25 9V32H1Z" fill="#FFFEFA" stroke="#545F60" stroke-width="1.6"/>
+        <path d="M16 0V9H25" fill="none" stroke="#545F60" stroke-width="1.6"/>
+        <path d="M7 15H19M7 21H15" fill="none" stroke="#545F60" stroke-width="1.5"/>
+      </g>
+      <g id="entry-rollback-file-9" transform="translate(426 166)">
+        <path d="M1 0H16L25 9V32H1Z" fill="#E4EEF5" stroke="#315570" stroke-width="1.6"/>
+        <path d="M16 0V9H25" fill="none" stroke="#315570" stroke-width="1.6"/>
+        <text x="13" y="26" text-anchor="middle" font-size="15" font-weight="670" fill="#315570" data-text-role="aux">v1</text>
+      </g>
+      <g id="entry-rollback-file-10" transform="translate(462 166)">
+        <path d="M1 0H16L25 9V32H1Z" fill="#DCEEE5" stroke="#226651" stroke-width="1.6"/>
+        <path d="M16 0V9H25" fill="none" stroke="#226651" stroke-width="1.6"/>
+        <text x="13" y="26" text-anchor="middle" font-size="15" font-weight="670" fill="#226651" data-text-role="aux">v2</text>
+      </g>
+      <path d="M139 207v5H415v-5M427 207v5H489v-5" fill="none" stroke="#889792" stroke-width="1.5"/>
+      <text x="277" y="236" text-anchor="middle" font-size="17.5" font-weight="550" fill="#545F60">共用 8 个</text>
+      <text x="458" y="236" text-anchor="middle" font-size="17.5" font-weight="550" fill="#545F60">各有 1 个</text>
+    </g>
+    <g id="entry-rollback-order">
+      <path d="M22 251H498" fill="none" stroke="#CFD5D0" stroke-width="1.5"/>
+      <text x="22" y="288" font-size="17.5" font-weight="560" fill="#545F60">21 号订单</text>
+      <text x="222" y="288" text-anchor="middle" font-size="20" font-weight="620" fill="#226651" font-family="Menlo, Consolas, monospace" data-text-role="key">approved</text>
+      <path d="M291 281H341m-6 -5 6 5 -6 5" fill="none" stroke="#226651" stroke-width="2"/>
+      <text x="410" y="288" text-anchor="middle" font-size="20" font-weight="620" fill="#226651" font-family="Menlo, Consolas, monospace" data-text-role="key">approved</text>
+    </g>
+  </g>
+</svg>

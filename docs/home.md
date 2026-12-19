@@ -238,14 +238,16 @@ JVM 这部分内容主要参考 [JVM 虚拟机规范-Java8](https://docs.oracle.
 
 ## 全栈开发实战
 
-准备后端面试，可以先从前后端交互常见面试题里挑几道和自己项目有关的题。想借助 AI 给自己的项目写个前端页面，可以先了解一下 JavaScript 和 TypeScript，再根据项目选学 Vue 或 React。
+准备后端面试，可以先从前后端交互常见面试题里挑几道和自己项目有关的题。想借助 AI 给自己的后端项目加个管理页面，建议跟着[全栈学习路线](./roadmap/full-stack-roadmap.md)改一个用户列表。比如，筛选之后列表空了，怎么判断是请求里的页码传错了，还是前端拿到了数据却没显示出来？
 
-- [后端开发者必知的 JavaScript 和 TypeScript 核心知识](./full-stack/javascript-typescript-for-backend.md)
-- [后端开发者需要了解哪些 Vue 和 React 知识？](./full-stack/vue-react-for-backend.md)
+- [后端开发者的全栈开发实战（导读）](./full-stack/)
+- [后端开发者如何选择前端技术栈？Vue 还是 React？](./full-stack/frontend-stack-selection.md)
+- [后端开发者需要掌握哪些 JavaScript 和 TypeScript 知识？](./full-stack/javascript-typescript-for-backend.md)
+- [后端开发者如何看懂 Vue 和 React 项目？](./full-stack/vue-react-for-backend.md)
 - [后端开发者必知的前后端交互常见面试题](./full-stack/frontend-backend-interaction-interview-questions.md)
-- [前后端分离项目部署常见问题总结](./full-stack/frontend-backend-deployment.md)
 - [接口如何保证向后兼容？](./full-stack/spring-dto-compatibility.md)
 - [如何判断 AI 生成的测试是否有效？](./full-stack/ai-generated-tests.md)
+- [前后端分离项目部署常见问题总结](./full-stack/frontend-backend-deployment.md)
 - [接口响应很快，为什么页面打开还是很慢？](./full-stack/frontend-backend-performance.md)
 
 ## 系统设计

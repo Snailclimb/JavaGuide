@@ -276,6 +276,13 @@ Additionally, [GeeksforGeeks](https://www.geeksforgeeks.org/fundamentals-of-algo
 - [Git Core Concepts Summary](./docs/tools/git/git-intro.md)
 - [Useful GitHub Tips Summary](./docs/tools/git/github-tips.md)
 
+## Hands-On Full-Stack Development
+
+- [Full-Stack Development for Backend Developers (Series Overview)](./docs/full-stack/README.md)
+- [Vue or React? Choosing a Frontend Stack as a Backend Developer](./docs/full-stack/frontend-stack-selection.md)
+- [Full-Stack Learning Roadmap for Backend Developers](./docs/roadmap/full-stack-roadmap.md)
+- [Common Interview Questions on Frontend and Backend Integration](./docs/full-stack/frontend-backend-interaction-interview-questions.md)
+
 ## System Design
 
 - [⭐Common System Design Interview Questions Summary](./docs/system-design/system-design-questions.md)

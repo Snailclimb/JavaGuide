@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="374" viewBox="0 0 520 286" role="img" aria-labelledby="page-snapshot-title page-snapshot-desc" lang="zh-CN">
+  <title id="page-snapshot-title">页面显示第 1 页，怎么查了第 3 页？</title>
+  <desc id="page-snapshot-desc">先把 query.page 的值 3 复制到 params.page，再把 query.page 重置为 1。分页控件显示第 1 页，loadUsers 拿到的 params 仍然请求第 3 页。筛选后共 7 条，每页 10 条，第 3 页没有记录。</desc>
+  <rect width="520" height="286" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="page-snapshot-heading">
+      <g transform="translate(24 14)" stroke="#315570" stroke-width="2" fill="none">
+        <rect x="8" y="1" width="18" height="20" rx="3" fill="#E4EEF5"/>
+        <rect x="1" y="7" width="18" height="20" rx="3" fill="#FFFEFA"/>
+        <path d="M6 14h8M6 20h5"/>
+      </g>
+      <text x="65" y="37" font-size="22" font-weight="650">页面显示第 1 页，怎么查了第 3 页？</text>
+    </g>
+    <g id="page-snapshot-copy" text-anchor="middle" fill="#315570">
+      <rect id="page-snapshot-source" data-node="true" x="20" y="60" width="198" height="42" rx="8" fill="#E4EEF5"/>
+      <rect id="page-snapshot-target" data-node="true" x="302" y="60" width="198" height="42" rx="8" fill="#E4EEF5"/>
+      <g font-family="Menlo, Consolas, monospace" font-size="18" font-weight="550">
+        <text x="119" y="87">query.page = 3</text>
+        <text x="401" y="87">params.page = 3</text>
+      </g>
+      <text x="260" y="75" font-size="17" font-weight="550">先复制</text>
+      <g stroke="#315570" stroke-width="2.2" fill="none">
+        <path d="M223 86H297" data-connector="true" data-from="page-snapshot-source" data-to="page-snapshot-target"/>
+        <path d="M290 81l7 5-7 5"/>
+      </g>
+    </g>
+    <g id="page-snapshot-reset">
+      <g fill="none" stroke-width="2.1">
+        <path d="M45 107V146" stroke="#226651" data-connector="true" data-from="page-snapshot-source" data-to="page-snapshot-query"/>
+        <path d="M40 139l5 7 5-7" stroke="#226651"/>
+        <path d="M327 107V146" stroke="#A34231" data-connector="true" data-from="page-snapshot-target" data-to="page-snapshot-params"/>
+        <path d="M322 139l5 7 5-7" stroke="#A34231"/>
+      </g>
+      <g font-size="17" font-weight="500">
+        <text x="63" y="132" fill="#226651">再重置页码</text>
+        <text x="345" y="132" fill="#A34231">副本没变</text>
+      </g>
+      <rect id="page-snapshot-query" data-node="true" x="20" y="151" width="198" height="42" rx="8" fill="#DCEEE5"/>
+      <rect id="page-snapshot-params" data-node="true" x="302" y="151" width="198" height="42" rx="8" fill="#F8E5DE"/>
+      <g font-family="Menlo, Consolas, monospace" text-anchor="middle" font-size="20" font-weight="650" data-text-role="key">
+        <text x="119" y="179" fill="#226651">query.page = 1</text>
+        <text x="401" y="179" fill="#A34231">params.page = 3</text>
+      </g>
+    </g>
+    <g id="page-snapshot-results" font-size="18">
+      <text x="36" y="225">分页控件</text>
+      <path d="M133 213l-6 6 6 6M191 213l6 6-6 6" stroke="#899696" stroke-width="2.3" fill="none"/>
+      <rect x="147" y="204" width="30" height="30" rx="6" fill="#226651"/>
+      <text x="162" y="226" text-anchor="middle" font-size="20" font-weight="650" fill="#FFFEFA">1</text>
+      <text x="401" y="225" text-anchor="middle" font-family="Menlo, Consolas, monospace">loadUsers(params)</text>
+      <path d="M24 244H496" stroke="#CFD5D0" stroke-width="1.4"/>
+      <text x="24" y="271"><tspan font-family="Menlo, Consolas, monospace">total = 7</tspan>，每页 10 条</text>
+      <text x="496" y="271" text-anchor="end" fill="#A34231" font-weight="600">第 3 页返回 <tspan font-family="Menlo, Consolas, monospace">records: []</tspan></text>
+    </g>
+  </g>
+</svg>

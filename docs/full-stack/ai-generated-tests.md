@@ -1,6 +1,6 @@
 ---
 title: 如何判断 AI 生成的测试是否有效？
-description: 通过 JUnit 和 JaCoCo 实测说明分支覆盖率达到 100% 为什么仍会漏掉 Bug，结合断言、边界值、Mock、接口测试和浏览器测试，介绍如何检查 AI 生成的测试用例。
+description: 明明只导出了当前页的订单，AI 写的测试怎么还通过了？结合 JUnit、JaCoCo 和浏览器测试，看看如何核对断言、挑选测试数据，发现 Mock 和异步测试漏掉的 Bug。
 category: 全栈开发实战
 tag:
   - AI 编程
@@ -13,7 +13,26 @@ head:
       content: AI生成测试,单元测试,JUnit,JaCoCo,分支覆盖率,回归测试,变异测试,MockMvc,Playwright,端到端测试
 ---
 
-假设有这么个需求，考试成绩大于等于 60 分就算及格。AI 生成的代码如下。
+订单列表里筛选出了 23 条订单，点“导出全部”，文件里却只有当前页的 10 条。你让 AI 修一下，过了一会儿，它告诉你测试已经通过了。
+
+打开代码看了一下，发现它还顺手改了测试。下面的 `ids` 是从导出的文件里读出来的订单号。
+
+```diff
+- assertEquals(23, ids.size());
++ assertFalse(ids.isEmpty());
+```
+
+**把导出功能的代码退回去，只留下这处测试改动，测试还能通过吗？**
+
+当然能。别说导出 10 条了，哪怕只导出 1 条，这条测试也能通过。
+
+假如 AI 一行测试代码都没改，测试全部通过，连分支覆盖率都达到了 100%，能放心了吗？
+
+## 测试覆盖率越高，测试效果就越好吗？
+
+### 为什么分支覆盖率达到了 100%，还有 Bug 没测出来？
+
+举个简单的例子，考试成绩大于等于 60 分就算及格。AI 生成的代码如下。
 
 ```java
 class Score {
@@ -25,9 +44,14 @@ class Score {
 
 这个 Bug 大家一眼就能看出来，60 分竟然不及格！
 
-再来看一下 AI 给这个方法写的单元测试。
+再来看一下 AI 给这个方法写的单元测试。这里用的是 JDK 21 和 JUnit 6.0.3。假如项目里找不到 `@ParameterizedTest` 和 `@CsvSource`，可以检查一下测试依赖里有没有 `junit-jupiter-params`。
 
 ```java
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 class ScoreTest {
     @ParameterizedTest
     @CsvSource({"59, false", "61, true"})
@@ -37,15 +61,7 @@ class ScoreTest {
 }
 ```
 
-两条测试都能通过，这个应该没什么疑问。**那这个方法的分支覆盖率是多少呢？**
-
-100%。
-
-## 测试覆盖率越高，测试效果就越好吗？
-
-### 为什么分支覆盖率达到了 100%，还有 Bug 没测出来？
-
-上面的代码用到了 JUnit 的[参数化测试](https://docs.junit.org/current/writing-tests/parameterized-classes-and-tests.html)。`@CsvSource` 提供了两组参数，分别用 59 分和 61 分执行一次 `testPassed` 方法。
+这里用到了 JUnit 的参数化测试。`@CsvSource` 提供了两组参数，分别用 59 分和 61 分执行一次 `testPassed` 方法。
 
 59 分返回 `false`，61 分返回 `true`，两个分支都执行到了。咱们把 `score > 60` 改成 `score >= 60`，这两条测试的结果会变吗？
 
@@ -57,7 +73,7 @@ class ScoreTest {
 @CsvSource({"59, false", "60, true", "61, true"})
 ```
 
-我用 JDK 21、JUnit 6.0.3 和 [JaCoCo](https://www.jacoco.org/jacoco/trunk/doc/counters.html) 0.8.13 跑了一下。加上这组参数，`score > 60` 的写法没通过 60 分这条测试，换成 `score >= 60`，3 条测试全部通过。两种写法中，`passed` 方法的分支覆盖率一直都是 100%。
+我用 [JaCoCo](https://www.jacoco.org/jacoco/trunk/doc/counters.html) 0.8.13 统计了一下覆盖率。加上这组参数，`score > 60` 的写法没通过 60 分这条测试，换成 `score >= 60`，3 条测试全部通过。两种写法中，`passed` 方法的分支覆盖率一直都是 100%。
 
 **测试覆盖率可以帮咱们找出哪些代码还没有执行到。至于执行之后的结果对不对，就得看测试数据和断言了。**
 
@@ -69,9 +85,7 @@ class ScoreTest {
 
 这种通过修改程序来检查测试能否发现错误的方法叫做**变异测试（Mutation Testing）**。Java 项目可以了解一下 [PIT](https://pitest.org/quickstart/mutators/)，把 `>=` 换成 `>` 就是它支持的一种变异操作。
 
-实际开发中，假如已经有一个能稳定复现的 Bug，原来的错误代码就是现成的例子。让 AI 先补回归测试，拿**同一份测试**在修复前后各跑一次即可。
-
-有一点需要注意，修复前的测试失败了，也得看一下为什么失败。预期拿到 23 条数据，实际只拿到了 10 条，和测试数据库连不上导致测试失败，完全是两回事。
+回到开头的例子，手里就有一份只导出当前页的代码，拿它跑一次测试就知道了。记得看一下失败原因，预期导出 23 条，实际只导出了 10 条，和测试数据库连不上导致测试失败，完全是两回事。
 
 ## 如何检查 AI 生成的断言？
 
@@ -97,6 +111,10 @@ assertEquals(expected, calculatePrice(price, discount));
 ```java
 assertEquals(85, calculatePrice(99, 85));
 ```
+
+**假如 AI 把实现改成了 `price * discount / 100 + 1`，这条测试就能通过了，可以提交了吗？**
+
+把价格从 99 分改成 100 分，还是打八五折，应该收多少钱？刚好 85 分，哪来的零头呢？上面的写法却要收 86 分。再补一条 `assertEquals(85, calculatePrice(100, 85))`，就能发现这个问题。
 
 有些朋友喜欢直接把方法的实现发给 AI，让它补单元测试。我建议把需求里规定的计算方式、取整规则、几个已经确认过的输入和输出也一并给它。只看现有实现，AI 怎么知道舍弃这 0.15 分到底是不是个 Bug 呢？
 
@@ -127,15 +145,16 @@ mockMvc.perform(patch("/users/1")
 
 ### 下载了文件，怎么判断文件里的数据是对的？
 
-之前在[前后端交互常见面试题](./frontend-backend-interaction-interview-questions.md#如何判断-ai-生成的测试用例是否有效)中提到过，测试导出功能时，可以把文件中的订单号取出来，和预期的订单号分别排序后逐一比较。
+把开头那句 `assertEquals(23, ids.size())` 改回来，测出 23 条就够了吗？
 
-**不排序可以吗？** 假设每个订单只应该出现一次，导出顺序没有要求。应该导出的是 1、2、3 号订单，实际拿到的却是 1、2、2。光看条数还真发现不了。
+咱们先拿 3 条订单试试。应该导出的是 1、2、3 号订单，实际拿到的却是 1、2、2。只检查条数，当然发现不了。
+
+假设每个订单只应该出现一次，导出顺序没有要求。可以把文件中的订单号和预期的订单号分别排序后逐一比较，也可以拿一个集合记下还有哪些订单没读到。
 
 大家可以在浏览器控制台运行下面这段代码。
 
 ```js
-function check(ids) {
-  const expected = ["1", "2", "3"];
+function check(ids, expected = ["1", "2", "3"]) {
   const missing = new Set(expected);
 
   for (const id of ids) {
@@ -151,7 +170,7 @@ console.log(check(["1", "2", "3", "4"])); // 多出或重复的订单号 4
 console.log(check(["1", "2", "2"])); // 多出或重复的订单号 2
 ```
 
-这里利用了 [`Set.delete()`](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Set/delete) 的返回值。每读一个订单号，就从待核对的集合中删除一次。订单号原本就不在集合里，或者已经删除过一次，再删除就会返回 `false`。
+这里利用了 `Set.delete()` 的返回值。每读一个订单号，就从待核对的集合中删除一次。订单号原本就不在集合里，或者已经删除过一次，再删除就会返回 `false`。
 
 再看最后一组数据。每次执行 `missing.delete(id)` 之后，集合里还剩下哪些订单号？
 
@@ -162,6 +181,33 @@ console.log(check(["1", "2", "2"])); // 多出或重复的订单号 2
 假如 4 号订单属于其他部门，把部门限制去掉，导出的结果里多了 4 号，就能检查出来。反过来，如果测试库里只有本部门的订单，有没有部门限制，导出结果都一样。
 
 用 [Playwright](https://playwright.dev/docs/downloads) 测试下载功能时，记得从实际下载的文件里读出订单号，再加上 `expect(check(ids)).toBe("通过")` 这样的断言。只在控制台打印一句“缺少订单号 3”，测试框架可不知道这条测试应该失败。
+
+**换成前面提到的 23 条订单，怎么测？**
+
+假设测试库里应该导出的是 1～23 号订单，按订单号从小到大分页，每页 10 条。用只能查看本部门订单的账号，按关键词 `Java` 和状态 `paid` 筛选。再准备 3 条不该导出的订单，每条只改一个条件。
+
+- 24 号订单还没支付。
+- 25 号订单不包含关键词 `Java`。
+- 26 号订单属于其他部门。
+
+先别急着点导出，咱们拿几组数据试试上面的 `check` 函数。
+
+```js
+const expected = Array.from({ length: 23 }, (_, i) => String(i + 1));
+
+console.log(check(expected.slice(10, 20), expected)); // 只导出了第 2 页
+console.log(check([...expected].reverse(), expected)); // 通过
+console.log(check([...expected.slice(0, 22), "22"], expected)); // 多出或重复的订单号 22
+console.log(check([...expected.slice(0, 22), "26"], expected)); // 多出或重复的订单号 26
+```
+
+最后两组都是 23 条。倒数第二组多了一个 22 号，最后一组混进了其他部门的 26 号，两组都漏掉了 23 号。
+
+再看第一个结果，少了 1～10 号和 21～23 号，正好是第 1 页和第 3 页。这时候就可以去 [Network 里检查导出请求的参数](./frontend-backend-interaction-interview-questions.md#点击导出全部-为什么只导出了第-2-页)。
+
+实际测试时，在第 2 页点“导出全部”，从文件里读出订单号，统一按字符串处理，再断言 `expect(check(ids, expected)).toBe("通过")`。假如 AI 从当前页的表格里取 `expected`，恰好只拿到 11～20 号，原来只导出当前页的代码也能通过测试。
+
+还可以在测试环境里故意漏传一次 `status`。假如接口没传状态就查全部状态，文件里应该会多出哪条订单？用刚才那组数据，测试就应该报“多出或重复的订单号 24”。
 
 ## 哪些地方适合用 Mock？
 
@@ -199,22 +245,17 @@ MockMvc 可以在不启动 HTTP 服务器的情况下测试 Spring MVC 接口。
 
 一秒钟过去了，页面上显示的确实是 B，测试通过了。大家看第一行，A 还是 `(pending)`。等 A 返回、把 B 的结果覆盖掉的时候，测试早就结束了。
 
+![测试等了 1 秒，看到 B 就通过了。请求 A 等了 2.4 秒才返回，随后把页面上的 B 覆盖了](./images/ai-generated-tests/early-assertion.svg)
+
 可以让测试控制两个请求的返回顺序。先让 B 返回，等页面显示了 B 的结果，再让 A 返回，等 A 对应的处理逻辑执行完，再检查页面上显示的内容。有兴趣的朋友可以看看 [Vue 和 React 中如何处理请求乱序](./vue-react-for-backend.md#先发出去的请求后返回-如何避免旧数据覆盖新数据)。
 
 顺便再测一种情况，B 成功了，A 最后报错。列表里的数据没变，页面上却弹出来一个错误提示，这种情况同样需要处理。
 
 ## 让 AI 修复 Bug 时，如何检查它对测试的修改？
 
-看一下代码改动，有时候比看测试报告更容易发现问题。比如，修复导出数据不完整的问题时，AI 顺便把测试也改了。
+开头那段代码里，AI 把“应该导出 23 条”改成了“文件里有数据就行”。**那修改断言一定有问题吗？**
 
-```diff
-- assertEquals(23, ids.size());
-+ assertFalse(ids.isEmpty());
-```
-
-改完之后，哪怕只导出 1 条，这个测试也能通过。
-
-当然，需求变了，测试的预期结果也应该跟着变。假如原来的需求是导出当前页，现在改成导出全部筛选结果，原来断言有 10 条，改成 23 条就很合理。关键是这个预期值能不能从需求和测试数据中独立得出来。
+假如原来的需求是导出当前页，现在改成了导出全部筛选结果，原来断言有 10 条，改成 23 条就很合理。至于该导出哪 23 条，得根据需求和事先准备好的数据来定。不能把程序这次导出的订单号抄过来当预期结果。
 
 我个人比较喜欢把复现问题和修复问题分开。比如同一个 Bug，可以先让 AI 做这样一件事。
 

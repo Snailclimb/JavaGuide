@@ -1,36 +1,41 @@
 ---
 title: 后端开发者的全栈开发实战
-description: 面向想独立开发页面的后端开发者，按写页面、联调接口、测试、部署和性能排查整理 JavaScript、TypeScript、Vue、React 与前后端协作实践。
+description: 面向借助 AI 独立做项目的后端开发者，从 Vue 和 React 的选择，到读懂前端代码、排查联调问题、验证测试效果、部署项目和优化页面性能。
 category: 全栈开发实战
-next:
-  text: 后端开发者全栈学习路线
-  link: /roadmap/full-stack-roadmap
 ---
 
 **AI 都能根据接口文档写页面了，后端开发者还要学多少前端？**
 
-如果你想借助 AI 独立做项目，我建议从自己写过的后端接口入手。先看懂页面怎么发请求、怎么处理响应。等 AI 告诉你“代码改好了，测试也通过了”，自己还得知道怎么验证。
+比如，你已经用 Spring Boot 写好了订单管理接口，打算让 AI 给它加个管理后台。用 Vue 还是 React？公司已经有一套商品管理系统，有没有必要再起一个前端项目？
 
-比如，你让 AI 给订单列表加个“导出全部”的功能。明明筛选出了 23 条订单，文件里却只有 10 条，**AI 写的测试怎么还通过了？**
+好不容易选好了，页面也跑起来了。你让 AI 给订单列表加个“导出全部”的功能。明明筛选出了 23 条订单，文件里却只有 10 条，**AI 写的测试怎么还通过了？**
 
-打开浏览器的 Network 面板，发现导出请求也带上了列表查询的分页参数 `pageSize=10`。再看测试代码，原来只检查了文件能不能下载。要是逐一核对导出的订单号，漏掉的 13 条订单就能查出来了。
+打开浏览器的 Network 面板，导出请求里带着 `page=2&pageSize=10`，后端按分页参数只查了第 2 页。再看 AI 改过的测试，原来要核对导出的条数，现在文件里有订单就算通过。
 
 这个系列会带大家动手复现这类问题，对照前端代码、浏览器里的请求记录和后端日志查找原因，再用同一份测试验证 AI 修改前后的代码。讲到前端框架时，同一个例子可以切换 Vue 3 和 React 两种写法，选自己项目里用的那种就行。
 
-想独立做项目，可以从[全栈学习路线](../roadmap/full-stack-roadmap.md)开始。准备后端面试，建议先看[前后端交互常见面试题](./frontend-backend-interaction-interview-questions.md)。
+还拿不准自己要学到什么程度，可以先看[全栈学习路线](../roadmap/full-stack-roadmap.md)。下周就要面试后端岗位，可以直接挑几道[前后端交互常见面试题](./frontend-backend-interaction-interview-questions.md)，结合自己的项目讲讲怎么排查。
 
-## 写出第一个页面
+## 技术选型与代码阅读
 
-- [JavaScript 与 TypeScript](./javascript-typescript-for-backend.md) 用 `async/await` 请求用户列表，给响应数据定义类型，再把结果转换成表格需要的格式。
-- [Vue 与 React](./vue-react-for-backend.md) 选一个框架练习组件、状态和表单。试试连续切换两次筛选条件，旧请求返回得更晚时，页面显示的是哪次结果？
+- [前端技术栈怎么选？](./frontend-stack-selection.md) 给订单系统加个管理后台，什么情况下我会用 Vue，什么情况下我更愿意用 React？表格支持跨页勾选，能不能顺便实现“导出全部”？
+- [后端开发者需要掌握哪些 JavaScript 和 TypeScript 知识？](./javascript-typescript-for-backend.md) 修改表单还没点“保存”，列表里的数据怎么也变了？类型里去掉了分页参数，发请求时还会带上吗？
+- [后端开发者如何看懂 Vue 和 React 项目？](./vue-react-for-backend.md) 只点了一次筛选，后端却收到了两次请求。顺着调用栈找一找，两次请求分别是谁发的？
 
-## 联调接口
+## 前后端协作与工程实践
 
 - [前后端交互](./frontend-backend-interaction-interview-questions.md) 打开浏览器的 Network 面板，对照请求参数、响应内容和后端日志，排查分页、跨域和登录状态问题。
-- [接口兼容](./spring-dto-compatibility.md) 假设要给响应字段改名，想想还没刷新页面的用户能否继续使用旧版表单，以及后端回滚后新版页面会怎样。
+- [接口兼容](./spring-dto-compatibility.md) 接口把昵称从 `name` 改成 `displayName`，一直没刷新页面的用户还能看到昵称吗？单独回滚前端呢？
 
-## 测试、部署和排查性能问题
+## 测试、部署与性能优化
 
-- [测试验证](./ai-generated-tests.md) 给筛选条件加一个边界值，检查 AI 生成的测试能不能发现判断条件写错了。
+- [测试验证](./ai-generated-tests.md) 让 AI 补一条回归测试。把它放到修复前的代码上跑一次，看看能不能把原来的 Bug 测出来。
 - [项目部署](./frontend-backend-deployment.md) 把页面和接口部署到服务器上，检查接口代理、刷新页面时的 404 和静态资源缓存。
 - [性能优化](./frontend-backend-performance.md) 如果接口很快，页面却迟迟没有数据，先看浏览器什么时候发出请求，再检查多个请求有没有串行等待。
+
+## 开头的导出问题，怎么自己试一下？
+
+1. 先弄清楚[导出选中、导出本页和导出全部](./frontend-stack-selection.md#表格支持多选就够了吗)分别应该拿到哪些订单。
+2. 翻到第 2 页，点“导出全部”，在 [Network 里对比列表和导出请求](./frontend-backend-interaction-interview-questions.md#点击导出全部-为什么只导出了第-2-页)。哪些参数得带上，哪些得去掉？
+3. 假如 AI 说已经用 `Omit` 去掉了分页参数，看看[为什么 `page` 和 `pageSize` 还在](./javascript-typescript-for-backend.md#pick-和-omit-可以删除对象中的属性吗)。
+4. 从文件里读出订单号，试试[核对订单号的代码](./ai-generated-tests.md#下载了文件-怎么判断文件里的数据是对的)。把最后一条换成其他部门的订单，一共还是 23 条，测试能发现吗？

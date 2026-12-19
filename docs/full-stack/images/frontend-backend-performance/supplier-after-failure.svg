@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="357" viewBox="0 0 520 273" role="img" aria-labelledby="supplier-after-failure-title supplier-after-failure-desc" lang="zh-CN">
+  <title id="supplier-after-failure-title">审批记录先报错，还会查供应商吗？</title>
+  <desc id="supplier-after-failure-desc">并发查询 21 号订单和审批记录。审批记录接口先返回 500，get 抛出异常，外层 Promise.all 失败。等两项都成功才查供应商的写法不会发起查询。另一种写法中，getOrderAndSupplier 仍在等待订单，随后拿到 supplierId 为 8，就会请求 /api/suppliers/8。</desc>
+  <rect width="520" height="273" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="supplier-after-failure-heading">
+      <g transform="translate(24 14)" stroke="#315570" fill="none" stroke-width="2">
+        <path d="M2 14h5q5 0 5-5V8q0-3 4-3h9M7 14q5 0 5 5v1q0 3 4 3h10m-5-5 5 5-5 5"/>
+        <path d="M20 1l8 8m0-8-8 8" stroke="#983F26" stroke-width="2.6"/>
+      </g>
+      <text x="65" y="37" font-size="22" font-weight="650">审批记录先报错，还会查供应商吗？</text>
+    </g>
+    <g id="supplier-after-failure-requests" font-size="18" font-weight="550">
+      <path d="M222 84V238M334 128V171M334 205V238" fill="none" stroke="#BCC8C6" stroke-width="1.6" stroke-dasharray="4 5"/>
+      <text x="24" y="85">审批记录</text>
+      <text x="24" y="134">21 号订单</text>
+      <path d="M132 79H222M132 128H334" stroke="#315570" stroke-width="5" fill="none"/>
+      <g fill="#FFFEFA" stroke="#315570" stroke-width="2.5">
+        <circle cx="132" cy="79" r="5"/>
+        <circle cx="132" cy="128" r="5"/>
+      </g>
+      <circle cx="222" cy="79" r="7" fill="#983F26"/>
+      <text x="239" y="85" font-size="17" fill="#983F26">500，get 抛错，Promise.all 失败</text>
+      <circle cx="334" cy="128" r="6" fill="#315570"/>
+      <text x="350" y="134" fill="#315570" font-family="Menlo, Consolas, monospace" font-size="17">supplierId = 8</text>
+      <path d="M24 154H496" stroke="#CFD5D0" stroke-width="1.4"/>
+    </g>
+    <g id="supplier-after-failure-wait-for-both">
+      <text x="24" y="195" font-size="18" font-weight="600">等两项成功</text>
+      <path d="M132 189H222" stroke="#315570" stroke-width="5"/>
+      <circle cx="222" cy="189" r="11" fill="#983F26"/>
+      <path d="M218 185l8 8m0-8-8 8" stroke="#FFFEFA" stroke-width="2.6" fill="none"/>
+      <text x="245" y="196" font-size="20" font-weight="650" fill="#983F26" data-text-role="key">不查供应商</text>
+    </g>
+    <g id="supplier-after-failure-wait-for-order">
+      <text x="24" y="244" font-size="18" font-weight="600">只等订单</text>
+      <path d="M132 238H222" stroke="#315570" stroke-width="5"/>
+      <path d="M222 238H334" stroke="#226651" stroke-width="5"/>
+      <text x="278" y="225" text-anchor="middle" fill="#226651" font-size="17" font-weight="550">继续等</text>
+      <circle cx="334" cy="238" r="6" fill="#226651"/>
+      <path d="M342 238h20m-6-5 6 5-6 5" stroke="#226651" stroke-width="2.2" fill="none" data-connector="true"/>
+      <text x="372" y="245" font-size="20" font-weight="650" fill="#226651" data-text-role="key">查 8 号供应商</text>
+    </g>
+  </g>
+</svg>

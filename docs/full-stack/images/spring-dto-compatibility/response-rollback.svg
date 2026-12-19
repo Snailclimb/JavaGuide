@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="374" viewBox="0 0 520 286" role="img" aria-labelledby="response-rollback-title response-rollback-desc" lang="zh-CN">
+  <title id="response-rollback-title">后端删掉 name 后，前端能回滚到哪一版？</title>
+  <desc id="response-rollback-desc">接口只返回 displayName 为 Guide 的响应，当前 v3 可以正常显示。前端回滚到兼容两种字段的 v2，依然能读到 Guide。如果跳过 v2，只能回滚到使用 name 的 v1，接口返回 200，页面却显示暂无昵称。</desc>
+  <rect width="520" height="286" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="response-rollback-heading">
+      <g transform="translate(24 14)">
+        <path d="M2 3V12H11M2 12A12 12 0 1 1 5 22M14 8v7l5 3" fill="none" stroke="#315570" stroke-width="2.4"/>
+      </g>
+      <text x="64" y="36" font-size="22" font-weight="650">删掉 name 后，前端能回滚到哪一版？</text>
+    </g>
+    <g id="response-rollback-response">
+      <rect x="22" y="56" width="476" height="45" rx="8" fill="#E4EEF5"/>
+      <text x="40" y="85" font-size="18.5" font-weight="630" fill="#315570" font-family="Menlo, Consolas, monospace">HTTP 200</text>
+      <path d="M157 65v27" fill="none" stroke="#AFC0CC" stroke-width="1.5"/>
+      <text x="327" y="85" text-anchor="middle" font-size="20" font-weight="550" fill="#315570" font-family="Menlo, Consolas, monospace">{"displayName":"Guide"}</text>
+    </g>
+    <g id="response-rollback-current">
+      <rect x="22" y="146" width="122" height="88" rx="9" fill="#FFFEFA" stroke="#CFD5D0" stroke-width="1.5"/>
+      <text x="83" y="178" text-anchor="middle" font-size="18" font-weight="560">当前 v3</text>
+      <text x="83" y="211" text-anchor="middle" font-size="21" font-weight="650" fill="#315570" font-family="Menlo, Consolas, monospace">Guide</text>
+    </g>
+    <g id="response-rollback-alternatives">
+      <path d="M144 190H167V148H194m-6-5 6 5-6 5" fill="none" stroke="#226651" stroke-width="2.2"/>
+      <path d="M167 190V233H194m-6-5 6 5-6 5" fill="none" stroke="#A34231" stroke-width="2.2"/>
+      <circle cx="167" cy="190" r="4" fill="#232A2B"/>
+    </g>
+    <g id="response-rollback-v2">
+      <text x="204" y="142" font-size="18.5" font-weight="600">退回 v2</text>
+      <text x="204" y="168" font-size="17" font-weight="460" fill="#545F60">兼容新旧字段</text>
+      <path d="M323 148H341m-6 -5 6 5 -6 5" fill="none" stroke="#226651" stroke-width="2"/>
+      <rect x="351" y="120" width="147" height="56" rx="7" fill="#DCEEE5"/>
+      <path d="M366 148l6 6 12-13" fill="none" stroke="#226651" stroke-width="2.6"/>
+      <text x="435" y="155" text-anchor="middle" font-size="20.5" font-weight="650" fill="#226651" font-family="Menlo, Consolas, monospace" data-text-role="key">Guide</text>
+    </g>
+    <g id="response-rollback-v1">
+      <text x="204" y="227" font-size="18.5" font-weight="600">退回 v1</text>
+      <text x="204" y="253" font-size="17" font-weight="460" fill="#545F60">只读 name</text>
+      <path d="M323 233H341m-6 -5 6 5 -6 5" fill="none" stroke="#A34231" stroke-width="2"/>
+      <rect x="351" y="205" width="147" height="56" rx="7" fill="#F7E5DF"/>
+      <path d="M369 227l12 12m-12 0 12-12" fill="none" stroke="#A34231" stroke-width="2.5"/>
+      <text x="435" y="240" text-anchor="middle" font-size="20.5" font-weight="650" fill="#A34231" data-text-role="key">暂无昵称</text>
+    </g>
+  </g>
+</svg>

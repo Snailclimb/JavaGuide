@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="357" viewBox="0 0 520 273" role="img" aria-labelledby="vite-proxy-title vite-proxy-desc" lang="zh-CN">
+  <title id="vite-proxy-title">为什么 Network 里只看到 5173 端口？</title>
+  <desc id="vite-proxy-desc">浏览器向 localhost:5173 请求 /api/users。Vite 开发服务器命中代理规则后，向 127.0.0.1:18081 转发请求，保留 /api/users 路径。第二段请求由 Vite 发出。两处地址均省略了分页参数。</desc>
+  <rect width="520" height="273" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="vite-proxy-heading">
+      <g transform="translate(24 14)" stroke="#315570" fill="none" stroke-width="2">
+        <rect x="1" y="3" width="27" height="22" rx="3" fill="#E4EEF5"/>
+        <path d="M2 10h25M6 6.5h1m4 0h1"/>
+        <path d="M8 18h13l-4-4m4 4-4 4"/>
+      </g>
+      <text x="65" y="37" font-size="22" font-weight="650">为什么 Network 里只看到 5173？</text>
+    </g>
+    <g id="vite-proxy-browser">
+      <rect id="vite-proxy-incoming" data-node="true" x="24" y="57" width="472" height="76" rx="9" fill="#E4EEF5"/>
+      <text x="45" y="84" font-size="18" font-weight="630" fill="#315570">浏览器请求 Vite 开发服务器</text>
+      <text x="260" y="115" font-family="Menlo, Consolas, monospace" text-anchor="middle" font-size="20" data-text-role="key"><tspan fill="#315570" font-weight="650">GET</tspan> http://localhost:<tspan fill="#315570" font-weight="700">5173</tspan>/api/users</text>
+    </g>
+    <g id="vite-proxy-forward">
+      <path data-connector="true" data-from="vite-proxy-incoming" data-to="vite-proxy-outgoing" d="M54 134v38m-6-9 6 9 6-9" stroke="#315570" stroke-width="2.3" fill="none"/>
+      <text x="77" y="161" font-size="17" font-weight="500" fill="#545F60">匹配 /api/，转发时保留原路径</text>
+    </g>
+    <g id="vite-proxy-backend">
+      <rect id="vite-proxy-outgoing" data-node="true" x="24" y="178" width="472" height="76" rx="9" fill="#DCEEE5"/>
+      <text x="45" y="205" font-size="18" font-weight="630" fill="#226651">Vite 转发给 Spring Boot</text>
+      <text x="260" y="236" font-family="Menlo, Consolas, monospace" text-anchor="middle" font-size="20" data-text-role="key"><tspan fill="#226651" font-weight="650">GET</tspan> http://127.0.0.1:<tspan fill="#226651" font-weight="700">18081</tspan>/api/users</text>
+    </g>
+  </g>
+</svg>

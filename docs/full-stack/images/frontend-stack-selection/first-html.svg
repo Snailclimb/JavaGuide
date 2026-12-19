@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="374" viewBox="0 0 520 286" role="img" aria-labelledby="first-html-title first-html-desc" lang="zh-CN">
+  <title id="first-html-title">浏览器收到的第一份 HTML 里有什么？</title>
+  <desc id="first-html-desc">三种示例方案中，技术文档在构建时就写入正文，商品页在服务器收到请求后查询并写入当前售价。这两项都在首份 HTML 里。管理后台先返回页面，浏览器确认登录后再请求订单，首份 HTML 中尚无订单数据。</desc>
+  <rect width="520" height="286" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="first-html-heading">
+      <g transform="translate(24 14)">
+        <rect x="0" y="2" width="27" height="23" rx="3" fill="#FFFEFA" stroke="#315570" stroke-width="2"/>
+        <path d="M1 9H26M11 13l-4 4 4 4M17 13l4 4-4 4" fill="none" stroke="#315570" stroke-width="2"/>
+        <circle cx="5" cy="5.7" r="1.3" fill="#315570"/>
+        <circle cx="9" cy="5.7" r="1.3" fill="#315570"/>
+      </g>
+      <text x="64" y="36" font-size="22" font-weight="650">第一份 HTML 里有什么？</text>
+    </g>
+    <g id="first-html-stages">
+      <rect x="311" y="53" width="94" height="216" rx="9" fill="#E4EEF5"/>
+      <text x="146" y="82" text-anchor="middle" font-size="17.5" font-weight="560" fill="#545F60">构建时</text>
+      <text x="248" y="82" text-anchor="middle" font-size="17.5" font-weight="560" fill="#545F60">收到请求</text>
+      <text x="358" y="82" text-anchor="middle" font-size="17" font-weight="650" fill="#315570">首份 HTML</text>
+      <text x="457" y="82" text-anchor="middle" font-size="17.5" font-weight="560" fill="#545F60">浏览器端</text>
+      <path d="M101 96H497m-7-5 7 5-7 5" fill="none" stroke="#909D9E" stroke-width="1.6"/>
+      <circle cx="146" cy="96" r="3.5" fill="#545F60"/>
+      <circle cx="248" cy="96" r="3.5" fill="#545F60"/>
+      <circle cx="358" cy="96" r="3.5" fill="#315570"/>
+      <circle cx="457" cy="96" r="3.5" fill="#545F60"/>
+    </g>
+    <g id="first-html-docs">
+      <text x="20" y="134" font-size="17.5" font-weight="600">技术文档</text>
+      <rect x="101" y="110" width="90" height="36" rx="7" fill="#DCEEE5"/>
+      <text x="146" y="134" text-anchor="middle" font-size="17.5" font-weight="570" fill="#226651">写入正文</text>
+      <path d="M197 128H318m-6 -5 6 5 -6 5" fill="none" stroke="#226651" stroke-width="2"/>
+      <text x="358" y="135" text-anchor="middle" font-size="20" font-weight="650" fill="#315570" data-text-role="key">有正文</text>
+    </g>
+    <g id="first-html-price">
+      <text x="20" y="190" font-size="17.5" font-weight="600">商品详情</text>
+      <rect x="203" y="166" width="90" height="36" rx="7" fill="#DCEEE5"/>
+      <text x="248" y="190" text-anchor="middle" font-size="17.5" font-weight="570" fill="#226651">写入售价</text>
+      <path d="M299 184H318m-6 -5 6 5 -6 5" fill="none" stroke="#226651" stroke-width="2"/>
+      <text x="358" y="191" text-anchor="middle" font-size="20" font-weight="650" fill="#315570" data-text-role="key">有售价</text>
+    </g>
+    <g id="first-html-orders">
+      <text x="20" y="246" font-size="17.5" font-weight="600">订单后台</text>
+      <rect x="414" y="214" width="86" height="53" rx="7" fill="#F9EAD4"/>
+      <text x="457" y="234" text-anchor="middle" font-size="17" font-weight="560" fill="#92501A">确认登录</text>
+      <text x="457" y="257" text-anchor="middle" font-size="17" font-weight="600" fill="#92501A">再查订单</text>
+      <path d="M398 240H414m-6 -5 6 5 -6 5" fill="none" stroke="#92501A" stroke-width="2"/>
+      <text x="358" y="247" text-anchor="middle" font-size="20" font-weight="650" fill="#92501A" data-text-role="key">无订单</text>
+    </g>
+  </g>
+</svg>

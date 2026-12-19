@@ -194,7 +194,7 @@ TTFB 是 Time To First Byte 的缩写。Network 面板里的 Waiting (TTFB) 包�
 | 审批记录   | 订单 ID    | 点击详情时就有     |
 | 供应商信息 | 供应商 ID  | 查询订单的接口返回 |
 
-假设三个接口都要查完才能展示详情。下面的 `get` 负责发起请求并返回解析后的 JSON，`id` 表示订单 ID。为了方便对比，只保留异步函数中调用接口的部分。
+假设三个接口都要查完才能展示详情，成功时都直接返回所需的 JSON 数据。下面的 `get` 可以直接用[前后端交互篇的 `requestJSON`](./frontend-backend-interaction-interview-questions.md#fetch-请求返回-404、500-会进入-catch-吗)，写成 `const get = requestJSON` 即可。`id` 表示订单 ID。为了方便对比，只保留异步函数中调用接口的部分。
 
 ```js
 const order = await get(`/api/orders/${id}`);
@@ -203,6 +203,8 @@ const supplier = await get(`/api/suppliers/${order.supplierId}`);
 ```
 
 每次都要等上一个请求结束，再发起下一个请求，这就是串行请求。
+
+这里的“等上一个请求结束”要等到什么时候？前面订单接口的例子里，第 104.7 毫秒就收到了首字节，第 186.2 毫秒才收完响应。`get` 还要把 JSON 解析出来，才能拿到 `order.supplierId`。
 
 对照上面的表格，拿到订单 ID 的时候，订单和审批记录就都可以查了。**查询供应商要等订单接口返回供应商 ID，用得着等审批记录吗？**
 
@@ -240,6 +242,16 @@ const [{ order, supplier }, history] = await Promise.all([
   get(`/api/orders/${id}/history`),
 ]);
 ```
+
+**改完以后，假如审批记录接口先返回了 500，前端还会去查供应商吗？**
+
+大家可以在本地查一下前面的 21 号订单。让审批记录接口先报错，订单接口晚一点再正常返回，看看 Network 里有没有 `/api/suppliers/8` 这条请求。
+
+第一段 `Promise.all` 的写法里，审批记录查询失败，后面查询供应商的那一行就执行不到了。换成 `getOrderAndSupplier`，即使外层已经捕获了异常，这个函数还在等订单。等它拿到 `supplierId`，照样会去查供应商。
+
+![审批记录先报错，等两项都成功的写法不会查询供应商。只等订单的写法拿到 supplierId 后仍会查询 8 号供应商](./images/frontend-backend-performance/supplier-after-failure.svg)
+
+假如需求规定，审批记录查询成功后才允许查询供应商，哪怕这两个接口的参数互不依赖，也得等。这时候检查 AI 改的代码，除了比较耗时，还得试一次审批记录查询失败的情况。
 
 ### 串行请求改成并发请求，能快多少？
 

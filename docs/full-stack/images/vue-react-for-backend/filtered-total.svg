@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="323" viewBox="0 0 520 247" role="img" aria-labelledby="filtered-total-title filtered-total-desc" lang="zh-CN">
+  <title id="filtered-total-title">同样查第 2 页，total 统计了谁？</title>
+  <desc id="filtered-total-desc">每页 10 人。只查已启用的用户时，第 1 页有 10 人，第 2 页有 2 人，total 为 12。查全部用户时，三页分别有 10 人、10 人和 5 人，total 为 25。下方每个圆点表示一条记录，未标注启用状态。</desc>
+  <defs>
+    <g id="filtered-total-five">
+      <circle cx="-24" r="4.7"/>
+      <circle cx="-12" r="4.7"/>
+      <circle cx="0" r="4.7"/>
+      <circle cx="12" r="4.7"/>
+      <circle cx="24" r="4.7"/>
+    </g>
+    <g id="filtered-total-ten">
+      <use href="#filtered-total-five" x="-30"/>
+      <use href="#filtered-total-five" x="30"/>
+    </g>
+  </defs>
+  <rect width="520" height="247" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="filtered-total-heading">
+      <g transform="translate(24 14)" stroke="#315570" stroke-width="2">
+        <path d="M1 3h26L17 15v9l-6 3V15Z" fill="#E4EEF5"/>
+        <path d="M7 9h14" fill="none"/>
+      </g>
+      <text x="65" y="37" font-size="22" font-weight="650">同样查第 2 页，total 统计了谁？</text>
+      <text x="496" y="36" text-anchor="end" font-size="17" fill="#545F60">每页 10 人</text>
+    </g>
+    <g id="filtered-total-pages" font-size="18" font-weight="500" text-anchor="middle" fill="#545F60">
+      <rect x="263" y="56" width="138" height="174" rx="10" fill="#E4EEF5"/>
+      <rect x="263" y="56" width="138" height="35" rx="10" fill="#315570"/>
+      <path d="M263 74H401V91H263Z" fill="#315570"/>
+      <text x="189" y="80">第 1 页</text>
+      <text x="332" y="80" fill="#FFFEFA" font-weight="650">第 2 页</text>
+      <text x="451" y="80">第 3 页</text>
+      <path d="M24 161H496" stroke="#CFD5D0" stroke-width="1.4" fill="none"/>
+    </g>
+    <g id="filtered-total-enabled" font-size="18">
+      <text x="24" y="116" font-weight="550">只查已启用</text>
+      <text x="24" y="143" font-size="20" font-weight="650" data-text-role="key" font-family="Menlo, Consolas, monospace" fill="#226651">total = 12</text>
+      <g fill="#226651">
+        <use href="#filtered-total-ten" x="189" y="110"/>
+        <circle cx="326" cy="110" r="4.7"/>
+        <circle cx="338" cy="110" r="4.7"/>
+      </g>
+      <g text-anchor="middle">
+        <text x="189" y="143">10 人</text>
+        <text x="332" y="143" font-size="20" font-weight="650" data-text-role="key" fill="#226651">2 人</text>
+        <text x="451" y="133" font-size="17" fill="#545F60">无第 3 页</text>
+      </g>
+    </g>
+    <g id="filtered-total-all" font-size="18">
+      <text x="24" y="190" font-weight="550">查全部用户</text>
+      <text x="24" y="217" font-size="20" font-weight="650" data-text-role="key" font-family="Menlo, Consolas, monospace" fill="#315570">total = 25</text>
+      <g fill="#315570">
+        <use href="#filtered-total-ten" x="189" y="184"/>
+        <use href="#filtered-total-ten" x="332" y="184"/>
+        <use href="#filtered-total-five" x="451" y="184"/>
+      </g>
+      <g text-anchor="middle">
+        <text x="189" y="217">10 人</text>
+        <text x="332" y="217" font-size="20" font-weight="650" data-text-role="key" fill="#315570">10 人</text>
+        <text x="451" y="217">5 人</text>
+      </g>
+    </g>
+  </g>
+</svg>

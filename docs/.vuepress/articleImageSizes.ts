@@ -141,15 +141,22 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
   "java/concurrent/java-concurrent-questions-03.md": {
     "ttl-context-transfer.svg": [496, 252],
   },
+  "full-stack/frontend-stack-selection.md": {
+    "selection-reset.svg": [480, 216],
+    "order-export-scope.svg": [480, 300],
+    "first-html.svg": [480, 264],
+  },
   "full-stack/javascript-typescript-for-backend.md": {
     "console-async-filter.webp": [360, 200],
     "default-values.svg": [420, 273],
     "shallow-copy.svg": [480, 288],
     "async-filter.svg": [480, 324],
     "foreach-await.svg": [480, 300],
+    "settled-http-status.svg": [480, 264],
   },
   "full-stack/vue-react-for-backend.md": {
     "react-update-queue.svg": [450, 270],
+    "filtered-total.svg": [480, 228],
     "component-key.svg": [480, 324],
     "network-vue-initiator.webp": [480, 219],
     "duplicate-load.svg": [480, 300],
@@ -161,17 +168,21 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "export-order-ids.svg": [450, 270],
     "mock-service-boundary.webp": [540, 360],
     "network-async-pending.webp": [360, 96],
+    "early-assertion.svg": [480, 252],
   },
   "full-stack/frontend-backend-deployment.md": {
+    "vite-proxy.svg": [480, 252],
     "proxy-prefix.svg": [480, 312],
     "network-login-redirect.webp": [460, 505],
     "html-revalidation.svg": [480, 300],
     "rolling-assets.svg": [520, 390],
+    "entry-rollback.svg": [480, 288],
   },
   [interactionPage]: {
     "network-name-payload.webp": [380, 263],
     "long-id-precision.svg": [450, 225],
     "cors-preflight.svg": [480, 312],
+    "page-snapshot.svg": [480, 264],
     "debounce-throttle.svg": [480, 312],
     "latest-search.svg": [520, 312],
     "retry-request-id.svg": [480, 300],
@@ -182,6 +193,7 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "json-alias.svg": [480, 300],
     "old-tab-new-api.webp": [540, 360],
     "request-field-rollback.svg": [450, 259],
+    "response-rollback.svg": [480, 264],
   },
   "full-stack/frontend-backend-performance.md": {
     "order-request-dependencies.svg": [480, 300],
@@ -190,6 +202,7 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "performance-sort-duration.webp": [480, 330],
     "list-loading-state.svg": [480, 264],
     "response-phases.svg": [480, 240],
+    "supplier-after-failure.svg": [480, 252],
     "request-waterfall.svg": [520, 468],
   },
   "roadmap/full-stack-roadmap.md": {

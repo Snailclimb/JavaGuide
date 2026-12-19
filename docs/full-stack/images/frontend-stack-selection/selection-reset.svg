@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="306" viewBox="0 0 520 234" role="img" aria-labelledby="selection-reset-title selection-reset-desc" lang="zh-CN">
+  <title id="selection-reset-title">第 1 页勾选的订单，在哪一步清空？</title>
+  <desc id="selection-reset-desc">在第 1 页勾选 2 号订单，两种需求都要在翻页后保留。切换状态还未查询时，原需求清空勾选，新需求依然保留。点击查询后两种需求都没有勾选的订单。</desc>
+  <rect width="520" height="234" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="selection-reset-heading">
+      <g transform="translate(24 14)">
+        <rect x="1" y="2" width="24" height="24" rx="5" fill="#E4EEF5" stroke="#315570" stroke-width="2.3"/>
+        <path d="M7 14l5 5 14-15" fill="none" stroke="#315570" stroke-width="2.8"/>
+      </g>
+      <text x="64" y="36" font-size="22" font-weight="650">哪一步清空勾选？</text>
+      <text x="497" y="35" text-anchor="end" font-size="17" font-weight="480" fill="#545F60">第 1 页勾选 2 号订单</text>
+    </g>
+    <g id="selection-reset-actions">
+      <rect x="229" y="51" width="139" height="168" rx="9" fill="#F9EAD4"/>
+      <text x="154" y="81" text-anchor="middle" font-size="18" font-weight="600" fill="#315570">翻到第 2 页</text>
+      <text x="299" y="81" text-anchor="middle" font-size="18" font-weight="600" fill="#92501A">切换状态</text>
+      <text x="439" y="81" text-anchor="middle" font-size="18" font-weight="600" fill="#315570">点击查询</text>
+      <path d="M208 74H230m-6 -5 6 5 -6 5" fill="none" stroke="#545F60" stroke-width="2"/>
+      <path d="M359 74H381m-6 -5 6 5 -6 5" fill="none" stroke="#545F60" stroke-width="2"/>
+      <path d="M20 98H500M20 158H500" fill="none" stroke="#CFD5D0" stroke-width="1.4"/>
+    </g>
+    <g id="selection-reset-previous">
+      <text x="23" y="135" font-size="18" font-weight="600">原需求</text>
+      <rect x="106" y="118" width="21" height="21" rx="4" fill="#226651"/>
+      <path d="M110 128l5 5 9-10" fill="none" stroke="#FFFEFA" stroke-width="2.5"/>
+      <text x="138" y="135" font-size="19.5" font-weight="600" fill="#226651">选中 2 号</text>
+      <rect x="251" y="118" width="21" height="21" rx="4" fill="#FFFEFA" stroke="#899590" stroke-width="1.8"/>
+      <text x="283" y="135" font-size="19.5" font-weight="500" fill="#545F60" data-text-role="key">无勾选</text>
+      <rect x="391" y="118" width="21" height="21" rx="4" fill="#FFFEFA" stroke="#899590" stroke-width="1.8"/>
+      <text x="423" y="135" font-size="19.5" font-weight="500" fill="#545F60">无勾选</text>
+    </g>
+    <g id="selection-reset-revised">
+      <text x="23" y="195" font-size="18" font-weight="600">新需求</text>
+      <rect x="106" y="178" width="21" height="21" rx="4" fill="#226651"/>
+      <path d="M110 188l5 5 9-10" fill="none" stroke="#FFFEFA" stroke-width="2.5"/>
+      <text x="138" y="195" font-size="19.5" font-weight="600" fill="#226651">选中 2 号</text>
+      <rect x="251" y="178" width="21" height="21" rx="4" fill="#226651"/>
+      <path d="M255 188l5 5 9-10" fill="none" stroke="#FFFEFA" stroke-width="2.5"/>
+      <text x="283" y="195" font-size="19.5" font-weight="600" fill="#226651" data-text-role="key">选中 2 号</text>
+      <rect x="391" y="178" width="21" height="21" rx="4" fill="#FFFEFA" stroke="#899590" stroke-width="1.8"/>
+      <text x="423" y="195" font-size="19.5" font-weight="500" fill="#545F60">无勾选</text>
+    </g>
+  </g>
+</svg>

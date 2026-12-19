@@ -14,7 +14,7 @@ head:
       content: 前后端分离部署,Nginx配置,Vite打包,前端环境变量,Vue刷新404,跨域,try_files,proxy_pass,Spring Boot,静态资源缓存,滚动发布,前端回滚
 ---
 
-前后端分离的项目，前端和后端一定要分开部署吗？部署在同一台服务器上，还会出现跨域问题吗？
+前后端分离的项目，前端和后端一定要分开部署吗？Nginx 已经配了反向代理，为什么浏览器还是报跨域错误？
 
 还有一个问题，大家在部署 Vue 或者 React 项目的时候可能遇到过。从列表页点进详情页一切正常，按一下浏览器的刷新按钮，怎么就 404 了呢？
 
@@ -102,7 +102,11 @@ export default {
 };
 ```
 
-假设前端开发服务器的地址为 `http://localhost:5173`，调用 `fetch("/api/users/1")`，浏览器请求的是 `http://localhost:5173/api/users/1`。Vite 开发服务器接到请求之后，再将其转发给 `http://127.0.0.1:18081/api/users/1`。
+假设前端开发服务器的地址为 `http://localhost:5173`，Spring Boot 监听的是 18081 端口。调用 `fetch("/api/users")` 查询用户列表，打开 Network 面板，怎么只看到一条发往 5173 端口的请求？
+
+![浏览器请求 5173，Vite 保留 /api/users 转发到 18081](./images/frontend-backend-deployment/vite-proxy.svg)
+
+看一下图中两次请求分别是谁发的。浏览器只请求了 `http://localhost:5173/api/users`，接下来访问 `http://127.0.0.1:18081/api/users` 的是 Vite 开发服务器。第二次请求自然不会出现在浏览器的 Network 面板里。
 
 部署到 Nginx 上的时候，咱们只复制了 `dist` 目录下的静态文件。**Vite 开发服务器没跟着过去，谁来转发请求呢？**
 
@@ -116,23 +120,21 @@ location /api/ {
 
 这时浏览器只需要访问 Nginx，具体请求交给哪个后端服务处理，由 Nginx 决定。
 
-### 前后端部署在同一台服务器上，还会跨域吗？
+**AI 改完 Nginx 配置，执行了 `npm run build` 和 `npm run preview`，打开预览页面也查到了用户。能说明配置改对了吗？**
 
-有可能。浏览器判断两个 URL 是否同源，看的是**协议、主机和端口**，和它们最终对应哪台服务器没关系。
+看一下它打开的是哪个地址。按前面 `package.json` 里的写法，`npm run preview` 启动的是 Vite 预览服务器，[预览服务器的代理配置](https://vite.dev/config/preview-options.html#preview-proxy)默认沿用 `server.proxy`。即使 Nginx 压根没启动，照样可能查到用户。
 
-假设页面地址是 `https://a.test/`。
+假设 Nginx 监听的是 18080 端口，咱们把 `dist` 部署过去，停掉 Vite 的开发和预览服务器，再从 `http://127.0.0.1:18080/` 打开页面查一次。对照 Network 里的 Request URL 和后端访问日志，看看发往 18080 端口的 `/api/users` 到了后端没有。
 
-| 浏览器请求的接口地址         | 是否跨域     |
-| ---------------------------- | ------------ |
-| `https://a.test/api/me`      | 否           |
-| `https://a.test:8443/api/me` | 是，端口不同 |
-| `https://b.test/me`          | 是，主机不同 |
+### Nginx 配了反向代理，为什么浏览器还报跨域错误？
 
-第一种情况下，即使 Nginx 把接口请求转发到了另一台机器上，浏览器访问的页面和接口依然同源。
+假设页面地址是 `https://a.test/`，上面的 `location /api/` 也配在了 `a.test` 上。打开 Network 面板，点开查询用户的请求，看看 Headers 里的 **Request URL**。
 
-**明明配置了反向代理，为什么浏览器还是报跨域错误？** 我建议大家先打开浏览器开发者工具的 Network 面板，看一下这条请求的 Request URL。假如前端代码里把接口地址写成了第三种，浏览器就直接去访问 `b.test` 了，给 `a.test` 配置的 `location /api/` 根本没用上。
+假如看到的是 `https://b.test/api/users`，浏览器请求的就是 `b.test`。哪怕两个域名指向同一台服务器，给 `a.test` 配的代理也用不上。
 
-项目确实需要跨域访问接口的话，可以在网关或后端配置 [CORS](https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Guides/CORS)。关于预检请求、Cookie 等问题，可以看一下[前后端交互常见面试题](./frontend-backend-interaction-interview-questions.md#跨域与登录状态)。
+这时候，我建议先查一下前端请求方法里的 `baseURL` 和打包时的环境变量。改成请求 `/api/users`，重新打包部署，再查一次。Network 里看到的应该是 `https://a.test/api/users`。至于 Nginx 把请求转发给了谁，得去看 Nginx 和后端的访问日志。
+
+假如项目要求浏览器直接访问 `b.test`，再对照[跨域与登录状态](./frontend-backend-interaction-interview-questions.md#跨域与登录状态)里的例子，检查预检请求和 Cookie。
 
 ### Nginx 的 proxy_pass 后面加不加斜杠有什么区别？
 
@@ -266,6 +268,17 @@ location / {
 
 ![按示例配置，Nginx 给详情页返回 index.html，把详情接口转给后端，找不到的 JS 文件返回 404](https://oss.javaguide.cn/github/javaguide/full-stack/nginx-route-targets.webp)
 
+**换成用户详情页，刷新 `/users/42` 能拿到入口 HTML 吗？** 按上面的配置，`/users/42` 匹配不到第三个 `location`，会走到最后的 `return 404`。假如项目里还有登录页、用户列表和用户详情页，用户 ID 也是数字，可以把第三个 `location` 换成下面这段。
+
+```nginx
+location ~ ^/((orders|users)(/[0-9]+)?|login|index\.html)?$ {
+    try_files /index.html =404;
+    add_header Cache-Control "no-store";
+}
+```
+
+这样刷新 `/users/42` 就能拿到入口 HTML，查询用户详情的 `/api/users/42` 仍然由第一个 `location` 转发给后端。
+
 这种写法有个麻烦，每次增加新的页面路由，都得考虑要不要改 Nginx 的配置。页面比较多的项目，可以把管理后台统一放到 `/admin/` 下，给这个前缀配置入口回退，静态资源和 API 再单独处理。
 
 **这段配置能直接复制到自己的项目中吗？** 假如你的网站根目录下还有个 `favicon.ico`，它会匹配到最后的 `return 404`。即使文件还在，网站图标也没了。需要的话可以单独加一条 `location = /favicon.ico { try_files $uri =404; }`。
@@ -395,6 +408,8 @@ JS、CSS 文件名里通常会带上内容哈希。文件内容变了，文件�
 ```json
 { "id": "21", "dept": "A", "status": "approved", "opinion": "同意" }
 ```
+
+![入口 HTML 改回引用 v1 脚本，服务器仍保留两版共 10 个静态文件，21 号订单的审批状态仍为 approved](./images/frontend-backend-deployment/entry-rollback.svg)
 
 前端回滚不会撤销后端已经处理完的审批。假如新版接口还把 `opinion` 改成了别的名字，旧页面只认 `opinion`，即使所有 JS 文件都加载成功，审批意见也可能显示不出来。所以发布之前，我建议大家再用旧页面调一下新接口，检查一下[接口的向后兼容性](./spring-dto-compatibility.md)。
 
