@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="236" viewBox="0 0 540 236" role="img" lang="zh-CN" aria-labelledby="worker-pools-title worker-pools-desc">
+  <title id="worker-pools-title">每个 worker 建一个池，两个副本最多借出多少条连接？</title>
+  <desc id="worker-pools-desc">两个副本各有四个 worker。每个独立连接池可保留五条连接，另外允许五条溢出连接。每个副本最多同时借出四十条，两个副本合计八十条。</desc>
+  <rect width="540" height="236" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#232A2B" text-anchor="middle">
+    <g id="worker-pools-legend" data-text-role="aux" text-anchor="start">
+      <rect x="86" y="13" width="16" height="16" rx="4" fill="#DEEAF2" stroke="#91AFC3"/>
+      <text x="110" y="27" fill="#315570">池内最多保留 5 条</text>
+      <rect x="288" y="13" width="16" height="16" rx="4" fill="#F8E6C8" stroke="#C89B57"/>
+      <text x="312" y="27" fill="#8C5017">额外最多借出 5 条</text>
+    </g>
+    <defs>
+      <g id="worker-pools-row">
+        <rect x="10" width="520" height="70" rx="9" fill="#EBEFED"/>
+        <g id="worker-pools-1" transform="translate(80 8)">
+          <rect width="84" height="54" rx="7" fill="#FFFEFA" stroke="#C8D1D3"/>
+          <text x="42" y="21">worker 1</text>
+          <rect x="6" y="27" width="36" height="22" rx="4" fill="#DEEAF2"/>
+          <rect x="44" y="27" width="34" height="22" rx="4" fill="#F8E6C8"/>
+          <text x="24" y="44" fill="#315570" font-weight="600">5</text>
+          <text x="61" y="44" fill="#8C5017" font-weight="600">5</text>
+        </g>
+        <g id="worker-pools-2" transform="translate(172 8)">
+          <rect width="84" height="54" rx="7" fill="#FFFEFA" stroke="#C8D1D3"/>
+          <text x="42" y="21">worker 2</text>
+          <rect x="6" y="27" width="36" height="22" rx="4" fill="#DEEAF2"/>
+          <rect x="44" y="27" width="34" height="22" rx="4" fill="#F8E6C8"/>
+          <text x="24" y="44" fill="#315570" font-weight="600">5</text>
+          <text x="61" y="44" fill="#8C5017" font-weight="600">5</text>
+        </g>
+        <g id="worker-pools-3" transform="translate(264 8)">
+          <rect width="84" height="54" rx="7" fill="#FFFEFA" stroke="#C8D1D3"/>
+          <text x="42" y="21">worker 3</text>
+          <rect x="6" y="27" width="36" height="22" rx="4" fill="#DEEAF2"/>
+          <rect x="44" y="27" width="34" height="22" rx="4" fill="#F8E6C8"/>
+          <text x="24" y="44" fill="#315570" font-weight="600">5</text>
+          <text x="61" y="44" fill="#8C5017" font-weight="600">5</text>
+        </g>
+        <g id="worker-pools-4" transform="translate(356 8)">
+          <rect width="84" height="54" rx="7" fill="#FFFEFA" stroke="#C8D1D3"/>
+          <text x="42" y="21">worker 4</text>
+          <rect x="6" y="27" width="36" height="22" rx="4" fill="#DEEAF2"/>
+          <rect x="44" y="27" width="34" height="22" rx="4" fill="#F8E6C8"/>
+          <text x="24" y="44" fill="#315570" font-weight="600">5</text>
+          <text x="61" y="44" fill="#8C5017" font-weight="600">5</text>
+        </g>
+        <text x="485" y="28" fill="#535957" data-text-role="aux">最多</text>
+        <text x="485" y="53" font-size="21" font-weight="600" fill="#216A53" data-text-role="key">40 条</text>
+      </g>
+    </defs>
+    <g id="worker-pools-a" transform="translate(0 42)">
+      <use href="#worker-pools-row"/>
+      <text x="45" y="41" font-weight="600">副本 A</text>
+    </g>
+    <g id="worker-pools-b" transform="translate(0 119)">
+      <use href="#worker-pools-row"/>
+      <text x="45" y="41" font-weight="600">副本 B</text>
+    </g>
+    <text x="270" y="219" font-size="21" font-weight="600" fill="#216A53" data-text-role="key">8 个独立连接池，合计最多借出 80 条</text>
+  </g>
+</svg>

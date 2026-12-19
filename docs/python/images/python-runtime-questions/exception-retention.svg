@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="350" viewBox="0 0 660 350" lang="zh-CN" role="img" aria-labelledby="exc-title exc-descr">
+  <title id="exc-title">同样记录十次解析错误，为什么一种写法会留住 200 MiB 的文件内容？</title>
+  <desc id="exc-descr">示例中 parse() 每次读取不同的 20 MiB 数据后抛出 ValueError。保存异常对象时，errors[0] 引用 ValueError。它的 __traceback__ 指向 Traceback，后者的 tb_frame 指向 parse() 栈帧，局部变量 data 指向文件数据。保存十条这样的异常共保留 200 MiB。改存 str(exc) 时，记录只引用错误消息，不通过这条链保留文件数据。零只表示保留的文件数据为零。</desc>
+  <defs>
+    <marker id="exc-link" markerWidth="7" markerHeight="7" refX="6.2" refY="3.5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 7 7">
+      <path d="M0 0 L7 3.5 L0 7 Z" fill="#315570"/>
+    </marker>
+  </defs>
+  <rect width="660" height="350" rx="13" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="exc-case">
+      <text x="18" y="27" font-size="17" font-weight="600">连续 10 次解析失败，每次读入 20 MiB</text>
+      <text x="640" y="27" text-anchor="end" fill="#465458" font-size="15">保留的文件数据</text>
+    </g>
+    <g id="exc-save-object">
+      <rect x="10" y="41" width="640" height="133" rx="10" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <path d="M20 41 H640 Q650 41 650 51 V86 H10 V51 Q10 41 20 41Z" fill="#F9E9DE"/>
+      <text x="23" y="70" fill="#893C23" font-size="18" font-weight="650">保存异常对象</text>
+      <text x="163" y="70" font-family="Menlo, Consolas, monospace" font-size="18" font-weight="600">errors.append(<tspan fill="#A33F19">exc</tspan>)</text>
+      <text x="635" y="72" text-anchor="end" font-size="25" font-weight="700" data-text-role="key" fill="#96381D">200 MiB</text>
+      <g id="exc-objects" text-anchor="middle">
+        <g id="exc-slot" font-family="Menlo, Consolas, monospace" fill="#315570">
+          <text x="63" y="136" font-size="16" font-weight="600">errors[0]</text>
+        </g>
+        <g id="exc-value" font-family="Menlo, Consolas, monospace">
+          <rect id="exc-err" data-node="true" x="133" y="100" width="142" height="61" rx="7" fill="#EDF3F7" stroke="#B7CAD7"/>
+          <text x="204" y="122" font-size="17" font-weight="600">ValueError</text>
+          <path d="M134 130 H274" stroke="#B7CAD7"/>
+          <text x="204" y="149" font-size="15" fill="#315570">__traceback__</text>
+        </g>
+        <g id="exc-trace" font-family="Menlo, Consolas, monospace">
+          <rect id="exc-tb" data-node="true" x="300" y="100" width="109" height="61" rx="7" fill="#EDF3F7" stroke="#B7CAD7"/>
+          <text x="354.5" y="122" font-size="17" font-weight="600">Traceback</text>
+          <path d="M301 130 H408" stroke="#B7CAD7"/>
+          <text x="354.5" y="150" fill="#315570">tb_frame</text>
+        </g>
+        <g id="exc-local">
+          <rect id="exc-frame" data-node="true" x="434" y="100" width="107" height="61" rx="7" fill="#EDF3F7" stroke="#B7CAD7"/>
+          <text x="487.5" y="122" font-size="16" font-weight="600">parse() 栈帧</text>
+          <path d="M435 130 H540" stroke="#B7CAD7"/>
+          <text x="487.5" y="150" font-family="Menlo, Consolas, monospace" fill="#315570">data</text>
+        </g>
+        <g id="exc-buffer">
+          <rect id="exc-data" data-node="true" x="566" y="100" width="74" height="61" rx="7" fill="#FAEFD4" stroke="#DEC38D"/>
+          <text x="603" y="122" font-size="15" fill="#704715">文件内容</text>
+          <text x="603" y="150" font-size="17" font-weight="650" fill="#784910">20 MiB</text>
+        </g>
+      </g>
+      <g id="exc-edges" fill="none" stroke="#315570" stroke-width="2">
+        <path d="M110 130 H131" data-to="exc-err" marker-end="url(#exc-link)"/>
+        <path d="M275 145 H298" data-from="exc-err" data-to="exc-tb" marker-end="url(#exc-link)"/>
+        <path d="M409 145 H432" data-from="exc-tb" data-to="exc-frame" marker-end="url(#exc-link)"/>
+        <path d="M541 145 H564" data-from="exc-frame" data-to="exc-data" marker-end="url(#exc-link)"/>
+      </g>
+    </g>
+    <g id="exc-save-message">
+      <rect x="10" y="185" width="640" height="114" rx="10" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <path d="M20 185 H640 Q650 185 650 195 V230 H10 V195 Q10 185 20 185Z" fill="#DFEFE7"/>
+      <text x="23" y="214" fill="#15594A" font-size="18" font-weight="650">保存错误消息</text>
+      <text x="163" y="214" font-family="Menlo, Consolas, monospace" font-size="18" font-weight="600">errors.append(<tspan fill="#11604C">str(exc)</tspan>)</text>
+      <text x="635" y="216" text-anchor="end" font-size="25" font-weight="700" data-text-role="key" fill="#13614D">0 MiB</text>
+      <text x="63" y="270" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-weight="600" fill="#315570">errors[0]</text>
+      <path d="M110 264 H131" data-to="exc-string" stroke="#315570" stroke-width="2" marker-end="url(#exc-link)"/>
+      <rect id="exc-string" data-node="true" x="133" y="243" width="194" height="43" rx="7" fill="#EEF6F1" stroke="#B5D1C4"/>
+      <text x="145" y="270" font-family="Menlo, Consolas, monospace" font-weight="600" fill="#15594A">str</text>
+      <path d="M185 244 V285" stroke="#B5D1C4"/>
+      <text x="256" y="270" text-anchor="middle" font-size="17" font-weight="500">“文件格式错误”</text>
+      <text x="349" y="270" fill="#37504A">字符串没有 <tspan font-family="Menlo, Consolas, monospace">__traceback__</tspan> 属性</text>
+    </g>
+    <g id="exc-note" fill="#515D5D">
+      <text x="18" y="330" font-size="15">这里只画出第 1 条记录。10 份文件数据合计 10 × 20 MiB = 200 MiB。</text>
+      <text x="640" y="330" text-anchor="end" font-size="14" font-weight="600" data-text-role="aux">JavaGuide</text>
+    </g>
+  </g>
+</svg>

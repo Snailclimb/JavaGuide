@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="374" viewBox="0 0 660 374" lang="zh-CN" role="img" aria-labelledby="txn-title txn-desc">
+  <title id="txn-title">第二条 INSERT 失败后，第一条会提交吗？</title>
+  <desc id="txn-desc">sqlite3 连接设置 autocommit=False。两边分别从空表开始，id 是主键。两次插入相同的 id，第二次抛出 IntegrityError。左侧在 with 里面捕获异常且没有重新抛出，正常退出时提交第一条。右侧先让异常传出 with，回滚第一条，再捕获异常。</desc>
+  <rect width="660" height="374" rx="13" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#232A2B">
+    <g id="txn-example">
+      <text x="18" y="26" font-size="17" font-weight="620">sqlite3 · autocommit=False</text>
+      <text x="642" y="26" text-anchor="end" fill="#44565A">两边都从空表开始，第二次插入时主键冲突</text>
+      <text x="18" y="54" font-family="Menlo, Consolas, monospace" font-size="17" font-weight="520">sql = <tspan fill="#246455">"INSERT INTO orders(id) VALUES (1)"</tspan></text>
+    </g>
+    <g id="txn-catch-inside">
+      <rect x="10" y="70" width="314" height="265" rx="10" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <path d="M20 70 H314 Q324 70 324 80 V110 H10 V80 Q10 70 20 70Z" fill="#F8E8DC"/>
+      <text x="167" y="97" text-anchor="middle" font-size="20" font-weight="650" fill="#893C23">在 with 里面捕获</text>
+      <g id="txn-inner-code" font-family="Menlo, Consolas, monospace" font-size="17">
+        <rect x="58" y="213" width="238" height="24" rx="4" fill="#FCE9C5"/>
+        <path d="M25 144 V257 M66 169 V208 M66 241 V257" fill="none" stroke="#BDCACF" stroke-width="1.5"/>
+        <text x="24" y="137" font-weight="640" fill="#265779">with con:</text>
+        <text x="65" y="161" fill="#265779">try:</text>
+        <text x="106" y="185">con.execute(sql)</text>
+        <text x="106" y="209">con.execute(sql)</text>
+        <text x="65" y="231" font-weight="620" fill="#754408">except IntegrityError:</text>
+        <text x="106" y="256">print("主键重复")</text>
+      </g>
+      <path d="M23 268 H311" stroke="#D8D9D1"/>
+      <text x="167" y="289" text-anchor="middle" fill="#44565A">正常退出 with，提交第一条</text>
+      <text x="167" y="322" text-anchor="middle" fill="#96381D" font-size="25" font-weight="700" data-text-role="key">表中有 1 行</text>
+    </g>
+    <g id="txn-catch-outside">
+      <rect x="336" y="70" width="314" height="265" rx="10" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <path d="M346 70 H640 Q650 70 650 80 V110 H336 V80 Q336 70 346 70Z" fill="#DFEFE7"/>
+      <text x="493" y="97" text-anchor="middle" font-size="20" font-weight="650" fill="#15594A">在 with 外面捕获</text>
+      <g id="txn-outer-code" font-family="Menlo, Consolas, monospace" font-size="17">
+        <rect x="343" y="213" width="238" height="24" rx="4" fill="#FCE9C5"/>
+        <path d="M351 144 V208 M392 169 V208 M351 241 V257" fill="none" stroke="#BDCACF" stroke-width="1.5"/>
+        <text x="350" y="137" fill="#265779">try:</text>
+        <text x="391" y="161" font-weight="640" fill="#265779">with con:</text>
+        <text x="432" y="185">con.execute(sql)</text>
+        <text x="432" y="209">con.execute(sql)</text>
+        <text x="350" y="231" font-weight="620" fill="#754408">except IntegrityError:</text>
+        <text x="391" y="256">print("主键重复")</text>
+      </g>
+      <path d="M349 268 H637" stroke="#D8D9D1"/>
+      <text x="493" y="289" text-anchor="middle" fill="#44565A">异常传出 with，回滚第一条</text>
+      <text x="493" y="322" text-anchor="middle" fill="#11604C" font-size="25" font-weight="700" data-text-role="key">表中有 0 行</text>
+    </g>
+    <text x="18" y="360" font-size="15" fill="#44565A">两边都打印“主键重复”。区别在于先捕获异常，还是先退出 with。</text>
+    <text x="642" y="360" text-anchor="end" font-weight="650" font-size="14" fill="#536262">JavaGuide</text>
+  </g>
+</svg>
