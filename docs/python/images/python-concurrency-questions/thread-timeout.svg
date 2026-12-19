@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="268" viewBox="0 0 620 268" role="img" lang="zh-CN" aria-labelledby="py-timeout-title py-timeout-desc">
+  <title id="py-timeout-title">信号量只有一个名额，为什么两个同步调用会同时执行？</title>
+  <desc id="py-timeout-desc">0 秒时协程 A 取得名额，线程 1 开始执行 A 的同步调用。1 秒时协程 A 等待超时，退出 async with 并释放名额。协程 B 随即取得名额，线程 2 执行 B 的同步调用，直到第 2 秒。线程 1 一直执行到第 3 秒，两个调用重叠了 1 秒。</desc>
+  <rect width="620" height="268" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#232A2B" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <g id="py-timeout-axis">
+      <text x="270" y="26" fill="#8C5017" font-size="17" font-weight="600" data-text-role="key">协程 A 等待超时，释放名额</text>
+      <path d="M264 34h12l-6 6Z" fill="#8C5017"/>
+      <g fill="#535957" data-text-role="aux">
+        <text x="110" y="58">0 秒</text>
+        <text x="270" y="58" font-weight="600" fill="#8C5017">1 秒</text>
+        <text x="430" y="58">2 秒</text>
+        <text x="590" y="58">3 秒</text>
+      </g>
+      <path d="M110 68H590 M110 64v8 M270 64v8 M430 64v8 M590 64v8" fill="none" stroke="#9DA7A7" stroke-width="1.5"/>
+    </g>
+    <g id="py-timeout-permit">
+      <text x="56" y="101" font-weight="600">名额占用</text>
+      <path d="M118 78H270V114H118q-8 0-8-8V86q0-8 8-8Z" fill="#E2ECF3"/>
+      <rect x="270" y="78" width="160" height="36" fill="#DDEFE5"/>
+      <path d="M430 78H582q8 0 8 8v20q0 8-8 8H430Z" fill="#ECEDE8"/>
+      <text x="190" y="102" fill="#315570" font-weight="600">协程 A</text>
+      <text x="350" y="102" fill="#216A53" font-weight="600">协程 B</text>
+      <text x="510" y="102" fill="#535957">空闲</text>
+      <path d="M270 68V114" stroke="#A46923" stroke-width="2"/>
+    </g>
+    <g id="py-timeout-thread-one">
+      <text x="56" y="151" font-weight="600">线程 1</text>
+      <rect x="110" y="128" width="480" height="36" rx="8" fill="#E2ECF3"/>
+      <text x="350" y="152" fill="#315570" font-size="17" font-weight="600">A 的同步调用</text>
+    </g>
+    <g id="py-timeout-thread-two">
+      <text x="56" y="201" font-weight="600">线程 2</text>
+      <rect x="110" y="178" width="480" height="36" rx="8" fill="#ECEDE8"/>
+      <rect x="270" y="178" width="160" height="36" fill="#DDEFE5"/>
+      <text x="190" y="202" fill="#535957">空闲</text>
+      <text x="350" y="202" fill="#216A53" font-size="17" font-weight="600">B 的同步调用</text>
+      <text x="510" y="202" fill="#535957">空闲</text>
+    </g>
+    <g id="py-timeout-overlap">
+      <path d="M270 118V217 M430 118V217" stroke="#A46923" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <path d="M270 221v5h74l6 6 6-6h74v-5" fill="none" stroke="#A46923" stroke-width="1.8"/>
+      <text x="350" y="252" fill="#8C5017" font-size="18" font-weight="600" data-text-role="key">两个同步调用重叠了 1 秒</text>
+    </g>
+  </g>
+</svg>

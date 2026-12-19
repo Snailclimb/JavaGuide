@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="216" viewBox="0 0 480 216" lang="zh-CN" role="img" aria-labelledby="py-copy-title py-copy-desc">
+  <title id="py-copy-title">为什么第二个请求会改动第一个请求的消息？</title>
+  <desc id="py-copy-desc">template、a 和 b 是三个字典，各自的 messages 都指向同一个列表。a 追加了查物流，随后 b 又追加了申请退货。</desc>
+  <rect width="480" height="216" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#232A2B" stroke-linejoin="round" stroke-linecap="round">
+    <g id="py-copy-dicts">
+      <text x="20" y="30" font-weight="600">三个独立的字典</text>
+      <g font-family="Menlo, Consolas, monospace" font-size="16">
+        <rect id="py-copy-template" data-node="true" x="20" y="46" width="214" height="40" rx="8" fill="#E7EBED"/>
+        <rect id="py-copy-a" data-node="true" x="20" y="100" width="214" height="40" rx="8" fill="#E2ECF3"/>
+        <rect id="py-copy-b" data-node="true" x="20" y="154" width="214" height="40" rx="8" fill="#F9EBCD"/>
+        <path d="M119 46v40 M119 100v40 M119 154v40" stroke="#FFFEFA" stroke-width="2"/>
+        <g text-anchor="middle" font-weight="600">
+          <text x="69" y="72" fill="#475558">template</text>
+          <text x="69" y="126" fill="#315570" font-size="18">a</text>
+          <text x="69" y="180" fill="#8C5017" font-size="18">b</text>
+        </g>
+        <text x="131" y="72">messages</text>
+        <text x="131" y="126">messages</text>
+        <text x="131" y="180">messages</text>
+      </g>
+    </g>
+    <g id="py-copy-shared">
+      <text x="308" y="30" font-weight="600">同一个列表</text>
+      <rect id="py-copy-list" data-node="true" x="308" y="69" width="152" height="102" rx="9" fill="#FFFEFA" stroke="#A1A9A7" stroke-width="1.5"/>
+      <path d="M309 120H459" stroke="#D8D9D1" stroke-width="1.5"/>
+      <g font-family="Menlo, Consolas, monospace" fill="#535957">
+        <text x="319" y="100">[0]</text>
+        <text x="319" y="152">[1]</text>
+      </g>
+      <g data-text-role="key" font-size="18.5" font-weight="600">
+        <text x="363" y="101" fill="#315570">查物流</text>
+        <text x="363" y="153" fill="#8C5017">申请退货</text>
+      </g>
+    </g>
+    <g id="py-copy-references" fill="none" stroke-width="2">
+      <g stroke="#536264">
+        <path d="M234 66H267Q273 66 273 72V83Q273 89 279 89H306" data-connector="true" data-from="py-copy-template" data-to="py-copy-list"/>
+        <path d="M299 84l7 5-7 5"/>
+      </g>
+      <g stroke="#315570">
+        <path d="M234 120H306" data-connector="true" data-from="py-copy-a" data-to="py-copy-list"/>
+        <path d="M299 115l7 5-7 5"/>
+      </g>
+      <g stroke="#995B1D">
+        <path d="M234 174H267Q273 174 273 168V157Q273 151 279 151H306" data-connector="true" data-from="py-copy-b" data-to="py-copy-list"/>
+        <path d="M299 146l7 5-7 5"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="242" viewBox="0 0 480 242" role="img" lang="zh-CN" aria-labelledby="py-iter-title py-iter-desc">
+  <title id="py-iter-title">同一个生成器的两次 list 调用为什么结果不同？</title>
+  <desc id="py-iter-desc">next 取出 1001 后暂停。第一次 list 从暂停处继续，取出 1002，再向后取值时到达函数末尾。生成器已经耗尽，第二次 list 得到空列表。</desc>
+  <rect width="480" height="242" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g font-weight="600">
+      <text x="20" y="29">调用</text>
+      <text x="180" y="29">生成器执行到哪里？</text>
+      <text x="411" y="29" text-anchor="middle">结果</text>
+      <path d="M20 43H460" stroke="#D8D9D1"/>
+    </g>
+    <g id="py-iter-calls" font-family="Menlo, Consolas, monospace" fill="#315570">
+      <text x="20" y="79">next(ids)</text>
+      <text x="20" y="140">list(ids)</text>
+      <text x="20" y="215">list(ids)</text>
+    </g>
+    <g id="py-iter-steps">
+      <path d="M140 74V170" stroke="#9EB1BE" stroke-width="2.5"/>
+      <path d="M140 177V208" stroke="#A7ABA5" stroke-dasharray="3 5" stroke-width="2"/>
+      <path d="M134 103l6 7 6-7 M134 144l6 7 6-7" fill="none" stroke="#315570" stroke-width="2"/>
+      <circle cx="140" cy="74" r="6" fill="#315570"/>
+      <circle cx="140" cy="124" r="6" fill="#315570"/>
+      <rect x="134" y="164" width="12" height="12" rx="2" fill="#26765D"/>
+      <circle cx="140" cy="209" r="5" fill="#FAF9F6" stroke="#777E79" stroke-width="2"/>
+      <g font-family="Menlo, Consolas, monospace" fill="#315570">
+        <text x="164" y="79">yield 1001</text>
+        <text x="164" y="129">yield 1002</text>
+      </g>
+      <text x="274" y="79">暂停</text>
+      <text x="274" y="129">暂停</text>
+      <text x="164" y="176" fill="#216A53">继续取值，函数结束</text>
+      <text x="164" y="215" fill="#535957">已耗尽，不会从头执行</text>
+    </g>
+    <g id="py-iter-values">
+      <path d="M329 74H350 M344 69l6 5-6 5" stroke="#315570" stroke-width="1.7" fill="none"/>
+      <path d="M335 115h6v62h-6 M341 146h10 M345 141l6 5-6 5" fill="none" stroke="#26765D" stroke-width="1.7"/>
+      <rect x="364" y="55" width="94" height="38" rx="8" fill="#E2ECF3"/>
+      <rect x="364" y="127" width="94" height="38" rx="8" fill="#DDEFE5"/>
+      <rect x="364" y="190" width="94" height="38" rx="8" fill="#F9EBCD"/>
+      <g text-anchor="middle" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key" font-size="18.5">
+        <text x="411" y="80" fill="#315570">1001</text>
+        <text x="411" y="152" fill="#216A53">[1002]</text>
+        <text x="411" y="215" fill="#8C5017">[]</text>
+      </g>
+    </g>
+  </g>
+</svg>
