@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="646" height="263" viewBox="0 0 646 263" lang="zh-CN" role="img" aria-labelledby="mebi-title mebi-desc">
+  <title id="mebi-title">调用订单类的三个方法，Python 会自动传入什么？</title>
+  <desc id="mebi-desc">取消订单的实例方法收到当前订单，类方法 from_dict 收到调用它的类 Order，静态方法 is_valid_id 只收到显式传入的 value。</desc>
+  <defs>
+    <marker id="mebi-arr" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="#42637A"/>
+    </marker>
+  </defs>
+  <rect width="646" height="263" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <text x="22" y="34" text-anchor="start" font-size="17" fill="#465458" font-weight="590">调用方法</text>
+    <text x="470" y="34" text-anchor="middle" font-size="17" fill="#465458" font-weight="590">自动传入的第一个参数</text>
+    <g id="mebi-cancel">
+      <text x="22" y="68" text-anchor="start" font-size="15" fill="#465458" font-weight="520">取消订单</text>
+      <text x="22" y="92" text-anchor="start" font-size="19" fill="#232A2B" font-weight="610" font-family="Menlo, Consolas, monospace" data-text-role="key">order.cancel()</text>
+      <path d="M315 76H366" fill="none" stroke="#42637A" stroke-width="1.9" marker-end="url(#mebi-arr)"/>
+      <rect x="372" y="54" width="251" height="44" rx="7" fill="#DCEFE6"/>
+      <text x="497" y="83" text-anchor="middle" font-size="20" fill="#125D4D" font-weight="620" font-family="Menlo, Consolas, monospace" data-text-role="key">self = order</text>
+    </g>
+    <g id="mebi-from_dict">
+      <text x="22" y="131" text-anchor="start" font-size="15" fill="#465458" font-weight="520">根据字典创建订单</text>
+      <text x="22" y="155" text-anchor="start" font-size="19" fill="#232A2B" font-weight="610" font-family="Menlo, Consolas, monospace" data-text-role="key">Order.from_dict(data)</text>
+      <path d="M315 139H366" fill="none" stroke="#42637A" stroke-width="1.9" marker-end="url(#mebi-arr)"/>
+      <rect x="372" y="117" width="251" height="44" rx="7" fill="#E0EDF6"/>
+      <text x="497" y="146" text-anchor="middle" font-size="20" fill="#254F73" font-weight="620" font-family="Menlo, Consolas, monospace" data-text-role="key">cls = Order</text>
+    </g>
+    <g id="mebi-is_valid_id">
+      <text x="22" y="194" text-anchor="start" font-size="15" fill="#465458" font-weight="520">检查订单号格式</text>
+      <text x="22" y="218" text-anchor="start" font-size="19" fill="#232A2B" font-weight="610" font-family="Menlo, Consolas, monospace" data-text-role="key">Order.is_valid_id(value)</text>
+      <path d="M315 202H366" fill="none" stroke="#42637A" stroke-width="1.9" marker-end="url(#mebi-arr)"/>
+      <rect x="372" y="180" width="251" height="44" rx="7" fill="#EAEDEA"/>
+      <text x="497" y="209" text-anchor="middle" font-size="18" fill="#465458" font-weight="620" data-text-role="key">无，只传了 value</text>
+    </g>
+    <text x="17" y="248" text-anchor="start" font-size="15" fill="#465458" font-weight="450">用 RefundOrder.from_dict(data) 调用，cls 就是 RefundOrder。</text>
+    <text x="629" y="248" text-anchor="end" font-size="14" fill="#465458" font-weight="650">JavaGuide</text>
+  </g>
+</svg>

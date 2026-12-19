@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="634" height="254" viewBox="0 0 634 254" lang="zh-CN" role="img" aria-labelledby="wifi-title wifi-desc">
+  <title id="wifi-title">只读了一行就 return，文件还会关闭吗？</title>
+  <desc id="wifi-desc">open 返回文件对象，__enter__ 将文件对象交给 f。进入 with 块后，正常读完、提前返回、读取报错都会调用 __exit__ 关闭文件。</desc>
+  <defs>
+    <marker id="wifi-arr" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="#42637A"/>
+    </marker>
+  </defs>
+  <rect width="634" height="254" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <text x="317" y="36" text-anchor="middle" font-size="19" fill="#232A2B" font-weight="620" font-family="Menlo, Consolas, monospace" data-text-role="key">with open("orders.txt", encoding="utf-8") as f:</text>
+    <g id="wifi-entry">
+      <rect x="16" y="86" width="164" height="96" rx="7" fill="#E0EDF6"/>
+      <text x="98" y="119" text-anchor="middle" font-size="20" fill="#254F73" font-weight="620" font-family="Menlo, Consolas, monospace" data-text-role="key">__enter__()</text>
+      <text x="98" y="154" text-anchor="middle" font-size="17" fill="#254F73" font-weight="580">把文件交给 f</text>
+    </g>
+    <g id="wifi-exit">
+      <rect x="454" y="86" width="164" height="96" rx="7" fill="#DCEFE6"/>
+      <text x="536" y="119" text-anchor="middle" font-size="20" fill="#125D4D" font-weight="620" font-family="Menlo, Consolas, monospace" data-text-role="key">__exit__()</text>
+      <text x="536" y="154" text-anchor="middle" font-size="20" fill="#125D4D" font-weight="620" data-text-role="key">关闭文件</text>
+    </g>
+    <g id="wifi-outcomes">
+      <rect x="225" y="56" width="184" height="42" rx="7" fill="#FFFEFB" stroke="#CED6D5"/>
+      <text x="317" y="84" text-anchor="middle" font-size="18" fill="#232A2B" font-weight="600">读完整个文件</text>
+      <path d="M181 104H193L211 77H221" fill="none" stroke="#42637A" stroke-width="1.9" marker-end="url(#wifi-arr)"/>
+      <path d="M410 77H422L440 104H450" fill="none" stroke="#42637A" stroke-width="1.9" marker-end="url(#wifi-arr)"/>
+      <rect x="225" y="113" width="184" height="42" rx="7" fill="#FFFEFB" stroke="#CED6D5"/>
+      <text x="317" y="141" text-anchor="middle" font-size="18" fill="#232A2B" font-weight="600">提前 return</text>
+      <path d="M181 134H193L211 134H221" fill="none" stroke="#42637A" stroke-width="1.9" marker-end="url(#wifi-arr)"/>
+      <path d="M410 134H422L440 134H450" fill="none" stroke="#42637A" stroke-width="1.9" marker-end="url(#wifi-arr)"/>
+      <rect x="225" y="170" width="184" height="42" rx="7" fill="#FBE5DC" stroke="#CED6D5"/>
+      <text x="317" y="198" text-anchor="middle" font-size="18" fill="#9A3B20" font-weight="600">读取时抛出异常</text>
+      <path d="M181 164H193L211 191H221" fill="none" stroke="#42637A" stroke-width="1.9" marker-end="url(#wifi-arr)"/>
+      <path d="M410 191H422L440 164H450" fill="none" stroke="#42637A" stroke-width="1.9" marker-end="url(#wifi-arr)"/>
+    </g>
+    <text x="17" y="239" text-anchor="start" font-size="15" fill="#465458" font-weight="450">文件对象负责关闭文件。读取时的异常仍会向外抛出。</text>
+    <text x="617" y="239" text-anchor="end" font-size="14" fill="#465458" font-weight="650">JavaGuide</text>
+  </g>
+</svg>

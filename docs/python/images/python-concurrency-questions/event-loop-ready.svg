@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="254" viewBox="0 0 650 254" lang="zh-CN" role="img" aria-labelledby="loop-ready-title loop-ready-desc">
+  <title id="loop-ready-title">物流响应到了，为什么任务 A 还没恢复？</title>
+  <desc id="loop-ready-desc">任务 A 发出物流请求并挂起。响应数据到达时，任务 B 正在同一个线程上连续处理十万条订单。B 交还执行权，事件循环才有机会处理这次 I/O，随后 A 就绪，轮到它才继续执行。图中只表示先后顺序。</desc>
+  <rect width="650" height="254" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#232A2B" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <g id="loop-ready-axis">
+      <text x="18" y="28" font-weight="620" font-size="18" text-anchor="start">同一个线程上的事件循环</text>
+      <text x="631" y="27" text-anchor="end" fill="#536262" font-size="15">只表示执行先后</text>
+      <text x="49" y="62" fill="#536262">时间</text>
+      <path d="M95 56H631 M624 51L631 56 624 61" fill="none" stroke="#889A9F" stroke-width="1.5"/>
+      <path d="M185 55V111 M320 56V110 M434 56V110 M185 166V182 M320 166V182 M544 165V182" stroke="#9BA6A7" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <circle cx="185" cy="56" r="4.5" fill="#315570"/>
+      <circle cx="320" cy="56" r="5" fill="#AD6416"/>
+      <circle cx="434" cy="56" r="4.5" fill="#315570"/>
+      <text x="150" y="87" fill="#315570" font-weight="600">A 挂起</text>
+      <rect x="249" y="67" width="142" height="30" rx="6" fill="#F9EBCD"/>
+      <text x="320" y="88" font-weight="640" font-size="17" fill="#784910">物流响应到达</text>
+      <text x="444" y="87" text-anchor="start" font-weight="600" fill="#315570">B 交还执行权</text>
+    </g>
+    <g id="loop-ready-thread">
+      <text x="49" y="144" font-weight="600" font-size="17">线程</text>
+      <rect x="95" y="110" width="90" height="54" rx="7" fill="#DFEAF4"/>
+      <rect x="185" y="110" width="249" height="54" rx="7" fill="#365F81"/>
+      <rect x="434" y="110" width="110" height="54" rx="7" fill="#E8E3F0"/>
+      <rect x="544" y="110" width="88" height="54" rx="7" fill="#DAEEE5"/>
+      <text x="140" y="144" fill="#315570" font-weight="620" font-size="17">A 查物流</text>
+      <text x="309" y="144" fill="#FFFFFF" font-size="19" font-weight="600">B 连续处理 10 万条订单</text>
+      <text x="489" y="132" fill="#584A70" font-size="16" font-weight="580">处理 I/O</text>
+      <text x="489" y="154" fill="#584A70" font-size="16" font-weight="580">让 A 就绪</text>
+      <text x="588" y="144" fill="#15594A" font-size="19" font-weight="650">A 恢复</text>
+    </g>
+    <g id="loop-ready-state">
+      <text x="49" y="197" font-size="17" font-weight="600">任务 A</text>
+      <path d="M185 182V200 M185 191H205 M300 191H320 M320 182V200 M320 191H348 M516 191H544 M544 182V200" fill="none" stroke="#A77838" stroke-width="1.7"/>
+      <text x="252" y="197" font-size="17" font-weight="550" fill="#77430C">等网络</text>
+      <text x="432" y="198" font-size="21" font-weight="620" fill="#784910" data-text-role="key">数据到了仍要等</text>
+    </g>
+    <text x="18" y="237" text-anchor="start" fill="#465458">只有 B 交还执行权，事件循环才能处理这次 I/O。</text>
+    <text x="631" y="237" text-anchor="end" font-weight="650" font-size="14" fill="#536262">JavaGuide</text>
+  </g>
+</svg>

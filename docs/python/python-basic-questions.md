@@ -41,11 +41,18 @@ Python 运行时默认不会根据[类型注解](https://docs.python.org/zh-cn/3
 
 举个例子，查询订单的函数返回值标注为 `Order | None`，表示有可能查不到订单。调用方直接用 `order.tracking_no` 取快递单号，拿一笔存在的订单测试，代码能跑通。开启空值检查后，类型检查工具就能提醒你，`order` 还可能是 `None`，得先处理查不到订单的情况。
 
-这里顺带说一个容易混淆的地方。参数写成 `remark: str | None`，调用时可以传 `None`，但仍然得传这个参数。写成 `remark: str | None = None`，调用时才可以省略。
+**能传 `None`，调用时就能省略这个参数吗？** 还得看有没有默认值。
+
+| 函数参数                     | 传 `None` | 省略参数 |
+| ---------------------------- | --------- | -------- |
+| `remark: str \| None`        | 可以      | 不可以   |
+| `remark: str \| None = None` | 可以      | 可以     |
 
 **为什么到了 FastAPI 里，传错参数又会报错呢？**
 
 以 [FastAPI 的请求体校验](https://fastapi.tiangolo.com/zh/tutorial/body/)为例。用 Pydantic 模型声明请求体后，FastAPI 会在调用接口处理函数之前，借助 Pydantic 解析和校验请求数据。比如，整数字段收到 `"abc"` 会校验失败，收到 `"123"` 默认却能通过，处理函数拿到的是转换后的整数 `123`。如果业务要求只接受整数，可以给字段开启[严格模式](https://docs.pydantic.dev/latest/concepts/strict_mode/)。
+
+![字符串“123”传入普通函数仍是字符串，加 1 报 TypeError。经过 Pydantic 默认校验后变成整数，加 1 得到 124](https://oss.javaguide.cn/github/javaguide/python/order-id-validation.webp)
 
 ### ⭐️ 可变对象和不可变对象有什么区别？
 
@@ -54,7 +61,9 @@ Python 运行时默认不会根据[类型注解](https://docs.python.org/zh-cn/3
 - **可变对象**常见的有列表（`list`）、字典（`dict`）和集合（`set`）。
 - **不可变对象**常见的有整数（`int`）、浮点数（`float`）、字符串（`str`）和元组（`tuple`）。
 
-假设 `a` 是一个列表，执行 `b = a` 后，再执行 `b += [3]`，通过 `a` 也能看到新增的元素。换成字符串，假设 `a` 的值是 `"Java"`，执行 `b = a` 和 `b += "Guide"` 后，`b` 的值变成了 `"JavaGuide"`，`a` 的值还是 `"Java"`。
+假设 `a = [1, 2]`，执行 `b = a`，再执行 `b += [3]`，这时候 `a` 里有几个元素？如果把列表换成字符串，拼接后 `a` 的内容也会变吗？
+
+![执行 b = a 后对 b 使用 +=，列表 a 和 b 都能读到新增的 3，字符串 a 仍是 Java，b 变成 JavaGuide](./images/python-basic-questions/plus-assign.svg)
 
 同样是 `+=`，列表直接在原列表上追加元素。字符串的内容不能原地修改，拼接后 `b` 指向了另一个字符串。
 
@@ -72,7 +81,9 @@ Python 官方 FAQ 把这种方式称为[通过赋值传递参数](https://docs.p
 
 **为什么不建议用空列表作为函数的默认参数？**
 
-假设有个函数 `add_item(item, items=[])`，每次把商品追加到 `items` 里再返回。第一次调用 `add_item("汉堡")`，返回的列表里只有汉堡。第二次调用 `add_item("薯条")`，你会发现汉堡也在里面。
+假设有个函数 `add_item(item, items=[])`，每次把商品追加到 `items` 里再返回。第一次调用 `add_item("汉堡")`，第二次调用 `add_item("薯条")`。怎么第二次点的只有薯条，返回的列表里还有汉堡？
+
+![两次调用 add_item 都省略了 items，第二次点薯条时，第一次点的汉堡还在同一个列表里](https://oss.javaguide.cn/github/javaguide/python/mutable-cart-default.webp)
 
 因为[默认参数的值](https://docs.python.org/zh-cn/3.14/tutorial/controlflow.html#default-argument-values)在执行函数定义时就已经求出来了。两次调用都没传 `items`，用的自然是同一个列表。
 
@@ -149,6 +160,8 @@ print(a["messages"])
 
 假设我们要从字典里查找订单号为 `"A001"` 的订单。Python 先计算 `"A001"` 的哈希值，根据哈希值确定从哪个位置开始找。如果对应的位置已经被其他键占了，就按一定的规则继续探测其他位置，直到找到匹配的键，或者遇到从未使用过的空位，确定这个键不存在。
 
+![找 A001 时先遇到其他键，继续探测，遇到 A001 就返回订单，遇到从未用过的空位就停止查找](./images/python-basic-questions/dict-probe.svg)
+
 哈希值分布比较均匀时，通常只需要检查很少几个位置，平均查找时间复杂度为 O(1)。如果大量键发生哈希冲突，最坏会退化到 O(n)。
 
 **哪些对象可以作为字典的 key？**
@@ -177,10 +190,9 @@ print(a["messages"])
 
 比如，定义一个函数 `def query(*args, **kwargs)`，调用时写成 `query(1001, 1002, timeout=3)`。
 
-- `*args` 把位置参数收集到一个元组里，`args` 的值为 `(1001, 1002)`。
-- `**kwargs` 把关键字参数收集到一个字典里，`kwargs` 的值为 `{"timeout": 3}`。
+这时 `args` 是由两个订单号组成的元组，`kwargs` 是只包含 `timeout` 的字典。在 `query` 里面调用 `fetch(*args, **kwargs)`，就相当于调用了 `fetch(1001, 1002, timeout=3)`。
 
-如果在 `query` 里面调用另一个函数 `fetch(*args, **kwargs)`，就相当于调用了 `fetch(1001, 1002, timeout=3)`。
+![query 把订单号 1001 和 1002 收进元组，把 timeout 收进字典，再解包传给 fetch](./images/python-basic-questions/args-forward.svg)
 
 **既然这么方便，定义函数时把所有关键字参数都收进一个字典里行不行？**
 
@@ -291,6 +303,8 @@ print(list(ids))  # []
 - 执行 `a.messages.append("查物流")`，修改的是共享列表，`b.messages` 也能看到这条消息。
 - 执行 `a.messages = []`，给 `a` 新增了一个同名的实例属性。以后访问 `a.messages` 就能找到自己的列表了，`b.messages` 还是原来的列表。
 
+![a 追加的消息保存在类的共享列表里，给 a.messages 重新赋值后，a 读到空列表，b 仍能读到“查物流”](./images/python-basic-questions/class-messages.svg)
+
 要让每个会话都有自己的消息列表，在 `__init__()` 里写 `self.messages = []` 就行了。如果用 [`@dataclass`](https://docs.python.org/zh-cn/3.14/library/dataclasses.html) 自动生成 `__init__()` 等方法，可以把字段定义成 `messages: list[str] = field(default_factory=list)`。创建实例时没传这个字段，就会调用 `list()` 创建新列表。
 
 **创建实例时，`__new__()` 和 `__init__()` 哪个先执行？**
@@ -301,11 +315,15 @@ print(list(ids))  # []
 
 主要区别在于调用方法时，Python 会不会自动传入第一个参数，以及传进来的是谁。
 
-| 方法     | 装饰器          | 自动传入的参数            | 举例                                      |
-| -------- | --------------- | ------------------------- | ----------------------------------------- |
-| 实例方法 | 无需装饰器      | 当前实例，习惯写成 `self` | `order.cancel()` 取消这笔订单             |
-| 类方法   | `@classmethod`  | 当前类，习惯写成 `cls`    | `Order.from_dict(data)` 根据字典创建订单  |
-| 静态方法 | `@staticmethod` | 无                        | `Order.is_valid_id(value)` 检查订单号格式 |
+| 方法     | 装饰器          | 自动传入        |
+| -------- | --------------- | --------------- |
+| 实例方法 | 无需装饰器      | 当前实例 `self` |
+| 类方法   | `@classmethod`  | 当前类 `cls`    |
+| 静态方法 | `@staticmethod` | 无              |
+
+`self` 和 `cls` 都是约定俗成的参数名。拿订单类 `Order` 来说，取消一笔订单需要知道具体是哪一笔，根据字典创建订单需要知道创建哪种订单，检查订单号的格式只需要拿到订单号。
+
+![取消订单时 self 是当前订单，调用 Order.from_dict 时 cls 是 Order，静态方法只收到显式传入的订单号](./images/python-basic-questions/method-binding.svg)
 
 **`from_dict()` 里直接写 `return Order(...)` 也能创建订单，为什么还要用 `cls`？**
 
@@ -348,17 +366,23 @@ Python 通过 `try` 和 `except` 捕获、处理异常，还可以搭配 `else` 
 
 需要记录日志再原样抛出时，在 `except` 里直接写 `raise` 即可。如果想把数据库驱动抛出的异常 `exc` 转换成业务异常，可以用 [`raise OrderQueryError(order_id) from exc`](https://docs.python.org/zh-cn/3.14/tutorial/errors.html#exception-chaining) 保留原始异常，排查时还能看到具体原因。
 
-这个函数至少要分别测一下订单存在、订单不存在和数据库超时三种情况。后两种都拿不到订单，调用方给用户的提示却应该不同。
+这个函数至少要测下面三种情况。后两种都拿不到订单，调用方该怎么处理？
+
+| 测试场景           | 查询函数的表现 | 用户看到什么         |
+| ------------------ | -------------- | -------------------- |
+| 订单存在           | 返回订单对象   | 订单详情             |
+| 查询成功，结果为空 | 返回 `None`    | 订单不存在           |
+| 数据库连接超时     | 抛出异常       | 查询失败，请稍后重试 |
 
 ### `with` 语句有什么用？什么是上下文管理器？
 
 打开文件后要关闭文件，获取锁之后要释放锁。用 `try...finally` 可以做到这一点，不过每次都得自己写一遍清理逻辑。Python 的 `with` 语句可以把进入和退出代码块时要做的事情交给**上下文管理器**（Context Manager）。
 
-以 `with open("orders.txt", encoding="utf-8") as f` 为例。
+以 `with open("orders.txt", encoding="utf-8") as f` 为例。`open()` 返回的文件对象就是上下文管理器。进入代码块前，Python 调用它的 `__enter__()` 方法，把返回值赋给 `f`。这里返回的是文件对象本身。
 
-1. `open()` 打开文件，返回一个文件对象。这个文件对象同时也是上下文管理器。
-2. 进入代码块前，Python 调用它的 `__enter__()` 方法，把返回值赋给 `f`。这里返回的就是文件对象本身。
-3. 退出代码块时，Python 调用它的 `__exit__()` 方法关闭文件。即使只读了第一行就 `return`，或者读取过程中抛出了异常，文件也会关闭。
+**只读了第一行就 `return`，文件还会关闭吗？** 会。只要成功进入了代码块，退出时就会调用文件对象的 `__exit__()` 方法关闭文件。
+
+![进入 with 代码块后，读完、提前 return 或读取报错都会触发文件关闭](./images/python-basic-questions/with-file.svg)
 
 写过 Java 的朋友可以对照 [try-with-resources](../java/basis/java-basic-questions-03.md#如何使用-try-with-resources-代替-try-catch-finally) 来理解。不过，具体退出时做什么，得看上下文管理器是怎么实现的。
 

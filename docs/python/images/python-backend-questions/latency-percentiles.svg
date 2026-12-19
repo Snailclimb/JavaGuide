@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="646" height="279" viewBox="0 0 646 279" lang="zh-CN" role="img" aria-labelledby="lape-title lape-desc">
+  <title id="lape-title">平均只等了 99 毫秒，为什么 P99 却有 2.5 秒？</title>
+  <desc id="lape-desc">100 个方格依次代表按耗时从小到大排列的 100 个请求。前 98 个耗时 50 毫秒，最后 2 个耗时 2.5 秒，第 95 位和第 99 位落在不同区间。</desc>
+  <rect width="646" height="279" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <text x="20" y="33" text-anchor="start" font-size="20" fill="#232A2B" font-weight="640" data-text-role="key">100 次请求，按耗时从短到长排列</text>
+    <text x="622" y="33" text-anchor="end" font-size="20" fill="#254F73" font-weight="650" data-text-role="key">平均 99 毫秒</text>
+    <g id="lape-requests">
+      <text x="90" y="74" text-anchor="end" font-size="16" fill="#465458" font-weight="560">1–25</text>
+      <rect x="104" y="58" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="125" y="58" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="146" y="58" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="167" y="58" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="188" y="58" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="209" y="58" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="230" y="58" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="251" y="58" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="272" y="58" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="293" y="58" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="314" y="58" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="335" y="58" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="356" y="58" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="377" y="58" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="398" y="58" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="419" y="58" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="440" y="58" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="461" y="58" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="482" y="58" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="503" y="58" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="524" y="58" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="545" y="58" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="566" y="58" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="587" y="58" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="608" y="58" width="16" height="19" rx="3" fill="#448474"/>
+      <text x="90" y="102" text-anchor="end" font-size="16" fill="#465458" font-weight="560">26–50</text>
+      <rect x="104" y="86" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="125" y="86" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="146" y="86" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="167" y="86" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="188" y="86" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="209" y="86" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="230" y="86" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="251" y="86" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="272" y="86" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="293" y="86" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="314" y="86" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="335" y="86" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="356" y="86" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="377" y="86" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="398" y="86" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="419" y="86" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="440" y="86" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="461" y="86" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="482" y="86" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="503" y="86" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="524" y="86" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="545" y="86" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="566" y="86" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="587" y="86" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="608" y="86" width="16" height="19" rx="3" fill="#448474"/>
+      <text x="90" y="130" text-anchor="end" font-size="16" fill="#465458" font-weight="560">51–75</text>
+      <rect x="104" y="114" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="125" y="114" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="146" y="114" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="167" y="114" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="188" y="114" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="209" y="114" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="230" y="114" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="251" y="114" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="272" y="114" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="293" y="114" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="314" y="114" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="335" y="114" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="356" y="114" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="377" y="114" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="398" y="114" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="419" y="114" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="440" y="114" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="461" y="114" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="482" y="114" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="503" y="114" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="524" y="114" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="545" y="114" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="566" y="114" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="587" y="114" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="608" y="114" width="16" height="19" rx="3" fill="#448474"/>
+      <text x="90" y="158" text-anchor="end" font-size="16" fill="#465458" font-weight="560">76–100</text>
+      <rect x="104" y="142" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="125" y="142" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="146" y="142" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="167" y="142" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="188" y="142" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="209" y="142" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="230" y="142" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="251" y="142" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="272" y="142" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="293" y="142" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="314" y="142" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="335" y="142" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="356" y="142" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="377" y="142" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="398" y="142" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="419" y="142" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="440" y="142" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="461" y="142" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="482" y="142" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="503" y="142" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="501" y="140" width="20" height="23" rx="4" fill="none" stroke="#232A2B" stroke-width="2.5"/>
+      <rect x="524" y="142" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="545" y="142" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="566" y="142" width="16" height="19" rx="3" fill="#448474"/>
+      <rect x="587" y="142" width="16" height="19" rx="3" fill="#B94720"/>
+      <rect x="585" y="140" width="20" height="23" rx="4" fill="none" stroke="#232A2B" stroke-width="2.5"/>
+      <rect x="608" y="142" width="16" height="19" rx="3" fill="#B94720"/>
+    </g>
+    <g id="lape-legend">
+      <rect x="24" y="181" width="16" height="18" rx="3" fill="#448474"/>
+      <text x="52" y="196" text-anchor="start" font-size="17" fill="#125D4D" font-weight="580">98 次只等了 50 毫秒</text>
+      <rect x="24" y="213" width="16" height="18" rx="3" fill="#B94720"/>
+      <text x="52" y="228" text-anchor="start" font-size="17" fill="#9A3B20" font-weight="580">2 次等了 2.5 秒</text>
+    </g>
+    <g id="lape-ranks">
+      <path d="M511 168V180L456 196" fill="none" stroke="#125D4D" stroke-width="1.7"/>
+      <rect x="300" y="197" width="175" height="39" rx="7" fill="#DCEFE6"/>
+      <text x="387" y="223" text-anchor="middle" font-size="19" fill="#125D4D" font-weight="660" data-text-role="key">P95  50 毫秒</text>
+      <path d="M595 168V194" fill="none" stroke="#9A3B20" stroke-width="1.7"/>
+      <rect x="488" y="197" width="140" height="39" rx="7" fill="#FBE5DC"/>
+      <text x="558" y="223" text-anchor="middle" font-size="19" fill="#9A3B20" font-weight="660" data-text-role="key">P99  2.5 秒</text>
+    </g>
+    <text x="17" y="264" text-anchor="start" font-size="15" fill="#465458" font-weight="450">此处从 1 开始数，取排序后的第 95 和第 99 个请求。</text>
+    <text x="629" y="264" text-anchor="end" font-size="14" fill="#465458" font-weight="650">JavaGuide</text>
+  </g>
+</svg>

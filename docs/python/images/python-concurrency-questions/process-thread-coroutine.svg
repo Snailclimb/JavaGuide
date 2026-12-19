@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="312" viewBox="0 0 680 312" lang="zh-CN" role="img" aria-labelledby="ptc-title ptc-desc">
+  <title id="ptc-title">同一笔订单，哪些线程能看到缓存更新？</title>
+  <desc id="ptc-desc">两个进程分别缓存订单 1001。进程 1 的两个线程共享本地缓存，订单状态已更新为已发货。进程 2 的本地缓存仍是待发货。线程 1 的事件循环在协程 A 挂起等物流时，调度协程 B 所在的任务。</desc>
+  <defs>
+    <marker id="ptc-arrow" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="#45627A"/>
+    </marker>
+  </defs>
+  <rect width="680" height="312" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#232A2B" stroke-linejoin="round" stroke-linecap="round">
+    <g id="ptc-process-one">
+      <rect x="10" y="10" width="464" height="262" rx="13" fill="#EEF4F8" stroke="#9AB6CC" stroke-width="1.5"/>
+      <text x="25" y="40" font-size="23" font-weight="650" fill="#234F70" data-text-role="key">进程 1</text>
+      <text x="458" y="38" text-anchor="end" fill="#315570" font-weight="550">两个线程共用一份缓存</text>
+      <g id="ptc-cache-one">
+        <rect id="ptc-shared" data-node="true" x="23" y="52" width="438" height="53" rx="8" fill="#FFFEFA" stroke="#A4BACB"/>
+        <text x="39" y="85" font-size="18" font-weight="550">订单缓存</text>
+        <text x="135" y="85" font-family="Menlo, Consolas, monospace" font-size="18" fill="#405565">1001</text>
+        <text x="222" y="85" font-size="18" fill="#596368">待发货</text>
+        <path d="M293 78 H343" stroke="#45627A" stroke-width="2" marker-end="url(#ptc-arrow)"/>
+        <rect x="359" y="61" width="90" height="35" rx="6" fill="#DBEFE5"/>
+        <text x="404" y="86" font-size="21" text-anchor="middle" font-weight="650" fill="#125D4D">已发货</text>
+      </g>
+      <g id="ptc-event-loop">
+        <rect id="ptc-t1" data-node="true" x="23" y="138" width="277" height="121" rx="9" fill="#FFFEFA" stroke="#A4BACB"/>
+        <text x="37" y="164" font-size="19" font-weight="650" fill="#234F70">线程 1</text>
+        <text x="285" y="163" text-anchor="end" fill="#315570">asyncio 事件循环</text>
+        <rect x="33" y="174" width="257" height="34" rx="6" fill="#FBEDD2"/>
+        <rect x="47" y="184" width="5" height="14" rx="1" fill="#925614"/>
+        <rect x="56" y="184" width="5" height="14" rx="1" fill="#925614"/>
+        <text x="75" y="198" font-size="19" font-weight="600">协程 A</text>
+        <text x="273" y="197" text-anchor="end" font-size="17" fill="#77430C">挂起，等物流</text>
+        <rect x="33" y="215" width="257" height="34" rx="6" fill="#DBEFE5"/>
+        <path d="M48 224 62 232 48 240Z" fill="#166956"/>
+        <text x="75" y="239" font-size="19" font-weight="600">协程 B</text>
+        <text x="273" y="239" text-anchor="end" font-size="18" font-weight="600" fill="#125D4D">正在运行</text>
+      </g>
+      <g id="ptc-reader-two" text-anchor="middle">
+        <rect id="ptc-t2" data-node="true" x="311" y="138" width="150" height="121" rx="9" fill="#FFFEFA" stroke="#A4BACB"/>
+        <text x="386" y="164" font-size="19" font-weight="650" fill="#234F70">线程 2</text>
+        <path d="M325 175H447" stroke="#D7DEDF"/>
+        <text x="386" y="202" fill="#4B595C">读到的状态</text>
+        <text x="386" y="238" font-size="25" font-weight="680" data-text-role="key" fill="#125D4D">已发货</text>
+      </g>
+    </g>
+    <g id="ptc-process-two">
+      <rect x="486" y="10" width="184" height="262" rx="13" fill="#F2F0EB" stroke="#BEB8AB" stroke-width="1.5"/>
+      <text x="501" y="40" font-size="23" font-weight="650" data-text-role="key">进程 2</text>
+      <text x="655" y="38" text-anchor="end" fill="#55534C">独立缓存</text>
+      <rect id="ptc-isolated" data-node="true" x="499" y="52" width="158" height="53" rx="8" fill="#FFFEFA" stroke="#C8C2B6"/>
+      <text x="510" y="85" font-family="Menlo, Consolas, monospace" font-size="18" fill="#405565">1001</text>
+      <rect x="564" y="61" width="84" height="35" rx="6" fill="#FBEDD2"/>
+      <text x="606" y="86" font-size="21" text-anchor="middle" font-weight="650" fill="#77430C">待发货</text>
+      <g id="ptc-reader-three" text-anchor="middle">
+        <rect id="ptc-t3" data-node="true" x="499" y="138" width="158" height="121" rx="9" fill="#FFFEFA" stroke="#C8C2B6"/>
+        <text x="578" y="164" font-size="19" font-weight="650">线程 3</text>
+        <path d="M513 175H643" stroke="#DEDAD0"/>
+        <text x="578" y="202" fill="#4B595C">读到的状态</text>
+        <text x="578" y="238" font-size="25" font-weight="680" data-text-role="key" fill="#77430C">待发货</text>
+      </g>
+    </g>
+    <g id="ptc-access" stroke="#45627A" stroke-width="1.8" fill="none" marker-end="url(#ptc-arrow)">
+      <path d="M161 138V107" data-from="ptc-t1" data-to="ptc-shared"/>
+      <path d="M386 138V107" data-from="ptc-t2" data-to="ptc-shared"/>
+      <path d="M578 138V107" data-from="ptc-t3" data-to="ptc-isolated"/>
+    </g>
+    <text x="19" y="298" fill="#465458">协程 A 等待的 500 毫秒里，线程 1 可以接着处理请求 B。</text>
+    <text x="661" y="298" text-anchor="end" font-size="14" font-weight="650" fill="#536262">JavaGuide</text>
+  </g>
+</svg>

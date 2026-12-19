@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="248" viewBox="0 0 640 248" lang="zh-CN" role="img" aria-labelledby="race-title race-desc">
+  <title id="race-title">同一个线程，为什么最后一张优惠券会发两次？</title>
+  <desc id="race-desc">按执行先后从左往右读。两个任务都在检查余量后挂起等待资格校验。A 和 B 读到的余量都是 1，恢复后都不再检查余量。A 扣到 0，B 又扣到负 1。</desc>
+  <rect width="640" height="248" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" font-size="16" text-anchor="middle">
+    <text x="17" y="27" font-size="17" font-weight="620" text-anchor="start">一个线程，两人都通过了资格校验</text>
+    <text x="621" y="27" text-anchor="end" fill="#536262">执行顺序从左到右</text>
+    <g id="race-cells">
+      <path d="M82 40V209 M220 40V209 M358 40V209 M496 40V209" fill="none" stroke="#CCD1CD" stroke-dasharray="4 4"/>
+      <rect x="88" y="45" rx="7" width="126" height="52" fill="#DFEAF4"/>
+      <rect x="226" y="102" rx="7" width="126" height="52" fill="#DFEAF4"/>
+      <rect x="364" y="45" rx="7" width="126" height="52" fill="#DCEEE6"/>
+      <rect x="502" y="102" rx="7" width="126" height="52" fill="#F8E1D7"/>
+      <g fill="#284E70" font-weight="610" font-size="18">
+        <text x="44" y="78">任务 A</text>
+        <text x="44" y="135">任务 B</text>
+        <text x="151" y="67">读到 1 张</text>
+        <text x="289" y="124">读到 1 张</text>
+      </g>
+      <g fill="#385672" font-size="15">
+        <text x="151" y="89">发起校验</text>
+        <text x="289" y="146">发起校验</text>
+      </g>
+      <g fill="#89541B">
+        <path d="M223 70H249 M329 70H355 M361 127H387 M467 127H493" fill="none" stroke="#B59059" stroke-dasharray="4 3" stroke-width="1.6"/>
+        <text x="289" y="76">挂起等待</text>
+        <text x="427" y="133">挂起等待</text>
+      </g>
+      <text x="427" y="67" fill="#166352" font-size="17" font-weight="600">恢复执行</text>
+      <text x="427" y="89" fill="#166352">扣掉 1 张</text>
+      <text x="565" y="124" fill="#96381D" font-size="17" font-weight="600">恢复执行</text>
+      <text x="565" y="146" fill="#96381D">再扣 1 张</text>
+    </g>
+    <g id="race-remaining">
+      <rect x="12" y="164" width="616" height="44" fill="#ECECE6" rx="7"/>
+      <text x="44" y="192" font-weight="600">余量</text>
+      <path d="M179 186H256 M317 186H394 M455 186H532 M249 180L256 186 249 192 M387 180L394 186 387 192 M525 180L532 186 525 192" stroke="#828F90" stroke-width="1.7" fill="none"/>
+      <g font-size="25" font-weight="670" data-text-role="key">
+        <text x="151" y="195">1</text>
+        <text x="289" y="195">1</text>
+        <text x="427" y="195" fill="#166352">0</text>
+        <text x="565" y="195" fill="#A33520">−1</text>
+      </g>
+    </g>
+    <text x="17" y="233" text-anchor="start" fill="#465458">B 恢复后没再检查余量，仍按之前的判断发券。</text>
+    <text x="621" y="233" text-anchor="end" font-size="14" font-weight="650" fill="#536262">JavaGuide</text>
+  </g>
+</svg>

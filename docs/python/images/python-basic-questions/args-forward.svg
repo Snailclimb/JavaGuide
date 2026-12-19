@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="254" viewBox="0 0 620 254" lang="zh-CN" role="img" aria-labelledby="arfo-title arfo-desc">
+  <title id="arfo-title">两笔订单和超时参数怎样原样转发？</title>
+  <desc id="arfo-desc">query 收到两个位置参数和一个关键字参数，分别收集为元组和字典，再通过星号解包传给 fetch。</desc>
+  <defs>
+    <marker id="arfo-arr" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="#42637A"/>
+    </marker>
+  </defs>
+  <rect width="620" height="254" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="arfo-call">
+      <rect x="18" y="12" width="584" height="42" rx="7" fill="#FFFEFB" stroke="#CED6D5"/>
+      <text x="310" y="40" text-anchor="middle" font-size="22" fill="#232A2B" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">query(1001, 1002, timeout=3)</text>
+    </g>
+    <g id="arfo-args">
+      <path d="M161 55v23" fill="none" stroke="#42637A" stroke-width="1.9" marker-end="url(#arfo-arr)"/>
+      <rect x="18" y="82" width="286" height="70" rx="7" fill="#DCEFE6"/>
+      <text x="161" y="107" text-anchor="middle" font-size="17" fill="#125D4D" font-weight="570">位置参数  ·  元组</text>
+      <text x="161" y="136" text-anchor="middle" font-size="19" fill="#125D4D" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">args = (1001, 1002)</text>
+      <path d="M161 154v21" fill="none" stroke="#42637A" stroke-width="1.9" marker-end="url(#arfo-arr)"/>
+    </g>
+    <g id="arfo-kwargs">
+      <path d="M459 55v23" fill="none" stroke="#42637A" stroke-width="1.9" marker-end="url(#arfo-arr)"/>
+      <rect x="316" y="82" width="286" height="70" rx="7" fill="#E0EDF6"/>
+      <text x="459" y="107" text-anchor="middle" font-size="17" fill="#254F73" font-weight="570">关键字参数  ·  字典</text>
+      <text x="459" y="136" text-anchor="middle" font-size="19" fill="#254F73" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">kwargs = {"timeout": 3}</text>
+      <path d="M459 154v21" fill="none" stroke="#42637A" stroke-width="1.9" marker-end="url(#arfo-arr)"/>
+    </g>
+    <g id="arfo-forward">
+      <rect x="18" y="178" width="584" height="42" rx="7" fill="#FFFEFB" stroke="#CED6D5"/>
+      <text x="310" y="206" text-anchor="middle" font-size="22" fill="#232A2B" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">fetch(*args, **kwargs)</text>
+    </g>
+    <text x="17" y="239" text-anchor="start" font-size="15" fill="#465458" font-weight="450">传给 fetch 的仍是两个订单号和一个关键字参数。</text>
+    <text x="603" y="239" text-anchor="end" font-size="14" fill="#465458" font-weight="650">JavaGuide</text>
+  </g>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="270" viewBox="0 0 640 270" lang="zh-CN" role="img" aria-labelledby="gather-order-title gather-order-desc">
+  <title id="gather-order-title">商品最先查到，为什么在 gather 的结果里排最后？</title>
+  <desc id="gather-order-desc">同时查询库存、价格和商品，三项都成功。约 100、200、300 毫秒时依次查到商品、价格、库存，as_completed 可以按这个顺序逐个取结果。gather 等三项都完成，按传入顺序返回库存、价格、商品。</desc>
+  <rect width="640" height="270" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="gather-order-input">
+      <text x="75" y="35" font-weight="620" font-size="17">传入顺序</text>
+      <rect x="164" y="12" width="101" height="34" rx="6" fill="#DDEFE5"/>
+      <rect x="270" y="12" width="101" height="34" rx="6" fill="#F9EBCD"/>
+      <rect x="376" y="12" width="101" height="34" rx="6" fill="#E2ECF3"/>
+      <g font-size="18" font-weight="600">
+        <text x="214" y="35" fill="#216A53">库存</text>
+        <text x="320" y="35" fill="#8C5017">价格</text>
+        <text x="426" y="35" fill="#315570">商品</text>
+      </g>
+      <text x="621" y="35" text-anchor="end" fill="#465458">三项同时发起</text>
+    </g>
+    <path d="M16 57H624" stroke="#D8D9D1"/>
+    <g id="gather-order-times">
+      <text x="75" y="83" font-weight="550">完成时间</text>
+      <text x="285" y="83">100 ms</text>
+      <text x="426" y="83">200 ms</text>
+      <text x="567" y="83">300 ms</text>
+      <path d="M144 94H617 M611 89L618 94 611 99" fill="none" stroke="#889A9F" stroke-width="1.5"/>
+      <path d="M144 90V98 M285 94V107 M426 94V107 M567 94V107" stroke="#889A9F" stroke-width="1.5"/>
+    </g>
+    <g id="gather-order-yield">
+      <text x="75" y="133" font-family="Menlo, Consolas, monospace" font-weight="600">as_completed</text>
+      <rect x="231" y="107" width="108" height="40" rx="7" fill="#E2ECF3"/>
+      <rect x="372" y="107" width="108" height="40" rx="7" fill="#F9EBCD"/>
+      <rect x="513" y="107" width="108" height="40" rx="7" fill="#DDEFE5"/>
+      <g font-size="22" font-weight="630" data-text-role="key">
+        <text x="285" y="135" fill="#315570">商品</text>
+        <text x="426" y="135" fill="#8C5017">价格</text>
+        <text x="567" y="135" fill="#216A53">库存</text>
+      </g>
+    </g>
+    <g id="gather-order-list">
+      <text x="75" y="176" font-size="17" font-family="Menlo, Consolas, monospace" font-weight="600">gather</text>
+      <path d="M144 162V177 M144 169H222 M348 169H567V184 M562 177L567 184 572 177" fill="none" stroke="#64787D" stroke-width="1.7"/>
+      <path d="M567 147V165" stroke="#9DA7A7" stroke-dasharray="3 4" fill="none"/>
+      <text x="285" y="175" fill="#465458">等齐三个结果</text>
+      <text x="18" y="219" text-anchor="start" fill="#465458">按传入顺序一次返回</text>
+      <rect x="241" y="187" width="380" height="42" rx="7" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <text x="431" y="216" font-size="21" font-weight="620" data-text-role="key">[ <tspan fill="#216A53">"库存"</tspan>, <tspan fill="#8C5017">"价格"</tspan>, <tspan fill="#315570">"商品"</tspan> ]</text>
+    </g>
+    <text x="18" y="256" font-size="15" text-anchor="start" fill="#465458">商品第一个查完，在 gather 的结果里却排在最后。</text>
+    <text x="621" y="256" font-size="14" font-weight="650" fill="#536262" text-anchor="end">JavaGuide</text>
+  </g>
+</svg>

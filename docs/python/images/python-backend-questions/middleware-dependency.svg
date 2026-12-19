@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="260" viewBox="0 0 660 260" lang="zh-CN" role="img" aria-labelledby="mw-title mw-desc">
+  <title id="mw-title">下载文件时，谁记录请求 ID，谁检查权限？</title>
+  <desc id="mw-desc">请求进来时，中间件生成请求 ID。匹配到下载接口后，Depends 声明的依赖检查当前用户对 file_id 指定的文件有没有权限。通过才执行下载，否则抛出 HTTPException。未匹配到路由的请求不走权限检查。三种响应都由中间件写入请求 ID。</desc>
+  <defs>
+    <marker id="mw-arrow" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="#315570"/>
+    </marker>
+  </defs>
+  <rect width="660" height="260" rx="13" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#232A2B" text-anchor="middle" stroke-linecap="round">
+    <g id="mw-headings" font-size="18" font-weight="640">
+      <text x="69" y="29" fill="#315570">中间件入口</text>
+      <text x="330" y="29">匹配到下载接口</text>
+      <text x="591" y="29" fill="#315570">中间件出口</text>
+    </g>
+    <g id="mw-outer">
+      <rect id="mw-enter" data-node="true" x="14" y="43" width="110" height="176" rx="9" fill="#DFEBF3" stroke="#B6CBD9"/>
+      <rect id="mw-exit" data-node="true" x="536" y="43" width="110" height="176" rx="9" fill="#DFEBF3" stroke="#B6CBD9"/>
+      <g fill="#315570" font-size="18">
+        <text x="69" y="123">生成</text>
+        <text x="69" y="152" font-size="21" font-weight="630">请求 ID</text>
+        <text x="591" y="123" font-size="21" font-weight="630">请求 ID</text>
+        <text x="591" y="152">写入响应头</text>
+      </g>
+    </g>
+    <g id="mw-file">
+      <rect id="mw-check" data-node="true" x="148" y="43" width="126" height="111" rx="8" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <text x="211" y="69" font-family="Menlo, Consolas, monospace" font-size="19" font-weight="640" fill="#315570">Depends</text>
+      <text x="211" y="96" font-size="18" font-weight="590">检查文件权限</text>
+      <path d="M161 106H261" stroke="#D8D9D1"/>
+      <text x="211" y="126" font-size="15" fill="#465458">当前用户</text>
+      <text x="211" y="146" font-size="15" font-family="Menlo, Consolas, monospace" fill="#465458">file_id</text>
+      <rect id="mw-allow" data-node="true" x="354" y="43" width="158" height="46" rx="7" fill="#DFEFE7"/>
+      <rect id="mw-deny" data-node="true" x="354" y="99" width="158" height="55" rx="7" fill="#F9E9DE"/>
+      <text x="433" y="74" fill="#125D4D" font-size="23" font-weight="650" data-text-role="key">执行下载</text>
+      <text x="433" y="122" fill="#96381D" font-size="20" font-weight="650" data-text-role="key">拒绝下载</text>
+      <text x="433" y="144" fill="#893C23" font-family="Menlo, Consolas, monospace" font-size="15">HTTPException</text>
+      <text x="314" y="61" fill="#125D4D" font-weight="600">有权限</text>
+      <text x="314" y="117" fill="#96381D" font-weight="600">无权限</text>
+    </g>
+    <g id="mw-not-found">
+      <rect id="mw-miss" data-node="true" x="148" y="171" width="364" height="48" rx="7" fill="#ECEDE9"/>
+      <text x="166" y="201" text-anchor="start" font-size="17" fill="#465458">未匹配路由，跳过下载接口的依赖</text>
+      <text x="496" y="203" text-anchor="end" font-size="23" font-weight="660" fill="#465458">404</text>
+    </g>
+    <g id="mw-flow" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#mw-arrow)">
+      <path d="M124 97H146" data-from="mw-enter" data-to="mw-check"/>
+      <path d="M274 73H352" data-from="mw-check" data-to="mw-allow"/>
+      <path d="M274 129H352" data-from="mw-check" data-to="mw-deny"/>
+      <path d="M512 66H534" data-from="mw-allow" data-to="mw-exit"/>
+      <path d="M512 129H534" data-from="mw-deny" data-to="mw-exit"/>
+      <path d="M124 195H146" data-from="mw-enter" data-to="mw-miss"/>
+      <path d="M512 195H534" data-from="mw-miss" data-to="mw-exit"/>
+    </g>
+    <text x="16" y="245" text-anchor="start" font-size="15" fill="#465458">同一个中间件在请求进入时和拿到响应后各做一步。</text>
+    <text x="644" y="245" text-anchor="end" font-size="14" fill="#536262" font-weight="650">JavaGuide</text>
+  </g>
+</svg>

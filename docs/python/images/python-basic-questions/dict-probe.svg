@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="232" viewBox="0 0 600 232" lang="zh-CN" role="img" aria-labelledby="probe-title probe-desc">
+  <title id="probe-title">查找订单 A001 时，起始位置已被其他键占用，什么时候可以停止查找？</title>
+  <desc id="probe-desc">假设根据 A001 的哈希值定位到的起点对应另一个键 B002。按字典的探测规则继续查找，遇到 A001 就返回对应订单，遇到从未使用过的空位就能确定 A001 不存在。两条路径是两种可能的查找结果。</desc>
+  <rect width="600" height="232" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="probe-input">
+      <text x="17" y="30" font-size="18" font-weight="600">查找订单 <tspan font-family="Menlo, Consolas, monospace" font-size="21" fill="#315570">"A001"</tspan></text>
+      <text x="582" y="29" text-anchor="end" fill="#465458">根据 <tspan font-family="Menlo, Consolas, monospace" fill="#315570">hash("A001")</tspan> 确定起点</text>
+      <path d="M17 43 H583" stroke="#D8D9D1"/>
+    </g>
+    <g id="probe-initial" text-anchor="middle">
+      <rect id="probe-busy" data-node="true" x="16" y="79" width="134" height="82" rx="9" fill="#FAEFD4" stroke="#DEC38D"/>
+      <text x="83" y="108" fill="#704715">起点已被占用</text>
+      <text x="83" y="141" font-family="Menlo, Consolas, monospace" font-size="22" font-weight="650" fill="#784910">"B002"</text>
+    </g>
+    <g id="probe-cases" text-anchor="middle">
+      <rect id="probe-match" data-node="true" x="267" y="55" width="164" height="60" rx="8" fill="#DFEFE7" stroke="#AECFBD"/>
+      <text x="349" y="92" font-family="Menlo, Consolas, monospace" font-size="22" font-weight="650" fill="#11604C">"A001"</text>
+      <rect id="probe-empty" data-node="true" x="267" y="128" width="164" height="60" rx="8" fill="#FFFEFA" stroke="#8C9594" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <text x="349" y="164" font-size="18" font-weight="550" fill="#465458">从未使用的空位</text>
+      <g font-size="23" font-weight="650" data-text-role="key">
+        <text x="532" y="93" fill="#11604C">返回订单</text>
+        <text x="532" y="166" fill="#465458">键不存在</text>
+      </g>
+    </g>
+    <g id="probe-routes" stroke="#315570" fill="none" stroke-width="2">
+      <path d="M150 95 H180 Q185 95 185 90 Q185 85 190 85 H265" data-connector="true" data-from="probe-busy" data-to="probe-match"/>
+      <path d="M150 145 H180 Q185 145 185 151 Q185 158 191 158 H265" data-connector="true" data-from="probe-busy" data-to="probe-empty"/>
+      <path d="M431 85 H471" data-connector="true" data-from="probe-match"/>
+      <path d="M431 158 H471" data-connector="true" data-from="probe-empty"/>
+      <path d="M258 80 L265 85 L258 90 M258 153 L265 158 L258 163 M464 80 L471 85 L464 90 M464 153 L471 158 L464 163"/>
+    </g>
+    <text x="208" y="127" text-anchor="middle" font-size="18" font-weight="600" fill="#315570">继续探测</text>
+    <text x="17" y="218" fill="#465458" font-size="15">按规则继续探测时，两次检查的位置不一定相邻。</text>
+    <text x="582" y="218" text-anchor="end" font-size="14" font-weight="650" fill="#536262">JavaGuide</text>
+  </g>
+</svg>

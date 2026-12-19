@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="612" height="204" viewBox="0 0 612 204" lang="zh-CN" role="img" aria-labelledby="cleanup-title cleanup-desc">
+  <title id="cleanup-title">wait_for 设置了 1 秒超时，为什么约 1.2 秒才收到 TimeoutError？</title>
+  <desc id="cleanup-desc">等待物流查询 1 秒后发出取消请求。查询在 finally 中关闭连接又用掉 200 毫秒，清理结束后取消异常继续向外抛出，调用方约 1.2 秒时收到 TimeoutError。</desc>
+  <rect width="612" height="204" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <text x="18" y="29" font-family="Menlo, Consolas, monospace" font-size="17" font-weight="560">await asyncio.wait_for(query_logistics(), <tspan fill="#A03E23" font-weight="680">timeout=1</tspan>)</text>
+    <path d="M18 43H594" stroke="#D8D9D1"/>
+    <g id="cleanup-timeout">
+      <text x="18" y="71" fill="#465458">开始查物流</text>
+      <text x="485" y="71" text-anchor="end" font-size="18" font-weight="640" fill="#96381D">第 1 秒，请求取消</text>
+      <path d="M18 78V90" stroke="#889A9F" stroke-width="2" fill="none"/>
+      <rect x="18" y="86" width="480" height="46" rx="6" fill="#DFEAF4"/>
+      <rect x="498" y="86" width="96" height="46" rx="6" fill="#F9EBCD"/>
+      <path d="M498 65V140" stroke="#A04432" stroke-width="2"/>
+      <circle cx="498" cy="65" r="4.5" fill="#A04432"/>
+      <text x="258" y="116" text-anchor="middle" font-weight="600" font-size="19" fill="#315570">等待物流响应 · 1 秒</text>
+      <text x="546" y="116" text-anchor="middle" font-size="20" font-weight="650" data-text-role="key" fill="#784910">200 ms</text>
+    </g>
+    <g id="cleanup-close">
+      <path d="M546 133V153H486" fill="none" stroke="#AB7B34" stroke-width="1.6"/>
+      <text x="475" y="159" text-anchor="end" fill="#784910" font-size="16"><tspan font-family="Menlo, Consolas, monospace" font-weight="580">finally</tspan> 中关闭连接</text>
+    </g>
+    <g id="cleanup-error">
+      <text x="17" y="184" font-size="24" fill="#96381D" font-weight="670" data-text-role="key">约 1.2 秒</text>
+      <text x="127" y="184" font-size="17">调用方收到 <tspan font-family="Menlo, Consolas, monospace" font-size="18" font-weight="600">TimeoutError</tspan></text>
+    </g>
+    <text x="594" y="188" text-anchor="end" font-size="14" font-weight="650" fill="#536262">JavaGuide</text>
+  </g>
+</svg>
