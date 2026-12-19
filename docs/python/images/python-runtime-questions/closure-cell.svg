@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="616" height="254" viewBox="0 0 616 254" lang="zh-CN" role="img" aria-labelledby="py-cell-title py-cell-desc">
+  <title id="py-cell-title">回调只需要文档 ID，为什么还会留住整份文档？</title>
+  <desc id="py-cell-desc">外层函数已经返回，回调还在等待执行。回调写 notify(doc.id) 时，闭包中的单元对象仍然引用整份文档 doc。外层先执行 doc_id = doc.id，回调只用 notify(doc_id) 时，单元对象只需引用整数 ID。</desc>
+  <defs>
+    <marker id="py-cell-ref" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 8 8">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#315570"/>
+    </marker>
+  </defs>
+  <rect width="616" height="254" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="py-cell-time">
+      <text x="17" y="28" font-size="18" font-weight="600">外层函数已返回，回调尚未执行</text>
+      <text x="599" y="28" text-anchor="end" fill="#465458">箭头表示引用关系</text>
+    </g>
+    <g id="py-cell-headers" text-anchor="middle">
+      <text x="124" y="63" font-size="17" font-weight="600">回调函数 callback</text>
+      <text x="328" y="63" font-size="16" font-weight="600" font-family="Menlo, Consolas, monospace">__closure__</text>
+      <text x="521" y="63" font-size="17" font-weight="600">保留的对象</text>
+    </g>
+    <g id="py-cell-late">
+      <rect id="py-cell-read-later" data-node="true" x="12" y="75" width="224" height="68" rx="8" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <rect id="py-cell-doc-binding" data-node="true" x="276" y="75" width="104" height="68" rx="8" fill="#EDF3F7" stroke="#B7CAD7"/>
+      <rect id="py-cell-document" data-node="true" x="438" y="75" width="166" height="68" rx="8" fill="#F9E9DE" stroke="#E3BDAB"/>
+      <g fill="none" stroke="#315570" stroke-width="2" marker-end="url(#py-cell-ref)">
+        <path d="M237 109 H274" data-from="py-cell-read-later" data-to="py-cell-doc-binding"/>
+        <path d="M381 109 H436" data-from="py-cell-doc-binding" data-to="py-cell-document"/>
+      </g>
+      <g text-anchor="middle">
+        <text x="124" y="99" fill="#465458">执行回调时才取 ID</text>
+        <text x="124" y="129" font-family="Menlo, Consolas, monospace" font-size="19" font-weight="600">notify(<tspan fill="#96381D">doc</tspan>.id)</text>
+        <text x="328" y="98" fill="#465458">Cell</text>
+        <path d="M277 106 H379" stroke="#B7CAD7"/>
+        <text x="328" y="132" font-family="Menlo, Consolas, monospace" font-size="20" font-weight="650" fill="#96381D">doc</text>
+        <text x="521" y="117" font-size="24" font-weight="650" fill="#96381D" data-text-role="key">整份文档</text>
+      </g>
+    </g>
+    <g id="py-cell-early">
+      <rect id="py-cell-read-first" data-node="true" x="12" y="156" width="224" height="68" rx="8" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <rect id="py-cell-id-binding" data-node="true" x="276" y="156" width="104" height="68" rx="8" fill="#EDF3F7" stroke="#B7CAD7"/>
+      <rect id="py-cell-integer" data-node="true" x="438" y="156" width="166" height="68" rx="8" fill="#DFEFE7" stroke="#AFD1BF"/>
+      <g fill="none" stroke="#315570" stroke-width="2" marker-end="url(#py-cell-ref)">
+        <path d="M237 190 H274" data-from="py-cell-read-first" data-to="py-cell-id-binding"/>
+        <path d="M381 190 H436" data-from="py-cell-id-binding" data-to="py-cell-integer"/>
+      </g>
+      <g text-anchor="middle">
+        <text x="124" y="180" fill="#465458">外层先取 <tspan font-family="Menlo, Consolas, monospace" font-size="15">doc_id = doc.id</tspan></text>
+        <text x="124" y="210" font-family="Menlo, Consolas, monospace" font-size="19" font-weight="600">notify(<tspan fill="#11604C">doc_id</tspan>)</text>
+        <text x="328" y="179" fill="#465458">Cell</text>
+        <path d="M277 187 H379" stroke="#B7CAD7"/>
+        <text x="328" y="213" font-family="Menlo, Consolas, monospace" font-size="20" font-weight="650" fill="#11604C">doc_id</text>
+        <text x="521" y="198" font-size="24" font-weight="650" fill="#11604C" data-text-role="key">整数 ID</text>
+      </g>
+    </g>
+    <text x="599" y="245" text-anchor="end" font-size="14" font-weight="650" fill="#536262" data-text-role="aux">JavaGuide</text>
+  </g>
+</svg>

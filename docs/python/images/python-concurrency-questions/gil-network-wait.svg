@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="226" viewBox="0 0 640 226" lang="zh-CN" role="img" aria-labelledby="gil-title gil-desc">
+  <title id="gil-title">有 GIL，为什么两次 HTTP 请求还能同时等响应？</title>
+  <desc id="gil-desc">同一个开启 GIL 的 CPython 解释器中，线程 A 阻塞等待网络响应时释放 GIL，线程 B 得以执行 Python 代码。两个线程等待网络的时间重叠，执行 Python 字节码的时间错开。图中省略了短暂的系统调用和切换开销。</desc>
+  <rect width="640" height="226" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" font-size="16" stroke-linecap="round">
+    <g id="gil-legend">
+      <text x="17" y="27" font-size="17" font-weight="630">同一解释器，开启 GIL</text>
+      <rect x="237" y="13" width="15" height="15" rx="3" fill="#356489"/>
+      <text x="260" y="27">执行 Python 代码</text>
+      <rect x="431" y="13" width="15" height="15" rx="3" fill="#D6ECE2" stroke="#70A78E"/>
+      <text x="454" y="27">等待网络响应</text>
+    </g>
+    <path d="M85 49H620 M614 44L621 49 614 54" stroke="#889A9F" stroke-width="1.5" fill="none"/>
+    <text x="18" y="55" fill="#536262">时间</text>
+    <g id="gil-a" text-anchor="middle">
+      <text x="46" y="94" font-weight="620" font-size="18">线程 A</text>
+      <rect x="85" y="66" width="91" height="44" rx="6" fill="#356489"/>
+      <rect x="178" y="66" width="245" height="44" rx="6" fill="#D6ECE2"/>
+      <rect x="425" y="66" width="66" height="44" rx="6" fill="#356489"/>
+      <text x="130" y="94" fill="#FFF">发起请求</text>
+      <text x="300" y="95" font-size="20" font-weight="590" fill="#125D4D">等响应，释放 GIL</text>
+      <text x="458" y="94" fill="#FFF">处理</text>
+    </g>
+    <g id="gil-b" text-anchor="middle">
+      <text x="46" y="164" font-weight="620" font-size="18">线程 B</text>
+      <rect x="184" y="136" width="91" height="44" rx="6" fill="#356489"/>
+      <rect x="277" y="136" width="278" height="44" rx="6" fill="#D6ECE2"/>
+      <rect x="557" y="136" width="66" height="44" rx="6" fill="#356489"/>
+      <text x="229" y="164" fill="#FFF">发起请求</text>
+      <text x="415" y="165" font-size="20" font-weight="590" fill="#125D4D">等响应，释放 GIL</text>
+      <text x="590" y="164" fill="#FFF">处理</text>
+    </g>
+    <g id="gil-overlap">
+      <path d="M277 113V133 M277 123H293 M407 123H423 M423 113V133" fill="none" stroke="#347761" stroke-width="1.7"/>
+      <text x="350" y="130" font-size="18" font-weight="650" fill="#125D4D" text-anchor="middle" data-text-role="key">同时在等待</text>
+    </g>
+    <text x="16" y="211" fill="#465458" font-size="15">示意执行顺序，不按耗时比例绘制。</text>
+    <text x="622" y="211" font-weight="650" font-size="14" text-anchor="end" fill="#536262">JavaGuide</text>
+  </g>
+</svg>

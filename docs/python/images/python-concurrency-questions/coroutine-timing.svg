@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="636" height="244" viewBox="0 0 636 244" lang="zh-CN" role="img" aria-labelledby="coti-title coti-desc">
+  <title id="coti-title">一次查询耗时 300 毫秒，为什么装饰器只测到接近 0？</title>
+  <desc id="coti-desc">计时只包住 query_order() 调用时，计到的只是创建协程对象的时间。计时包住 await query_order() 时，才包括等待数据库响应的时间。</desc>
+  <defs>
+    <marker id="coti-arr" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="#42637A"/>
+    </marker>
+  </defs>
+  <rect width="636" height="244" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="coti-call">
+      <text x="22" y="36" text-anchor="start" font-size="20" fill="#232A2B" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">query_order()</text>
+      <text x="609" y="36" text-anchor="end" font-size="22" fill="#9A3B20" font-weight="650" data-text-role="key">接近 0 毫秒</text>
+      <rect x="21" y="54" width="191" height="40" rx="7" fill="#FBE5DC"/>
+      <text x="116" y="81" text-anchor="middle" font-size="18" fill="#9A3B20" font-weight="620">创建协程对象</text>
+      <path d="M215 74H247" fill="none" stroke="#42637A" stroke-width="1.9" marker-end="url(#coti-arr)"/>
+      <text x="266" y="81" text-anchor="start" font-size="18" fill="#465458" font-weight="520">计时结束，查询还没开始</text>
+    </g>
+    <path d="M20 111H616" fill="none" stroke="#CED6D5" stroke-width="1.5"/>
+    <g id="coti-await">
+      <text x="22" y="146" text-anchor="start" font-size="20" fill="#232A2B" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">await query_order()</text>
+      <text x="609" y="146" text-anchor="end" font-size="22" fill="#125D4D" font-weight="650" data-text-role="key">约 300 毫秒</text>
+      <rect x="21" y="163" width="159" height="40" rx="7" fill="#DCEFE6"/>
+      <text x="100" y="190" text-anchor="middle" font-size="18" fill="#125D4D" font-weight="600">发出查询</text>
+      <path d="M182 183H210" fill="none" stroke="#42637A" stroke-width="1.9" marker-end="url(#coti-arr)"/>
+      <rect x="215" y="163" width="198" height="40" rx="7" fill="#FAEBCF"/>
+      <text x="314" y="190" text-anchor="middle" font-size="18" fill="#805019" font-weight="620">等待数据库返回</text>
+      <path d="M417 183H446" fill="none" stroke="#42637A" stroke-width="1.9" marker-end="url(#coti-arr)"/>
+      <rect x="451" y="163" width="164" height="40" rx="7" fill="#DCEFE6"/>
+      <text x="533" y="190" text-anchor="middle" font-size="18" fill="#125D4D" font-weight="620">拿到结果</text>
+    </g>
+    <text x="17" y="229" text-anchor="start" font-size="15" fill="#465458" font-weight="450">假设查询耗时约 300 毫秒，忽略包装函数本身的开销。</text>
+    <text x="619" y="229" text-anchor="end" font-size="14" fill="#465458" font-weight="650">JavaGuide</text>
+  </g>
+</svg>

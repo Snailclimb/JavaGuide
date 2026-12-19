@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="658" height="277" viewBox="0 0 658 277" lang="zh-CN" role="img" aria-labelledby="anca-title anca-desc">
+  <title id="anca-title">异步的健康检查，为什么也得排队？</title>
+  <desc id="anca-desc">同一个事件循环中，40 个同步聊天请求占满 AnyIO 默认的 40 个名额。只做异步操作的健康检查可直接响应，加了同步鉴权依赖就要等待名额。</desc>
+  <defs>
+    <marker id="anca-arr" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="#42637A"/>
+    </marker>
+  </defs>
+  <rect width="658" height="277" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="anca-chat">
+      <rect x="17" y="15" width="624" height="110" rx="7" fill="#E0EDF6"/>
+      <text x="33" y="49" text-anchor="start" font-size="20" fill="#254F73" font-weight="640" data-text-role="key">40 个同步 /chat 请求</text>
+      <text x="33" y="82" text-anchor="start" font-size="17" fill="#232A2B" font-weight="500">都在工作线程里等模型响应</text>
+      <rect x="313" y="30" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="328" y="30" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="343" y="30" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="358" y="30" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="373" y="30" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="388" y="30" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="403" y="30" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="418" y="30" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="433" y="30" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="448" y="30" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="463" y="30" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="478" y="30" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="493" y="30" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="508" y="30" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="523" y="30" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="538" y="30" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="553" y="30" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="568" y="30" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="583" y="30" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="598" y="30" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="313" y="51" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="328" y="51" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="343" y="51" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="358" y="51" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="373" y="51" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="388" y="51" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="403" y="51" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="418" y="51" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="433" y="51" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="448" y="51" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="463" y="51" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="478" y="51" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="493" y="51" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="508" y="51" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="523" y="51" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="538" y="51" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="553" y="51" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="568" y="51" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="583" y="51" width="12" height="17" rx="2" fill="#38617D"/>
+      <rect x="598" y="51" width="12" height="17" rx="2" fill="#38617D"/>
+      <text x="461" y="101" text-anchor="middle" font-size="19" fill="#254F73" font-weight="650" data-text-role="key">AnyIO 名额已用 40 / 40</text>
+    </g>
+    <g id="anca-health">
+      <rect x="17" y="152" width="171" height="74" rx="7" fill="#FFFEFB" stroke="#CED6D5"/>
+      <text x="102" y="183" text-anchor="middle" font-size="17" fill="#465458" font-weight="580">异步接口</text>
+      <text x="102" y="210" text-anchor="middle" font-size="21" fill="#232A2B" font-weight="640" font-family="Menlo, Consolas, monospace" data-text-role="key">/health</text>
+      <path d="M190 171H202L216 161H233" fill="none" stroke="#42637A" stroke-width="1.9" marker-end="url(#anca-arr)"/>
+      <rect x="237" y="140" width="203" height="42" rx="7" fill="#DCEFE6"/>
+      <text x="338" y="168" text-anchor="middle" font-size="18" fill="#125D4D" font-weight="620">无同步依赖</text>
+      <path d="M443 161H480" fill="none" stroke="#42637A" stroke-width="1.9" marker-end="url(#anca-arr)"/>
+      <rect x="484" y="140" width="157" height="42" rx="7" fill="#DCEFE6"/>
+      <text x="563" y="168" text-anchor="middle" font-size="20" fill="#125D4D" font-weight="650" data-text-role="key">可直接响应</text>
+      <path d="M190 207H202L216 220H233" fill="none" stroke="#42637A" stroke-width="1.9" marker-end="url(#anca-arr)"/>
+      <rect x="237" y="199" width="203" height="42" rx="7" fill="#FBE5DC"/>
+      <text x="338" y="227" text-anchor="middle" font-size="18" fill="#9A3B20" font-weight="620">先执行同步鉴权</text>
+      <path d="M443 220H480" fill="none" stroke="#42637A" stroke-width="1.9" marker-end="url(#anca-arr)"/>
+      <rect x="484" y="199" width="157" height="42" rx="7" fill="#FBE5DC"/>
+      <text x="563" y="227" text-anchor="middle" font-size="20" fill="#9A3B20" font-weight="650" data-text-role="key">等待名额</text>
+    </g>
+    <text x="17" y="262" text-anchor="start" font-size="15" fill="#465458" font-weight="450">调大 asyncio 默认线程池，改变不了 AnyIO 的可用名额。</text>
+    <text x="641" y="262" text-anchor="end" font-size="14" fill="#465458" font-weight="650">JavaGuide</text>
+  </g>
+</svg>

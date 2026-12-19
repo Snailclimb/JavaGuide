@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="656" height="304" viewBox="0 0 656 304" lang="zh-CN" role="img" aria-labelledby="size-title size-desc">
+  <title id="size-title">两个列表的 getsizeof 结果一样，为什么算上整数后相差约 28 MB？</title>
+  <desc id="size-desc">两份列表各有 100 万个指针，每个指针占 8 字节，另有 56 字节开销。图中只展开前两个和最后一个位置。列表 a 的指针分别指向不同整数，列表 b 的所有指针都指向同一个整数 1000。把不同的整数对象各算一次，总大小分别约为 36 MB 和 8 MB。</desc>
+  <defs>
+    <marker id="size-ref" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#315570"/>
+    </marker>
+  </defs>
+  <rect width="656" height="304" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <text x="17" y="29" font-size="18" font-weight="620">每个列表本身</text>
+    <text x="638" y="29" text-anchor="end" font-size="17" fill="#315570">56 字节 + 100 万个指针 × 8 字节 = <tspan font-weight="650">8,000,056 字节</tspan></text>
+    <g id="size-arrays" text-anchor="middle">
+      <rect x="11" y="45" width="311" height="216" rx="10" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <rect x="334" y="45" width="311" height="216" rx="10" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <g font-family="Menlo, Consolas, monospace" font-size="17" font-weight="600">
+        <text x="166" y="73">a = list(range(1_000_000))</text>
+        <text x="489" y="73">b = [1000] * 1_000_000</text>
+      </g>
+      <g fill="#EDF3F7" stroke="#AFC6D6">
+        <rect id="size-a" data-node="true" x="28" y="88" width="277" height="34" rx="5"/>
+        <rect id="size-b" data-node="true" x="351" y="88" width="277" height="34" rx="5"/>
+        <path d="M89 88V122 M150 88V122 M215 88V122 M412 88V122 M473 88V122 M538 88V122"/>
+      </g>
+      <g fill="#315570" font-size="15">
+        <text x="58" y="110">指针</text>
+        <text x="119" y="110">指针</text>
+        <text x="182" y="110">···</text>
+        <text x="260" y="110">指针</text>
+        <text x="381" y="110">指针</text>
+        <text x="442" y="110">指针</text>
+        <text x="505" y="110">···</text>
+        <text x="583" y="110">指针</text>
+      </g>
+    </g>
+    <g id="size-distinct">
+      <g fill="#FBEED5" stroke="#D9BA85">
+        <rect id="size-zero" data-node="true" x="34" y="156" width="48" height="38" rx="7"/>
+        <rect id="size-one" data-node="true" x="95" y="156" width="48" height="38" rx="7"/>
+        <rect id="size-last" data-node="true" x="215" y="156" width="90" height="38" rx="7"/>
+      </g>
+      <g stroke="#315570" stroke-width="2" fill="none" marker-end="url(#size-ref)">
+        <path d="M58 123V154" data-from="size-a" data-to="size-zero"/>
+        <path d="M119 123V154" data-from="size-a" data-to="size-one"/>
+        <path d="M260 123V154" data-from="size-a" data-to="size-last"/>
+      </g>
+      <g fill="#784910" font-family="Menlo, Consolas, monospace" text-anchor="middle" font-size="19" font-weight="600">
+        <text x="58" y="182">0</text>
+        <text x="119" y="182">1</text>
+        <text x="181" y="182">···</text>
+        <text x="260" y="182">999999</text>
+      </g>
+      <text x="166" y="218" text-anchor="middle">计入 100 万个不同的整数对象</text>
+      <text x="166" y="249" text-anchor="middle" fill="#784910" font-size="25" font-weight="670" data-text-role="key">约 36 MB</text>
+    </g>
+    <g id="size-shared">
+      <rect id="size-thousand" data-node="true" x="420" y="156" width="138" height="38" rx="7" fill="#DFEFE7" stroke="#9EC5B6"/>
+      <g stroke="#315570" stroke-width="2" fill="none" marker-end="url(#size-ref)">
+        <path d="M381 123L438 154" data-from="size-b" data-to="size-thousand"/>
+        <path d="M442 123L483 154" data-from="size-b" data-to="size-thousand"/>
+        <path d="M583 123L540 154" data-from="size-b" data-to="size-thousand"/>
+      </g>
+      <text x="489" y="182" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="20" font-weight="600" fill="#135F4C">1000</text>
+      <text x="489" y="218" text-anchor="middle">同一个整数对象只计一次</text>
+      <text x="489" y="249" text-anchor="middle" fill="#135F4C" font-size="25" font-weight="670" data-text-role="key">约 8 MB</text>
+    </g>
+    <text x="17" y="288" font-size="15" fill="#465458">本例每个整数对象按 28 字节估算，包含对象头和数值数据。</text>
+    <text x="638" y="288" text-anchor="end" font-size="14" font-weight="650" fill="#536262">JavaGuide</text>
+  </g>
+</svg>

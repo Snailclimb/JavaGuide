@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="646" height="288" viewBox="0 0 646 288" lang="zh-CN" role="img" aria-labelledby="sntr-title sntr-desc">
+  <title id="sntr-title">错误记录留得越多，文件数据也会跟着涨吗？</title>
+  <desc id="sntr-desc">每轮新增 10 条异常记录，相对初始快照，保存全部异常时文件数据增量依次为 10、20、30 MiB，只保留最近 10 个异常时三轮均为 10 MiB，只存错误消息时三轮均为 0 MiB。</desc>
+  <rect width="646" height="288" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <text x="18" y="33" text-anchor="start" font-size="19" fill="#232A2B" font-weight="650" data-text-role="key">相对初始快照，文件数据多占了多少内存？</text>
+    <text x="623" y="33" text-anchor="end" font-size="16" fill="#465458" font-weight="530">单位 MiB</text>
+    <g id="sntr-axes">
+      <text x="50" y="217" text-anchor="end" font-size="17" fill="#465458" font-weight="550">0</text>
+      <path d="M62 211H407" fill="none" stroke="#CED6D5" stroke-width="1.25" stroke-dasharray="5 4"/>
+      <text x="50" y="169" text-anchor="end" font-size="17" fill="#465458" font-weight="550">10</text>
+      <path d="M62 163H407" fill="none" stroke="#CED6D5" stroke-width="1.25" stroke-dasharray="5 4"/>
+      <text x="50" y="121" text-anchor="end" font-size="17" fill="#465458" font-weight="550">20</text>
+      <path d="M62 115H407" fill="none" stroke="#CED6D5" stroke-width="1.25" stroke-dasharray="5 4"/>
+      <text x="50" y="73" text-anchor="end" font-size="17" fill="#465458" font-weight="550">30</text>
+      <path d="M62 67H407" fill="none" stroke="#CED6D5" stroke-width="1.25" stroke-dasharray="5 4"/>
+      <text x="98" y="244" text-anchor="middle" font-size="16" fill="#465458" font-weight="560">第 1 轮</text>
+      <text x="240" y="244" text-anchor="middle" font-size="16" fill="#465458" font-weight="560">第 2 轮</text>
+      <text x="382" y="244" text-anchor="middle" font-size="16" fill="#465458" font-weight="560">第 3 轮</text>
+    </g>
+    <g id="sntr-series">
+      <path d="M98 163L240 115L382 67" fill="none" stroke="#9A3B20" stroke-width="3"/>
+      <circle cx="98" cy="163" r="10" fill="#9A3B20" stroke="#FAF9F6" stroke-width="2"/>
+      <circle cx="240" cy="115" r="6" fill="#9A3B20" stroke="#FAF9F6" stroke-width="2"/>
+      <circle cx="382" cy="67" r="6" fill="#9A3B20" stroke="#FAF9F6" stroke-width="2"/>
+      <path d="M391 67H423" fill="none" stroke="#9A3B20" stroke-width="1.6"/>
+      <text x="432" y="73" text-anchor="start" font-size="17" fill="#9A3B20" font-weight="580">保存全部异常</text>
+      <text x="624" y="74" text-anchor="end" font-size="22" fill="#9A3B20" font-weight="680" data-text-role="key">30</text>
+      <path d="M98 163L240 163L382 163" fill="none" stroke="#254F73" stroke-width="3"/>
+      <circle cx="98" cy="163" r="6" fill="#254F73" stroke="#FAF9F6" stroke-width="2"/>
+      <circle cx="240" cy="163" r="6" fill="#254F73" stroke="#FAF9F6" stroke-width="2"/>
+      <circle cx="382" cy="163" r="6" fill="#254F73" stroke="#FAF9F6" stroke-width="2"/>
+      <path d="M391 163H423" fill="none" stroke="#254F73" stroke-width="1.6"/>
+      <text x="432" y="169" text-anchor="start" font-size="17" fill="#254F73" font-weight="580">只留最近 10 个异常</text>
+      <text x="624" y="170" text-anchor="end" font-size="22" fill="#254F73" font-weight="680" data-text-role="key">10</text>
+      <path d="M98 211L240 211L382 211" fill="none" stroke="#125D4D" stroke-width="3"/>
+      <circle cx="98" cy="211" r="6" fill="#125D4D" stroke="#FAF9F6" stroke-width="2"/>
+      <circle cx="240" cy="211" r="6" fill="#125D4D" stroke="#FAF9F6" stroke-width="2"/>
+      <circle cx="382" cy="211" r="6" fill="#125D4D" stroke="#FAF9F6" stroke-width="2"/>
+      <path d="M391 211H423" fill="none" stroke="#125D4D" stroke-width="1.6"/>
+      <text x="432" y="217" text-anchor="start" font-size="17" fill="#125D4D" font-weight="580">只保存错误消息</text>
+      <text x="624" y="218" text-anchor="end" font-size="22" fill="#125D4D" font-weight="680" data-text-role="key">0</text>
+    </g>
+    <text x="17" y="273" text-anchor="start" font-size="15" fill="#465458" font-weight="450">只统计分配文件数据那一行。0 不代表错误消息不占内存。</text>
+    <text x="629" y="273" text-anchor="end" font-size="14" fill="#465458" font-weight="650">JavaGuide</text>
+  </g>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="656" height="264" viewBox="0 0 656 264" lang="zh-CN" role="img" aria-labelledby="flush-title flush-desc">
+  <title id="flush-title">两种写法都拿到了 order.id，明细写入失败后订单还在吗？</title>
+  <desc id="flush-desc">上方先调用 commit()，订单 INSERT 成功并提交。明细 INSERT 失败后，rollback() 只回滚第二个事务。下方用 flush() 写入订单取得主键，订单和明细都在第一个事务里。明细写入失败，订单也会回滚。</desc>
+  <defs>
+    <marker id="flush-arrow" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="#315570"/>
+    </marker>
+  </defs>
+  <rect width="656" height="264" rx="13" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#232A2B" stroke-linejoin="round">
+    <text x="16" y="28" font-weight="620" font-size="18">订单写入成功，已拿到 <tspan font-family="Menlo, Consolas, monospace">order.id</tspan></text>
+    <text x="638" y="27" text-anchor="end" fill="#465458">边框标出事务范围</text>
+    <g text-anchor="middle">
+      <g id="flush-two-transactions">
+        <rect id="flush-first" data-node="true" x="14" y="42" width="190" height="84" rx="8" fill="#EDF3F7" stroke="#92ADBE" stroke-width="1.5"/>
+        <text x="109" y="66" font-size="16" fill="#315570">事务 1 · INSERT 订单</text>
+        <text x="109" y="104" font-family="Menlo, Consolas, monospace" font-weight="650" font-size="22" fill="#244F6B">commit()</text>
+        <rect id="flush-second" data-node="true" x="235" y="42" width="253" height="84" rx="8" fill="#FCF1E9" stroke="#D8A58F" stroke-width="1.5"/>
+        <text x="361" y="66" fill="#893C23">事务 2 · INSERT 明细失败</text>
+        <text x="361" y="104" font-family="Menlo, Consolas, monospace" font-size="20" font-weight="600" fill="#893C23">rollback()</text>
+        <path d="M204 84H233" data-from="flush-first" data-to="flush-second" stroke="#315570" stroke-width="1.8" marker-end="url(#flush-arrow)"/>
+        <path d="M488 84H515" data-from="flush-second" data-to="flush-remains" stroke="#315570" stroke-width="1.8" marker-end="url(#flush-arrow)"/>
+        <rect id="flush-remains" data-node="true" x="517" y="50" width="125" height="68" rx="8" fill="#FAE8C6"/>
+        <text x="579" y="75" fill="#784910">只回滚事务 2</text>
+        <text x="579" y="105" font-size="23" font-weight="670" data-text-role="key" fill="#784910">订单还在</text>
+      </g>
+      <g id="flush-one-transaction">
+        <rect id="flush-together" data-node="true" x="14" y="141" width="474" height="84" rx="8" fill="#FCF1E9" stroke="#D8A58F" stroke-width="1.5"/>
+        <text x="109" y="165" fill="#893C23">事务 1 · INSERT 订单</text>
+        <text x="109" y="203" font-family="Menlo, Consolas, monospace" font-weight="650" font-size="22" fill="#244F6B">flush()</text>
+        <text x="361" y="165" fill="#893C23">同一事务 · INSERT 明细失败</text>
+        <text x="361" y="203" font-family="Menlo, Consolas, monospace" font-size="20" font-weight="600" fill="#893C23">rollback()</text>
+        <path d="M190 196H256" stroke="#315570" stroke-width="1.8" marker-end="url(#flush-arrow)"/>
+        <path d="M488 183H515" data-from="flush-together" data-to="flush-undone" stroke="#315570" stroke-width="1.8" marker-end="url(#flush-arrow)"/>
+        <rect id="flush-undone" data-node="true" x="517" y="149" width="125" height="68" rx="8" fill="#DFEFE7"/>
+        <text x="579" y="174" fill="#125D4D">回滚事务 1</text>
+        <text x="579" y="204" font-size="23" font-weight="670" data-text-role="key" fill="#125D4D">订单未保存</text>
+      </g>
+    </g>
+    <text x="16" y="250" font-size="15" fill="#465458">flush() 可以先取得订单号，把提交留到明细写入成功之后。</text>
+    <text x="640" y="250" text-anchor="end" font-size="14" fill="#536262" font-weight="650">JavaGuide</text>
+  </g>
+</svg>

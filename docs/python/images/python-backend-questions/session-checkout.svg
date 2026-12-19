@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="242" viewBox="0 0 620 242" lang="zh-CN" role="img" aria-labelledby="checkout-title checkout-desc">
+  <title id="checkout-title">Session 查完一笔订单，连接就归还了吗？</title>
+  <desc id="checkout-desc">SQLAlchemy 默认事务管理下，新建的 Session 首次查询订单 1001 时通过 Engine 获取 Connection，执行 SELECT。结果已读完、事务尚未结束时，Session 仍占用这条数据库连接。提交或回滚后，底层连接归还给连接池。</desc>
+  <rect width="620" height="242" rx="13" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#232A2B" stroke-linecap="round">
+    <g id="checkout-example">
+      <text x="16" y="29" font-family="Menlo, Consolas, monospace" font-size="18" font-weight="630">session.get(Order, 1001)</text>
+      <text x="604" y="28" text-anchor="end" fill="#465458">通过 Engine 获取 Connection</text>
+    </g>
+    <g id="checkout-axis" text-anchor="middle">
+      <path d="M50 76 H601" stroke="#89989B" stroke-width="1.5"/>
+      <path d="M599 71 L608 76 L599 81 Z" fill="#677C80"/>
+      <path d="M100 76 V197 M224 76 V197 M364 76 V197 M502 76 V197" stroke="#A6B0AE" stroke-dasharray="3 4" fill="none"/>
+      <g fill="#315570" font-size="17" font-weight="580">
+        <text x="100" y="62">新建 Session</text>
+        <text x="224" y="62">首次查库</text>
+        <text x="364" y="62">读完结果</text>
+        <text x="502" y="62">提交或回滚</text>
+        <circle cx="100" cy="76" r="4"/>
+        <circle cx="224" cy="76" r="4"/>
+        <circle cx="364" cy="76" r="4"/>
+        <circle cx="502" cy="76" r="4"/>
+      </g>
+    </g>
+    <g id="checkout-session" text-anchor="middle">
+      <text x="50" y="118" font-size="17" font-weight="650">Session</text>
+      <rect x="101" y="91" width="504" height="42" rx="7" fill="#ECEEEB"/>
+      <rect x="225" y="91" width="138" height="42" fill="#DFEBF3"/>
+      <rect x="365" y="91" width="136" height="42" fill="#FAEFD4"/>
+      <text x="162" y="118" fill="#465458">尚未发 SQL</text>
+      <text x="294" y="118" fill="#315570" font-weight="600">执行 SELECT</text>
+      <text x="433" y="118" fill="#784910" font-weight="600">事务尚未结束</text>
+      <text x="554" y="118" fill="#465458">事务结束</text>
+    </g>
+    <g id="checkout-connection" text-anchor="middle">
+      <text x="50" y="178" font-size="17" font-weight="650">数据库连接</text>
+      <rect x="101" y="145" width="504" height="52" rx="7" fill="#DFEFE7"/>
+      <path d="M224 145 H502 V197 H224Z" fill="#F8E5C2"/>
+      <path d="M364 147 V195" stroke="#B0782D" stroke-dasharray="3 4"/>
+      <text x="162" y="178" font-size="18" font-weight="580" fill="#15594A">尚未借用</text>
+      <text x="294" y="178" font-size="18" font-weight="580" fill="#784910">已借出</text>
+      <text x="433" y="179" font-size="24" font-weight="700" data-text-role="key" fill="#824806">仍被占用</text>
+      <text x="554" y="179" font-size="24" font-weight="700" data-text-role="key" fill="#11604C">已归还</text>
+    </g>
+    <text x="16" y="226" fill="#465458">连接回到池里后，同一个 Session 下次查库时可以重新借连接。</text>
+    <text x="604" y="226" text-anchor="end" font-size="14" font-weight="650" fill="#536262">JavaGuide</text>
+  </g>
+</svg>

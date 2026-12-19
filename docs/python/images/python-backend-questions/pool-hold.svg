@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="656" height="260" viewBox="0 0 656 260" lang="zh-CN" role="img" aria-labelledby="poho-title poho-desc">
+  <title id="poho-title">查询只花了 20 毫秒，为什么平均要占用 100 条连接？</title>
+  <desc id="poho-desc">每秒借出 100 次连接。查完就还，平均占用 2 条。等 980 毫秒的物流请求结束再还，平均需要 100 条。</desc>
+  <rect width="656" height="260" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <text x="18" y="35" text-anchor="start" font-size="20" fill="#232A2B" font-weight="640" data-text-role="key">每秒借 100 次，每次请求耗时 1 秒</text>
+    <text x="560" y="34" text-anchor="middle" font-size="17" fill="#465458" font-weight="560">平均占用</text>
+    <g id="poho-early">
+      <text x="18" y="73" text-anchor="start" font-size="18" fill="#125D4D" font-weight="630">查完就还，占用 20 毫秒</text>
+      <rect x="19" y="86" width="420" height="36" rx="2" fill="#EAEDEA"/>
+      <rect x="19" y="86" width="8.4" height="36" rx="2" fill="#125D4D"/>
+      <text x="231" y="111" text-anchor="middle" font-size="17" fill="#465458" font-weight="570">等物流的 980 毫秒，连接可复用</text>
+      <text x="560" y="81" text-anchor="middle" font-size="26" fill="#125D4D" font-weight="670" data-text-role="key">2 条</text>
+      <text x="560" y="111" text-anchor="middle" font-size="17" fill="#465458" font-weight="550" font-family="Menlo, Consolas, monospace">100 × 0.02</text>
+    </g>
+    <g id="poho-late">
+      <text x="18" y="166" text-anchor="start" font-size="18" fill="#9A3B20" font-weight="630">等物流返回再还，占用 1 秒</text>
+      <rect x="19" y="180" width="420" height="36" rx="2" fill="#FBE5DC"/>
+      <rect x="19" y="180" width="8.4" height="36" rx="2" fill="#9A3B20"/>
+      <text x="231" y="205" text-anchor="middle" font-size="17" fill="#9A3B20" font-weight="600">等物流时也一直占着连接</text>
+      <text x="560" y="175" text-anchor="middle" font-size="26" fill="#9A3B20" font-weight="670" data-text-role="key">100 条</text>
+      <text x="560" y="205" text-anchor="middle" font-size="17" fill="#465458" font-weight="550" font-family="Menlo, Consolas, monospace">100 × 1.00</text>
+    </g>
+    <path d="M18 138H638" fill="none" stroke="#CED6D5" stroke-width="1.5"/>
+    <path d="M463 49V122M463 150V220" fill="none" stroke="#CED6D5" stroke-width="1.5"/>
+    <text x="17" y="245" text-anchor="start" font-size="15" fill="#465458" font-weight="450">按平稳流量估算。平均占用量 = 每秒借用次数 × 平均占用秒数。</text>
+    <text x="639" y="245" text-anchor="end" font-size="14" fill="#465458" font-weight="650">JavaGuide</text>
+  </g>
+</svg>

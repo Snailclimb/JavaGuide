@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="634" height="272" viewBox="0 0 634 272" lang="zh-CN" role="img" aria-labelledby="sesc-title sesc-desc">
+  <title id="sesc-title">两批订单各自建一个信号量，会有多少个查询同时执行？</title>
+  <desc id="sesc-desc">同一个进程、同一个事件循环中，两批订单各用一个 Semaphore(10) 最多有 20 个查询同时执行。共用一个信号量，两批合计最多 10 个。</desc>
+  <defs>
+    <marker id="sesc-arr" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="#42637A"/>
+    </marker>
+  </defs>
+  <rect width="634" height="272" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="sesc-separate">
+      <text x="18" y="34" text-anchor="start" font-size="20" fill="#232A2B" font-weight="650" data-text-role="key">每次请求各建一个</text>
+      <text x="90" y="69" text-anchor="middle" font-size="17" fill="#232A2B" font-weight="540">订单批次 A</text>
+      <path d="M155 63H203" fill="none" stroke="#42637A" stroke-width="1.9" marker-end="url(#sesc-arr)"/>
+      <rect x="209" y="45" width="196" height="36" rx="7" fill="#DCEFE6"/>
+      <rect x="219" y="51" width="14" height="24" rx="3" fill="#236B5A"/>
+      <rect x="237" y="51" width="14" height="24" rx="3" fill="#236B5A"/>
+      <rect x="255" y="51" width="14" height="24" rx="3" fill="#236B5A"/>
+      <rect x="273" y="51" width="14" height="24" rx="3" fill="#236B5A"/>
+      <rect x="291" y="51" width="14" height="24" rx="3" fill="#236B5A"/>
+      <rect x="309" y="51" width="14" height="24" rx="3" fill="#236B5A"/>
+      <rect x="327" y="51" width="14" height="24" rx="3" fill="#236B5A"/>
+      <rect x="345" y="51" width="14" height="24" rx="3" fill="#236B5A"/>
+      <rect x="363" y="51" width="14" height="24" rx="3" fill="#236B5A"/>
+      <rect x="381" y="51" width="14" height="24" rx="3" fill="#236B5A"/>
+      <text x="90" y="109" text-anchor="middle" font-size="17" fill="#232A2B" font-weight="540">订单批次 B</text>
+      <path d="M155 103H203" fill="none" stroke="#42637A" stroke-width="1.9" marker-end="url(#sesc-arr)"/>
+      <rect x="209" y="85" width="196" height="36" rx="7" fill="#DCEFE6"/>
+      <rect x="219" y="91" width="14" height="24" rx="3" fill="#236B5A"/>
+      <rect x="237" y="91" width="14" height="24" rx="3" fill="#236B5A"/>
+      <rect x="255" y="91" width="14" height="24" rx="3" fill="#236B5A"/>
+      <rect x="273" y="91" width="14" height="24" rx="3" fill="#236B5A"/>
+      <rect x="291" y="91" width="14" height="24" rx="3" fill="#236B5A"/>
+      <rect x="309" y="91" width="14" height="24" rx="3" fill="#236B5A"/>
+      <rect x="327" y="91" width="14" height="24" rx="3" fill="#236B5A"/>
+      <rect x="345" y="91" width="14" height="24" rx="3" fill="#236B5A"/>
+      <rect x="363" y="91" width="14" height="24" rx="3" fill="#236B5A"/>
+      <rect x="381" y="91" width="14" height="24" rx="3" fill="#236B5A"/>
+      <path d="M415 52h12v62h-12M427 83h17" fill="none" stroke="#465458" stroke-width="1.6"/>
+      <text x="530" y="80" text-anchor="middle" font-size="24" fill="#9A3B20" font-weight="680" data-text-role="key">最多 20 个</text>
+      <text x="530" y="106" text-anchor="middle" font-size="18" fill="#465458" font-weight="500" font-family="Menlo, Consolas, monospace">10 + 10</text>
+    </g>
+    <path d="M17 135H617" fill="none" stroke="#CED6D5" stroke-width="1.5"/>
+    <g id="sesc-shared">
+      <text x="18" y="166" text-anchor="start" font-size="20" fill="#232A2B" font-weight="650" data-text-role="key">应用启动时建一个</text>
+      <text x="90" y="198" text-anchor="middle" font-size="17" fill="#232A2B" font-weight="540">订单批次 A</text>
+      <path d="M155 192H166L203 202" fill="none" stroke="#42637A" stroke-width="1.9" marker-end="url(#sesc-arr)"/>
+      <text x="90" y="228" text-anchor="middle" font-size="17" fill="#232A2B" font-weight="540">订单批次 B</text>
+      <path d="M155 222H166L203 212" fill="none" stroke="#42637A" stroke-width="1.9" marker-end="url(#sesc-arr)"/>
+      <rect x="209" y="189" width="196" height="36" rx="7" fill="#DCEFE6"/>
+      <rect x="219" y="195" width="14" height="24" rx="3" fill="#236B5A"/>
+      <rect x="237" y="195" width="14" height="24" rx="3" fill="#236B5A"/>
+      <rect x="255" y="195" width="14" height="24" rx="3" fill="#236B5A"/>
+      <rect x="273" y="195" width="14" height="24" rx="3" fill="#236B5A"/>
+      <rect x="291" y="195" width="14" height="24" rx="3" fill="#236B5A"/>
+      <rect x="309" y="195" width="14" height="24" rx="3" fill="#236B5A"/>
+      <rect x="327" y="195" width="14" height="24" rx="3" fill="#236B5A"/>
+      <rect x="345" y="195" width="14" height="24" rx="3" fill="#236B5A"/>
+      <rect x="363" y="195" width="14" height="24" rx="3" fill="#236B5A"/>
+      <rect x="381" y="195" width="14" height="24" rx="3" fill="#236B5A"/>
+      <text x="530" y="215" text-anchor="middle" font-size="24" fill="#125D4D" font-weight="680" data-text-role="key">最多 10 个</text>
+    </g>
+    <text x="17" y="257" text-anchor="start" font-size="15" fill="#465458" font-weight="450">每个小格代表一个名额。两批订单在同一个事件循环里查询。</text>
+    <text x="617" y="257" text-anchor="end" font-size="14" fill="#465458" font-weight="650">JavaGuide</text>
+  </g>
+</svg>

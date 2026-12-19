@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="276" viewBox="0 0 640 276" lang="zh-CN" role="img" aria-labelledby="py-app-title py-app-desc">
+  <title id="py-app-title">同样在最后一行报错，第一行会打印“开始查询”吗？</title>
+  <desc id="py-app-desc">执行 python app.py 时，CPython 在解释器进程内解析、编译并执行脚本。末行缺少右括号会导致 SyntaxError，没有生成可执行的脚本代码对象，首行也没有执行。末行改为 1 / 0，脚本能通过编译，先打印“开始查询”，再抛出 ZeroDivisionError。</desc>
+  <defs>
+    <marker id="py-app-next" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 8 8">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#315570"/>
+    </marker>
+  </defs>
+  <rect width="640" height="276" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="py-app-process">
+      <rect x="12" y="10" width="616" height="40" rx="8" fill="#E3ECF2"/>
+      <text x="26" y="36" font-family="Menlo, Consolas, monospace" font-weight="650" font-size="19" fill="#254962">python app.py</text>
+      <text x="613" y="36" text-anchor="end" font-weight="550" fill="#315570">脚本在同一个 CPython 解释器进程中运行</text>
+    </g>
+    <g id="py-app-stages" text-anchor="middle" font-weight="600" font-size="17">
+      <text x="111" y="76">app.py 源码</text>
+      <text x="324" y="76">解析与编译</text>
+      <text x="534" y="76">执行字节码</text>
+    </g>
+    <g id="py-app-syntax">
+      <rect id="py-app-code-a" data-node="true" x="12" y="88" width="198" height="74" rx="8" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <rect x="22" y="125" width="178" height="29" rx="5" fill="#F9E9DE"/>
+      <rect id="py-app-stop" data-node="true" x="240" y="88" width="168" height="74" rx="8" fill="#F9E9DE" stroke="#E3BDAB"/>
+      <rect id="py-app-skipped" data-node="true" x="438" y="88" width="190" height="74" rx="8" fill="#F0F0EC" stroke="#B5B8B5" stroke-dasharray="5 4"/>
+      <path d="M211 125 H238" data-from="py-app-code-a" data-to="py-app-stop" fill="none" stroke="#315570" stroke-width="2" marker-end="url(#py-app-next)"/>
+      <path d="M409 125 H422 M423 115 V135" fill="none" stroke="#A84426" stroke-width="3"/>
+      <g font-family="Menlo, Consolas, monospace" font-size="17">
+        <text x="28" y="114">print("开始查询")</text>
+        <text x="28" y="146" font-weight="650" fill="#893C23">print(</text>
+      </g>
+      <text x="191" y="145" text-anchor="end" font-size="15" fill="#893C23">缺少右括号</text>
+      <g text-anchor="middle">
+        <text x="324" y="118" font-family="Menlo, Consolas, monospace" font-size="19" font-weight="650" fill="#96381D">SyntaxError</text>
+        <text x="324" y="146" fill="#713F30">未生成代码对象</text>
+        <text x="533" y="120" font-size="24" font-weight="650" data-text-role="key" fill="#515F61">第一行未执行</text>
+        <text x="533" y="147" fill="#515F61">没有打印“开始查询”</text>
+      </g>
+    </g>
+    <g id="py-app-runtime">
+      <rect id="py-app-code-b" data-node="true" x="12" y="173" width="198" height="74" rx="8" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <rect x="22" y="210" width="178" height="29" rx="5" fill="#FAEFD4"/>
+      <rect id="py-app-compiled" data-node="true" x="240" y="173" width="168" height="74" rx="8" fill="#EDF3F7" stroke="#B7CAD7"/>
+      <rect id="py-app-output" data-node="true" x="438" y="173" width="190" height="74" rx="8" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <path d="M446 173 H620 Q628 173 628 181 V213 H438 V181 Q438 173 446 173Z" fill="#DFEFE7"/>
+      <g fill="none" stroke="#315570" stroke-width="2" marker-end="url(#py-app-next)">
+        <path d="M211 210 H238" data-from="py-app-code-b" data-to="py-app-compiled"/>
+        <path d="M409 210 H436" data-from="py-app-compiled" data-to="py-app-output"/>
+      </g>
+      <g font-family="Menlo, Consolas, monospace" font-size="17">
+        <text x="28" y="199">print("开始查询")</text>
+        <text x="28" y="231" font-weight="650" fill="#784910">1 / 0</text>
+      </g>
+      <g text-anchor="middle">
+        <text x="324" y="204" fill="#254962" font-size="18" font-weight="650">AST → 代码对象</text>
+        <text x="324" y="231" fill="#315570">包含字节码</text>
+        <text x="477" y="199" fill="#15594A" font-size="16">先打印</text>
+        <text x="562" y="201" fill="#11604C" font-size="24" font-weight="650" data-text-role="key">开始查询</text>
+        <text x="533" y="235" font-family="Menlo, Consolas, monospace" font-size="16" font-weight="600" fill="#96381D">ZeroDivisionError</text>
+      </g>
+    </g>
+    <text x="624" y="267" text-anchor="end" font-size="14" font-weight="650" fill="#536262" data-text-role="aux">JavaGuide</text>
+  </g>
+</svg>
