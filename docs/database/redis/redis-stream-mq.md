@@ -136,47 +136,7 @@ Redis 5.0 新增了 `Stream` 数据结构。这是一个基于 Radix Tree（基�
 
 下面这张时序图展示了 Stream 消费者组消息流转与 ACK 机制：
 
-```mermaid
-sequenceDiagram
-    participant P as Producer
-    participant R as Redis Stream<br/>(my_stream)
-    participant CG as Consumer Group<br/>(group_a)
-    participant C1 as Consumer-1
-    participant C2 as Consumer-2
-
-    %% 生产消息
-    P->>R: XADD my_stream * field value
-    R-->>P: 返回 ID = 1001
-
-    %% 消费新消息
-    C1->>R: XREADGROUP GROUP group_a consumer-1<br/>STREAMS my_stream >
-    R-->>C1: 返回消息 1001
-
-    Note over CG: 1️⃣ last_delivered_id 推进到 1001
-    Note over CG: 2️⃣ 1001 进入 PEL (Pending Entries List)
-
-    %% 正常消费
-    alt 正常处理完成
-        C1->>R: XACK my_stream group_a 1001
-        R-->>C1: OK
-        Note over CG: 1001 从 PEL 移除
-    else 消费者崩溃
-        Note over C1: 未 ACK，连接断开
-        Note over CG: 1001 仍在 PEL 中<br/>idle time 持续增长
-
-        C2->>R: XPENDING my_stream group_a
-        R-->>C2: 返回 1001 + idle time
-
-        C2->>R: XCLAIM my_stream group_a consumer-2 60000 1001
-        R-->>C2: 返回 1001
-
-        Note over CG: 1001 转移到 consumer-2
-
-        C2->>R: XACK my_stream group_a 1001
-        R-->>C2: OK
-    end
-
-```
+![消息 1001 交给 consumer-1 后进入待确认列表。若它崩溃，consumer-2 可以认领并处理，再用 XACK 确认](./images/redis-stream-mq/stream-pending-claim.svg)
 
 总的来说，`Stream` 已经可以满足一个消息队列的基本要求了。不过，`Stream` 在实际使用中需要注意以下几点：
 

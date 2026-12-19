@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="618" height="396" viewBox="0 0 618 396" role="img" lang="zh-CN" aria-labelledby="incremental-index-update-title incremental-index-update-desc">
+  <title id="incremental-index-update-title">文档更新后，什么时候能复用旧向量？</title>
+  <desc id="incremental-index-update-desc">Webhook、CDC 或轮询检测变更后投递队列，处理文档并写元数据库、向量库和全文索引。输入文本与编码配置都没变可复用向量，否则重新编码。处理或写入失败、监控异常时重试，必要时转死信队列。</desc>
+  <rect width="618" height="396" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="incremental-index-update-change">
+      <rect x="20" y="23" width="84" height="36" rx="7" fill="#ECEDE9"/>
+      <text x="62" y="47" text-anchor="middle" font-size="16" fill="#535957" font-weight="610">源系统</text>
+      <path d="M108 41L134 41" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M134 41m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="139" y="23" width="116" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="197" y="47" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">变更检测</text>
+      <path d="M259 41L285 41" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M285 41m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="290" y="23" width="110" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="345" y="47" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">消息队列</text>
+      <path d="M404 41L430 41" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M430 41m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="435" y="23" width="128" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="499" y="47" text-anchor="middle" font-size="16" fill="#315570" font-weight="610" data-text-role="key">文档处理</text>
+      <text x="60" y="87" text-anchor="middle" font-size="14" fill="#535957">文档或数据库</text>
+      <text x="202" y="87" text-anchor="middle" font-size="14" fill="#535957">Webhook / CDC / 轮询</text>
+      <text x="501" y="87" text-anchor="middle" font-size="14" fill="#535957">解析、切分、计算哈希</text>
+      <path d="M20 105H565" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+    </g>
+    <g id="incremental-index-update-write">
+      <text x="23" y="135" text-anchor="start" font-size="17" fill="#232A2B" font-weight="610">同步写入三个存储端</text>
+      <text x="564" y="135" text-anchor="end" font-size="15" fill="#315570" font-weight="610">比较输入文本和编码配置</text>
+      <rect x="20" y="162" width="132" height="46" rx="7" fill="#E3ECF2"/>
+      <text x="86" y="191" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">元数据库</text>
+      <rect x="174" y="162" width="132" height="46" rx="7" fill="#E3ECF2"/>
+      <text x="240" y="191" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">全文索引</text>
+      <rect x="333" y="154" width="108" height="32" rx="7" fill="#DDEFE5"/>
+      <text x="387" y="176" text-anchor="middle" font-size="15" fill="#216A53" font-weight="610">均未变化</text>
+      <rect x="456" y="154" width="108" height="32" rx="7" fill="#F6E8CF"/>
+      <text x="510" y="176" text-anchor="middle" font-size="15" fill="#96550F" font-weight="610">有变化</text>
+      <text x="387" y="208" text-anchor="middle" font-size="15" fill="#216A53" font-weight="610">复用旧向量</text>
+      <text x="510" y="208" text-anchor="middle" font-size="15" fill="#96550F" font-weight="610">重新编码</text>
+      <path d="M387 217v10H510v-10" stroke="#315570" stroke-width="1.8" fill="none"/>
+      <path d="M448 227L448 240" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M448 240m-4 -6 4 6 4 -6" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="332" y="245" width="232" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="448" y="269" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">向量库</text>
+      <path d="M86 212L86 293" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M86 293m-4 -6 4 6 4 -6" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <path d="M240 212L240 293" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M240 293m-4 -6 4 6 4 -6" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <path d="M448 284L448 293" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M448 293m-4 -6 4 6 4 -6" stroke="#216A53" stroke-width="1.9" fill="none"/>
+    </g>
+    <g id="incremental-index-update-publish">
+      <rect x="20" y="297" width="544" height="36" rx="7" fill="#DDEFE5"/>
+      <text x="292" y="321" text-anchor="middle" font-size="16" fill="#216A53" font-weight="610" data-text-role="key">核对各端写入状态和召回率，全部就绪再发布</text>
+      <rect x="20" y="344" width="544" height="36" rx="7" fill="#F8E4DE"/>
+      <text x="292" y="368" text-anchor="middle" font-size="15" fill="#A04331" font-weight="610">处理、写入或监控异常时，可转入死信队列，只有重试才重新入队</text>
+      <path d="M568 362H589V11H348V20" stroke="#A04331" stroke-width="1.7" fill="none" stroke-dasharray="5 4"/>
+      <path d="M348 20m-4 -6 4 6 4 -6" stroke="#A04331" stroke-width="1.9" fill="none"/>
+    </g>
+  </g>
+</svg>

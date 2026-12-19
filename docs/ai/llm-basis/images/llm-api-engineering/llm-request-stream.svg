@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="280" viewBox="0 0 540 280" role="img" lang="zh-CN" aria-labelledby="llm-request-stream-title llm-request-stream-desc">
+  <title id="llm-request-stream-title">一次流式调用经过哪些系统？</title>
+  <desc id="llm-request-stream-desc">业务服务校验用户请求，组装 Prompt 后通过网关调用供应商 API。供应商返回流式事件，服务端解析增量，把结果交给前端、存储与观测系统。</desc>
+  <rect width="540" height="280" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="llm-request-stream-request">
+      <circle cx="30" cy="30" r="11" fill="#315570"/>
+      <text x="30" y="35" text-anchor="middle" font-size="14" fill="#FFFEFA" font-weight="610">1</text>
+      <text x="52" y="36" text-anchor="start" font-size="17" fill="#232A2B" font-weight="610">发送请求</text>
+      <path d="M20 48H520" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+      <rect x="20" y="66" width="80" height="36" rx="7" fill="#ECEDE9"/>
+      <text x="60" y="90" text-anchor="middle" font-size="16" fill="#535957" font-weight="610">用户请求</text>
+      <path d="M104 84L143 84" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M143 84m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="148" y="66" width="86" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="191" y="90" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">业务服务</text>
+      <path d="M238 84L277 84" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M277 84m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="282" y="66" width="110" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="337" y="90" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">组装 Prompt</text>
+      <path d="M396 84L435 84" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M435 84m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="440" y="66" width="80" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="480" y="90" text-anchor="middle" font-size="16" fill="#315570" font-weight="610" data-text-role="key">模型网关</text>
+      <text x="191" y="124" text-anchor="middle" font-size="14" fill="#535957">身份、权限</text>
+      <text x="337" y="124" text-anchor="middle" font-size="14" fill="#535957">检查 Token 预算</text>
+      <path d="M479 104L479 147" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M479 147m-4 -6 4 6 4 -6" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="427" y="150" width="104" height="36" rx="7" fill="#F6E8CF"/>
+      <text x="479" y="174" text-anchor="middle" font-size="16" fill="#96550F" font-weight="610">供应商 API</text>
+    </g>
+    <g id="llm-request-stream-response">
+      <circle cx="30" cy="170" r="11" fill="#216A53"/>
+      <text x="30" y="175" text-anchor="middle" font-size="14" fill="#FFFEFA" font-weight="610">2</text>
+      <text x="52" y="176" text-anchor="start" font-size="17" fill="#232A2B" font-weight="610">接收增量</text>
+      <path d="M479 187v32q0 8-8 8H404" stroke="#535957" stroke-width="1.8" fill="none" stroke-dasharray="5 4"/>
+      <path d="M404 227m6 -4 -6 4 6 4" stroke="#535957" stroke-width="1.9" fill="none"/>
+      <rect x="303" y="209" width="96" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="351" y="233" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">流式事件</text>
+      <path d="M299 227L266 227" stroke="#535957" stroke-width="1.8" fill="none" stroke-dasharray="5 4" data-connector="true"/>
+      <path d="M266 227m6 -4 -6 4 6 4" stroke="#535957" stroke-width="1.9" fill="none"/>
+      <rect x="165" y="209" width="96" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="213" y="233" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">增量解析</text>
+      <path d="M160 227L128 227" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M128 227m6 -4 -6 4 6 4" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <rect x="20" y="197" width="104" height="60" rx="7" fill="#DDEFE5"/>
+      <text x="72" y="223" text-anchor="middle" font-size="16" fill="#216A53" font-weight="610">前端展示</text>
+      <text x="72" y="245" text-anchor="middle" font-size="14" fill="#535957">落库与观测</text>
+    </g>
+  </g>
+</svg>

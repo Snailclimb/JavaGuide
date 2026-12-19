@@ -67,57 +67,13 @@ CAP 理论的提出者布鲁尔在提出 CAP 猜想的时候，并没有对 **Co
 
 下面这张图展示了 CAP 理论的核心权衡和常见系统的倾向：
 
-```mermaid
-flowchart TB
-    %% 核心语义配色
-    classDef cap fill:#E99151,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef cp fill:#3498DB,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef ap fill:#27AE60,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef caution fill:#F39C12,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef danger fill:#C44545,color:#FFFFFF,stroke:none,rx:10,ry:10
-
-    P[分区容错性 P<br/>Partition Tolerance]:::cap
-    P -->|网络分区发生| Choice{分区时权衡 C 与 A}:::caution
-    Choice -->|倾向 C| CP[一致性优先<br/>牺牲可用性]:::cp
-    Choice -->|倾向 A| AP[可用性优先<br/>牺牲一致性]:::ap
-
-    CP --> ZK[ ZooKeeper<br/>etcd ]:::cp
-    CP --> UseCP[应用场景：<br/>分布式锁、配置管理]:::cp
-
-    AP --> Eureka[ Eureka<br/>Cassandra ]:::ap
-    AP --> UseAP[应用场景：<br/>服务注册中心、社交动态]:::ap
-
-    CA[仅单机系统<br/>可实现 CA]:::danger -.->|有分区时不可行| Choice
-
-    linkStyle default stroke-width:2px,stroke:#333333,opacity:0.8
-```
+![网络分区时，CP 可能拒绝请求以保证强一致，AP 继续响应但可能返回旧值](./images/cap-and-base-theorem/cap-partition.svg)
 
 这里需要引入 **PACELC 理论**（CAP 的扩展）来更全面地解释：
 
 Daniel J. Abadi 提出的 PACELC 理论指出：**如果存在分区（P），必须在可用性（A）和一致性（C）之间选择；否则（E，Else），必须在延迟（L）和一致性（C）之间选择。**
 
-```mermaid
-flowchart TB
-    %% 核心语义配色
-    classDef question fill:#95A5A6,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef choice fill:#E99151,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef consistency fill:#3498DB,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef availability fill:#27AE60,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef latency fill:#9B59B6,color:#FFFFFF,stroke:none,rx:10,ry:10
-
-    Q{是否存在分区 P?}:::question
-
-    Q -->|是 Partition| PAC[权衡 A 与 C]:::choice
-    Q -->|否 Else| ELC[权衡 L 与 C]:::choice
-
-    PAC --> PA[选择可用性 A<br/>Cassandra AP]:::availability
-    PAC --> PC[选择一致性 C<br/>ZooKeeper CP]:::consistency
-
-    ELC --> LC[选择低延迟 L<br/>MySQL 异步复制]:::latency
-    ELC --> EC[选择强一致 C<br/>MySQL 半同步复制]:::consistency
-
-    linkStyle default stroke-width:2px,stroke:#333333,opacity:0.8
-```
+![网络分区时权衡可用性和一致性，网络正常时权衡延迟和一致性](./images/cap-and-base-theorem/pacelc-tradeoffs.svg)
 
 实际意义：即使无网络分区，分布式系统仍需在低延迟（异步复制）和强一致（同步复制）之间权衡。例如：
 
@@ -192,29 +148,7 @@ flowchart TB
 
 一个典型的忽视 CAP 导致的级联雪崩场景：
 
-```mermaid
-flowchart TB
-    %% 核心语义配色
-    classDef start fill:#95A5A6,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef process fill:#3498DB,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef warning fill:#F39C12,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef danger fill:#C44545,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef solution fill:#27AE60,color:#FFFFFF,stroke:none,rx:10,ry:10
-
-    Start[网络分区发生]:::start --> P1[Redis 集群主从分离<br/>AP 架构数据不一致]:::process
-    P1 --> P2[限流计数器读到旧值<br/>以为未限流]:::warning
-    P2 --> P3[大量请求同时打到后端]:::warning
-    P3 --> P4[服务线程池耗尽]:::danger
-    P4 --> P5[RPC 调用超时堆积]:::danger
-    P5 --> P6[整个调用链路雪崩]:::danger
-
-    P2 -.->|理解 CAP 属性| S1[选择合适组件]:::solution
-    P3 -.->|多层防护| S2[本地缓存 + 熔断降级]:::solution
-    P4 -.->|超时重试| S3[合理设置超时时间]:::solution
-    P5 -.->|隔离机制| S4[不同业务隔离实例]:::solution
-
-    linkStyle default stroke-width:2px,stroke:#333333,opacity:0.8
-```
+![Redis 主从分区可能让限流失效，请求压垮线程池后，RPC 超时堆积，最终引发级联故障](./images/cap-and-base-theorem/rate-limit-cascade.svg)
 
 **防护措施**：
 
@@ -357,32 +291,7 @@ BASE 理论承认并允许这种中间态的存在：
 
 下面通过一个对比图来直观理解 ACID 和 BASE 在事务处理上的不同模式：
 
-```mermaid
-flowchart LR
-    %% 核心语义配色
-    classDef acid fill:#3498DB,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef base fill:#27AE60,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef state fill:#95A5A6,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef success fill:#4CA497,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef fail fill:#C44545,color:#FFFFFF,stroke:none,rx:10,ry:10
-
-    subgraph ACID [ACID 模式：无中间态]
-        direction TB
-        A1[初始态<br/>小竹1001W + 熊猫888W]:::state
-        A1 -->|事务执行| A2[终态：成功<br/>小竹1W + 熊猫1888W]:::success
-        A1 -->|事务失败| A3[终态：失败<br/>小竹1001W + 熊猫888W]:::fail
-    end
-
-    subgraph BASE [BASE 模式：允许中间态]
-        direction TB
-        B1[初始态<br/>库存8888]:::state
-        B1 -->|扣减成功| B2[中间态<br/>库存8887 订单未创建]:::base
-        B2 -->|订单创建成功| B3[终态：成功<br/>库存8887 订单已创建]:::success
-        B2 -->|订单创建失败| B4[终态：失败<br/>库存回滚到8888]:::fail
-    end
-
-    linkStyle default stroke-width:2px,stroke:#333333,opacity:0.8
-```
+![ACID 转账只有整体提交或回滚，BASE 下单可能先扣库存，再创建订单或补回库存](./images/cap-and-base-theorem/acid-base-transitions.svg)
 
 因此，**BASE 理论是 ACID 在分布式场景中的替代品**，而非 CAP 理论的补充。
 
@@ -479,28 +388,7 @@ flowchart LR
 
 **正确的理解**：
 
-```mermaid
-flowchart TB
-    %% 核心语义配色
-    classDef cap fill:#E99151,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef base fill:#27AE60,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef acid fill:#3498DB,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef relation fill:#9B59B6,color:#FFFFFF,stroke:none,rx:10,ry:10
-
-    CAP[CAP 理论<br/>分布式存储系统设计约束]:::cap
-    ACID[ACID 理论<br/>数据库事务完整性]:::acid
-    BASE[BASE 理论<br/>ACID 的分布式替代品]:::base
-
-    CAP -->|AP 架构放弃强一致性| BASE
-    ACID -->|分布式场景放宽| BASE
-
-    CAP -->|约束：不能同时满足 C+A| R1[实践意义]:::relation
-    BASE -->|实现：如何达到最终一致| R1
-
-    R1 --> Result[CAP 告诉我们限制<br/>BASE 告诉我们做法]:::relation
-
-    linkStyle default stroke-width:2px,stroke:#333333,opacity:0.8
-```
+![CAP 描述分区时的限制，ACID 定义事务保障，BASE 允许跨服务操作出现中间态并最终收敛](./images/cap-and-base-theorem/cap-acid-base.svg)
 
 | 维度       | CAP 理论                 | BASE 理论                                        |
 | ---------- | ------------------------ | ------------------------------------------------ |

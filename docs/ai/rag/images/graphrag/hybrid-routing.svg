@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="316" viewBox="0 0 560 316" role="img" lang="zh-CN" aria-labelledby="hybrid-routing-title hybrid-routing-desc">
+  <title id="hybrid-routing-title">哪些问题该走图检索，分类不确定时怎么办？</title>
+  <desc id="hybrid-routing-desc">先用规则或小模型判断类型。事实问题走向量检索，关系问题走局部搜索，归纳问题走全局搜索并使用社区摘要，跨类型问题由 Agent 处理，低置信度时退回向量检索。最后由大模型生成答案。</desc>
+  <rect width="560" height="316" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="hybrid-routing-classifier">
+      <text x="20" y="34" text-anchor="start" font-size="16" fill="#232A2B" font-weight="610">用户提问</text>
+      <path d="M96 28L137 28" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M137 28m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <text x="151" y="34" text-anchor="start" font-size="16" fill="#315570" font-weight="610">规则或小模型分类</text>
+      <path d="M293 28L332 28" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M332 28m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <text x="345" y="34" text-anchor="start" font-size="15" fill="#232A2B">按问题类型选择检索方式</text>
+      <path d="M20 52H540" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+    </g>
+    <g id="hybrid-routing-routes">
+      <text x="53" y="91" text-anchor="middle" font-size="16" fill="#232A2B" font-weight="610">事实型</text>
+      <path d="M102 85L134 85" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M134 85m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="142" y="67" width="224" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="254" y="91" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">Vector RAG</text>
+      <path d="M366 85H394" stroke="#216A53" stroke-width="1.8" fill="none"/>
+      <text x="53" y="141" text-anchor="middle" font-size="16" fill="#232A2B" font-weight="610">关系型</text>
+      <path d="M102 135L134 135" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M134 135m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="142" y="117" width="224" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="254" y="141" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">Local Search</text>
+      <path d="M366 135H394" stroke="#216A53" stroke-width="1.8" fill="none"/>
+      <text x="53" y="191" text-anchor="middle" font-size="16" fill="#232A2B" font-weight="610">全局归纳</text>
+      <path d="M102 185L134 185" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M134 185m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="142" y="167" width="224" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="254" y="191" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">Global Search + 社区摘要</text>
+      <path d="M366 185H394" stroke="#216A53" stroke-width="1.8" fill="none"/>
+      <text x="53" y="241" text-anchor="middle" font-size="16" fill="#232A2B" font-weight="610">跨类型</text>
+      <path d="M102 235L134 235" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M134 235m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="142" y="217" width="224" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="254" y="241" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">Agentic Loop</text>
+      <path d="M366 235H394" stroke="#216A53" stroke-width="1.8" fill="none"/>
+      <text x="53" y="291" text-anchor="middle" font-size="16" fill="#96550F" font-weight="610">置信度低</text>
+      <path d="M102 285L134 285" stroke="#96550F" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M134 285m-6 -4 6 4 -6 4" stroke="#96550F" stroke-width="1.9" fill="none"/>
+      <rect x="142" y="267" width="224" height="36" rx="7" fill="#F6E8CF"/>
+      <text x="254" y="291" text-anchor="middle" font-size="16" fill="#96550F" font-weight="610" data-text-role="key">退回 Vector RAG</text>
+      <path d="M366 285H394" stroke="#216A53" stroke-width="1.8" fill="none"/>
+      <path d="M394 85V285" stroke="#216A53" stroke-width="1.8" fill="none"/>
+      <path d="M394 185L425 185" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M425 185m-6 -4 6 4 -6 4" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <rect x="432" y="155" width="108" height="60" rx="7" fill="#DDEFE5"/>
+      <text x="486" y="181" text-anchor="middle" font-size="16" fill="#216A53" font-weight="610">LLM 生成</text>
+      <text x="486" y="203" text-anchor="middle" font-size="14" fill="#535957">最终答案</text>
+    </g>
+  </g>
+</svg>

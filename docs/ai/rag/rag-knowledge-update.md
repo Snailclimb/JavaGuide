@@ -102,50 +102,7 @@ handbook   3            申请年假需要提前 2 个工作日提交申请。
 
 下面这张图展示的是新增和修改文档时，如何判断哪些向量可以复用，以及哪些地方需要同步写入。删除文档不需要重新计算向量。
 
-```mermaid
-flowchart TD
-    %% ========== 配色声明 ==========
-    classDef source fill:#3498DB,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef process fill:#E67E22,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef storage fill:#27AE60,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef monitor fill:#9B59B6,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef error fill:#C0392B,color:#FFFFFF,stroke:none,rx:10,ry:10
-
-    Source[源系统<br/>Confluence/Git/DB]:::source
-    Detect[变更检测<br/>Webhook/CDC/定时轮询]:::process
-    Queue[消息队列<br/>Kafka/RabbitMQ]:::process
-    Process[文档处理<br/>解析/切分/哈希]:::process
-    Dedup[比较输入文本和编码配置]:::process
-    Reuse[复用已有向量]:::process
-    Embed[Embedding<br/>生成向量]:::process
-    Metadata[元数据库<br/>PostgreSQL/MySQL]:::storage
-    Vector[向量库<br/>Pinecone/Milvus/pgvector]:::storage
-    Fulltext[全文索引<br/>ES/Solr]:::storage
-    Monitor[监控告警<br/>更新状态/召回率]:::monitor
-    Error[错误处理<br/>重试/死信队列]:::error
-
-    Source --> Detect
-    Detect --> Queue
-    Queue --> Process
-    Process --> Dedup
-    Dedup -->|无变化| Reuse
-    Dedup -->|有变化| Embed
-    Reuse --> Vector
-    Embed --> Vector
-    Process --> Metadata
-    Process --> Fulltext
-    Metadata -->|写入失败| Error
-    Vector -->|写入失败| Error
-    Vector --> Monitor
-    Metadata --> Monitor
-    Fulltext --> Monitor
-    Fulltext -->|写入失败| Error
-    Process -->|处理失败| Error
-    Error -->|重试| Queue
-    Monitor -->|异常| Error
-
-    linkStyle default stroke-width:2px,stroke:#333333,opacity:0.8
-```
+![文档变更时比较文本和编码配置决定是否复用向量，所有存储端就绪后再发布，失败则重试或转死信](./images/rag-knowledge-update/incremental-index-update.svg)
 
 如果向量库写入成功，全文索引却写入失败，能不能把新版文档标记为可用呢？不能。可以在元数据库中分别记录各个存储端的写入状态，后台任务定期比对并补写失败的部分。等需要的索引都准备好，再发布新版本。
 
@@ -222,31 +179,7 @@ flowchart TD
 
 全量重建最怕服务中断。比较稳的做法是索引别名切换：
 
-```mermaid
-flowchart LR
-    %% ========== 配色声明 ==========
-    classDef alias fill:#9B59B6,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef index fill:#3498DB,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef active fill:#27AE60,color:#FFFFFF,stroke:none,rx:10,ry:10
-
-    subgraph Build["重建阶段"]
-        Old[旧索引<br/>index_v1]:::index
-        BuildProcess[后台重建<br/>index_v2]:::index
-    end
-
-    subgraph Switch["切换阶段"]
-        Alias["prod_index<br/>别名"]:::alias
-        New[新索引<br/>index_v2]:::active
-        Old2[旧索引<br/>index_v1]:::index
-    end
-
-    Old -->|当前服务| Alias
-    BuildProcess -->|验证完成| Alias
-    Alias -->|切换| New
-    Old2 -.->|保留备用| Alias
-
-    linkStyle default stroke-width:2px,stroke:#333333,opacity:0.8
-```
+![重建期间 prod_index 指向旧索引，增量追平并验证后切换到新索引，旧索引保留以备回滚](./images/rag-knowledge-update/index-alias-swap.svg)
 
 步骤大致是：
 

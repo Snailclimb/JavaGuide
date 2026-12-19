@@ -27,59 +27,7 @@ DB 和 DBMS 我们通常会搞混，这里再简单提一下：**通常我们说
 
 ## DBMS 有哪些主要的功能
 
-```mermaid
-graph TD
-    DBMS["🗄️ DBMS<br/><b>数据库管理系统</b>"]
-
-    subgraph define["数据定义"]
-        DDL["📐 DDL<br/>Data Definition Language"]
-        DDL_Items["• 创建/修改/删除对象<br/>• 定义表结构<br/>• 定义视图、索引<br/>• 定义触发器<br/>• 定义存储过程"]
-    end
-
-    subgraph operate["数据操作"]
-        DML["⚡ DML<br/>Data Manipulation Language"]
-        CRUD["<b>CRUD 操作</b><br/>• Create 创建<br/>• Read 读取<br/>• Update 更新<br/>• Delete 删除"]
-    end
-
-    subgraph control["数据控制"]
-        DCL["🔐 数据控制功能"]
-        Control_Items["• 并发控制<br/>• 事务管理<br/>• 完整性约束<br/>• 权限控制<br/>• 安全性限制"]
-    end
-
-    subgraph maintain["数据库维护"]
-        Maintenance["🛠️ 维护功能"]
-        Maintain_Items["• 数据导入/导出<br/>• 备份与恢复<br/>• 性能监控与分析<br/>• 系统日志管理"]
-    end
-
-    DBMS --> DDL
-    DBMS --> DML
-    DBMS --> DCL
-    DBMS --> Maintenance
-
-    DDL --> DDL_Items
-    DML --> CRUD
-    DCL --> Control_Items
-    Maintenance --> Maintain_Items
-
-    style DBMS fill:#005D7B,stroke:#00838F,stroke-width:4px,color:#fff
-
-    style DDL fill:#4CA497,stroke:#00838F,stroke-width:3px,color:#fff
-    style DDL_Items fill:#f0fffe,stroke:#4CA497,stroke-width:2px,color:#333
-
-    style DML fill:#E99151,stroke:#C44545,stroke-width:3px,color:#fff
-    style CRUD fill:#fff5e6,stroke:#E99151,stroke-width:2px,color:#333
-
-    style DCL fill:#00838F,stroke:#005D7B,stroke-width:3px,color:#fff
-    style Control_Items fill:#e6f7ff,stroke:#00838F,stroke-width:2px,color:#333
-
-    style Maintenance fill:#C44545,stroke:#8B0000,stroke-width:3px,color:#fff
-    style Maintain_Items fill:#ffe6e6,stroke:#C44545,stroke-width:2px,color:#333
-
-    style define fill:#E4C189,stroke:#E99151,stroke-width:2px,stroke-dasharray: 5 5,opacity:0.3
-    style operate fill:#E4C189,stroke:#E99151,stroke-width:2px,stroke-dasharray: 5 5,opacity:0.3
-    style control fill:#E4C189,stroke:#E99151,stroke-width:2px,stroke-dasharray: 5 5,opacity:0.3
-    style maintain fill:#E4C189,stroke:#E99151,stroke-width:2px,stroke-dasharray: 5 5,opacity:0.3
-```
+![DBMS 定义表结构、读写记录、管理事务和权限，并负责备份与恢复](./images/basis/dbms-functions.svg)
 
 DBMS 通常提供四大核心功能：
 
@@ -147,42 +95,7 @@ NewSQL 数据库代表：Google 的 F1/Spanner、阿里的 [OceanBase](https://o
 
 在关系型数据库理论中，理解元组、码、候选码、主码、外码、主属性和非主属性这些核心概念，对于数据库设计和规范化至关重要。这些概念构成了关系数据库的理论基础。
 
-```mermaid
-graph TD
-    A[关系数据库概念] --> B[数据组织]
-    A --> C[码的类型]
-    A --> D[属性分类]
-
-    B --> B1[元组<br/>表中的行记录]
-    B --> B2[属性<br/>表中的列]
-
-    C --> C1[码<br/>唯一标识]
-    C1 --> C2[候选码<br/>最小唯一标识集]
-    C2 --> C3[主码<br/>选定的候选码]
-    C1 --> C4[外码<br/>引用其他表主码]
-
-    D --> D1[主属性<br/>候选码中的属性]
-    D --> D2[非主属性<br/>不在候选码中的属性]
-
-    C3 -.关联.-> C4
-    C2 -.构成.-> D1
-
-    style A fill:#4CA497,stroke:#00838F,stroke-width:3px,color:#fff
-    style B fill:#00838F,stroke:#005D7B,stroke-width:2px,color:#fff
-    style C fill:#E99151,stroke:#005D7B,stroke-width:2px,color:#fff
-    style D fill:#005D7B,stroke:#00838F,stroke-width:2px,color:#fff
-
-    style B1 fill:#E4C189,stroke:#00838F,stroke-width:1px
-    style B2 fill:#E4C189,stroke:#00838F,stroke-width:1px
-
-    style C1 fill:#E4C189,stroke:#E99151,stroke-width:1px
-    style C2 fill:#E4C189,stroke:#E99151,stroke-width:1px
-    style C3 fill:#C44545,stroke:#005D7B,stroke-width:2px,color:#fff
-    style C4 fill:#E4C189,stroke:#E99151,stroke-width:1px
-
-    style D1 fill:#E4C189,stroke:#005D7B,stroke-width:1px
-    style D2 fill:#E4C189,stroke:#005D7B,stroke-width:1px
-```
+![学号与身份证号都能唯一标识学生，选课表的学号作为外码引用学生表的主码](./images/basis/relational-keys.svg)
 
 ### 基础概念
 
@@ -214,37 +127,7 @@ ER 图由下面 3 个要素组成：
 
 下图是一个学生选课的 ER 图，每个学生可以选若干门课程，同一门课程也可以被若干人选择，所以它们之间的关系是多对多（M: N）。另外，还有其他两种实体之间的关系是：1 对 1（1:1）、1 对多（1: N）。
 
-```mermaid
-erDiagram
-    STUDENT {
-        string student_id PK "学号"
-        string name "姓名"
-        string gender "性别"
-        date birth_date "出生日期"
-        string department "学院名称"
-    }
-
-    COURSE {
-        string course_id PK "课程编号"
-        string course_name "课程名称"
-        string location "课程地点"
-        string instructor "开课教师"
-        float credits "成绩"
-    }
-
-    ENROLLMENT {
-        string student_id FK "学号"
-        string course_id FK "课程编号"
-        float grade "成绩"
-    }
-
-    STUDENT ||--o{ ENROLLMENT : "选课"
-    COURSE ||--o{ ENROLLMENT : "被选"
-
-    style STUDENT fill:#4CA497,stroke:#00838F,stroke-width:2px
-    style COURSE fill:#005D7B,stroke:#00838F,stroke-width:2px
-    style ENROLLMENT fill:#E99151,stroke:#C44545,stroke-width:2px
-```
+![选课表用学号和课程编号两个外键关联学生表与课程表，成绩属于每次选课](./images/basis/student-enrollment.svg)
 
 ## 数据库范式了解吗?
 
@@ -317,53 +200,7 @@ erDiagram
 
 ## 什么是存储过程?
 
-```mermaid
-graph LR
-    A[存储过程] --> B[定义特征]
-    A --> C[优势]
-    A --> D[劣势]
-    A --> E[应用现状]
-
-    B --> B1[SQL语句集合]
-    B --> B2[包含逻辑控制]
-    B --> B3[预编译机制]
-
-    C --> C1[执行速度快]
-    C --> C2[运行稳定]
-    C --> C3[简化复杂操作]
-
-    D --> D1[调试困难]
-    D --> D2[扩展性差]
-    D --> D3[无移植性]
-    D --> D4[占用数据库资源]
-
-    E --> E1[传统企业<br/>使用较多]
-    E --> E2[互联网公司<br/>很少使用]
-    E --> E3[阿里规范<br/>明确禁用]
-
-    style A fill:#4CA497,stroke:#00838F,stroke-width:3px,color:#fff
-    style B fill:#00838F,stroke:#005D7B,stroke-width:2px,color:#fff
-    style C fill:#E99151,stroke:#C44545,stroke-width:2px,color:#fff
-    style D fill:#C44545,stroke:#005D7B,stroke-width:2px,color:#fff
-    style E fill:#005D7B,stroke:#00838F,stroke-width:2px,color:#fff
-
-    style B1 fill:#E4C189,stroke:#00838F,stroke-width:1px
-    style B2 fill:#E4C189,stroke:#00838F,stroke-width:1px
-    style B3 fill:#E4C189,stroke:#00838F,stroke-width:1px
-
-    style C1 fill:#E4C189,stroke:#E99151,stroke-width:1px
-    style C2 fill:#E4C189,stroke:#E99151,stroke-width:1px
-    style C3 fill:#E4C189,stroke:#E99151,stroke-width:1px
-
-    style D1 fill:#E4C189,stroke:#C44545,stroke-width:1px
-    style D2 fill:#E4C189,stroke:#C44545,stroke-width:1px
-    style D3 fill:#E4C189,stroke:#C44545,stroke-width:1px
-    style D4 fill:#E4C189,stroke:#C44545,stroke-width:1px
-
-    style E1 fill:#E4C189,stroke:#005D7B,stroke-width:1px
-    style E2 fill:#E4C189,stroke:#005D7B,stroke-width:1px
-    style E3 fill:#E4C189,stroke:#005D7B,stroke-width:1px
-```
+![应用调用存储过程后，数据库执行封装的 SQL 和分支逻辑，减少往返但增加数据库负担](./images/basis/stored-procedure.svg)
 
 存储过程是数据库中预编译的SQL语句集合，它将多条SQL语句和程序逻辑控制语句（如IF-ELSE、WHILE循环等）封装在一起，形成一个可重复调用的数据库对象。
 
@@ -442,39 +279,7 @@ Tips：你应该更多地关注在使用场景上，而不是执行效率。
 
 ## 数据库设计通常分为哪几步?
 
-```mermaid
-graph TD
-    A[数据库设计流程] --> B[1.需求分析]
-    B --> C[2.概念结构设计]
-    C --> D[3.逻辑结构设计]
-    D --> E[4.物理结构设计]
-    E --> F[5.数据库实施]
-    F --> G[6.运行和维护]
-
-    B --> B1[数据需求<br/>功能需求<br/>性能需求]
-    C --> C1[E-R建模<br/>实体关系图]
-    D --> D1[关系模型<br/>表结构设计<br/>规范化]
-    E --> E1[存储结构<br/>索引设计<br/>分区策略]
-    F --> F1[编程开发<br/>测试部署<br/>数据迁移]
-    G --> G1[性能监控<br/>备份恢复<br/>优化调整]
-
-    G -.反馈.-> B
-
-    style A fill:#4CA497,stroke:#00838F,stroke-width:3px,color:#fff
-    style B fill:#00838F,stroke:#005D7B,stroke-width:2px,color:#fff
-    style C fill:#E99151,stroke:#005D7B,stroke-width:2px,color:#fff
-    style D fill:#005D7B,stroke:#00838F,stroke-width:2px,color:#fff
-    style E fill:#C44545,stroke:#005D7B,stroke-width:2px,color:#fff
-    style F fill:#E99151,stroke:#005D7B,stroke-width:2px,color:#fff
-    style G fill:#00838F,stroke:#005D7B,stroke-width:2px,color:#fff
-
-    style B1 fill:#E4C189,stroke:#00838F,stroke-width:1px
-    style C1 fill:#E4C189,stroke:#E99151,stroke-width:1px
-    style D1 fill:#E4C189,stroke:#005D7B,stroke-width:1px
-    style E1 fill:#E4C189,stroke:#C44545,stroke-width:1px
-    style F1 fill:#E4C189,stroke:#E99151,stroke-width:1px
-    style G1 fill:#E4C189,stroke:#00838F,stroke-width:1px
-```
+![数据库设计从需求、概念模型、逻辑表结构到物理存储、实施和运维，监控结果再反馈到需求分析](./images/basis/database-design-cycle.svg)
 
 ### 1. 需求分析阶段
 

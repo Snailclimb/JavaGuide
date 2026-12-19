@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="496" height="252" viewBox="0 0 496 252" role="img" lang="zh-CN" aria-labelledby="ttl-context-title ttl-context-desc">
+  <title id="ttl-context-title">TTL 如何传递父线程的上下文，再恢复工作线程的原值？</title>
+  <desc id="ttl-context-desc">父线程提交任务时，TtlRunnable 捕获活跃的 TTL 变量，示例中的 context 为 A。假设工作线程原来的值为 B，执行前先备份 B，再写入快照，业务代码读到 A。任务结束后，工作线程从备份中恢复 B。</desc>
+  <rect width="496" height="252" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" font-size="16" font-weight="540" stroke-linecap="round" stroke-linejoin="round">
+    <g id="ttl-context-submit">
+      <text x="18" y="31" font-weight="610">父线程</text>
+      <text x="184" y="31" font-family="Menlo, Consolas, monospace" font-size="17" fill="#315570" text-anchor="middle">context = "A"</text>
+      <text x="388" y="31" fill="#535957" font-size="15">时间</text>
+      <path d="M430 25h46m-6-5 6 5-6 5" stroke="#535957" stroke-width="1.8" fill="none"/>
+      <path data-connector="true" d="M184 42V76m-5-6 5 6 5-6" stroke="#315570" stroke-width="1.8" fill="none"/>
+      <text x="169" y="65" text-anchor="end" fill="#315570" font-size="15">提交任务</text>
+    </g>
+    <g id="ttl-context-transmitter">
+      <text x="18" y="105" font-weight="610">TTL 包装器</text>
+      <text x="18" y="128" font-family="Menlo, Consolas, monospace" fill="#535957" font-size="15">TtlRunnable</text>
+      <rect id="ttl-context-capture" data-node="true" x="132" y="81" width="104" height="58" rx="7" fill="#E3ECF2"/>
+      <g text-anchor="middle" fill="#315570">
+        <text x="184" y="104" font-family="Menlo, Consolas, monospace" font-weight="620">Capture</text>
+        <text x="184" y="128">快照 <tspan font-family="Menlo, Consolas, monospace" font-size="18">"A"</tspan></text>
+      </g>
+      <path data-connector="true" d="M236 99H265m-6-5 6 5-6 5" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <g text-anchor="middle">
+        <text x="311" y="65" font-size="15">执行前</text>
+        <text x="434" y="65" font-size="15">任务结束后</text>
+        <rect id="ttl-context-replay" data-node="true" x="269" y="81" width="84" height="36" rx="7" fill="#E3ECF2"/>
+        <rect id="ttl-context-restore" data-node="true" x="389" y="81" width="89" height="36" rx="7" fill="#DDEFE5"/>
+        <text x="311" y="105" fill="#315570" font-family="Menlo, Consolas, monospace" font-weight="620">Replay</text>
+        <text x="434" y="105" fill="#216A53" font-family="Menlo, Consolas, monospace" font-weight="620">Restore</text>
+      </g>
+      <path data-from="ttl-context-replay" d="M311 117V159m-5-6 5 6 5-6" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <path data-from="ttl-context-restore" d="M434 117V159m-5-6 5 6 5-6" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <text x="298" y="144" text-anchor="end" fill="#315570" font-size="15">写入</text>
+      <text x="421" y="144" text-anchor="end" fill="#216A53" font-size="15">恢复备份</text>
+    </g>
+    <g id="ttl-context-worker">
+      <text x="18" y="188" font-weight="610">工作线程</text>
+      <path d="M139 164H237V202H139q-7 0-7-7v-24q0-7 7-7Z" fill="#DDEFE5"/>
+      <rect x="237" y="164" width="149" height="38" fill="#E3ECF2"/>
+      <path d="M386 164H471q7 0 7 7v24q0 7-7 7H386Z" fill="#DDEFE5"/>
+      <path d="M237 164V202M386 164V202" stroke="#FAF9F6" stroke-width="3"/>
+      <g text-anchor="middle" fill="#216A53">
+        <text x="184" y="189">原值 <tspan font-family="Menlo, Consolas, monospace" font-size="18">"B"</tspan></text>
+        <text x="311" y="189" fill="#315570">业务读到 <tspan font-family="Menlo, Consolas, monospace" font-size="18" data-text-role="key">"A"</tspan></text>
+        <text x="432" y="189">恢复 <tspan font-family="Menlo, Consolas, monospace" font-size="18" data-text-role="key">"B"</tspan></text>
+      </g>
+    </g>
+    <g id="ttl-context-backup">
+      <path d="M184 203V219q0 7 7 7H242M380 226H427q7 0 7-7V207m-5 6 5-6 5 6" stroke="#216A53" stroke-width="1.8" fill="none"/>
+      <text x="311" y="232" fill="#216A53" text-anchor="middle" font-size="15">先备份原值 <tspan font-family="Menlo, Consolas, monospace" font-size="16">"B"</tspan></text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="310" viewBox="0 0 480 310" role="img" lang="zh-CN" aria-labelledby="tcp-time-wait-retry-title tcp-time-wait-retry-desc">
+  <title id="tcp-time-wait-retry-title">最后一个 ACK 丢失后，谁来确认重传的 FIN？</title>
+  <desc id="tcp-time-wait-retry-desc">主动关闭方发出最后一个 ACK 后进入 TIME_WAIT。这个 ACK 在途中丢失，被动关闭方仍处于 LAST_ACK。它超时重传 FIN，主动关闭方再次回复 ACK，被动关闭方收到后进入 CLOSED。</desc>
+  <rect width="480" height="310" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="tcp-time-wait-retry-peers" text-anchor="middle" font-size="18" font-weight="620">
+      <text x="120" y="35">主动关闭方</text>
+      <text x="360" y="35">被动关闭方</text>
+      <path d="M120 50V283M360 50V274" stroke="#BDBEB7" stroke-width="1.5" stroke-dasharray="4 5"/>
+    </g>
+    <g id="tcp-time-wait-retry-states" font-family="Menlo, Consolas, monospace" font-weight="600">
+      <rect x="354" y="78" width="12" height="166" rx="6" fill="#F6E8CF"/>
+      <rect x="114" y="130" width="12" height="148" rx="6" fill="#DDEFE5"/>
+      <text x="105" y="166" text-anchor="end" fill="#216A53" data-text-role="key">TIME_WAIT</text>
+      <text x="374" y="166" fill="#96550F">LAST_ACK</text>
+      <g text-anchor="middle" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="500">
+        <text x="60" y="188" fill="#216A53">保留状态</text>
+        <text x="420" y="188" fill="#96550F">等待确认</text>
+      </g>
+    </g>
+    <g id="tcp-time-wait-retry-loss" font-weight="600" text-anchor="middle">
+      <text x="240" y="69" fill="#315570" font-family="Menlo, Consolas, monospace">FIN</text>
+      <path d="M360 80H122m8-5-8 5 8 5" stroke="#315570" stroke-width="2.2" fill="none"/>
+      <circle cx="360" cy="80" r="4" fill="#315570"/>
+      <text x="181" y="121" font-family="Menlo, Consolas, monospace">ACK</text>
+      <path d="M120 132H239" fill="none" stroke="#535957" stroke-width="2" stroke-dasharray="6 5"/>
+      <circle cx="120" cy="132" r="4" fill="#216A53"/>
+      <circle cx="255" cy="132" r="12" fill="#F8E4DE"/>
+      <path d="M250 127l10 10m0-10-10 10" stroke="#AB4C38" stroke-width="2.5"/>
+      <text x="295" y="138" fill="#A04331">丢失</text>
+    </g>
+    <g id="tcp-time-wait-retry-recovery" font-weight="600" text-anchor="middle">
+      <text x="240" y="177" fill="#315570">超时重传 <tspan font-family="Menlo, Consolas, monospace">FIN</tspan></text>
+      <path d="M360 189H122m8-5-8 5 8 5" stroke="#315570" stroke-width="2.2" fill="none"/>
+      <circle cx="360" cy="189" r="4" fill="#315570"/>
+      <text x="240" y="232" fill="#216A53" font-size="18" data-text-role="key">再次回复 <tspan font-family="Menlo, Consolas, monospace">ACK</tspan></text>
+      <path d="M120 244H358" stroke="#216A53" stroke-dasharray="6 5" stroke-width="2.2"/>
+      <path d="M350 239l8 5-8 5" fill="none" stroke="#216A53" stroke-width="2.2"/>
+      <circle cx="120" cy="244" r="4" fill="#216A53"/>
+      <rect x="305" y="262" width="110" height="32" rx="7" fill="#DDEFE5"/>
+      <text x="360" y="284" fill="#216A53" font-family="Menlo, Consolas, monospace" font-size="17">CLOSED</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="514" height="334" viewBox="0 0 514 334" role="img" lang="zh-CN" aria-labelledby="primitive-type-widths-title primitive-type-widths-desc">
+  <title id="primitive-type-widths-title">八种基本类型各占多少位？</title>
+  <desc id="primitive-type-widths-desc">以 8 位为一格。byte、short、int、long 分别为 8、16、32、64 位，float 和 double 分别为 32、64 位，char 为 16 位。Java 语言没有规定 boolean 的存储位数。</desc>
+  <rect width="514" height="334" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="primitive-type-widths-heading">
+      <text x="20" y="32" font-size="17" font-weight="620">Java 的八种基本类型</text>
+      <text x="494" y="32" text-anchor="end" font-size="15" fill="#535957">每格代表 8 位</text>
+      <path d="M20 48H494" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <path d="M77 75h-4q-4 0-4 4v102q0 4 4 4h4" fill="none" stroke="#D8D9D1" stroke-width="1.5"/>
+      <text x="20" y="85" font-size="15" fill="#315570" font-weight="580">整数</text>
+      <path d="M77 204h-4q-4 0-4 4v42q0 4 4 4h4" fill="none" stroke="#D8D9D1" stroke-width="1.5"/>
+      <text x="20" y="214" font-size="15" fill="#216A53" font-weight="580">浮点数</text>
+      <text x="20" y="282" font-size="15" fill="#96550F" font-weight="580">字符</text>
+      <text x="20" y="316" font-size="15" fill="#535957" font-weight="580">布尔值</text>
+    </g>
+    <g id="primitive-type-widths-byte">
+      <text x="92" y="85" font-weight="550" font-family="Menlo, Consolas, monospace">byte</text>
+      <rect x="184" y="67" width="29" height="23" rx="4" fill="#E3ECF2"/>
+      <text x="494" y="85" text-anchor="end" fill="#315570" font-weight="600" data-text-role="key">8 位</text>
+    </g>
+    <g id="primitive-type-widths-short">
+      <text x="92" y="115" font-weight="550" font-family="Menlo, Consolas, monospace">short</text>
+      <rect x="184" y="97" width="29" height="23" rx="4" fill="#E3ECF2"/>
+      <rect x="216" y="97" width="29" height="23" rx="4" fill="#E3ECF2"/>
+      <text x="494" y="115" text-anchor="end" fill="#315570" font-weight="600">16 位</text>
+    </g>
+    <g id="primitive-type-widths-int">
+      <text x="92" y="145" font-weight="550" font-family="Menlo, Consolas, monospace">int</text>
+      <rect x="184" y="127" width="29" height="23" rx="4" fill="#E3ECF2"/>
+      <rect x="216" y="127" width="29" height="23" rx="4" fill="#E3ECF2"/>
+      <rect x="248" y="127" width="29" height="23" rx="4" fill="#E3ECF2"/>
+      <rect x="280" y="127" width="29" height="23" rx="4" fill="#E3ECF2"/>
+      <text x="494" y="145" text-anchor="end" fill="#315570" font-weight="600">32 位</text>
+    </g>
+    <g id="primitive-type-widths-long">
+      <text x="92" y="175" font-weight="550" font-family="Menlo, Consolas, monospace">long</text>
+      <rect x="184" y="157" width="29" height="23" rx="4" fill="#E3ECF2"/>
+      <rect x="216" y="157" width="29" height="23" rx="4" fill="#E3ECF2"/>
+      <rect x="248" y="157" width="29" height="23" rx="4" fill="#E3ECF2"/>
+      <rect x="280" y="157" width="29" height="23" rx="4" fill="#E3ECF2"/>
+      <rect x="312" y="157" width="29" height="23" rx="4" fill="#E3ECF2"/>
+      <rect x="344" y="157" width="29" height="23" rx="4" fill="#E3ECF2"/>
+      <rect x="376" y="157" width="29" height="23" rx="4" fill="#E3ECF2"/>
+      <rect x="408" y="157" width="29" height="23" rx="4" fill="#E3ECF2"/>
+      <text x="494" y="175" text-anchor="end" fill="#315570" font-weight="600" data-text-role="key">64 位</text>
+    </g>
+    <g id="primitive-type-widths-float">
+      <text x="92" y="214" font-weight="550" font-family="Menlo, Consolas, monospace">float</text>
+      <rect x="184" y="196" width="29" height="23" rx="4" fill="#DDEFE5"/>
+      <rect x="216" y="196" width="29" height="23" rx="4" fill="#DDEFE5"/>
+      <rect x="248" y="196" width="29" height="23" rx="4" fill="#DDEFE5"/>
+      <rect x="280" y="196" width="29" height="23" rx="4" fill="#DDEFE5"/>
+      <text x="494" y="214" text-anchor="end" fill="#216A53" font-weight="600">32 位</text>
+    </g>
+    <g id="primitive-type-widths-double">
+      <text x="92" y="244" font-weight="550" font-family="Menlo, Consolas, monospace">double</text>
+      <rect x="184" y="226" width="29" height="23" rx="4" fill="#DDEFE5"/>
+      <rect x="216" y="226" width="29" height="23" rx="4" fill="#DDEFE5"/>
+      <rect x="248" y="226" width="29" height="23" rx="4" fill="#DDEFE5"/>
+      <rect x="280" y="226" width="29" height="23" rx="4" fill="#DDEFE5"/>
+      <rect x="312" y="226" width="29" height="23" rx="4" fill="#DDEFE5"/>
+      <rect x="344" y="226" width="29" height="23" rx="4" fill="#DDEFE5"/>
+      <rect x="376" y="226" width="29" height="23" rx="4" fill="#DDEFE5"/>
+      <rect x="408" y="226" width="29" height="23" rx="4" fill="#DDEFE5"/>
+      <text x="494" y="244" text-anchor="end" fill="#216A53" font-weight="600">64 位</text>
+    </g>
+    <g id="primitive-type-widths-char">
+      <text x="92" y="282" font-weight="550" font-family="Menlo, Consolas, monospace">char</text>
+      <rect x="184" y="264" width="29" height="23" rx="4" fill="#F6E8CF"/>
+      <rect x="216" y="264" width="29" height="23" rx="4" fill="#F6E8CF"/>
+      <text x="494" y="282" text-anchor="end" fill="#96550F" font-weight="600">16 位</text>
+    </g>
+    <g id="primitive-type-widths-boolean">
+      <text x="92" y="316" font-weight="550" font-family="Menlo, Consolas, monospace">boolean</text>
+      <text x="184" y="316" font-size="15" fill="#535957">Java 语言未规定存储位数</text>
+    </g>
+  </g>
+</svg>

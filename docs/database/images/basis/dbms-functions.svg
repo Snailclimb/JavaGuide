@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="280" viewBox="0 0 560 280" role="img" lang="zh-CN" aria-labelledby="dbms-functions-title dbms-functions-desc">
+  <title id="dbms-functions-title">数据库管理系统如何管理一张表？</title>
+  <desc id="dbms-functions-desc">以学生表为例，数据定义负责创建或修改表等对象，数据操作负责增删改查，数据控制保证并发访问、事务、约束和权限，维护功能支持导入导出、备份恢复、监控和日志管理。</desc>
+  <rect width="560" height="280" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="dbms-functions-system">
+      <path d="M50 100v31c0 9 36 9 36 0V100Z" stroke="#315570" stroke-width="1.8" fill="#E3ECF2"/>
+      <path d="M50 110c0 9 36 9 36 0m-36 10c0 9 36 9 36 0" stroke="#315570" stroke-width="1.6" fill="none"/>
+      <ellipse cx="68" cy="100" rx="18" ry="6" fill="#FFFEFA" stroke="#315570" stroke-width="1.8"/>
+      <text x="68" y="165" fill="#315570" font-size="18" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="middle" data-text-role="key">DBMS</text>
+      <text x="68" y="188" fill="#535957" font-size="15" text-anchor="middle">管理学生表</text>
+      <path d="M101 140H131M131 43V237" stroke="#BDBEB7" stroke-width="1.8" fill="none"/>
+    </g>
+    <g id="dbms-functions-ddl">
+      <circle cx="131" cy="43" r="3" fill="#315570"/>
+      <path d="M134 43L152 43" stroke="#315570" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M152 43m-7-5 7 5-7 5" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="157" y="25" width="106" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="210" y="48" fill="#315570" font-weight="620" text-anchor="middle">数据定义</text>
+      <text x="277" y="40" font-size="15" font-weight="620" text-anchor="start">DDL 创建、修改、删除表和视图</text>
+      <text x="277" y="62" fill="#535957" font-size="15" text-anchor="start">还可定义索引、触发器和存储过程</text>
+    </g>
+    <g id="dbms-functions-dml">
+      <circle cx="131" cy="108" r="3" fill="#216A53"/>
+      <path d="M134 108L152 108" stroke="#216A53" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M152 108m-7-5 7 5-7 5" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <rect x="157" y="90" width="106" height="36" rx="7" fill="#DDEFE5"/>
+      <text x="210" y="113" fill="#216A53" font-weight="620" text-anchor="middle">数据操作</text>
+      <text x="277" y="105" font-size="15" font-weight="620" text-anchor="start">DML 增删改查学生记录（CRUD）</text>
+      <text x="277" y="127" fill="#535957" font-size="15" text-anchor="start">例如按学号修改姓名</text>
+    </g>
+    <g id="dbms-functions-control">
+      <circle cx="131" cy="173" r="3" fill="#96550F"/>
+      <path d="M134 173L152 173" stroke="#96550F" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M152 173m-7-5 7 5-7 5" stroke="#96550F" stroke-width="1.9" fill="none"/>
+      <rect x="157" y="155" width="106" height="36" rx="7" fill="#F6E8CF"/>
+      <text x="210" y="178" fill="#96550F" font-weight="620" text-anchor="middle">数据控制</text>
+      <text x="277" y="170" font-size="15" font-weight="620" text-anchor="start">管理并发、事务和完整性约束</text>
+      <text x="277" y="192" fill="#535957" font-size="15" text-anchor="start">限制只有授权用户才能修改记录</text>
+    </g>
+    <g id="dbms-functions-maintenance">
+      <circle cx="131" cy="238" r="3" fill="#315570"/>
+      <path d="M134 238L152 238" stroke="#315570" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M152 238m-7-5 7 5-7 5" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="157" y="220" width="106" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="210" y="243" fill="#315570" font-weight="620" text-anchor="middle">数据库维护</text>
+      <text x="277" y="235" font-size="15" font-weight="620" text-anchor="start">导入导出、备份恢复、监控和分析日志</text>
+      <text x="277" y="257" fill="#535957" font-size="15" text-anchor="start">例如从备份中恢复误删的记录</text>
+    </g>
+  </g>
+</svg>

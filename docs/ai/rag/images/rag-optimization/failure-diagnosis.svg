@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="538" height="382" viewBox="0 0 538 382" role="img" lang="zh-CN" aria-labelledby="failure-diagnosis-title failure-diagnosis-desc">
+  <title id="failure-diagnosis-title">RAG 回答错误，应该先改哪里？</title>
+  <desc id="failure-diagnosis-desc">先检查召回、排名、上下文，再检查回答。遇到未通过的环节先定位对应问题，全部通过后执行回归测试。</desc>
+  <rect width="538" height="382" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="failure-diagnosis-questions">
+      <text x="20" y="32" text-anchor="start" font-size="17" fill="#232A2B" font-weight="610">从一个失败样本开始</text>
+      <text x="518" y="32" text-anchor="end" font-size="15" fill="#535957">沿左侧逐项判断</text>
+      <path d="M20 48H518" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+      <rect x="20" y="67" width="230" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="135" y="91" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">正确证据进入候选池了吗？</text>
+      <path d="M255 85L320 85" stroke="#96550F" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M320 85m-6 -4 6 4 -6 4" stroke="#96550F" stroke-width="1.9" fill="none"/>
+      <text x="287" y="76" text-anchor="middle" font-size="15" fill="#96550F" font-weight="610">否</text>
+      <rect x="326" y="57" width="192" height="56" rx="7" fill="#F6E8CF"/>
+      <text x="422" y="81" text-anchor="middle" font-size="16" fill="#96550F" font-weight="610">查召回</text>
+      <text x="422" y="103" text-anchor="middle" font-size="14" fill="#535957">文档解析与混合检索</text>
+      <path d="M135 107L135 128" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M135 128m-4 -6 4 6 4 -6" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <text x="153" y="122" text-anchor="start" font-size="15" fill="#216A53" font-weight="610">是</text>
+      <rect x="20" y="133" width="230" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="135" y="157" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">证据排名靠前吗？</text>
+      <path d="M255 151L320 151" stroke="#96550F" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M320 151m-6 -4 6 4 -6 4" stroke="#96550F" stroke-width="1.9" fill="none"/>
+      <text x="287" y="142" text-anchor="middle" font-size="15" fill="#96550F" font-weight="610">否</text>
+      <rect x="326" y="123" width="192" height="56" rx="7" fill="#F6E8CF"/>
+      <text x="422" y="147" text-anchor="middle" font-size="16" fill="#96550F" font-weight="610">查排序</text>
+      <text x="422" y="169" text-anchor="middle" font-size="14" fill="#535957">融合和重排</text>
+      <path d="M135 173L135 194" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M135 194m-4 -6 4 6 4 -6" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <text x="153" y="188" text-anchor="start" font-size="15" fill="#216A53" font-weight="610">是</text>
+      <rect x="20" y="199" width="230" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="135" y="223" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">上下文保留了证据吗？</text>
+      <path d="M255 217L320 217" stroke="#96550F" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M320 217m-6 -4 6 4 -6 4" stroke="#96550F" stroke-width="1.9" fill="none"/>
+      <text x="287" y="208" text-anchor="middle" font-size="15" fill="#96550F" font-weight="610">否</text>
+      <rect x="326" y="189" width="192" height="56" rx="7" fill="#F6E8CF"/>
+      <text x="422" y="213" text-anchor="middle" font-size="16" fill="#96550F" font-weight="610">查上下文</text>
+      <text x="422" y="235" text-anchor="middle" font-size="14" fill="#535957">截断、压缩与去重</text>
+      <path d="M135 239L135 260" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M135 260m-4 -6 4 6 4 -6" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <text x="153" y="254" text-anchor="start" font-size="15" fill="#216A53" font-weight="610">是</text>
+      <rect x="20" y="265" width="230" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="135" y="289" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">模型答对了吗？</text>
+      <path d="M255 283L320 283" stroke="#96550F" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M320 283m-6 -4 6 4 -6 4" stroke="#96550F" stroke-width="1.9" fill="none"/>
+      <text x="287" y="274" text-anchor="middle" font-size="15" fill="#96550F" font-weight="610">否</text>
+      <rect x="326" y="255" width="192" height="56" rx="7" fill="#F6E8CF"/>
+      <text x="422" y="279" text-anchor="middle" font-size="16" fill="#96550F" font-weight="610">查 Prompt</text>
+      <text x="422" y="301" text-anchor="middle" font-size="14" fill="#535957">证据约束与回答要求</text>
+      <path d="M135 305L135 326" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M135 326m-4 -6 4 6 4 -6" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <text x="153" y="320" text-anchor="start" font-size="15" fill="#216A53" font-weight="610">是</text>
+    </g>
+    <g id="failure-diagnosis-last">
+      <rect x="20" y="331" width="230" height="36" rx="7" fill="#DDEFE5"/>
+      <text x="135" y="355" text-anchor="middle" font-size="16" fill="#216A53" font-weight="610" data-text-role="key">回归测试</text>
+    </g>
+  </g>
+</svg>

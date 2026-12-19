@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="312" viewBox="0 0 520 312" role="img" lang="zh-CN" aria-labelledby="consumer-offset-title consumer-offset-desc">
+  <title id="consumer-offset-title">消费者如何找到消息并保存进度？</title>
+  <desc id="consumer-offset-desc">消费者启动后连接 NameServer 获取路由，连接 Broker 拉取并处理消息，成功后提交消费位点。</desc>
+  <rect width="520" height="312" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="consumer-offset-routing">
+      <text x="70" y="33" text-anchor="middle" font-size="17" font-weight="620">Consumer</text>
+      <path d="M70 47V286" stroke="#BDBEB7" stroke-width="1.5" fill="none" stroke-dasharray="5 5"/>
+      <text x="266" y="33" text-anchor="middle" font-size="17" font-weight="620">NameServer</text>
+      <path d="M266 47V130" stroke="#BDBEB7" stroke-width="1.5" fill="none" stroke-dasharray="5 5"/>
+      <text x="451" y="33" text-anchor="middle" font-size="17" font-weight="620">Broker</text>
+      <path d="M451 47V286" stroke="#BDBEB7" stroke-width="1.5" fill="none" stroke-dasharray="5 5"/>
+      <text x="168" y="70" text-anchor="middle" fill="#315570" font-size="15" font-weight="560">启动时建立长连接</text>
+      <path d="M70 81H264" stroke="#315570" stroke-width="2" fill="none"/>
+      <path d="M257 76L264 81l-7 5" stroke="#315570" stroke-width="2" fill="none"/>
+      <circle cx="70" cy="81" r="3.5" fill="#315570"/>
+      <text x="168" y="114" text-anchor="middle" fill="#535957" font-size="15" font-weight="560">返回路由表</text>
+      <path d="M266 125H72" stroke="#535957" stroke-width="2" fill="none" stroke-dasharray="5 5"/>
+      <path d="M79 120L72 125l7 5" stroke="#535957" stroke-width="2" fill="none"/>
+      <circle cx="266" cy="125" r="3.5" fill="#535957"/>
+    </g>
+    <g id="consumer-offset-consume">
+      <text x="260" y="156" text-anchor="middle" fill="#315570" font-size="15" font-weight="560">连接目标 Broker，请求消息</text>
+      <path d="M70 167H449" stroke="#315570" stroke-width="2" fill="none"/>
+      <path d="M442 162L449 167l-7 5" stroke="#315570" stroke-width="2" fill="none"/>
+      <circle cx="70" cy="167" r="3.5" fill="#315570"/>
+      <text x="260" y="197" text-anchor="middle" fill="#535957" font-size="15" font-weight="560">返回消息</text>
+      <path d="M451 208H72" stroke="#535957" stroke-width="2" fill="none" stroke-dasharray="5 5"/>
+      <path d="M79 203L72 208l7 5" stroke="#535957" stroke-width="2" fill="none"/>
+      <circle cx="451" cy="208" r="3.5" fill="#535957"/>
+      <rect x="18" y="222" width="140" height="30" rx="7" fill="#DDEFE5"/>
+      <text x="88" y="242" text-anchor="middle" fill="#216A53" font-size="15" font-weight="600">处理成功</text>
+      <text x="260" y="276" text-anchor="middle" fill="#216A53" font-weight="560">提交消费位点，保存进度</text>
+      <path d="M70 287H449" stroke="#216A53" stroke-width="2" fill="none"/>
+      <path d="M442 282L449 287l-7 5" stroke="#216A53" stroke-width="2" fill="none"/>
+      <circle cx="70" cy="287" r="3.5" fill="#216A53"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="586" height="352" viewBox="0 0 586 352" role="img" lang="zh-CN" aria-labelledby="acid-base-transitions-title acid-base-transitions-desc">
+  <title id="acid-base-transitions-title">一次转账和一次跨服务下单，读者能看到哪些状态？</title>
+  <desc id="acid-base-transitions-desc">小竹向熊猫转账 1000 万元，合计 1889 万元不变。以一次事务提交，失败时回滚。跨服务下单先扣一件库存，暂时无订单，成功后库存为 8887，失败后补偿恢复为 8888。</desc>
+  <rect width="586" height="352" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="acid-base-transitions-columns">
+      <text x="148" y="35" fill="#315570" font-size="17" font-weight="620" text-anchor="middle">ACID · 转账 1000 万元</text>
+      <text x="438" y="35" fill="#216A53" font-size="17" font-weight="620" text-anchor="middle">BASE · 跨服务下单</text>
+      <path d="M20 50H566" stroke="#D8D9D1" stroke-width="1.3" fill="none"/>
+      <path d="M293 64V330" stroke="#D8D9D1" stroke-width="1.3" fill="none"/>
+    </g>
+    <g id="acid-base-transitions-initial">
+      <text x="148" y="80" text-anchor="middle">小竹 1001 万，熊猫 888 万</text>
+      <text x="438" y="80" text-anchor="middle">库存 8888，尚无订单</text>
+      <path d="M148 95L148 125" stroke="#315570" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M148 125m-5-7 5 7 5-7" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <path d="M438 95L438 125" stroke="#216A53" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M438 125m-5-7 5 7 5-7" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <text x="162" y="115" fill="#315570" font-size="14" text-anchor="start">同一笔事务</text>
+      <text x="452" y="115" fill="#216A53" font-size="14" text-anchor="start">扣减库存</text>
+      <rect x="22" y="132" width="252" height="34" rx="7" fill="#E3ECF2"/>
+      <text x="148" y="154" fill="#315570" font-weight="620" text-anchor="middle" data-text-role="key">对外不暴露部分转账结果</text>
+      <rect x="312" y="132" width="252" height="34" rx="7" fill="#F6E8CF"/>
+      <text x="438" y="154" fill="#96550F" font-weight="620" text-anchor="middle" data-text-role="key">库存 8887，订单尚未创建</text>
+    </g>
+    <g id="acid-base-transitions-branches">
+      <path d="M148 171v11m-62 15v-9q0-6 6-6h112q6 0 6 6v9" stroke="#BDBEB7" stroke-width="1.8" fill="none"/>
+      <path d="M438 171v11m-62 15v-9q0-6 6-6h112q6 0 6 6v9" stroke="#BDBEB7" stroke-width="1.8" fill="none"/>
+      <text x="86" y="219" fill="#216A53" font-weight="620" text-anchor="middle">提交</text>
+      <rect x="27" y="232" width="118" height="66" rx="7" fill="#DDEFE5"/>
+      <text x="86" y="257" fill="#216A53" font-size="15" font-weight="620" text-anchor="middle">小竹 1 万</text>
+      <text x="86" y="283" fill="#216A53" font-size="15" font-weight="620" text-anchor="middle">熊猫 1888 万</text>
+      <text x="210" y="219" fill="#A04331" font-weight="620" text-anchor="middle">回滚</text>
+      <rect x="151" y="232" width="118" height="66" rx="7" fill="#F8E4DE"/>
+      <text x="210" y="257" fill="#A04331" font-size="15" font-weight="620" text-anchor="middle">小竹 1001 万</text>
+      <text x="210" y="283" fill="#A04331" font-size="15" font-weight="620" text-anchor="middle">熊猫 888 万</text>
+      <text x="376" y="219" fill="#216A53" font-weight="620" text-anchor="middle">下单成功</text>
+      <rect x="317" y="232" width="118" height="66" rx="7" fill="#DDEFE5"/>
+      <text x="376" y="257" fill="#216A53" font-size="15" font-weight="620" text-anchor="middle">创建订单</text>
+      <text x="376" y="283" fill="#216A53" font-size="15" font-weight="620" text-anchor="middle">库存 8887</text>
+      <text x="500" y="219" fill="#A04331" font-weight="620" text-anchor="middle">下单失败</text>
+      <rect x="441" y="232" width="118" height="66" rx="7" fill="#F8E4DE"/>
+      <text x="500" y="257" fill="#A04331" font-size="15" font-weight="620" text-anchor="middle">补偿库存</text>
+      <text x="500" y="283" fill="#A04331" font-size="15" font-weight="620" text-anchor="middle">库存 8888</text>
+      <text x="148" y="328" fill="#535957" font-size="15" text-anchor="middle">合计始终为 1889 万元</text>
+      <text x="438" y="328" fill="#535957" font-size="15" text-anchor="middle">通过重试或补偿达到最终一致</text>
+    </g>
+  </g>
+</svg>

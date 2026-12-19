@@ -70,7 +70,6 @@
   },
   "packageManager": "pnpm@10.0.0",
   "devDependencies": {
-    "cheerio": "1.2.0",
-    "mermaid": "^12.3.0"
+    "cheerio": "1.2.0"
   }
 }

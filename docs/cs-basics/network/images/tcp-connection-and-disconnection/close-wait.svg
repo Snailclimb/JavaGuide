@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="404" viewBox="0 0 520 404" role="img" lang="zh-CN" aria-labelledby="tcp-close-wait-title tcp-close-wait-desc">
+  <title id="tcp-close-wait-title">服务端为什么先回 ACK，稍后才发 FIN？</title>
+  <desc id="tcp-close-wait-desc">客户端先发 FIN，服务端内核确认后进入 CLOSE_WAIT。服务端应用可以处理剩余数据、发回最后的响应，再调用 close() 或 shutdown() 关闭发送方向。这时内核发送 FIN 并进入 LAST_ACK。客户端回 ACK 后进入 TIME_WAIT，服务端收到 ACK 后关闭。</desc>
+  <rect width="520" height="404" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="tcp-close-wait-hosts" text-anchor="middle">
+      <g font-size="18" font-weight="620">
+        <text x="76" y="34">客户端</text>
+        <text x="252" y="34">服务端内核</text>
+        <text x="440" y="34">服务端应用</text>
+      </g>
+      <path d="M76 48V366M252 48V366M440 48V255" stroke="#BDBEB7" stroke-width="1.5" stroke-dasharray="4 5"/>
+    </g>
+    <g id="tcp-close-wait-peer-fin" text-anchor="middle">
+      <circle cx="76" cy="78" r="4" fill="#315570"/>
+      <path d="M76 78H250m-8-5 8 5-8 5" fill="none" stroke="#315570" stroke-width="2.2"/>
+      <text x="164" y="68" fill="#315570" font-family="Menlo, Consolas, monospace" font-weight="600" font-size="17">FIN</text>
+      <path d="M252 121H78" stroke="#535957" stroke-dasharray="6 5" stroke-width="2"/>
+      <path d="M86 116l-8 5 8 5" stroke="#535957" stroke-width="2.2" fill="none"/>
+      <text x="164" y="111" font-weight="600" data-text-role="key">内核回复 <tspan font-family="Menlo, Consolas, monospace" font-size="17">ACK</tspan></text>
+    </g>
+    <g id="tcp-close-wait-half-closed">
+      <rect x="246" y="116" width="12" height="141" rx="6" fill="#F6E8CF"/>
+      <circle cx="252" cy="121" r="4" fill="#96550F"/>
+      <path d="M252 161H438m-8-5 8 5-8 5" stroke="#315570" stroke-width="2" fill="none"/>
+      <text x="346" y="150" text-anchor="middle" font-size="15"><tspan font-family="Menlo, Consolas, monospace">read()</tspan> 返回 0</text>
+      <rect x="111" y="151" width="122" height="32" rx="7" fill="#F6E8CF"/>
+      <text x="172" y="173" fill="#96550F" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="middle">CLOSE_WAIT</text>
+      <text x="348" y="198" text-anchor="middle" fill="#315570" font-size="15">处理完请求后发回响应</text>
+      <path d="M440 210H78" stroke="#535957" stroke-dasharray="6 5" stroke-width="2"/>
+      <path d="M86 205l-8 5 8 5" stroke="#535957" stroke-width="2.2" fill="none"/>
+      <circle cx="440" cy="210" r="4" fill="#535957"/>
+      <path d="M440 253H254m8-5-8 5 8 5" fill="none" stroke="#315570" stroke-width="2"/>
+      <circle cx="440" cy="253" r="4" fill="#315570"/>
+      <text x="346" y="242" fill="#315570" text-anchor="middle" font-weight="600" data-text-role="key">应用调用 <tspan font-family="Menlo, Consolas, monospace">close()</tspan></text>
+    </g>
+    <g id="tcp-close-wait-local-fin" text-anchor="middle">
+      <circle cx="252" cy="294" r="4" fill="#315570"/>
+      <path d="M252 294H78m8-5-8 5 8 5" fill="none" stroke="#315570" stroke-width="2.2"/>
+      <text x="164" y="283" fill="#315570" font-weight="600">内核发送 <tspan font-family="Menlo, Consolas, monospace" font-size="17">FIN</tspan></text>
+      <text x="272" y="300" text-anchor="start" font-family="Menlo, Consolas, monospace" fill="#96550F">LAST_ACK</text>
+      <path d="M76 337H250" fill="none" stroke="#535957" stroke-width="2" stroke-dasharray="6 5"/>
+      <path d="M242 332l8 5-8 5" fill="none" stroke="#535957" stroke-width="2.2"/>
+      <text x="164" y="326" font-family="Menlo, Consolas, monospace" font-size="17" font-weight="600">ACK</text>
+      <g font-family="Menlo, Consolas, monospace" fill="#216A53" font-weight="600">
+        <rect x="18" y="354" width="116" height="32" rx="7" fill="#DDEFE5"/>
+        <rect x="194" y="354" width="116" height="32" rx="7" fill="#DDEFE5"/>
+        <text x="76" y="376">TIME_WAIT</text>
+        <text x="252" y="376">CLOSED</text>
+      </g>
+    </g>
+  </g>
+</svg>

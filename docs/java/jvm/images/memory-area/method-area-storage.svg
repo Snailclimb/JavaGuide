@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="536" height="308" viewBox="0 0 536 308" role="img" lang="zh-CN" aria-labelledby="method-area-storage-title method-area-storage-desc">
+  <title id="method-area-storage-title">类加载后，元数据、静态字段和机器码分别放在哪里？</title>
+  <desc id="method-area-storage-desc">方法区是各线程共享的逻辑区域，具体实现因虚拟机而异。以 HotSpot 为例，JDK 8 起使用元空间存放类元数据。自 JDK 7 起，类静态变量和驻留的字符串对象位于堆中。JIT 编译生成的机器码位于独立的 Code Cache 中。</desc>
+  <rect width="536" height="308" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="method-area-storage-heading">
+      <text x="20" y="32" font-size="17" font-weight="620">方法区</text>
+      <text x="516" y="32" text-anchor="end" font-size="15" fill="#535957">线程共享的逻辑区域</text>
+      <path d="M20 48H516" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="method-area-storage-loaded-class">
+      <rect x="20" y="72" width="126" height="44" rx="7" fill="#E3ECF2"/>
+      <text x="83" y="100" text-anchor="middle" font-size="17" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">A.class</text>
+      <path d="M150 94L218 94" fill="none" stroke="#315570" stroke-width="1.8" data-connector="true"/>
+      <path d="M212 98L218 94 212 90" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <text x="184" y="82" text-anchor="middle" font-size="15" fill="#315570">加载</text>
+      <rect x="224" y="63" width="292" height="137" rx="7" fill="#E3ECF2"/>
+      <text x="370" y="90" text-anchor="middle" font-size="17" fill="#315570" font-weight="620" data-text-role="key">方法区中的类数据</text>
+      <path d="M243 101H496" fill="none" stroke="#AEC2CF" stroke-width="1.2"/>
+      <text x="244" y="126" font-size="15">类元数据（类、字段、方法信息）</text>
+      <text x="244" y="153" font-size="15">方法的字节码</text>
+      <text x="244" y="180" font-size="15">运行时常量池（字面量与符号引用）</text>
+      <text x="22" y="153" font-weight="600" font-family="Menlo, Consolas, monospace">HotSpot</text>
+      <text x="22" y="177" font-size="15" fill="#535957">JDK 8 起使用元空间</text>
+    </g>
+    <g id="method-area-storage-other-regions">
+      <path d="M20 216H516" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="20" y="246" fill="#216A53" font-weight="620">Java 堆</text>
+      <text x="514" y="246" text-anchor="end" font-size="15">静态字段值及驻留字符串对象（JDK 7 起）</text>
+      <text x="20" y="282" fill="#96550F" font-weight="620" font-family="Menlo, Consolas, monospace">Code Cache</text>
+      <text x="514" y="282" text-anchor="end" font-size="15">JIT 编译生成的机器码</text>
+    </g>
+  </g>
+</svg>

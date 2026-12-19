@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="212" viewBox="0 0 480 212" role="img" lang="zh-CN" aria-labelledby="queue-competing-consumers-title queue-competing-consumers-desc">
+  <title id="queue-competing-consumers-title">两个消费者从一个队列取消息，谁拿到 M1？</title>
+  <desc id="queue-competing-consumers-desc">示例中生产者发送了两条消息。消费者 1 取走 M1，消费者 2 取走 M2，同一条消息只分配给其中一个消费者处理。</desc>
+  <rect width="480" height="212" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="queue-competing-consumers-input">
+      <rect x="18" y="66" width="90" height="38" rx="7" fill="#E3ECF2"/>
+      <text x="63" y="91" text-anchor="middle" fill="#315570" font-weight="600">生产者</text>
+      <path d="M108 85H143" stroke="#315570" stroke-width="2" fill="none"/>
+      <path d="M136 80L143 85l-7 5" stroke="#315570" stroke-width="2" fill="none"/>
+      <text x="207" y="45" text-anchor="middle" font-size="17" font-weight="620">队列</text>
+      <path d="M148 60H266M148 110H266" stroke="#535957" stroke-width="1.8" fill="none"/>
+      <rect x="156" y="67" width="45" height="36" rx="7" fill="#F6E8CF"/>
+      <text x="178" y="91" text-anchor="middle" fill="#96550F" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">M2</text>
+      <rect x="211" y="67" width="45" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="233" y="91" text-anchor="middle" fill="#315570" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">M1</text>
+    </g>
+    <g id="queue-competing-consumers-delivery">
+      <path d="M266 85H291M291 42V128" stroke="#315570" stroke-width="2" fill="none"/>
+      <path d="M291 42H342" stroke="#315570" stroke-width="2" fill="none"/>
+      <path d="M335 37L342 42l-7 5" stroke="#315570" stroke-width="2" fill="none"/>
+      <text x="317" y="33" text-anchor="middle" fill="#315570" font-size="15" font-weight="600" font-family="Menlo, Consolas, monospace">M1</text>
+      <rect x="346" y="23" width="116" height="38" rx="7" fill="#E3ECF2"/>
+      <text x="404" y="48" text-anchor="middle" fill="#315570" font-weight="600">消费者 1</text>
+      <path d="M291 128H342" stroke="#96550F" stroke-width="2" fill="none"/>
+      <path d="M335 123L342 128l-7 5" stroke="#96550F" stroke-width="2" fill="none"/>
+      <text x="317" y="119" text-anchor="middle" fill="#96550F" font-size="15" font-weight="600" font-family="Menlo, Consolas, monospace">M2</text>
+      <rect x="346" y="109" width="116" height="38" rx="7" fill="#F6E8CF"/>
+      <text x="404" y="134" text-anchor="middle" fill="#96550F" font-weight="600">消费者 2</text>
+      <path d="M20 165H460" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+      <text x="240" y="194" text-anchor="middle" fill="#216A53" font-size="17" font-weight="600" data-text-role="key">同一条消息只交给其中一个消费者</text>
+    </g>
+  </g>
+</svg>

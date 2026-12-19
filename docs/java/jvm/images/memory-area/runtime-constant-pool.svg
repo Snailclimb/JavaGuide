@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="516" height="254" viewBox="0 0 516 254" role="img" lang="zh-CN" aria-labelledby="runtime-constant-pool-title runtime-constant-pool-desc">
+  <title id="runtime-constant-pool-title">Class 文件的常量池表在类加载后去了哪里？</title>
+  <desc id="runtime-constant-pool-desc">类加载时，JVM 根据 Class 文件中的常量池表构建该类的运行时常量池。池中保存字面量和类、字段、方法等符号引用，符号引用可以进一步解析。运行时常量池属于方法区，所需内存不足时可能出现 OutOfMemoryError。</desc>
+  <rect width="516" height="254" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="runtime-constant-pool-source">
+      <text x="120" y="37" text-anchor="middle" font-size="18" font-weight="610">Class 文件</text>
+      <rect x="20" y="55" width="200" height="136" rx="7" fill="#E3ECF2"/>
+      <text x="120" y="84" text-anchor="middle" font-size="17" fill="#315570" font-weight="610">常量池表</text>
+      <path d="M34 97h172" fill="none" stroke="#315570" stroke-width="1"/>
+      <text x="396" y="37" text-anchor="middle" font-size="18" font-weight="610">方法区</text>
+      <rect x="296" y="55" width="200" height="136" rx="7" fill="#DDEFE5"/>
+      <text x="396" y="84" text-anchor="middle" font-size="17" fill="#216A53" font-weight="610" data-text-role="key">运行时常量池</text>
+      <path d="M310 97h172" fill="none" stroke="#216A53" stroke-width="1"/>
+      <text x="120" y="120" text-anchor="middle" fill="#315570" font-weight="540" font-family="Menlo, Consolas, monospace">&quot;hello&quot;</text>
+      <text x="396" y="120" text-anchor="middle" fill="#216A53" font-weight="540">字符串字面量</text>
+      <text x="120" y="147" text-anchor="middle" fill="#315570" font-weight="540" font-family="Menlo, Consolas, monospace">Point.x</text>
+      <text x="396" y="147" text-anchor="middle" fill="#216A53" font-weight="540">字段符号引用</text>
+      <text x="120" y="174" text-anchor="middle" fill="#315570" font-weight="540" font-family="Menlo, Consolas, monospace">Point.move()</text>
+      <text x="396" y="174" text-anchor="middle" fill="#216A53" font-weight="540">方法符号引用</text>
+    </g>
+    <g id="runtime-constant-pool-load">
+      <path d="M224 133L291 133" fill="none" stroke="#315570" stroke-width="1.8" data-connector="true"/>
+      <path d="M285 137L291 133 285 129" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <text x="257" y="118" text-anchor="middle" font-size="15" fill="#315570">类加载</text>
+      <path d="M20 207H496" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="258" y="235" text-anchor="middle" font-size="15" fill="#A04331">申请内存失败可能抛出 OutOfMemoryError</text>
+    </g>
+  </g>
+</svg>

@@ -136,14 +136,7 @@ OpenAI Prompt Caching、Anthropic Prompt Caching 和 DeepSeek Context Caching �
 
 假设输入和输出共用一个 16000 个 Token 的上下文窗口，我们准备让模型分析一批工单，最多可以放多少工单内容呢？
 
-```mermaid
-pie title "16000 个 Token 的分配示例"
-    "System Prompt（含 Schema）" : 1500
-    "User Prompt（业务数据）" : 6000
-    "历史消息（多轮对话）" : 2000
-    "预留余量" : 1500
-    "输出预留（Max Tokens）" : 5000
-```
+![16000 个 Token 中扣除系统提示、历史、余量和输出预留，工单内容还可使用 6000 个 Token](./images/llm-operation-mechanism/token-budget.svg)
 
 假设模型允许一次输出 5000 个 Token。系统提示词和 Schema 用掉 1500 个，历史消息占 2000 个，另外留出 1500 个作为估算误差的余量。这样算下来，还能放 `16000 - 5000 - 1500 - 2000 - 1500 = 6000` 个 Token 的工单内容。
 

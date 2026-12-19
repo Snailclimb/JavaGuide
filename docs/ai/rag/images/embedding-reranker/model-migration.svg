@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="530" height="308" viewBox="0 0 530 308" role="img" lang="zh-CN" aria-labelledby="model-migration-title model-migration-desc">
+  <title id="model-migration-title">换 Embedding 或只换 Reranker，哪一条路径需要重建向量索引？</title>
+  <desc id="model-migration-desc">更换 Embedding 需要重新编码文档并建立匹配的索引，查询编码也要随之切换。仅更换重排模型时，可以沿用原召回索引，但仍需验证输入截断、评分阈值与最终回答。</desc>
+  <rect width="530" height="308" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="model-migration-models">
+      <text x="133" y="34" text-anchor="middle" font-size="17" fill="#315570" font-weight="610">更换 Embedding</text>
+      <text x="397" y="34" text-anchor="middle" font-size="17" fill="#315570" font-weight="610">只换 Reranker</text>
+      <path d="M20 50H510" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+      <path d="M265 66V289" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+    </g>
+    <g id="model-migration-embedding">
+      <rect x="29" y="65" width="208" height="60" rx="7" fill="#E3ECF2"/>
+      <text x="133" y="91" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">重新编码文档</text>
+      <text x="133" y="113" text-anchor="middle" font-size="14" fill="#535957">构建匹配的新索引</text>
+      <path d="M133 128L133 148" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M133 148m-4 -6 4 6 4 -6" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <text x="133" y="169" text-anchor="middle" font-size="15" fill="#232A2B">用新查询编码</text>
+      <text x="133" y="191" text-anchor="middle" font-size="15" fill="#232A2B">验证召回与最终回答</text>
+      <path d="M133 199L133 238" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M133 238m-4 -6 4 6 4 -6" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <text x="147" y="224" text-anchor="start" font-size="14" fill="#216A53" font-weight="610">通过</text>
+      <rect x="21" y="244" width="224" height="42" rx="7" fill="#DDEFE5"/>
+      <text x="133" y="271" text-anchor="middle" font-size="16" fill="#216A53" font-weight="610" data-text-role="key">同步切换查询编码和索引</text>
+    </g>
+    <g id="model-migration-reranker">
+      <rect x="293" y="65" width="208" height="60" rx="7" fill="#E3ECF2"/>
+      <text x="397" y="91" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">沿用原向量</text>
+      <text x="397" y="113" text-anchor="middle" font-size="14" fill="#535957">保留现有召回索引</text>
+      <path d="M397 128L397 148" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M397 148m-4 -6 4 6 4 -6" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <text x="397" y="169" text-anchor="middle" font-size="15" fill="#232A2B">复验输入截断、评分阈值</text>
+      <text x="397" y="191" text-anchor="middle" font-size="15" fill="#232A2B">检查重排与最终回答</text>
+      <path d="M397 199L397 238" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M397 238m-4 -6 4 6 4 -6" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <text x="411" y="224" text-anchor="start" font-size="14" fill="#216A53" font-weight="610">通过</text>
+      <rect x="285" y="244" width="224" height="42" rx="7" fill="#DDEFE5"/>
+      <text x="397" y="271" text-anchor="middle" font-size="16" fill="#216A53" font-weight="610" data-text-role="key">仅切换重排模型</text>
+    </g>
+  </g>
+</svg>

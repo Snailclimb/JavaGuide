@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="506" height="260" viewBox="0 0 506 260" role="img" lang="zh-CN" aria-labelledby="cluster-and-broadcast-title cluster-and-broadcast-desc">
+  <title id="cluster-and-broadcast-title">同一消费组的三个实例分别处理哪些消息？</title>
+  <desc id="cluster-and-broadcast-desc">按队列分配的集群消费示例中，消费者 1 处理队列 1，消费者 2 处理队列 2，消费者 3 空闲。广播消费中，三个消费者各自处理全部消息。</desc>
+  <rect width="506" height="260" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="cluster-and-broadcast-columns">
+      <text x="21" y="35" text-anchor="start" font-weight="610">同一消费组</text>
+      <text x="218" y="35" text-anchor="middle" fill="#315570" font-size="18" font-weight="620" data-text-role="key">集群消费</text>
+      <text x="399" y="35" text-anchor="middle" fill="#216A53" font-size="18" font-weight="620" data-text-role="key">广播消费</text>
+      <path d="M20 50H486" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+      <path d="M309 66V202" stroke="#D8D9D1" stroke-width="1.3" fill="none"/>
+    </g>
+    <g id="cluster-and-broadcast-member-1">
+      <text x="24" y="88" text-anchor="start" font-weight="560">消费者 1</text>
+      <rect x="145" y="64" width="70" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="180" y="88" text-anchor="middle" fill="#315570" font-weight="600">队列 1</text>
+      <rect x="326" y="64" width="70" height="36" rx="7" fill="#DDEFE5"/>
+      <text x="361" y="88" text-anchor="middle" fill="#216A53" font-weight="600">队列 1</text>
+      <rect x="402" y="64" width="70" height="36" rx="7" fill="#DDEFE5"/>
+      <text x="437" y="88" text-anchor="middle" fill="#216A53" font-weight="600">队列 2</text>
+    </g>
+    <g id="cluster-and-broadcast-member-2">
+      <text x="24" y="138" text-anchor="start" font-weight="560">消费者 2</text>
+      <rect x="221" y="114" width="70" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="256" y="138" text-anchor="middle" fill="#315570" font-weight="600">队列 2</text>
+      <rect x="326" y="114" width="70" height="36" rx="7" fill="#DDEFE5"/>
+      <text x="361" y="138" text-anchor="middle" fill="#216A53" font-weight="600">队列 1</text>
+      <rect x="402" y="114" width="70" height="36" rx="7" fill="#DDEFE5"/>
+      <text x="437" y="138" text-anchor="middle" fill="#216A53" font-weight="600">队列 2</text>
+    </g>
+    <g id="cluster-and-broadcast-member-3">
+      <text x="24" y="188" text-anchor="start" font-weight="560">消费者 3</text>
+      <rect x="145" y="164" width="146" height="36" rx="7" fill="#F6E8CF"/>
+      <text x="218" y="188" text-anchor="middle" fill="#96550F" font-weight="600">空闲</text>
+      <rect x="326" y="164" width="70" height="36" rx="7" fill="#DDEFE5"/>
+      <text x="361" y="188" text-anchor="middle" fill="#216A53" font-weight="600">队列 1</text>
+      <rect x="402" y="164" width="70" height="36" rx="7" fill="#DDEFE5"/>
+      <text x="437" y="188" text-anchor="middle" fill="#216A53" font-weight="600">队列 2</text>
+      <path d="M20 214H486" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+      <text x="218" y="242" text-anchor="middle" fill="#315570" font-size="15" font-weight="560">每条由一个实例处理</text>
+      <text x="399" y="242" text-anchor="middle" fill="#216A53" font-size="15" font-weight="560">每个实例都处理</text>
+    </g>
+  </g>
+</svg>

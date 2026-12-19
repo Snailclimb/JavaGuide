@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="608" height="448" viewBox="0 0 608 448" role="img" lang="zh-CN" aria-labelledby="dns-edge-routing-title dns-edge-routing-desc">
+  <title id="dns-edge-routing-title">浏览器如何找到 CDN 边缘节点并取得资源？</title>
+  <desc id="dns-edge-routing-desc">本地 DNS 查询权威 DNS 得到 CNAME，再向 CDN 的 GSLB 查询节点 IP。浏览器向该节点请求资源，命中直接返回，未命中则回源并缓存后返回。</desc>
+  <rect width="608" height="448" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="dns-edge-routing-resolution">
+      <text x="20" y="31" text-anchor="start" fill="#315570" font-size="17" font-weight="620">解析 cdn.example.com</text>
+      <text x="588" y="31" text-anchor="end" fill="#535957" font-size="14">GSLB 按用户 IP、节点负载和网络状况选点</text>
+      <path d="M20 45H588" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+      <text x="66" y="74" text-anchor="middle" font-weight="620">浏览器</text>
+      <path d="M66 85V216" stroke="#BDBEB7" stroke-width="1.4" fill="none" stroke-dasharray="5 5"/>
+      <text x="238" y="74" text-anchor="middle" font-weight="620">本地 DNS</text>
+      <path d="M238 85V216" stroke="#BDBEB7" stroke-width="1.4" fill="none" stroke-dasharray="5 5"/>
+      <text x="408" y="74" text-anchor="middle" font-weight="620">权威 DNS</text>
+      <path d="M408 85V134" stroke="#BDBEB7" stroke-width="1.4" fill="none" stroke-dasharray="5 5"/>
+      <text x="548" y="74" text-anchor="middle" font-weight="620">GSLB</text>
+      <path d="M548 85V216" stroke="#BDBEB7" stroke-width="1.4" fill="none" stroke-dasharray="5 5"/>
+      <text x="152" y="99" text-anchor="middle" fill="#315570" font-size="15" font-weight="560">请求解析域名</text>
+      <path d="M66 110H236" stroke="#315570" stroke-width="2" fill="none"/>
+      <path d="M229 105L236 110l-7 5" stroke="#315570" stroke-width="2" fill="none"/>
+      <circle cx="66" cy="110" r="3.5" fill="#315570"/>
+      <text x="323" y="99" text-anchor="middle" fill="#315570" font-size="15" font-weight="560">查询域名</text>
+      <path d="M238 110H406" stroke="#315570" stroke-width="2" fill="none"/>
+      <path d="M399 105L406 110l-7 5" stroke="#315570" stroke-width="2" fill="none"/>
+      <circle cx="238" cy="110" r="3.5" fill="#315570"/>
+      <text x="323" y="130" text-anchor="middle" fill="#535957" font-size="15" font-weight="560">返回 CNAME</text>
+      <path d="M408 141H240" stroke="#535957" stroke-width="2" fill="none" stroke-dasharray="5 5"/>
+      <path d="M247 136L240 141l7 5" stroke="#535957" stroke-width="2" fill="none"/>
+      <circle cx="408" cy="141" r="3.5" fill="#535957"/>
+      <text x="393" y="164" text-anchor="middle" fill="#315570" font-size="15" font-weight="560">解析 CDN 域名</text>
+      <path d="M238 175H546" stroke="#315570" stroke-width="2" fill="none"/>
+      <path d="M539 170L546 175l-7 5" stroke="#315570" stroke-width="2" fill="none"/>
+      <circle cx="238" cy="175" r="3.5" fill="#315570"/>
+      <text x="393" y="198" text-anchor="middle" fill="#535957" font-size="15" font-weight="560">返回边缘节点 IP</text>
+      <path d="M548 209H240" stroke="#535957" stroke-width="2" fill="none" stroke-dasharray="5 5"/>
+      <path d="M247 204L240 209l7 5" stroke="#535957" stroke-width="2" fill="none"/>
+      <circle cx="548" cy="209" r="3.5" fill="#535957"/>
+      <text x="152" y="198" text-anchor="middle" fill="#535957" font-size="15" font-weight="560">返回节点 IP</text>
+      <path d="M238 209H68" stroke="#535957" stroke-width="2" fill="none" stroke-dasharray="5 5"/>
+      <path d="M75 204L68 209l7 5" stroke="#535957" stroke-width="2" fill="none"/>
+      <circle cx="238" cy="209" r="3.5" fill="#535957"/>
+    </g>
+    <g id="dns-edge-routing-fetch">
+      <path d="M20 228H588" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+      <text x="66" y="257" text-anchor="middle" font-weight="620">浏览器</text>
+      <path d="M66 269V429" stroke="#BDBEB7" stroke-width="1.4" fill="none" stroke-dasharray="5 5"/>
+      <text x="316" y="257" text-anchor="middle" font-weight="620">边缘节点</text>
+      <path d="M316 269V429" stroke="#BDBEB7" stroke-width="1.4" fill="none" stroke-dasharray="5 5"/>
+      <text x="548" y="257" text-anchor="middle" font-weight="620">源站</text>
+      <path d="M548 269V429" stroke="#BDBEB7" stroke-width="1.4" fill="none" stroke-dasharray="5 5"/>
+      <text x="191" y="283" text-anchor="middle" fill="#315570" font-size="15" font-weight="560">请求静态资源</text>
+      <path d="M66 294H314" stroke="#315570" stroke-width="2" fill="none"/>
+      <path d="M307 289L314 294l-7 5" stroke="#315570" stroke-width="2" fill="none"/>
+      <circle cx="66" cy="294" r="3.5" fill="#315570"/>
+      <text x="191" y="325" text-anchor="middle" fill="#216A53" font-weight="560">命中，直接返回资源</text>
+      <path d="M316 336H68" stroke="#216A53" stroke-width="2" fill="none" stroke-dasharray="5 5"/>
+      <path d="M75 331L68 336l7 5" stroke="#216A53" stroke-width="2" fill="none"/>
+      <circle cx="316" cy="336" r="3.5" fill="#216A53"/>
+      <path d="M20 351H588" stroke="#D8D9D1" stroke-width="1.2" fill="none" stroke-dasharray="5 5"/>
+      <text x="432" y="371" text-anchor="middle" fill="#96550F" font-size="15" font-weight="560">未命中，回源请求</text>
+      <path d="M316 382H546" stroke="#96550F" stroke-width="2" fill="none"/>
+      <path d="M539 377L546 382l-7 5" stroke="#96550F" stroke-width="2" fill="none"/>
+      <circle cx="316" cy="382" r="3.5" fill="#96550F"/>
+      <text x="432" y="410" text-anchor="middle" fill="#535957" font-size="15" font-weight="560">源站返回资源</text>
+      <path d="M548 421H318" stroke="#535957" stroke-width="2" fill="none" stroke-dasharray="5 5"/>
+      <path d="M325 416L318 421l7 5" stroke="#535957" stroke-width="2" fill="none"/>
+      <circle cx="548" cy="421" r="3.5" fill="#535957"/>
+      <text x="191" y="410" text-anchor="middle" fill="#216A53" font-size="15" font-weight="560">缓存后返回资源</text>
+      <path d="M316 421H68" stroke="#216A53" stroke-width="2" fill="none" stroke-dasharray="5 5"/>
+      <path d="M75 416L68 421l7 5" stroke="#216A53" stroke-width="2" fill="none"/>
+      <circle cx="316" cy="421" r="3.5" fill="#216A53"/>
+    </g>
+  </g>
+</svg>

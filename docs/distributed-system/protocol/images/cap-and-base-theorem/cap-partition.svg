@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="530" height="284" viewBox="0 0 530 284" role="img" lang="zh-CN" aria-labelledby="cap-partition-title cap-partition-desc">
+  <title id="cap-partition-title">网络分区后，副本能兼顾强一致与可用吗？</title>
+  <desc id="cap-partition-desc">同一数据的两个副本发生网络分区，无法互通。CP 侧重一致性，不能确认最新值的节点可能拒绝请求。AP 侧重可用性，允许暂时读到旧值。示例产品的取舍取决于操作和配置。</desc>
+  <rect width="530" height="284" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="cap-partition-partition">
+      <path d="M46 26v31c0 9 36 9 36 0V26Z" stroke="#315570" stroke-width="1.8" fill="#E3ECF2"/>
+      <path d="M46 36c0 9 36 9 36 0m-36 10c0 9 36 9 36 0" stroke="#315570" stroke-width="1.6" fill="none"/>
+      <ellipse cx="64" cy="26" rx="18" ry="6" fill="#FFFEFA" stroke="#315570" stroke-width="1.8"/>
+      <path d="M448 26v31c0 9 36 9 36 0V26Z" stroke="#315570" stroke-width="1.8" fill="#E3ECF2"/>
+      <path d="M448 36c0 9 36 9 36 0m-36 10c0 9 36 9 36 0" stroke="#315570" stroke-width="1.6" fill="none"/>
+      <ellipse cx="466" cy="26" rx="18" ry="6" fill="#FFFEFA" stroke="#315570" stroke-width="1.8"/>
+      <path d="M88 42H252M278 42H442" stroke="#BDBEB7" stroke-width="1.9" stroke-dasharray="5 5" fill="none"/>
+      <path d="M259 36l12 12m0-12-12 12" stroke="#A04331" stroke-width="2.6" fill="none"/>
+      <text x="265" y="29" fill="#A04331" font-weight="620" text-anchor="middle">网络分区 P</text>
+      <text x="64" y="88" fill="#315570" font-weight="620" text-anchor="middle">副本 1</text>
+      <text x="466" y="88" fill="#315570" font-weight="620" text-anchor="middle">副本 2</text>
+      <text x="265" y="86" font-weight="620" text-anchor="middle">强一致和可用性无法兼得</text>
+      <path d="M20 107H510" stroke="#D8D9D1" stroke-width="1.3" fill="none"/>
+      <path d="M265 122v139" stroke="#D8D9D1" stroke-width="1.3" fill="none"/>
+    </g>
+    <g id="cap-partition-cp">
+      <rect x="24" y="122" width="224" height="34" rx="7" fill="#E3ECF2"/>
+      <text x="136" y="145" fill="#315570" font-size="17" font-weight="620" text-anchor="middle" data-text-role="key">CP · 一致性优先</text>
+      <text x="136" y="185" font-weight="620" text-anchor="middle">无法确认最新值时拒绝请求</text>
+      <text x="136" y="219" fill="#535957" font-size="15" text-anchor="middle">分布式锁、配置管理</text>
+      <text x="136" y="249" fill="#315570" font-size="15" font-weight="620" text-anchor="middle">ZooKeeper、etcd</text>
+    </g>
+    <g id="cap-partition-ap">
+      <rect x="282" y="122" width="224" height="34" rx="7" fill="#DDEFE5"/>
+      <text x="394" y="145" fill="#216A53" font-size="17" font-weight="620" text-anchor="middle" data-text-role="key">AP · 可用性优先</text>
+      <text x="394" y="185" font-weight="620" text-anchor="middle">继续响应，可能读到旧值</text>
+      <text x="394" y="219" fill="#535957" font-size="15" text-anchor="middle">服务注册、社交动态</text>
+      <text x="394" y="249" fill="#216A53" font-size="15" font-weight="620" text-anchor="middle">Eureka、Cassandra</text>
+    </g>
+  </g>
+</svg>

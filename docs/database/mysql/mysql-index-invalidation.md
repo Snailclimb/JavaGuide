@@ -36,19 +36,7 @@ head:
 
 **Index Skip Scan 失败路径图：**
 
-```mermaid
-sequenceDiagram
-    participant Executor
-    participant InnoDB_Index
-
-    Note over Executor, InnoDB_Index: MySQL 8.0.31 触发 ISS Bug 场景
-    Executor->>InnoDB_Index: Read Range 1 (Prefix A)
-    InnoDB_Index-->>Executor: Return Rows, Set End-of-Range = X
-    Executor->>InnoDB_Index: Read Range 2 (Prefix B)
-    Note right of InnoDB_Index: [BUG] 未清理上一个 Range 的 End-of-Range X
-    InnoDB_Index-->>Executor: 发现当前值 > X，错误判定越界，提前终止！
-    Note over Executor: 导致结果集丢失 (Incorrect Result)
-```
+![在 MySQL 8.0.31 的 ISS 故障场景中，前缀 B 的扫描误用前缀 A 的上界 X，导致提前停止并漏行](./images/mysql-index-invalidation/skip-scan-boundary.svg)
 
 失效示例：
 

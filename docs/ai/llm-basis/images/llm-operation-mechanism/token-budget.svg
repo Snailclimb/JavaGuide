@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="263" viewBox="0 0 520 263" role="img" lang="zh-CN" aria-labelledby="token-budget-title token-budget-desc">
+  <title id="token-budget-title">16000 个 Token 的窗口还能装下多少工单？</title>
+  <desc id="token-budget-desc">输出预留 5000，系统提示与 Schema 占 1500，历史占 2000，再留 1500 余量，剩下 6000 个 Token 可以装工单。各段宽度按 Token 数量等比例绘制。</desc>
+  <rect width="520" height="263" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="token-budget-allocation">
+      <text x="20" y="32" text-anchor="start" font-size="17" fill="#232A2B" font-weight="610">上下文窗口</text>
+      <text x="500" y="32" text-anchor="end" font-size="15" fill="#535957">输入与输出共用 16000 个 Token</text>
+      <path d="M20 48H500" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+      <rect x="20" y="69" width="45" height="40" rx="3" fill="#315570"/>
+      <text x="42" y="95" text-anchor="middle" font-size="17" fill="#FFFEFA" font-weight="610">1</text>
+      <rect x="65" y="69" width="60" height="40" rx="3" fill="#535957"/>
+      <text x="95" y="95" text-anchor="middle" font-size="17" fill="#FFFEFA" font-weight="610">2</text>
+      <rect x="125" y="69" width="180" height="40" rx="3" fill="#216A53"/>
+      <text x="215" y="95" text-anchor="middle" font-size="17" fill="#FFFEFA" font-weight="610">3</text>
+      <rect x="305" y="69" width="45" height="40" rx="3" fill="#96550F"/>
+      <text x="327" y="95" text-anchor="middle" font-size="17" fill="#FFFEFA" font-weight="610">4</text>
+      <rect x="350" y="69" width="150" height="40" rx="3" fill="#6C5A86"/>
+      <text x="425" y="95" text-anchor="middle" font-size="17" fill="#FFFEFA" font-weight="610">5</text>
+      <path d="M65 69v40" stroke="#FAF9F6" stroke-width="2.4" fill="none"/>
+      <path d="M125 69v40" stroke="#FAF9F6" stroke-width="2.4" fill="none"/>
+      <path d="M305 69v40" stroke="#FAF9F6" stroke-width="2.4" fill="none"/>
+      <path d="M350 69v40" stroke="#FAF9F6" stroke-width="2.4" fill="none"/>
+    </g>
+    <g id="token-budget-numbers">
+      <circle cx="32" cy="137" r="11" fill="#315570"/>
+      <text x="32" y="142" text-anchor="middle" font-size="14" fill="#FFFEFA" font-weight="610">1</text>
+      <text x="55" y="143" text-anchor="start" font-size="15" fill="#232A2B">系统提示与 Schema</text>
+      <text x="245" y="143" text-anchor="end" font-size="17" fill="#315570" font-weight="610" font-family="Menlo, Consolas, monospace">1500</text>
+      <circle cx="32" cy="168" r="11" fill="#535957"/>
+      <text x="32" y="173" text-anchor="middle" font-size="14" fill="#FFFEFA" font-weight="610">2</text>
+      <text x="55" y="174" text-anchor="start" font-size="15" fill="#232A2B">历史消息</text>
+      <text x="245" y="174" text-anchor="end" font-size="17" fill="#535957" font-weight="610" font-family="Menlo, Consolas, monospace">2000</text>
+      <circle cx="32" cy="199" r="11" fill="#216A53"/>
+      <text x="32" y="204" text-anchor="middle" font-size="14" fill="#FFFEFA" font-weight="610">3</text>
+      <text x="55" y="205" text-anchor="start" font-size="15" fill="#232A2B">工单内容</text>
+      <text x="245" y="205" text-anchor="end" font-size="17" fill="#216A53" font-weight="610" font-family="Menlo, Consolas, monospace" data-text-role="key">6000</text>
+      <circle cx="300" cy="137" r="11" fill="#96550F"/>
+      <text x="300" y="142" text-anchor="middle" font-size="14" fill="#FFFEFA" font-weight="610">4</text>
+      <text x="323" y="143" text-anchor="start" font-size="15" fill="#232A2B">估算余量</text>
+      <text x="498" y="143" text-anchor="end" font-size="17" fill="#96550F" font-weight="610" font-family="Menlo, Consolas, monospace">1500</text>
+      <circle cx="300" cy="168" r="11" fill="#6C5A86"/>
+      <text x="300" y="173" text-anchor="middle" font-size="14" fill="#FFFEFA" font-weight="610">5</text>
+      <text x="323" y="174" text-anchor="start" font-size="15" fill="#232A2B">输出预留</text>
+      <text x="498" y="174" text-anchor="end" font-size="17" fill="#6C5A86" font-weight="610" font-family="Menlo, Consolas, monospace">5000</text>
+      <path d="M20 222H500" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+      <text x="260" y="249" text-anchor="middle" font-size="17" fill="#216A53" font-weight="610" font-family="Menlo, Consolas, monospace" data-text-role="key">16000 − 1500 − 2000 − 1500 − 5000 = 6000</text>
+    </g>
+  </g>
+</svg>

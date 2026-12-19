@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="306" viewBox="0 0 480 306" role="img" lang="zh-CN" aria-labelledby="stamped-lock-title stamped-lock-desc">
+  <title id="stamped-lock-title">StampedLock 的三种模式下，谁需要等，谁可以先读？</title>
+  <desc id="stamped-lock-desc">示例中，A 和 B 同时持有读锁，C 等两者释放后独占写锁，把 x 从 1 改为 2。D 先乐观读到 1，没有阻塞 C。由于 C 在此期间拿到了写锁，D 验证数据戳失败，改用读锁，等 C 释放后重新读到 2。</desc>
+  <rect width="480" height="306" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" font-size="16" font-weight="540" stroke-linecap="round" stroke-linejoin="round">
+    <g id="stamped-lock-axis">
+      <text x="18" y="29" font-family="Menlo, Consolas, monospace" font-size="18" font-weight="620">StampedLock</text>
+      <text x="156" y="29" font-family="Menlo, Consolas, monospace" fill="#535957" font-size="15">JDK 8+</text>
+      <text x="372" y="29" fill="#535957" font-size="15">时间</text>
+      <path d="M414 23h46m-6-5 6 5-6 5" stroke="#535957" stroke-width="1.8" fill="none"/>
+      <path d="M18 44H462M18 260H462" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="252" y="76" fill="#315570" text-anchor="middle" font-size="15">B 释放读锁</text>
+      <text x="362" y="76" fill="#216A53" text-anchor="middle" font-size="15">C 释放写锁</text>
+      <path d="M252 86V184M362 86V218" stroke="#A1B5B2" stroke-width="1.5" stroke-dasharray="4 5"/>
+    </g>
+    <g id="stamped-lock-readers">
+      <text x="18" y="78">A 读锁</text>
+      <text x="18" y="121">B 读锁</text>
+      <rect x="98" y="55" width="98" height="34" rx="7" fill="#E3ECF2"/>
+      <rect x="145" y="98" width="107" height="34" rx="7" fill="#E3ECF2"/>
+      <g text-anchor="middle" fill="#315570">
+        <text x="147" y="78">共享读</text>
+        <text x="198" y="121">共享读</text>
+      </g>
+    </g>
+    <g id="stamped-lock-writer">
+      <text x="18" y="164">C 写锁</text>
+      <path d="M174 141H252V175H174q-7 0-7-7v-20q0-7 7-7Z" fill="#F6E8CF"/>
+      <path d="M252 141H355q7 0 7 7v20q0 7-7 7H252Z" fill="#DDEFE5"/>
+      <text x="209" y="164" fill="#96550F" text-anchor="middle">等读完</text>
+      <text x="307" y="164" fill="#216A53" text-anchor="middle">独占写 <tspan font-family="Menlo, Consolas, monospace" font-size="18" data-text-role="key">x=2</tspan></text>
+    </g>
+    <g id="stamped-lock-optimistic">
+      <text x="18" y="207">D 乐观读</text>
+      <rect x="114" y="184" width="112" height="34" rx="7" fill="#E3ECF2"/>
+      <text x="170" y="207" fill="#315570" text-anchor="middle">先读 <tspan font-family="Menlo, Consolas, monospace" font-size="18" data-text-role="key">x=1</tspan></text>
+      <path data-connector="true" d="M226 201H264" stroke="#315570" stroke-width="1.8"/>
+      <circle cx="275" cy="201" r="11" fill="#96550F"/>
+      <path d="M271 197l8 8m0-8-8 8" fill="none" stroke="#FFFEFA" stroke-width="2.1"/>
+      <path data-connector="true" d="M275 212v13" stroke="#96550F" stroke-width="1.4"/>
+      <text x="275" y="245" fill="#96550F" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">validate</tspan> 失败，改用读锁</text>
+      <path d="M299 184H362V218H299q-7 0-7-7v-20q0-7 7-7Z" fill="#F6E8CF"/>
+      <path d="M362 184H455q7 0 7 7v20q0 7-7 7H362Z" fill="#E3ECF2"/>
+      <text x="327" y="207" fill="#96550F" text-anchor="middle">等写完</text>
+      <text x="412" y="207" fill="#315570" text-anchor="middle">重读 <tspan font-family="Menlo, Consolas, monospace" font-size="18" data-text-role="key">x=2</tspan></text>
+    </g>
+    <text x="240" y="289" text-anchor="middle" font-size="15">适合读多写少，不可重入，不支持 <tspan font-family="Menlo, Consolas, monospace">Condition</tspan></text>
+  </g>
+</svg>

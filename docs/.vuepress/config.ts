@@ -1,14 +1,8 @@
-import { createRequire } from "node:module";
 import { viteBundler } from "@vuepress/bundler-vite";
 import { defineUserConfig } from "vuepress";
 import { announcementInit } from "./announcement.js";
 import { getArticleImageSize } from "./articleImageSizes.js";
 import theme from "./theme.js";
-
-const require = createRequire(import.meta.url);
-const mermaidComponentPath = require.resolve(
-  "@vuepress/plugin-markdown-chart/client/components/Mermaid.js",
-);
 
 export default defineUserConfig({
   dest: "./dist",
@@ -57,12 +51,6 @@ export default defineUserConfig({
 
   bundler: viteBundler({
     viteOptions: {
-      resolve: {
-        alias: {
-          "@vuepress/plugin-markdown-chart/client/components/Mermaid.js":
-            mermaidComponentPath,
-        },
-      },
       css: {
         preprocessorOptions: {
           scss: {

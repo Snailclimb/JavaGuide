@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="616" height="316" viewBox="0 0 616 316" role="img" lang="zh-CN" aria-labelledby="vector-store-decision-title vector-store-decision-desc">
+  <title id="vector-store-decision-title">怎样按运维、已有技术栈和扩展需求选择向量库？</title>
+  <desc id="vector-store-decision-desc">不打算自运维时选托管服务。有 PostgreSQL 或 Elasticsearch 且评测达标可复用。需要专用向量能力或分布式扩展则评估专用向量库，否则评估精确检索或混合检索。</desc>
+  <rect width="616" height="316" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="vector-store-decision-questions">
+      <text x="20" y="32" text-anchor="start" font-size="17" fill="#232A2B" font-weight="610">向量检索选型</text>
+      <text x="596" y="32" text-anchor="end" font-size="15" fill="#535957">沿左侧逐项判断</text>
+      <path d="M20 48H596" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+      <rect x="20" y="67" width="230" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="135" y="91" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">希望免去自运维吗？</text>
+      <path d="M255 85L320 85" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M320 85m-6 -4 6 4 -6 4" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <text x="287" y="76" text-anchor="middle" font-size="15" fill="#216A53" font-weight="610">是</text>
+      <rect x="326" y="57" width="270" height="56" rx="7" fill="#DDEFE5"/>
+      <text x="461" y="81" text-anchor="middle" font-size="16" fill="#216A53" font-weight="610">评估托管服务</text>
+      <text x="461" y="103" text-anchor="middle" font-size="14" fill="#535957">Pinecone / Zilliz Cloud / Weaviate Cloud</text>
+      <path d="M135 107L135 128" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M135 128m-4 -6 4 6 4 -6" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <text x="153" y="122" text-anchor="start" font-size="15" fill="#315570" font-weight="610">否</text>
+      <rect x="20" y="133" width="230" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="135" y="157" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">已有 PG 或 ES 吗？</text>
+      <path d="M255 151L320 151" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M320 151m-6 -4 6 4 -6 4" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <text x="287" y="142" text-anchor="middle" font-size="15" fill="#216A53" font-weight="610">是</text>
+      <rect x="326" y="123" width="270" height="56" rx="7" fill="#DDEFE5"/>
+      <text x="461" y="147" text-anchor="middle" font-size="16" fill="#216A53" font-weight="610">先验证原有技术栈</text>
+      <text x="461" y="169" text-anchor="middle" font-size="14" fill="#535957">pgvector 或 ES 向量检索</text>
+      <path d="M135 173L135 194" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M135 194m-4 -6 4 6 4 -6" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <text x="153" y="188" text-anchor="start" font-size="15" fill="#315570" font-weight="610">否</text>
+      <rect x="20" y="199" width="230" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="135" y="223" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">需要分布式或专用能力吗？</text>
+      <path d="M255 217L320 217" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M320 217m-6 -4 6 4 -6 4" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <text x="287" y="208" text-anchor="middle" font-size="15" fill="#216A53" font-weight="610">是</text>
+      <rect x="326" y="189" width="270" height="56" rx="7" fill="#DDEFE5"/>
+      <text x="461" y="213" text-anchor="middle" font-size="16" fill="#216A53" font-weight="610">评估专用向量库</text>
+      <text x="461" y="235" text-anchor="middle" font-size="14" fill="#535957">Milvus / Qdrant / Weaviate</text>
+      <path d="M135 239L135 260" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M135 260m-4 -6 4 6 4 -6" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <text x="153" y="254" text-anchor="start" font-size="15" fill="#315570" font-weight="610">否</text>
+    </g>
+    <g id="vector-store-decision-last">
+      <rect x="20" y="265" width="230" height="36" rx="7" fill="#DDEFE5"/>
+      <text x="135" y="289" text-anchor="middle" font-size="16" fill="#216A53" font-weight="610" data-text-role="key">评估精确检索或混合检索</text>
+    </g>
+  </g>
+</svg>

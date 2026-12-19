@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="260" viewBox="0 0 480 260" role="img" lang="zh-CN" aria-labelledby="prefix-postfix-title prefix-postfix-desc">
+  <title id="prefix-postfix-title">前缀和后缀自增分别把哪个值赋给 b？</title>
+  <desc id="prefix-postfix-desc">两次都从 a = 9 开始。前缀表达式先把 a 增至 10，表达式的值为 10。后缀表达式先保留 9，再把 a 增至 10，表达式的值仍为 9。自减的取值顺序相同。</desc>
+  <rect width="480" height="260" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="prefix-postfix-heading">
+      <text x="20" y="32" font-size="17" font-weight="620">两次都从 a = 9 开始</text>
+      <text x="460" y="32" text-anchor="end" font-size="15" fill="#535957">自减时的取值顺序相同</text>
+      <path d="M20 48H460" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <path d="M240 66V240" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="prefix-postfix-prefix">
+      <text x="26" y="83" font-size="17" font-weight="620">前缀</text>
+      <text x="212" y="83" text-anchor="end" font-size="18" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">b = ++a</text>
+      <path d="M38 119v40" fill="none" stroke="#D8D9D1" stroke-width="1.8"/>
+      <circle cx="38" cy="119" r="12" fill="#315570"/>
+      <text x="38" y="124" text-anchor="middle" font-size="14" fill="#FFFEFA" font-weight="650">1</text>
+      <text x="63" y="125">先把 a 加到 10</text>
+      <circle cx="38" cy="158" r="12" fill="#315570"/>
+      <text x="38" y="163" text-anchor="middle" font-size="14" fill="#FFFEFA" font-weight="650">2</text>
+      <text x="63" y="164">表达式取新值 10</text>
+      <rect x="20" y="194" width="91" height="42" rx="7" fill="#E3ECF2"/>
+      <text x="65" y="221" text-anchor="middle" font-size="17" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">a = 10</text>
+      <rect x="120" y="194" width="100" height="42" rx="7" fill="#DDEFE5"/>
+      <text x="170" y="221" text-anchor="middle" font-size="18" fill="#216A53" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">b = 10</text>
+    </g>
+    <g id="prefix-postfix-postfix">
+      <text x="266" y="83" font-size="17" font-weight="620">后缀</text>
+      <text x="452" y="83" text-anchor="end" font-size="18" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">b = a++</text>
+      <path d="M278 119v40" fill="none" stroke="#D8D9D1" stroke-width="1.8"/>
+      <circle cx="278" cy="119" r="12" fill="#315570"/>
+      <text x="278" y="124" text-anchor="middle" font-size="14" fill="#FFFEFA" font-weight="650">1</text>
+      <text x="303" y="125">先保留 a 的旧值 9</text>
+      <circle cx="278" cy="158" r="12" fill="#315570"/>
+      <text x="278" y="163" text-anchor="middle" font-size="14" fill="#FFFEFA" font-weight="650">2</text>
+      <text x="303" y="164">再把 a 加到 10</text>
+      <rect x="260" y="194" width="91" height="42" rx="7" fill="#E3ECF2"/>
+      <text x="305" y="221" text-anchor="middle" font-size="17" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">a = 10</text>
+      <rect x="360" y="194" width="100" height="42" rx="7" fill="#F6E8CF"/>
+      <text x="410" y="221" text-anchor="middle" font-size="18" fill="#96550F" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">b = 9</text>
+    </g>
+  </g>
+</svg>

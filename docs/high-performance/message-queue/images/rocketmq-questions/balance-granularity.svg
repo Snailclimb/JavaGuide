@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="268" viewBox="0 0 560 268" role="img" lang="zh-CN" aria-labelledby="balance-granularity-title balance-granularity-desc">
+  <title id="balance-granularity-title">同一消费组中，按队列分配和按消息分配有什么区别？</title>
+  <desc id="balance-granularity-desc">左边有三个队列和四个消费者，稳定分配时消费者 4 无队列可分。右边是按消息分配的例子，同一队列中的三条普通消息分别交给三个组内消费者。</desc>
+  <rect width="560" height="268" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="balance-granularity-queue">
+      <text x="144" y="33" text-anchor="middle" fill="#315570" font-size="18" font-weight="620" data-text-role="key">按队列分配</text>
+      <text x="416" y="33" text-anchor="middle" fill="#216A53" font-size="18" font-weight="620" data-text-role="key">按消息分配</text>
+      <path d="M20 48H540" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+      <path d="M280 63V248" stroke="#D8D9D1" stroke-width="1.3" fill="none"/>
+      <rect x="21" y="64" width="90" height="34" rx="7" fill="#E3ECF2"/>
+      <text x="66" y="87" text-anchor="middle" fill="#315570" font-weight="600">队列 1</text>
+      <path d="M111 81H151" stroke="#315570" stroke-width="2" fill="none"/>
+      <path d="M144 76L151 81l-7 5" stroke="#315570" stroke-width="2" fill="none"/>
+      <rect x="155" y="64" width="105" height="34" rx="7" fill="#E3ECF2"/>
+      <text x="207" y="87" text-anchor="middle" fill="#315570" font-weight="600">消费者 1</text>
+      <rect x="21" y="111" width="90" height="34" rx="7" fill="#E3ECF2"/>
+      <text x="66" y="134" text-anchor="middle" fill="#315570" font-weight="600">队列 2</text>
+      <path d="M111 128H151" stroke="#315570" stroke-width="2" fill="none"/>
+      <path d="M144 123L151 128l-7 5" stroke="#315570" stroke-width="2" fill="none"/>
+      <rect x="155" y="111" width="105" height="34" rx="7" fill="#E3ECF2"/>
+      <text x="207" y="134" text-anchor="middle" fill="#315570" font-weight="600">消费者 2</text>
+      <rect x="21" y="158" width="90" height="34" rx="7" fill="#E3ECF2"/>
+      <text x="66" y="181" text-anchor="middle" fill="#315570" font-weight="600">队列 3</text>
+      <path d="M111 175H151" stroke="#315570" stroke-width="2" fill="none"/>
+      <path d="M144 170L151 175l-7 5" stroke="#315570" stroke-width="2" fill="none"/>
+      <rect x="155" y="158" width="105" height="34" rx="7" fill="#E3ECF2"/>
+      <text x="207" y="181" text-anchor="middle" fill="#315570" font-weight="600">消费者 3</text>
+      <text x="66" y="229" text-anchor="middle" fill="#96550F" font-size="15">无队列</text>
+      <path d="M111 223h38" stroke="#96550F" stroke-width="1.6" fill="none" stroke-dasharray="5 5"/>
+      <rect x="155" y="206" width="105" height="34" rx="7" fill="#F6E8CF"/>
+      <text x="207" y="229" text-anchor="middle" fill="#96550F" font-weight="600">消费者 4</text>
+    </g>
+    <g id="balance-granularity-message">
+      <rect x="296" y="62" width="111" height="133" rx="7" fill="#DDEFE5"/>
+      <text x="325" y="134" text-anchor="middle" fill="#216A53" font-size="15" font-weight="620">队列 1</text>
+      <rect x="351" y="66" width="44" height="30" rx="7" fill="#FFFEFA"/>
+      <text x="373" y="87" text-anchor="middle" fill="#216A53" font-weight="620" font-family="Menlo, Consolas, monospace">M1</text>
+      <path d="M395 81H430" stroke="#216A53" stroke-width="2" fill="none"/>
+      <path d="M423 76L430 81l-7 5" stroke="#216A53" stroke-width="2" fill="none"/>
+      <rect x="434" y="64" width="105" height="34" rx="7" fill="#DDEFE5"/>
+      <text x="486" y="87" text-anchor="middle" fill="#216A53" font-weight="600">消费者 1</text>
+      <rect x="351" y="113" width="44" height="30" rx="7" fill="#FFFEFA"/>
+      <text x="373" y="134" text-anchor="middle" fill="#216A53" font-weight="620" font-family="Menlo, Consolas, monospace">M2</text>
+      <path d="M395 128H430" stroke="#216A53" stroke-width="2" fill="none"/>
+      <path d="M423 123L430 128l-7 5" stroke="#216A53" stroke-width="2" fill="none"/>
+      <rect x="434" y="111" width="105" height="34" rx="7" fill="#DDEFE5"/>
+      <text x="486" y="134" text-anchor="middle" fill="#216A53" font-weight="600">消费者 2</text>
+      <rect x="351" y="160" width="44" height="30" rx="7" fill="#FFFEFA"/>
+      <text x="373" y="181" text-anchor="middle" fill="#216A53" font-weight="620" font-family="Menlo, Consolas, monospace">M3</text>
+      <path d="M395 175H430" stroke="#216A53" stroke-width="2" fill="none"/>
+      <path d="M423 170L430 175l-7 5" stroke="#216A53" stroke-width="2" fill="none"/>
+      <rect x="434" y="158" width="105" height="34" rx="7" fill="#DDEFE5"/>
+      <text x="486" y="181" text-anchor="middle" fill="#216A53" font-weight="600">消费者 3</text>
+      <text x="420" y="229" text-anchor="middle" fill="#216A53" font-size="15" font-weight="560">分担同一队列中的普通消息</text>
+    </g>
+  </g>
+</svg>

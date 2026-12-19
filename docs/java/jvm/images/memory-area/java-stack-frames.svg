@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="528" height="322" viewBox="0 0 528 322" role="img" lang="zh-CN" aria-labelledby="java-stack-frames-title java-stack-frames-desc">
+  <title id="java-stack-frames-title">Java 方法调用和返回时，虚拟机栈怎样变化？</title>
+  <desc id="java-stack-frames-desc">Java 虚拟机栈随线程创建和销毁。示例中 main 调用 f，f 的帧压到顶部。方法返回时 f 的帧先弹出，main 继续执行。栈帧包含局部变量表、操作数栈、动态链接及方法返回信息。栈深度超限或栈扩展失败会导致不同的错误。</desc>
+  <rect width="528" height="322" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="java-stack-frames-heading">
+      <text x="20" y="32" font-size="17" font-weight="620">Java 虚拟机栈</text>
+      <text x="508" y="32" text-anchor="end" font-size="15" fill="#535957">每个线程独享，随线程创建和销毁</text>
+      <path d="M20 48H508" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="java-stack-frames-frames">
+      <text x="84" y="78" text-anchor="middle" font-weight="600">调用前</text>
+      <path d="M22 95v81q0 6 6 6h112q6 0 6-6V95" fill="none" stroke="#A1B5B2" stroke-width="1.7"/>
+      <rect x="29" y="140" width="110" height="35" rx="7" fill="#E3ECF2"/>
+      <text x="84" y="163" text-anchor="middle" font-size="17" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">main()</text>
+      <text x="264" y="78" text-anchor="middle" font-weight="600">调用 f()</text>
+      <path d="M202 95v81q0 6 6 6h112q6 0 6-6V95" fill="none" stroke="#A1B5B2" stroke-width="1.7"/>
+      <rect x="209" y="140" width="110" height="35" rx="7" fill="#E3ECF2"/>
+      <text x="264" y="163" text-anchor="middle" font-size="17" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">main()</text>
+      <text x="444" y="78" text-anchor="middle" font-weight="600">f() 返回</text>
+      <path d="M382 95v81q0 6 6 6h112q6 0 6-6V95" fill="none" stroke="#A1B5B2" stroke-width="1.7"/>
+      <rect x="389" y="140" width="110" height="35" rx="7" fill="#E3ECF2"/>
+      <text x="444" y="163" text-anchor="middle" font-size="17" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">main()</text>
+      <rect x="209" y="100" width="110" height="35" rx="7" fill="#DDEFE5"/>
+      <text x="264" y="123" text-anchor="middle" font-size="17" fill="#216A53" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">f()</text>
+      <text x="174" y="125" text-anchor="middle" font-size="15" fill="#216A53" font-weight="600">压栈</text>
+      <path d="M154 141L194 141" fill="none" stroke="#216A53" stroke-width="1.8" data-connector="true"/>
+      <path d="M188 145L194 141 188 137" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <text x="354" y="125" text-anchor="middle" font-size="15" fill="#216A53" font-weight="600">出栈</text>
+      <path d="M334 141L374 141" fill="none" stroke="#216A53" stroke-width="1.8" data-connector="true"/>
+      <path d="M368 145L374 141 368 137" fill="none" stroke="#216A53" stroke-width="1.8"/>
+    </g>
+    <g id="java-stack-frames-frame-data">
+      <text x="264" y="209" text-anchor="middle" font-weight="610">每个栈帧</text>
+      <rect x="21" y="219" width="114" height="26" rx="7" fill="#ECEDE8"/>
+      <text x="78" y="237" text-anchor="middle" font-size="15" fill="#535957" font-weight="530">局部变量表</text>
+      <rect x="145" y="219" width="114" height="26" rx="7" fill="#ECEDE8"/>
+      <text x="202" y="237" text-anchor="middle" font-size="15" fill="#535957" font-weight="530">操作数栈</text>
+      <rect x="269" y="219" width="114" height="26" rx="7" fill="#ECEDE8"/>
+      <text x="326" y="237" text-anchor="middle" font-size="15" fill="#535957" font-weight="530">动态链接</text>
+      <rect x="393" y="219" width="114" height="26" rx="7" fill="#ECEDE8"/>
+      <text x="450" y="237" text-anchor="middle" font-size="15" fill="#535957" font-weight="530">返回信息</text>
+    </g>
+    <g id="java-stack-frames-limits">
+      <path d="M20 256H508" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="20" y="283" font-size="15" fill="#535957">栈深度超限</text>
+      <text x="508" y="283" text-anchor="end" font-size="15" fill="#A04331" font-weight="580" font-family="Menlo, Consolas, monospace">StackOverflowError</text>
+      <text x="20" y="308" font-size="15" fill="#535957">扩展栈时内存不足</text>
+      <text x="508" y="308" text-anchor="end" font-size="15" fill="#A04331" font-weight="580" font-family="Menlo, Consolas, monospace">OutOfMemoryError</text>
+    </g>
+  </g>
+</svg>

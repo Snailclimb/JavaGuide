@@ -50,33 +50,7 @@ head:
 
 下图是一个常见的分层方案。图中的每个方框代表一类职责。项目刚起步时，在一个 Spring Boot 应用中用不同的包来组织这些代码就可以了。
 
-```mermaid
-flowchart LR
-    Client[客户端]:::client
-    Entry[入口层]:::gateway
-    Orchestrator[业务编排层]:::business
-    ContextHub[Prompt 与 Context 管理]:::infra
-    Gateway[模型网关]:::gateway
-    Knowledge[知识与记忆层]:::storage
-    Tools[工具运行时]:::business
-    EvalObs[评测与观测]:::infra
-
-    Client --> Entry --> Orchestrator
-    Orchestrator --> ContextHub
-    ContextHub --> Knowledge
-    Orchestrator --> Tools
-    Orchestrator --> Gateway
-    Gateway --> EvalObs
-    Tools --> EvalObs
-    Knowledge --> EvalObs
-
-    classDef gateway fill:#7B68EE,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef business fill:#E99151,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef infra fill:#9B59B6,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef client fill:#00838F,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef storage fill:#8E44AD,color:#FFFFFF,stroke:none,rx:10,ry:10
-    linkStyle default stroke-width:2px,stroke:#333333,opacity:0.8
-```
+![入口层鉴权后由业务层编排知识检索、工具和模型调用，三条路径都接入评测与观测](./images/ai-application-architecture/application-layers.svg)
 
 ### 入口层：把用户请求变成可治理的任务
 

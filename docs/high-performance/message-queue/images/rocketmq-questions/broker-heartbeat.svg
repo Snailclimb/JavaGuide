@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="268" viewBox="0 0 520 268" role="img" lang="zh-CN" aria-labelledby="broker-heartbeat-title broker-heartbeat-desc">
+  <title id="broker-heartbeat-title">Broker 停止发送心跳后，NameServer 何时会剔除路由？</title>
+  <desc id="broker-heartbeat-desc">Broker 启动时注册元数据，随后每隔 30 秒向各 NameServer 发送心跳。NameServer 每隔 10 秒检查一次，发现上次心跳距今超过 120 秒时判定不可用并剔除路由。</desc>
+  <rect width="520" height="268" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="broker-heartbeat-registration">
+      <rect x="18" y="17" width="110" height="38" rx="7" fill="#E3ECF2"/>
+      <text x="73" y="42" text-anchor="middle" fill="#315570" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">Broker</text>
+      <rect x="361" y="17" width="141" height="38" rx="7" fill="#DDEFE5"/>
+      <text x="431" y="42" text-anchor="middle" fill="#216A53" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">NameServer</text>
+      <path d="M128 44H356" stroke="#315570" stroke-width="2" fill="none"/>
+      <path d="M349 39L356 44l-7 5" stroke="#315570" stroke-width="2" fill="none"/>
+      <text x="241" y="33" text-anchor="middle" fill="#315570" font-size="15" font-weight="580">启动时注册元数据</text>
+      <path d="M20 72H500" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+    </g>
+    <g id="broker-heartbeat-activity">
+      <text x="20" y="104" text-anchor="start" font-weight="600">发送心跳</text>
+      <text x="20" y="164" text-anchor="start" font-weight="600">检查心跳</text>
+      <circle cx="151" cy="111" r="5" fill="#315570"/>
+      <circle cx="241" cy="111" r="5" fill="#315570"/>
+      <circle cx="331" cy="111" r="5" fill="#315570"/>
+      <circle cx="421" cy="111" r="5" fill="#315570"/>
+      <path d="M151 111H421" stroke="#315570" stroke-width="1.6" fill="none"/>
+      <path d="M151 151v12" stroke="#216A53" stroke-width="2" fill="none"/>
+      <path d="M181 151v12" stroke="#216A53" stroke-width="2" fill="none"/>
+      <path d="M211 151v12" stroke="#216A53" stroke-width="2" fill="none"/>
+      <path d="M241 151v12" stroke="#216A53" stroke-width="2" fill="none"/>
+      <path d="M271 151v12" stroke="#216A53" stroke-width="2" fill="none"/>
+      <path d="M301 151v12" stroke="#216A53" stroke-width="2" fill="none"/>
+      <path d="M331 151v12" stroke="#216A53" stroke-width="2" fill="none"/>
+      <path d="M361 151v12" stroke="#216A53" stroke-width="2" fill="none"/>
+      <path d="M391 151v12" stroke="#216A53" stroke-width="2" fill="none"/>
+      <path d="M421 151v12" stroke="#216A53" stroke-width="2" fill="none"/>
+      <path d="M151 157H421" stroke="#216A53" stroke-width="1.6" fill="none"/>
+      <text x="286" y="98" text-anchor="middle" fill="#315570" font-weight="600" data-text-role="key">每 30 秒一次</text>
+      <text x="286" y="186" text-anchor="middle" fill="#216A53" font-weight="600">每 10 秒一次</text>
+      <path d="M431 111h57M431 157h57" stroke="#535957" stroke-width="1.5" fill="none" stroke-dasharray="5 5"/>
+    </g>
+    <g id="broker-heartbeat-expiry">
+      <rect x="20" y="211" width="480" height="40" rx="7" fill="#F6E8CF"/>
+      <text x="260" y="237" text-anchor="middle" fill="#96550F" font-weight="600" data-text-role="key">检查时距上次心跳超过 120 秒，剔除该 Broker 的路由</text>
+    </g>
+  </g>
+</svg>

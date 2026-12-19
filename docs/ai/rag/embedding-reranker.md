@@ -120,19 +120,7 @@ public class RejectDemo {
 - **更换 Embedding**：通常要用新模型重新编码文档、准备对应索引，再让查询端使用兼容的编码配置。只切换查询模型，旧索引仍可能无法正常使用。
 - **只更换 Reranker**：通常可以沿用召回向量，重新验证输入截断、评分阈值和重排结果即可。召回索引没变，不代表最终回答也不受影响。
 
-```mermaid
-flowchart TD
-    accTitle: Embedding 与 Reranker 的迁移流程
-    Change["确定更换模型"]
-    Change -->|更换 Embedding| Encode["用新模型重新编码文档"]
-    Encode --> Index["构建对应的向量索引"]
-    Index --> RecallCheck["用新查询编码验证召回和问答"]
-    RecallCheck -->|验证通过| SwitchIndex["一起切换查询编码与索引"]
-
-    Change -->|只更换 Reranker| Keep["沿用现有召回索引"]
-    Keep --> RankCheck["复验输入截断、评分阈值和最终回答"]
-    RankCheck -->|验证通过| SwitchRanker["切换重排模型"]
-```
+![换 Embedding 要重建索引并同步切换查询编码，只换 Reranker 可复用原召回索引](./images/embedding-reranker/model-migration.svg)
 
 索引迁移的具体步骤见 [RAG 知识库文档更新策略](./rag-knowledge-update.md)。
 

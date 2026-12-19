@@ -37,18 +37,7 @@ ACK 都已经发出去了，为什么还要占着端口等几十秒？
 
 主动关闭方发送最后一个 ACK 后，如果这个 ACK 在网络中丢了，被动关闭方会以为自己的 FIN 没被确认，于是重发 FIN。主动关闭方还在 `TIME_WAIT` 里，就能再次回复 ACK；如果它已经进入 `CLOSED`，就可能回 RST，让对端感知为异常关闭或连接被重置。
 
-```mermaid
-sequenceDiagram
-  participant A as 主动关闭方
-  participant B as 被动关闭方
-
-  B->>A: FIN
-  A-->>B: ACK 丢失
-  Note over A: A 进入 TIME_WAIT<br/>没有立刻释放连接
-  B->>A: 重传 FIN
-  A-->>B: 再次 ACK
-  Note over B: B 收到 ACK 后进入 CLOSED
-```
+![最后一个 ACK 丢失后，主动关闭方在 TIME_WAIT 期间收到重传的 FIN，再次回复 ACK](./images/tcp-connection-and-disconnection/time-wait-retry.svg)
 
 **MSL（Maximum Segment Lifetime）** 是报文段在网络中的最大生存时间。2MSL 不是一次请求-响应的最大 RTT，而是一个保守等待窗口：既给最后 ACK 丢失后的 FIN 重传留出处理机会，也尽量保证旧连接中的延迟报文从网络中消失。
 

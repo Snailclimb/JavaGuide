@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="338" viewBox="0 0 590 338" role="img" lang="zh-CN" aria-labelledby="validation-recovery-title validation-recovery-desc">
+  <title id="validation-recovery-title">结构化输出校验失败，哪些情况可以自动恢复？</title>
+  <desc id="validation-recovery-desc">格式错误且字段有依据可局部修复，截断可调整预算后重试，Schema 太复杂时可使用预先约定的备用契约。恢复后必须重验。安全拒答、无依据、预算耗尽或重验失败则记录错误并兜底。</desc>
+  <rect width="590" height="338" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="validation-recovery-causes">
+      <text x="20" y="32" text-anchor="start" font-size="17" fill="#232A2B" font-weight="610">本地校验失败，按原因分流</text>
+      <text x="570" y="32" text-anchor="end" font-size="15" fill="#535957">重试受次数和总时限约束</text>
+      <path d="M20 48H570" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+      <text x="22" y="82" text-anchor="start" font-size="15" fill="#232A2B">格式有误，字段有依据</text>
+      <path d="M218 77L249 77" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M249 77m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="256" y="59" width="218" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="365" y="83" text-anchor="middle" font-size="15" fill="#315570" font-weight="610">仅修复格式</text>
+      <path d="M474 77H502" stroke="#315570" stroke-width="1.8" fill="none"/>
+      <text x="22" y="128" text-anchor="start" font-size="15" fill="#232A2B">输出截断，允许重试</text>
+      <path d="M218 123L249 123" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M249 123m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="256" y="105" width="218" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="365" y="129" text-anchor="middle" font-size="15" fill="#315570" font-weight="610">调整预算或停止条件后重试</text>
+      <path d="M474 123H502" stroke="#315570" stroke-width="1.8" fill="none"/>
+      <text x="22" y="174" text-anchor="start" font-size="15" fill="#232A2B">Schema 复杂，有备用契约</text>
+      <path d="M218 169L249 169" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M249 169m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="256" y="151" width="218" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="365" y="175" text-anchor="middle" font-size="15" fill="#315570" font-weight="610">按备用契约重新生成</text>
+      <path d="M474 169H502" stroke="#315570" stroke-width="1.8" fill="none"/>
+      <path d="M502 77V218H386" stroke="#315570" stroke-width="1.8" fill="none"/>
+      <path d="M386 218m6 -4 -6 4 6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+    </g>
+    <g id="validation-recovery-revalidate">
+      <rect x="87" y="200" width="294" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="234" y="224" text-anchor="middle" font-size="15" fill="#315570" font-weight="610">重验语法、字段、类型和对应 Schema</text>
+      <path d="M126 238L126 271" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M126 271m-4 -6 4 6 4 -6" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <text x="139" y="255" text-anchor="start" font-size="15" fill="#216A53" font-weight="610">通过</text>
+      <rect x="24" y="275" width="204" height="36" rx="7" fill="#DDEFE5"/>
+      <text x="126" y="299" text-anchor="middle" font-size="16" fill="#216A53" font-weight="610" data-text-role="key">返回已验证的结果</text>
+      <path d="M342 238L342 271" stroke="#A04331" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M342 271m-4 -6 4 6 4 -6" stroke="#A04331" stroke-width="1.9" fill="none"/>
+      <text x="354" y="255" text-anchor="start" font-size="15" fill="#A04331" font-weight="610">仍不通过</text>
+      <rect x="270" y="275" width="296" height="36" rx="7" fill="#F8E4DE"/>
+      <text x="418" y="299" text-anchor="middle" font-size="16" fill="#A04331" font-weight="610" data-text-role="key">记录失败，按规则兜底或转人工</text>
+    </g>
+    <g id="validation-recovery-bypass">
+      <text x="546" y="106" text-anchor="middle" font-size="14" fill="#96550F" font-weight="610">安全拒答</text>
+      <text x="546" y="130" text-anchor="middle" font-size="14" fill="#96550F" font-weight="610">依据不足</text>
+      <text x="546" y="154" text-anchor="middle" font-size="14" fill="#96550F" font-weight="610">或预算耗尽</text>
+      <path d="M546 166L546 271" stroke="#A04331" stroke-width="1.8" fill="none" stroke-dasharray="5 4" data-connector="true"/>
+      <path d="M546 271m-4 -6 4 6 4 -6" stroke="#A04331" stroke-width="1.9" fill="none"/>
+    </g>
+  </g>
+</svg>

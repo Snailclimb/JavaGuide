@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="570" height="330" viewBox="0 0 570 330" role="img" lang="zh-CN" aria-labelledby="paxos-majority-title paxos-majority-desc">
+  <title id="paxos-majority-title">三个接受者中有一个迟迟不响应，还能达成共识吗？</title>
+  <desc id="paxos-majority-desc">提议者向三个接受者发送 Prepare(N)。A1 和 A2 回复 Promise，二者均无已接受的值。A3 因网络延迟未响应。提议者向 A1、A2 发出 Accept(N, Set X=1)，两者都回复 Accepted(N)，达到多数派。</desc>
+  <rect width="570" height="330" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="paxos-majority-actors">
+      <text x="119" y="34" font-size="17" font-weight="620" text-anchor="middle">提议者</text>
+      <text x="302" y="34" font-size="17" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="middle">A1</text>
+      <text x="400" y="34" font-size="17" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="middle">A2</text>
+      <text x="498" y="34" font-size="17" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="middle">A3</text>
+      <path d="M20 48H550" stroke="#D8D9D1" stroke-width="1.3" fill="none"/>
+    </g>
+    <g id="paxos-majority-round-one">
+      <circle cx="32" cy="78" r="12" fill="#315570"/>
+      <text x="32" y="83" fill="#FFFEFA" font-size="14" font-weight="620" text-anchor="middle">1</text>
+      <text x="55" y="83" fill="#315570" font-size="17" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="start">Prepare(N)</text>
+      <path d="M196 77L243 77" stroke="#315570" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M243 77m-7-5 7 5-7 5" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="259" y="61" width="86" height="34" rx="7" fill="#E3ECF2"/>
+      <text x="302" y="83" fill="#315570" font-size="15" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="middle">Promise</text>
+      <text x="302" y="119" fill="#535957" font-size="15" text-anchor="middle">无历史值</text>
+      <rect x="357" y="61" width="86" height="34" rx="7" fill="#E3ECF2"/>
+      <text x="400" y="83" fill="#315570" font-size="15" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="middle">Promise</text>
+      <text x="400" y="119" fill="#535957" font-size="15" text-anchor="middle">无历史值</text>
+      <path d="M243 113L196 113" stroke="#535957" stroke-width="1.9" stroke-dasharray="6 5" fill="none" data-connector="true"/>
+      <path d="M196 113m7-5-7 5 7 5" stroke="#535957" stroke-width="1.9" fill="none"/>
+      <text x="55" y="119" font-size="15" text-anchor="start">收到两份承诺</text>
+      <rect x="455" y="61" width="86" height="34" rx="7" fill="#F6E8CF"/>
+      <text x="498" y="83" fill="#96550F" font-size="15" font-weight="620" text-anchor="middle">未响应</text>
+      <text x="498" y="119" fill="#96550F" font-size="15" text-anchor="middle">网络延迟</text>
+      <path d="M20 146H550" stroke="#D8D9D1" stroke-width="1.3" fill="none"/>
+    </g>
+    <g id="paxos-majority-round-two">
+      <circle cx="32" cy="177" r="12" fill="#315570"/>
+      <text x="32" y="182" fill="#FFFEFA" font-size="14" font-weight="620" text-anchor="middle">2</text>
+      <text x="55" y="182" fill="#315570" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="start">Accept(N,</text>
+      <text x="55" y="203" fill="#315570" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="start">Set X=1)</text>
+      <path d="M196 177L243 177" stroke="#315570" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M243 177m-7-5 7 5-7 5" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="259" y="160" width="86" height="34" rx="7" fill="#DDEFE5"/>
+      <text x="302" y="182" fill="#216A53" font-size="15" font-weight="620" text-anchor="middle">接受 N</text>
+      <text x="302" y="221" fill="#216A53" font-size="15" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="middle">Accepted</text>
+      <rect x="357" y="160" width="86" height="34" rx="7" fill="#DDEFE5"/>
+      <text x="400" y="182" fill="#216A53" font-size="15" font-weight="620" text-anchor="middle">接受 N</text>
+      <text x="400" y="221" fill="#216A53" font-size="15" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="middle">Accepted</text>
+      <path d="M243 216L196 216" stroke="#216A53" stroke-width="1.9" stroke-dasharray="6 5" fill="none" data-connector="true"/>
+      <path d="M196 216m7-5-7 5 7 5" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <text x="498" y="205" fill="#535957" font-size="17" text-anchor="middle">—</text>
+      <text x="55" y="237" font-size="15" text-anchor="start">收到两份确认</text>
+    </g>
+    <g id="paxos-majority-quorum">
+      <rect x="20" y="262" width="530" height="50" rx="7" fill="#DDEFE5"/>
+      <text x="285" y="293" fill="#216A53" font-size="18" font-weight="620" text-anchor="middle" data-text-role="key">2 / 3 已接受同一提案，选定 Set X=1</text>
+    </g>
+  </g>
+</svg>

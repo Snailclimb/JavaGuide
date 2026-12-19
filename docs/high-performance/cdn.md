@@ -102,35 +102,7 @@ CDN 缓存的完整生命周期如下图所示：
 
 CDN 请求的完整调度流程如下图所示：
 
-```mermaid
-sequenceDiagram
-    participant User as 用户浏览器
-    participant LocalDNS as 本地 DNS
-    participant AuthDNS as 权威 DNS
-    participant GSLB as CDN 全局负载均衡
-    participant Edge as CDN 边缘节点
-    participant Origin as 源站服务器
-
-    User->>LocalDNS: 1. 请求解析 cdn.example.com
-    LocalDNS->>AuthDNS: 2. 查询域名
-    AuthDNS-->>LocalDNS: 3. 返回 CNAME 记录指向 CDN
-    LocalDNS->>GSLB: 4. 请求 CDN 域名解析
-
-    Note over GSLB: 根据用户 IP、节点负载、<br/>网络状况等选择最优节点
-
-    GSLB-->>LocalDNS: 5. 返回最优 CDN 节点 IP
-    LocalDNS-->>User: 6. 返回 CDN 节点 IP
-    User->>Edge: 7. 请求静态资源
-
-    alt 缓存命中
-        Edge-->>User: 8a. 直接返回缓存资源
-    else 缓存未命中
-        Edge->>Origin: 8b. 回源请求
-        Origin-->>Edge: 9. 返回资源
-        Note over Edge: 缓存资源
-        Edge-->>User: 10. 返回资源
-    end
-```
+![本地 DNS 通过 CNAME 和 GSLB 取得边缘节点 IP，浏览器直连该节点，缓存未命中时节点再回源](./images/cdn/dns-edge-routing.svg)
 
 **详细流程说明**：
 

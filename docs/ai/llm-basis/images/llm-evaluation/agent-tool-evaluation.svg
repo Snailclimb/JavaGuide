@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="550" height="286" viewBox="0 0 550 286" role="img" lang="zh-CN" aria-labelledby="agent-tool-evaluation-title agent-tool-evaluation-desc">
+  <title id="agent-tool-evaluation-title">Agent 任务完成了，工具调用也正确吗？</title>
+  <desc id="agent-tool-evaluation-desc">以发送会议邀请为例，一条可行轨迹是查收件人、查会议、发送邮件。评测既要核对任务结果，也要核对工具选择、参数、路径、冗余调用与错误恢复。</desc>
+  <rect width="550" height="286" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="agent-tool-evaluation-trace">
+      <text x="20" y="32" text-anchor="start" font-size="17" fill="#232A2B" font-weight="610">评测任务  ·  给团队发会议邀请</text>
+      <text x="530" y="32" text-anchor="end" font-size="15" fill="#535957">一条可行的执行轨迹</text>
+      <path d="M20 48H530" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+      <rect x="20" y="69" width="110" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="75" y="93" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">查团队成员</text>
+      <path d="M134 87L160 87" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M160 87m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="165" y="69" width="104" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="217" y="93" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">查会议信息</text>
+      <path d="M273 87L299 87" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M299 87m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="304" y="69" width="100" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="354" y="93" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">发送邮件</text>
+      <path d="M408 87L434 87" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M434 87m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="439" y="69" width="90" height="36" rx="7" fill="#DDEFE5"/>
+      <text x="484" y="93" text-anchor="middle" font-size="16" fill="#216A53" font-weight="610" data-text-role="key">邮件已发</text>
+      <path d="M77 116v6H346v-6M211 122v14M485 108v28" stroke="#95AAA2" stroke-width="1.6" fill="none"/>
+    </g>
+    <g id="agent-tool-evaluation-measures">
+      <text x="23" y="160" text-anchor="start" font-size="17" fill="#315570" font-weight="610">检查执行轨迹</text>
+      <text x="521" y="160" text-anchor="end" font-size="17" fill="#216A53" font-weight="610">检查任务结果</text>
+      <path d="M357 149V264" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+      <text x="22" y="191" text-anchor="start" font-size="15" fill="#232A2B">工具选择精确率、召回率</text>
+      <text x="225" y="191" text-anchor="start" font-size="15" fill="#232A2B">参数准确率</text>
+      <text x="22" y="225" text-anchor="start" font-size="15" fill="#232A2B">轨迹准确率</text>
+      <text x="225" y="225" text-anchor="start" font-size="15" fill="#232A2B">不必要调用率</text>
+      <text x="22" y="259" text-anchor="start" font-size="15" fill="#232A2B">错误恢复率</text>
+      <text x="453" y="197" text-anchor="middle" font-size="15" fill="#535957">收件人齐全吗？</text>
+      <text x="453" y="224" text-anchor="middle" font-size="15" fill="#535957">时间地点正确吗？</text>
+      <rect x="381" y="238" width="144" height="32" rx="7" fill="#DDEFE5"/>
+      <text x="453" y="260" text-anchor="middle" font-size="16" fill="#216A53" font-weight="610" data-text-role="key">任务完成率</text>
+    </g>
+  </g>
+</svg>

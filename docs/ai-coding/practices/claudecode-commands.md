@@ -56,17 +56,7 @@ head:
 
 拿到改动后，四个 Agent 会并行读取同一份 diff：
 
-```mermaid
-flowchart TB
-    Diff["git diff<br/>完整差异"] --> A1["Agent 1: Code Reuse<br/>看有没有重复造轮子"]
-    Diff --> A2["Agent 2: Simplification<br/>看能不能删复杂度"]
-    Diff --> A3["Agent 3: Efficiency<br/>看跑起来会不会卡"]
-    Diff --> A4["Agent 4: Abstraction Level<br/>看改动放的位置对不对"]
-    A1 --> Fix["Phase 3: 汇总发现<br/>应用清理类修复"]
-    A2 --> Fix
-    A3 --> Fix
-    A4 --> Fix
-```
+![四个 Agent 同时检查同一份 diff 的代码复用、复杂度、效率和抽象层级，再汇总并应用清理类修复](./images/claudecode-commands/simplify-parallel-review.svg)
 
 Code Reuse Agent 会先在项目里寻找现成实现。比如新写的 `requireNonBlank()` 与 `InputValidator.requireNonBlank()` 重复，它会建议复用后者。Simplification Agent 处理相似方法、冗余临时状态和过深分支；Efficiency Agent 会留意循环内重复创建对象、无必要的并发容器和重复计算。
 

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="298" viewBox="0 0 540 298" role="img" lang="zh-CN" aria-labelledby="native-stack-title native-stack-desc">
+  <title id="native-stack-title">调用本地方法时，HotSpot 是否要切换到另一条栈？</title>
+  <desc id="native-stack-desc">规范区分为 Java 方法服务的虚拟机栈和为 native 方法服务的本地方法栈。本地方法可以借助传统的 C 栈，栈帧布局由实现决定，不能直接套用 Java 栈帧结构。HotSpot 将两者合一，返回时释放相应栈数据。</desc>
+  <rect width="540" height="298" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="native-stack-heading">
+      <text x="20" y="32" font-size="17" font-weight="620">HotSpot 将两种栈合一</text>
+      <text x="520" y="32" text-anchor="end" font-size="15" fill="#535957">同一个线程</text>
+      <path d="M20 48H520" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="native-stack-stack">
+      <path d="M20 76V207q0 6 6 6h162q6 0 6-6V76" fill="none" stroke="#535957" stroke-width="1.6"/>
+      <rect x="28" y="85" width="158" height="54" rx="7" fill="#DDEFE5"/>
+      <text x="107" y="118" text-anchor="middle" font-size="17" fill="#216A53" font-weight="600" data-text-role="key">native 方法</text>
+      <rect x="28" y="146" width="158" height="54" rx="7" fill="#E3ECF2"/>
+      <text x="107" y="179" text-anchor="middle" font-size="17" fill="#315570" font-weight="600">Java 方法</text>
+      <path d="M208 181L208 107" fill="none" stroke="#216A53" stroke-width="1.8" data-connector="true"/>
+      <path d="M212 113L208 107 204 113" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <path d="M226 107L226 181" fill="none" stroke="#535957" stroke-width="1.8" stroke-dasharray="5 4" data-connector="true"/>
+      <path d="M222 175L226 181 230 175" fill="none" stroke="#535957" stroke-width="1.8"/>
+      <text x="217" y="89" text-anchor="middle" font-size="14" fill="#216A53">调用</text>
+      <text x="217" y="206" text-anchor="middle" font-size="14" fill="#535957">返回</text>
+    </g>
+    <g id="native-stack-native-frame">
+      <text x="252" y="86" font-size="17" fill="#216A53" font-weight="620">本地方法栈</text>
+      <text x="252" y="111" font-size="15">可使用 C 栈，布局由实现决定</text>
+      <text x="252" y="134" font-size="15">返回时释放相应的栈数据</text>
+      <path d="M252 146H520" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="252" y="170" font-size="17" fill="#315570" font-weight="620">Java 虚拟机栈</text>
+      <text x="252" y="195" font-size="15">栈帧含局部变量表、操作数栈等</text>
+    </g>
+    <g id="native-stack-limits">
+      <path d="M20 231H520" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="20" y="258" font-size="15" fill="#535957">栈深度超限</text>
+      <text x="520" y="258" text-anchor="end" font-size="15" fill="#A04331" font-weight="580" font-family="Menlo, Consolas, monospace">StackOverflowError</text>
+      <text x="20" y="283" font-size="15" fill="#535957">扩展栈时内存不足</text>
+      <text x="520" y="283" text-anchor="end" font-size="15" fill="#A04331" font-weight="580" font-family="Menlo, Consolas, monospace">OutOfMemoryError</text>
+    </g>
+  </g>
+</svg>

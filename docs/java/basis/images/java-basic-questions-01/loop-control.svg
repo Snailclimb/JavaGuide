@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="526" height="328" viewBox="0 0 526 328" role="img" lang="zh-CN" aria-labelledby="loop-control-title loop-control-desc">
+  <title id="loop-control-title">continue、break 和 return 分别跳到哪里？</title>
+  <desc id="loop-control-desc">以普通 for 循环为例。进入循环前先判断条件。执行 continue 会跳过本轮剩余语句，执行更新表达式，再判断条件。break 和条件不成立都会转到循环后的代码，return 则直接退出当前方法。</desc>
+  <rect width="526" height="328" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="loop-control-method">
+      <text x="21" y="34" font-size="17" font-weight="610">方法开始</text>
+      <path d="M102 28L152 28" fill="none" stroke="#315570" stroke-width="1.8" data-connector="true"/>
+      <path d="M146 32L152 28 146 24" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <rect x="158" y="11" width="154" height="35" rx="7" fill="#E3ECF2"/>
+      <text x="235" y="34" text-anchor="middle" fill="#315570" font-weight="600">判断循环条件</text>
+      <path d="M235 47L235 92" fill="none" stroke="#315570" stroke-width="1.8" data-connector="true"/>
+      <path d="M231 86L235 92 239 86" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <text x="247" y="75" font-size="15" fill="#535957">成立</text>
+      <path d="M315 28H451q8 0 8 8v49" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <path d="M459 85L459 219" fill="none" stroke="#535957" stroke-width="1.8" data-connector="true"/>
+      <path d="M455 213L459 219 463 213" fill="none" stroke="#535957" stroke-width="1.8"/>
+      <text x="387" y="20" text-anchor="middle" font-size="14" fill="#535957">不成立</text>
+    </g>
+    <g id="loop-control-loop">
+      <rect x="18" y="98" width="410" height="102" rx="10" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <text x="33" y="124" font-weight="610">执行 for 循环体</text>
+      <text x="413" y="124" text-anchor="end" font-size="14" fill="#535957">本轮执行到哪一步？</text>
+      <rect x="29" y="143" width="112" height="37" rx="7" fill="#E3ECF2"/>
+      <text x="85" y="167" text-anchor="middle" font-size="17" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">continue</text>
+      <rect x="151" y="143" width="91" height="37" rx="7" fill="#E3ECF2"/>
+      <text x="196" y="166" text-anchor="middle" font-size="15" fill="#315570" font-weight="600">本轮结束</text>
+      <rect x="252" y="143" width="85" height="37" rx="7" fill="#DDEFE5"/>
+      <text x="294" y="167" text-anchor="middle" fill="#216A53" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">return</text>
+      <rect x="346" y="143" width="71" height="37" rx="7" fill="#F6E8CF"/>
+      <text x="381" y="167" text-anchor="middle" font-size="17" fill="#96550F" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">break</text>
+    </g>
+    <g id="loop-control-next">
+      <path d="M85 182L85 219" fill="none" stroke="#315570" stroke-width="1.8" data-connector="true"/>
+      <path d="M81 213L85 219 89 213" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <path d="M196 182L196 219" fill="none" stroke="#315570" stroke-width="1.8" data-connector="true"/>
+      <path d="M192 213L196 219 200 213" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <rect x="29" y="225" width="213" height="37" rx="7" fill="#E3ECF2"/>
+      <text x="135" y="249" text-anchor="middle" fill="#315570" font-weight="600">执行更新表达式</text>
+      <path d="M26 243H17q-7 0-7-7V76q0-8 8-8h74q8 0 8-8V52q0-6 6-6h35" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <path d="M141 46L154 39" fill="none" stroke="#315570" stroke-width="1.8" data-connector="true"/>
+      <path d="M150.61 45.37L154 39 146.82 38.32" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <text x="19" y="90" font-size="14" fill="#315570">再判断</text>
+    </g>
+    <g id="loop-control-after-loop">
+      <path d="M381 182L381 219" fill="none" stroke="#96550F" stroke-width="1.8" data-connector="true"/>
+      <path d="M377 213L381 219 385 213" fill="none" stroke="#96550F" stroke-width="1.8"/>
+      <rect x="344" y="225" width="158" height="37" rx="7" fill="#F6E8CF"/>
+      <text x="423" y="249" text-anchor="middle" fill="#96550F" font-weight="600">循环后的代码</text>
+      <path d="M294 182L294 278" fill="none" stroke="#216A53" stroke-width="1.8" data-connector="true"/>
+      <path d="M290 272L294 278 298 272" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <text x="300" y="249" font-size="14" fill="#216A53">直接</text>
+      <path d="M424 264L424 278" fill="none" stroke="#96550F" stroke-width="1.8" data-connector="true"/>
+      <path d="M420 272L424 278 428 272" fill="none" stroke="#96550F" stroke-width="1.8"/>
+      <rect x="258" y="282" width="244" height="30" rx="7" fill="#DDEFE5"/>
+      <text x="380" y="303" text-anchor="middle" fill="#216A53" font-weight="600">退出当前方法</text>
+    </g>
+  </g>
+</svg>

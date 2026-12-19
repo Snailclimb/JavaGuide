@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="320" viewBox="0 0 540 320" role="img" lang="zh-CN" aria-labelledby="database-design-cycle-title database-design-cycle-desc">
+  <title id="database-design-cycle-title">数据库设计从需求到维护，如何形成反馈？</title>
+  <desc id="database-design-cycle-desc">先分析数据、功能和性能需求，再用 E-R 图建立概念模型，映射到关系表并规范化。完成索引和分区等物理设计后，开发、测试、部署并迁移数据。运行中的监控、恢复和调优结果会促使设计者复查需求。</desc>
+  <rect width="540" height="320" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="database-design-cycle-cycle">
+      <path d="M33 40V280" stroke="#BDBEB7" stroke-width="1.7" fill="none"/>
+      <path d="M456 280H499Q510 280 510 269V51Q510 40 499 40H457m7-5-7 5 7 5" stroke="#216A53" stroke-width="1.8" stroke-dasharray="5 5" fill="none"/>
+      <rect x="469" y="130" width="64" height="58" rx="7" fill="#FAF9F6"/>
+      <text x="501" y="154" fill="#216A53" font-weight="620" text-anchor="middle">反馈</text>
+      <text x="501" y="178" fill="#216A53" font-weight="620" text-anchor="middle">需求</text>
+    </g>
+    <g id="database-design-cycle-step-1">
+      <circle cx="33" cy="40" r="12" fill="#315570"/>
+      <text x="33" y="45" fill="#FFFEFA" font-size="14" font-weight="620" text-anchor="middle">1</text>
+      <rect x="58" y="23" width="125" height="34" rx="7" fill="#E3ECF2"/>
+      <text x="120" y="45" fill="#315570" font-weight="620" text-anchor="middle" data-text-role="key">需求分析</text>
+      <text x="199" y="45" font-size="15" text-anchor="start">明确数据、功能、性能和安全需求</text>
+    </g>
+    <g id="database-design-cycle-step-2">
+      <circle cx="33" cy="88" r="12" fill="#315570"/>
+      <text x="33" y="93" fill="#FFFEFA" font-size="14" font-weight="620" text-anchor="middle">2</text>
+      <rect x="58" y="71" width="125" height="34" rx="7" fill="#E3ECF2"/>
+      <text x="120" y="93" fill="#315570" font-weight="620" text-anchor="middle">概念结构设计</text>
+      <text x="199" y="93" font-size="15" text-anchor="start">用 E-R 图表示实体、属性和联系</text>
+    </g>
+    <g id="database-design-cycle-step-3">
+      <circle cx="33" cy="136" r="12" fill="#315570"/>
+      <text x="33" y="141" fill="#FFFEFA" font-size="14" font-weight="620" text-anchor="middle">3</text>
+      <rect x="58" y="119" width="125" height="34" rx="7" fill="#E3ECF2"/>
+      <text x="120" y="141" fill="#315570" font-weight="620" text-anchor="middle">逻辑结构设计</text>
+      <text x="199" y="141" font-size="15" text-anchor="start">将模型映射成表，按范式调整结构</text>
+    </g>
+    <g id="database-design-cycle-step-4">
+      <circle cx="33" cy="184" r="12" fill="#315570"/>
+      <text x="33" y="189" fill="#FFFEFA" font-size="14" font-weight="620" text-anchor="middle">4</text>
+      <rect x="58" y="167" width="125" height="34" rx="7" fill="#E3ECF2"/>
+      <text x="120" y="189" fill="#315570" font-weight="620" text-anchor="middle">物理结构设计</text>
+      <text x="199" y="189" font-size="15" text-anchor="start">确定存储结构、索引和分区策略</text>
+    </g>
+    <g id="database-design-cycle-step-5">
+      <circle cx="33" cy="232" r="12" fill="#315570"/>
+      <text x="33" y="237" fill="#FFFEFA" font-size="14" font-weight="620" text-anchor="middle">5</text>
+      <rect x="58" y="215" width="125" height="34" rx="7" fill="#E3ECF2"/>
+      <text x="120" y="237" fill="#315570" font-weight="620" text-anchor="middle">数据库实施</text>
+      <text x="199" y="237" font-size="15" text-anchor="start">开发、测试、部署并迁移数据</text>
+    </g>
+    <g id="database-design-cycle-step-6">
+      <circle cx="33" cy="280" r="12" fill="#216A53"/>
+      <text x="33" y="285" fill="#FFFEFA" font-size="14" font-weight="620" text-anchor="middle">6</text>
+      <rect x="58" y="263" width="125" height="34" rx="7" fill="#DDEFE5"/>
+      <text x="120" y="285" fill="#216A53" font-weight="620" text-anchor="middle" data-text-role="key">运行和维护</text>
+      <text x="199" y="285" font-size="15" text-anchor="start">监控性能、备份恢复、持续调优</text>
+    </g>
+  </g>
+</svg>

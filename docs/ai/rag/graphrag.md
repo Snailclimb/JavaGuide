@@ -481,37 +481,7 @@ Neo4j 路线把图数据库放在查询链路中央。向量或全文检索先�
 
 如果同一入口同时处理事实、关系和全局归纳问题，可以按问题类型动态路由：
 
-```mermaid
-flowchart LR
-    %% ========== 配色声明 ==========
-    classDef client fill:#00838F,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef gateway fill:#7B68EE,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef business fill:#E99151,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef search fill:#16A085,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef success fill:#4CA497,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef warning fill:#F39C12,color:#FFFFFF,stroke:none,rx:10,ry:10
-
-    Q[用户问题]:::client
-    Classifier[轻量分类器<br/>小模型/规则]:::gateway
-    Router[问题路由]:::gateway
-
-    V[Vector RAG]:::search
-    Local[Local Search]:::business
-    Global[Global Search<br/>+ 社区摘要]:::business
-    Agent[Agentic Loop]:::gateway
-    Fallback[降级 Vector RAG]:::warning
-
-    Q --> Classifier --> Router
-    Router -->|事实型| V
-    Router -->|关系型| Local
-    Router -->|全局型| Global
-    Router -->|跨类型| Agent
-    Router -->|置信度低| Fallback
-
-    V & Local & Global & Agent & Fallback --> Answer[LLM 生成<br/>最终答案]:::success
-
-    linkStyle default stroke-width:2px,stroke:#333333,opacity:0.8
-```
+![按事实、关系、全局或跨类型问题选择检索方式，分类置信度低时回退到向量检索](./images/graphrag/hybrid-routing.svg)
 
 关键设计点：入口分类器要可解释、降级策略要明确、路由日志要可回溯。
 

@@ -55,42 +55,7 @@ Java 虚拟机规范对于运行时数据区域的规定是相当宽松的。以
 
 ### 程序计数器
 
-```mermaid
-graph LR
-    %% 颜色定义
-    classDef main fill:#005D7B,color:#fff,rx:10,ry:10;
-    classDef feature fill:#00838F,color:#fff,rx:10,ry:10;
-    classDef function fill:#4CA497,color:#fff,rx:10,ry:10;
-    classDef state fill:#E99151,color:#fff,rx:10,ry:10;
-    classDef lifecycle fill:#E4C189,color:#333,rx:10,ry:10;
-    classDef warning fill:#C44545,color:#fff,rx:10,ry:10;
-
-    %% 核心节点
-    Root(JVM 程序计数器):::main
-
-    %% 分支1：基本特性
-    Root --> Attr[核心特性]:::feature
-    Attr --> Attr1[线程私有/独立存储]:::feature
-    Attr --> Attr2[较小内存空间]:::feature
-
-    %% 分支2：核心功能
-    Root --> Func[主要功能]:::function
-    Func --> Func1[代码流程控制: 分支/循环/异常]:::function
-    Func --> Func2[线程恢复: 记录切换位置]:::function
-
-    %% 分支3：执行状态
-    Root --> Run[执行状态]:::state
-    Run --> Run1[Java方法: 记录字节码指令地址]:::state
-    Run --> Run2[Native方法: Undefined]:::state
-
-    %% 分支4：生命周期与异常
-    Root --> Life[生命周期与异常]:::lifecycle
-    Life --> Life1[随线程创建而创建/销毁]:::lifecycle
-    Life --> Life2[唯一不报 OutOfMemoryError 区域]:::warning
-
-    %% 线条样式
-    linkStyle default stroke:#005D7B,stroke-width:1.5px,opacity:0.8
-```
+![线程 A 暂停时保留自己的程序计数器，B 的执行不会覆盖 A 的位置](./images/memory-area/thread-program-counter.svg)
 
 程序计数器是一块较小的内存空间，可以看作是当前线程所执行的字节码的行号指示器。字节码解释器工作时通过改变这个计数器的值来选取下一条需要执行的字节码指令，分支、循环、跳转、异常处理、线程恢复等功能都需要依赖这个计数器来完成。
 
@@ -112,35 +77,7 @@ graph LR
 
 ### Java 虚拟机栈
 
-```mermaid
-graph LR
-    %% 颜色定义
-    classDef main fill:#005D7B,color:#fff,rx:10,ry:10;
-    classDef compare fill:#00838F,color:#fff,rx:10,ry:10;
-    classDef structure fill:#4CA497,color:#fff,rx:10,ry:10;
-    classDef error fill:#C44545,color:#fff,rx:10,ry:10;
-
-    %% 核心节点
-    Root(虚拟机栈<br/>Java Stack):::main
-
-    %% 分支1：定义与对比
-    Root --> Comp[基本特征]:::compare
-    Comp --> Comp1[线程私有，随线程创建/销毁]:::compare
-    Comp --> Comp2[服务对象: Java 方法]:::compare
-    Comp --> Comp3[栈帧先进后出]:::compare
-
-    %% 分支2：栈帧结构
-    Root --> Struct[栈帧结构]:::structure
-    Struct --> S1[局部变量表、操作数栈、动态链接、出口信息]:::structure
-
-    %% 分支3：异常情况
-    Root --> Err[异常情况]:::error
-    Err --> Err1[StackOverflowError: 栈深度溢出]:::error
-    Err --> Err2[OutOfMemoryError: 内存扩展失败]:::error
-
-    %% 线条样式
-    linkStyle default stroke:#005D7B,stroke-width:1.5px,opacity:0.8
-```
+![main 调用 f 时将 f 的栈帧压到栈顶，f 返回时先弹出自己的栈帧](./images/memory-area/java-stack-frames.svg)
 
 与程序计数器一样，Java 虚拟机栈（后文简称栈）也是线程私有的，它的生命周期和线程相同，随着线程的创建而创建，随着线程的死亡而死亡。
 
@@ -182,39 +119,7 @@ graph LR
 
 ### 本地方法栈
 
-```mermaid
-graph LR
-    %% 颜色定义
-    classDef main fill:#005D7B,color:#fff,rx:10,ry:10;
-    classDef compare fill:#00838F,color:#fff,rx:10,ry:10;
-    classDef structure fill:#4CA497,color:#fff,rx:10,ry:10;
-    classDef implement fill:#E99151,color:#fff,rx:10,ry:10;
-    classDef error fill:#C44545,color:#fff,rx:10,ry:10;
-
-    %% 核心节点
-    Root(本地方法栈):::main
-
-    %% 分支1：定义与对比
-    Root --> Comp[定义与对比]:::compare
-    Comp --> Comp1[作用与虚拟机栈相似]:::compare
-    Comp --> Comp2[服务对象: Native 方法]:::compare
-
-    %% 分支2：HotSpot 实现
-    Root --> Imp[虚拟机实现]:::implement
-    Imp --> Imp1[HotSpot 与虚拟机栈合二为一]:::implement
-
-    %% 分支3：栈帧结构
-    Root --> Struct[栈帧内容]:::structure
-    Struct --> S1[局部变量表、操作数栈、动态链接]:::structure
-
-    %% 分支4：异常情况
-    Root --> Err[异常与内存]:::error
-    Err --> Err1[StackOverflowError: 栈深度溢出]:::error
-    Err --> Err2[OutOfMemoryError: 内存扩展失败]:::error
-
-    %% 线条样式
-    linkStyle default stroke:#005D7B,stroke-width:1.5px,opacity:0.8
-```
+![HotSpot 在线程的同一条栈上执行 Java 和本地方法，本地方法的帧布局由实现决定](./images/memory-area/native-stack.svg)
 
 和虚拟机栈所发挥的作用非常相似，区别是：**虚拟机栈为虚拟机执行 Java 方法（也就是字节码）服务，而本地方法栈则为虚拟机使用到的 Native 方法服务。** 在 HotSpot 虚拟机中和 Java 虚拟机栈合二为一。
 
@@ -224,39 +129,7 @@ graph LR
 
 ### 堆
 
-```mermaid
-graph LR
-    %% 颜色定义
-    classDef main fill:#005D7B,color:#fff,rx:10,ry:10;
-    classDef compare fill:#00838F,color:#fff,rx:10,ry:10;
-    classDef structure fill:#4CA497,color:#fff,rx:10,ry:10;
-    classDef implement fill:#E99151,color:#fff,rx:10,ry:10;
-    classDef error fill:#C44545,color:#fff,rx:10,ry:10;
-
-    %% 核心节点
-    Root(Java 堆):::main
-
-    %% 分支1：基本定义与地位
-    Root --> Def[定义与地位]:::compare
-    Def --> Def1[JVM 内存中最大区域]:::compare
-    Def --> Def2[所有线程共享]:::compare
-    Def --> Def3[虚拟机启动时创建，生命周期长]:::compare
-
-    %% 分支2：核心用途
-    Root --> Use[核心用途]:::structure
-    Use --> Use1[存放对象实例（非静态字段）]:::structure
-    Use --> Use2[存放数组数据]:::structure
-    Use --> Use3[对象内存统一管理]:::structure
-
-    %% 分3：分代结构 (GC 堆)
-    Root --> GC[分代结构]:::implement
-    GC --> GC1[新生代：Eden 区 + 两个 Survivor 区]:::implement
-    GC --> GC2[老年代：Old Generation]:::implement
-    GC --> GC3[目的：优化垃圾回收效率]:::implement
-
-    %% 线条样式
-    linkStyle default stroke:#005D7B,stroke-width:1.5px,opacity:0.8
-```
+![在典型分代堆中，对象通常在 Eden 分配，在两个 Survivor 区之间复制，满足条件后晋升老年代](./images/memory-area/heap-generations.svg)
 
 Java 虚拟机所管理的内存中最大的一块，Java 堆是所有线程共享的一块内存区域，在虚拟机启动时创建。**此内存区域的唯一目的就是存放对象实例，几乎所有的对象实例以及数组都在这里分配内存。**
 
@@ -324,39 +197,7 @@ MaxTenuringThreshold of 20 is invalid; must be between 0 and 15
 
 ### 方法区
 
-```mermaid
-graph LR
-    %% 颜色定义
-    classDef main fill:#005D7B,color:#fff,rx:10,ry:10;
-    classDef compare fill:#00838F,color:#fff,rx:10,ry:10;
-    classDef structure fill:#4CA497,color:#fff,rx:10,ry:10;
-    classDef implement fill:#E99151,color:#fff,rx:10,ry:10;
-    classDef error fill:#C44545,color:#fff,rx:10,ry:10;
-
-    %% 核心节点
-    Root(方法区):::main
-
-    %% 分支1：基本定义与地位
-    Root --> Def[定义与地位]:::compare
-    Def --> Def1[线程共享的内存区域]:::compare
-    Def --> Def2[JVM 规范定义的逻辑区域]:::compare
-    Def --> Def3[具体实现随虚拟机而异]:::compare
-
-    %% 分支2：核心存储内容
-    Root --> Store[核心存储内容]:::structure
-    Store --> Store1[类的元数据: 结构/字段/方法信息]:::structure
-    Store --> Store2[方法的字节码: 原始指令序列]:::structure
-    Store --> Store3[运行时常量池: 字面量与符号引用]:::structure
-
-    %% 分支3：HotSpot 位置演变 (JDK 7+)
-    Root --> Change[位置演变与例外]:::implement
-    Change --> Change1[静态变量: 移至 Java 堆（JDK 7）]:::implement
-    Change --> Change2[字符串常量池: 移至 Java 堆（JDK 7）]:::implement
-    Change --> Change3[JIT 代码缓存: 独立 Code Cache 区域]:::implement
-
-    %% 线条样式
-    linkStyle default stroke:#005D7B,stroke-width:1.5px,opacity:0.8
-```
+![HotSpot 中方法区保存类元数据、字节码和运行时常量池，静态字段值和驻留字符串在堆中，JIT 机器码在代码缓存中](./images/memory-area/method-area-storage.svg)
 
 方法区属于是 JVM 运行时数据区域的一块逻辑区域，是各个线程共享的内存区域。
 
@@ -420,36 +261,7 @@ JDK 1.8 的时候，方法区（HotSpot 的永久代）被彻底移除了（JDK1
 
 ### 运行时常量池
 
-```mermaid
-graph LR
-    %% 颜色定义
-    classDef main fill:#005D7B,color:#fff,rx:10,ry:10;
-    classDef compare fill:#00838F,color:#fff,rx:10,ry:10;
-    classDef structure fill:#4CA497,color:#fff,rx:10,ry:10;
-    classDef implement fill:#E99151,color:#fff,rx:10,ry:10;
-    classDef error fill:#C44545,color:#fff,rx:10,ry:10;
-
-    %% 核心节点
-    Root(运行时常量池):::main
-
-    %% 分支1：来源与地位
-    Root --> Source[定义与地位]:::compare
-    Source --> Source1[源自 Class 文件的常量池表]:::compare
-    Source --> Source2[类加载后存入方法区]:::compare
-    Source --> Source3[功能类似于高级符号表]:::compare
-
-    %% 分支2：存储内容分类
-    Root --> Content[存储内容]:::structure
-    Content --> Content1[字面量: 文本字符串/常量值等]:::structure
-    Content --> Content2[符号引用: 类/字段/方法的描述]:::structure
-
-    %% 分支3：异常处理
-    Root --> Error[异常情况]:::error
-    Error --> Error2[无法申请内存时抛出 OutOfMemoryError]:::error
-
-    %% 线条样式
-    linkStyle default stroke:#005D7B,stroke-width:1.5px,opacity:0.8
-```
+![类加载时由 Class 文件的常量池表构建运行时常量池，字面量与符号引用随之进入方法区](./images/memory-area/runtime-constant-pool.svg)
 
 Class 文件中除了有类的版本、字段、方法、接口等描述信息外，还有用于存放编译期生成的各种字面量（Literal）和符号引用（Symbolic Reference）的 **常量池表(Constant Pool Table)**。
 
@@ -467,39 +279,7 @@ Class 文件中除了有类的版本、字段、方法、接口等描述信息�
 
 ### 字符串常量池
 
-```mermaid
-graph LR
-    %% 颜色定义
-    classDef main fill:#005D7B,color:#fff,rx:10,ry:10;
-    classDef compare fill:#00838F,color:#fff,rx:10,ry:10;
-    classDef structure fill:#4CA497,color:#fff,rx:10,ry:10;
-    classDef implement fill:#E99151,color:#fff,rx:10,ry:10;
-    classDef error fill:#C44545,color:#fff,rx:10,ry:10;
-
-    %% 核心节点
-    Root(字符串常量池):::main
-
-    %% 分支1：内存位置演进
-    Root --> History[内存位置演进]:::compare
-    History --> Hist1[JDK 1.6: 存在于永久代 PermGen]:::compare
-    History --> Hist2[JDK 1.7+: 移至堆 Heap 中]:::compare
-    History --> Hist3[目的: 避免永久代 OOM 且方便 GC]:::compare
-
-    %% 分支2：底层实现结构
-    Root --> Impl[底层实现机制]:::structure
-    Impl --> Impl1[现代 HotSpot: ConcurrentHashTable]:::structure
-    Impl --> Impl2[通过弱句柄保存字符串对象]:::structure
-    Impl --> Impl3[支持扩容、重哈希与清理]:::structure
-
-    %% 分支3：风险与调优
-    Root --> Tuning[风险与调优]:::error
-    Tuning --> Risk1[StringTable 过小导致 Hash 冲突严重]:::error
-    Tuning --> Risk2[大量 intern 导致性能下降]:::error
-    Tuning --> Param[-XX:StringTableSize 调优参数]:::error
-
-    %% 线条样式
-    linkStyle default stroke:#005D7B,stroke-width:1.5px,opacity:0.8
-```
+![现代 HotSpot 的 StringTable 通过弱句柄关联堆内的驻留字符串，aa 和 bb 都引用同一个字符串对象](./images/memory-area/string-intern-table.svg)
 
 **字符串常量池** 是 JVM 为了提升性能和减少内存消耗针对字符串（String 类）专门开辟的一块区域，主要目的是为了避免字符串的重复创建。
 
@@ -532,39 +312,7 @@ JDK1.7 之前，字符串常量池存放在永久代。JDK1.7 将字符串常量
 
 ### 直接内存
 
-```mermaid
-graph LR
-    %% 颜色定义
-    classDef main fill:#005D7B,color:#fff,rx:10,ry:10;
-    classDef compare fill:#00838F,color:#fff,rx:10,ry:10;
-    classDef structure fill:#4CA497,color:#fff,rx:10,ry:10;
-    classDef implement fill:#E99151,color:#fff,rx:10,ry:10;
-    classDef error fill:#C44545,color:#fff,rx:10,ry:10;
-
-    %% 核心节点
-    Root(直接内存):::main
-
-    %% 分支1：定义与地位
-    Root --> Source[定义与地位]:::compare
-    Source --> Source1[非运行时数据区的一部分]:::compare
-    Source --> Source2[非 JVM 规范定义的内存区域]:::compare
-    Source --> Source3[在本地内存分配]:::compare
-
-    %% 分支2：核心优势
-    Root --> Advantage[核心优势]:::implement
-    Advantage --> Adv1[某些 I/O 场景可减少中间复制]:::implement
-    Advantage --> Adv2[部分场景可提高 I/O 性能]:::implement
-    Advantage --> Adv3[减少垃圾回收对应用的影响]:::implement
-
-    %% 分支3：限制与异常
-    Root --> Error[限制与异常]:::error
-    Error --> Error1[不计入 Java 堆]:::error
-    Error --> Error2[受直接内存上限及本机内存限制]:::error
-    Error --> Error3[内存不足时抛出 OutOfMemoryError]:::error
-
-    %% 线条样式
-    linkStyle default stroke:#005D7B,stroke-width:1.5px,opacity:0.8
-```
+![Java 堆中的 DirectByteBuffer 指向堆外的字节缓冲区，部分本地 I/O 操作可直接访问缓冲区](./images/memory-area/direct-byte-buffer.svg)
 
 直接内存是一种特殊的内存缓冲区，并不在 Java 堆或方法区中分配，而是在本地内存中分配。具体分配机制属于虚拟机实现细节，并不等同于必须通过 JNI 分配。
 
@@ -586,44 +334,7 @@ JDK1.4 中新加入的 **NIO（New I/O）**，引入了一种基于**通道（Ch
 
 Java 对象的创建过程我建议最好是能默写出来，并且要掌握每一步在做什么。
 
-```mermaid
-graph TD
-    %% 颜色定义
-    classDef root fill:#004D61,color:#fff,rx:10,ry:10;
-    classDef step fill:#005D7B,color:#fff,rx:10,ry:10;
-    classDef detail fill:#4CA497,color:#fff,rx:10,ry:10;
-    classDef logic fill:#E99151,color:#fff,rx:10,ry:10;
-
-    %% 核心流程
-    Start(new 指令触发):::root
-
-    Start --> S1[Step 1: 类加载检查]:::step
-    S1 --> S1_1[检查常量池是否有类符号引用]:::detail
-    S1_1 --> S1_2[检查类是否已加载/解析/初始化]:::detail
-
-    S1_2 --> S2[Step 2: 分配内存]:::step
-    S2 --> S2_Method{分配方式}:::logic
-    S2_Method -->|堆内存规整| S2_A[指针碰撞]:::logic
-    S2_Method -->|堆内存交错| S2_B[空闲列表]:::logic
-    S2_A & S2_B --> S2_Safe[并发安全: TLAB 或 CAS 重试]:::detail
-
-    S2_Safe --> S3[Step 3: 初始化零值]:::step
-    S3 --> S3_1[将分配到的内存空间初始化为 0]:::detail
-    S3_1 --> S3_2[保证实例字段不赋初值即可直接使用]:::detail
-
-    S3_2 --> S4[Step 4: 设置对象头]:::step
-    S4 --> S4_1[Mark Word: 哈希码/GC分代年龄/锁状态]:::detail
-    S4_1 --> S4_2[Klass Pointer: 元数据指针指向类]:::detail
-
-    S4_2 --> S5[Step 5: 执行 init 方法]:::step
-    S5 --> S5_1[按照程序员意愿进行初始化]:::detail
-    S5_1 --> S5_2[执行构造方法]:::detail
-
-    S5_2 --> End((对象创建完成)):::root
-
-    %% 线条样式
-    linkStyle default stroke:#005D7B,stroke-width:1.5px,opacity:0.8
-```
+![以 new Point(3) 为例，经过类加载检查、内存分配、实例字段置零、对象头设置和构造方法初始化后得到可用对象](./images/memory-area/hotspot-object-creation.svg)
 
 #### Step1:类加载检查
 

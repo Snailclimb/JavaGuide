@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="564" height="288" viewBox="0 0 564 288" role="img" lang="zh-CN" aria-labelledby="int-bit-shifts-title int-bit-shifts-desc">
+  <title id="int-bit-shifts-title">Java int 移动两位后，哪两位是新补的？</title>
+  <desc id="int-bit-shifts-desc">用完整的 32 位补码展示结果。左移舍弃高位、低位补零，8 左移两位得到 32。右移舍弃低位，-8 算术右移两位补两个 1，得到 -2。逻辑右移两位补两个 0，得到 1073741822。</desc>
+  <rect width="564" height="288" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="int-bit-shifts-heading">
+      <text x="20" y="32" font-size="17" font-weight="620">int 的 32 位移位结果</text>
+      <text x="544" y="32" text-anchor="end" font-size="15" fill="#535957">底色标出新补的两位</text>
+      <path d="M20 48H544" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="int-bit-shifts-left">
+      <text x="20" y="78" font-size="17" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">8 &lt;&lt; 2</text>
+      <text x="156" y="78" font-weight="600">左移</text>
+      <text x="544" y="78" text-anchor="end" font-size="15" fill="#535957">丢弃高位，低位补 0</text>
+      <rect x="383" y="88" width="31" height="30" rx="5" fill="#DDEFE5"/>
+      <text x="30" y="109" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="41" y="109" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="52" y="109" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="63" y="109" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="74" y="109" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="85" y="109" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="96" y="109" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="107" y="109" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="129" y="109" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="140" y="109" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="151" y="109" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="162" y="109" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="173" y="109" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="184" y="109" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="195" y="109" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="206" y="109" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="228" y="109" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="239" y="109" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="250" y="109" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="261" y="109" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="272" y="109" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="283" y="109" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="294" y="109" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="305" y="109" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="327" y="109" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="338" y="109" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="349" y="109" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="360" y="109" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="371" y="109" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="382" y="109" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="393" y="109" text-anchor="middle" font-size="17" fill="#216A53" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">0</text>
+      <text x="404" y="109" text-anchor="middle" font-size="17" fill="#216A53" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">0</text>
+      <text x="544" y="109" text-anchor="end" font-size="17" fill="#216A53" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">= 32</text>
+    </g>
+    <g id="int-bit-shifts-signed">
+      <text x="20" y="154" font-size="17" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">-8 &gt;&gt; 2</text>
+      <text x="156" y="154" font-weight="600">带符号右移</text>
+      <text x="544" y="154" text-anchor="end" font-size="15" fill="#535957">丢弃低位，高位补符号位</text>
+      <rect x="20" y="164" width="31" height="30" rx="5" fill="#F6E8CF"/>
+      <text x="30" y="185" text-anchor="middle" font-size="17" fill="#96550F" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">1</text>
+      <text x="41" y="185" text-anchor="middle" font-size="17" fill="#96550F" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">1</text>
+      <text x="52" y="185" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="63" y="185" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="74" y="185" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="85" y="185" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="96" y="185" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="107" y="185" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="129" y="185" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="140" y="185" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="151" y="185" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="162" y="185" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="173" y="185" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="184" y="185" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="195" y="185" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="206" y="185" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="228" y="185" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="239" y="185" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="250" y="185" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="261" y="185" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="272" y="185" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="283" y="185" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="294" y="185" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="305" y="185" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="327" y="185" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="338" y="185" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="349" y="185" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="360" y="185" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="371" y="185" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="382" y="185" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="393" y="185" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="404" y="185" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="544" y="185" text-anchor="end" font-size="17" fill="#96550F" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">= -2</text>
+    </g>
+    <g id="int-bit-shifts-unsigned">
+      <text x="20" y="230" font-size="17" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">-8 &gt;&gt;&gt; 2</text>
+      <text x="156" y="230" font-weight="600">无符号右移</text>
+      <text x="544" y="230" text-anchor="end" font-size="15" fill="#535957">丢弃低位，高位补 0</text>
+      <rect x="20" y="240" width="31" height="30" rx="5" fill="#DDEFE5"/>
+      <text x="30" y="261" text-anchor="middle" font-size="17" fill="#216A53" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">0</text>
+      <text x="41" y="261" text-anchor="middle" font-size="17" fill="#216A53" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">0</text>
+      <text x="52" y="261" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="63" y="261" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="74" y="261" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="85" y="261" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="96" y="261" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="107" y="261" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="129" y="261" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="140" y="261" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="151" y="261" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="162" y="261" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="173" y="261" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="184" y="261" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="195" y="261" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="206" y="261" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="228" y="261" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="239" y="261" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="250" y="261" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="261" y="261" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="272" y="261" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="283" y="261" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="294" y="261" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="305" y="261" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="327" y="261" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="338" y="261" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="349" y="261" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="360" y="261" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="371" y="261" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="382" y="261" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="393" y="261" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="404" y="261" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="544" y="261" text-anchor="end" font-size="17" fill="#216A53" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">= 1073741822</text>
+    </g>
+  </g>
+</svg>

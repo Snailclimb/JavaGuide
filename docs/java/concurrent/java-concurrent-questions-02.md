@@ -969,31 +969,7 @@ public ReentrantReadWriteLock(boolean fair) {
 
 ## StampedLock
 
-```mermaid
-flowchart TB
-    subgraph StampedLock["StampedLock(JDK1.8+)"]
-        style StampedLock fill:#F0F2F5,stroke:#E0E6ED,rx:10,ry:10
-        subgraph Modes["模式分类"]
-            style Modes fill:#F5F7FA,stroke:#E0E6ED,rx:10,ry:10
-            Write(["写锁（独占）：单线程持有，阻塞其他读写"]):::write
-            Read(["读锁（悲观读）：无写锁时多线程共享"]):::read
-            Optimistic(["乐观读：无写锁时直接访问，提交时验证"]):::optimistic
-        end
-        subgraph Features["核心特点"]
-            style Features fill:#F5F7FA,stroke:#E0E6ED,rx:10,ry:10
-            F1(["不可重入，不支持Condition"]):::feature
-            F2(["性能优秀（乐观读减少阻塞）"]):::feature
-            F3(["适用场景：读多写少，无重入需求"]):::feature
-        end
-    end
-
-    classDef write fill:#C44545,color:#fff,rx:10,ry:10
-    classDef read fill:#00838F,color:#fff,rx:10,ry:10
-    classDef optimistic fill:#4CA497,color:#fff,rx:10,ry:10
-    classDef feature fill:#E99151,color:#333,rx:10,ry:10
-
-    linkStyle default stroke-width:1.5px,opacity:0.8
-```
+![StampedLock 的读锁可共享，写锁独占，乐观读验证失败后改用读锁重读](./images/java-concurrent-questions-02/stamped-lock-modes.svg)
 
 `StampedLock` 面试中问的比较少，不是很重要，简单了解即可。
 

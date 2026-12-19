@@ -18,28 +18,7 @@ head:
 
 用户看到“没有返回”，故障却不一定在模型：可能是上下文组装失败，也可能是网关缓冲了增量，或者前端没处理结束事件。排查时需要沿请求经过的系统逐段检查：
 
-```mermaid
-flowchart LR
-    User["用户请求"]:::client
-    App["业务服务"]:::business
-    Prompt["Prompt 组装"]:::business
-    Gateway["模型网关"]:::gateway
-    Provider["供应商 API"]:::external
-    Stream["流式事件"]:::infra
-    Parser["增量解析"]:::infra
-    Sink["前端/落库/观测"]:::success
-
-    User --> App --> Prompt --> Gateway --> Provider --> Stream --> Parser --> Sink
-
-    classDef client fill:#00838F,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef business fill:#E99151,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef gateway fill:#7B68EE,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef external fill:#607D8B,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef infra fill:#9B59B6,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef success fill:#4CA497,color:#FFFFFF,stroke:none,rx:10,ry:10
-
-    linkStyle default stroke-width:2px,stroke:#333333,opacity:0.8
-```
+![请求经业务服务、Prompt 组装和网关到达供应商，流式事件解析后交给前端、存储和观测系统](./images/llm-api-engineering/llm-request-stream.svg)
 
 请求到达业务入口时，先校验身份、租户、套餐、功能权限和请求大小。校验通过后，才把 System Prompt、用户输入、历史消息、RAG 证据、工具 Schema 与输出约束组装成模型输入。Token 预算要针对组装后的内容估算，并给输出留出空间；不够时再裁剪历史、压缩上下文，或选择上下文容量足够的模型。
 
@@ -292,48 +271,7 @@ tenantId:userId:conversationId:messageId
 | 模型级   | 某个模型或模型族             | 避免热门模型被打满           | 模型维度令牌桶、降级到备用模型 |
 | 供应商级 | OpenAI、Anthropic、Gemini 等 | 保护外部依赖和 API Key       | 全局 RPM、TPM、并发、熔断      |
 
-```mermaid
-flowchart TB
-    subgraph User["用户层"]
-        U1["单用户/账号"]:::client
-        U2["每分钟请求数"]:::info
-        U3["每日 Token 上限"]:::info
-    end
-
-    subgraph Tenant["租户层"]
-        T1["企业/团队/项目"]:::business
-        T2["月度配额"]:::info
-        T3["并发上限"]:::info
-    end
-
-    subgraph Model["模型层"]
-        M1["指定模型/模型族"]:::gateway
-        M2["令牌桶"]:::info
-        M3["降级备用模型"]:::info
-    end
-
-    subgraph Provider["供应商层"]
-        P1["OpenAI/Anthropic\n/Gemini"]:::external
-        P2["全局 RPM/TPM"]:::info
-        P3["熔断器"]:::info
-    end
-
-    User --> Tenant --> Model --> Provider
-
-    classDef client fill:#00838F,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef business fill:#E99151,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef gateway fill:#7B68EE,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef external fill:#607D8B,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef success fill:#4CA497,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef info fill:#95A5A6,color:#FFFFFF,stroke:none,rx:10,ry:10
-
-    style User fill:#F5F7FA,stroke:#005D7B,stroke-width:2px,rx:10,ry:10
-    style Tenant fill:#F5F7FA,stroke:#005D7B,stroke-width:2px,rx:10,ry:10
-    style Model fill:#F5F7FA,stroke:#005D7B,stroke-width:2px,rx:10,ry:10
-    style Provider fill:#F5F7FA,stroke:#005D7B,stroke-width:2px,rx:10,ry:10
-
-    linkStyle default stroke-width:2px,stroke:#333333,opacity:0.8
-```
+![用户、租户、模型和供应商分层限流，80 条消息加 30 次重试会超出每分钟 100 次的配额](./images/llm-api-engineering/rate-limit-layers.svg)
 
 Gemini 官方限流文档把限流维度拆成 RPM、输入 TPM、RPD，并说明限制按项目而不是单个 API Key 应用；OpenAI 官方文档也展示了请求数、Token 数、剩余额度等 rate limit header。具体数值和模型关系变化很快，生产系统不要把文档里的静态数字写死，要从控制台、响应头或配置中心动态管理。
 
@@ -478,37 +416,7 @@ Schema 把模型生成的 JSON 变成了可校验的数据契约。
 
 自动修复和重新生成都要受重试次数与总截止时间约束。得到的新结果仍需校验；使用备用 Schema 时，按该契约校验，并让下游识别对应结果。
 
-```mermaid
-flowchart TB
-    Start([本地校验未通过]):::client
-    Reason{判断失败原因}:::business
-    Repair["格式错误且字段值有依据\n限定范围修复格式"]:::business
-    Retry["输出截断\n调整预算或停止条件后重试"]:::business
-    Fallback["Schema 过于复杂\n按约定的备用契约重新生成"]:::business
-    Validate["重新校验\n语法、字段、类型与对应 Schema"]:::info
-    Check{校验是否通过？}:::business
-    Success([返回通过校验的结果]):::success
-    Fail([记录失败\n按业务规则兜底或转人工]):::danger
-
-    Start --> Reason
-    Reason -->|可恢复的格式错误| Repair
-    Reason -->|截断且允许重试| Retry
-    Reason -->|支持备用契约| Fallback
-    Reason -->|安全拒答、依据不足或预算耗尽| Fail
-    Repair --> Validate
-    Retry --> Validate
-    Fallback --> Validate
-    Validate --> Check
-    Check -->|通过| Success
-    Check -->|未通过| Fail
-
-    classDef client fill:#00838F,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef business fill:#E99151,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef success fill:#4CA497,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef danger fill:#C44545,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef info fill:#95A5A6,color:#FFFFFF,stroke:none,rx:10,ry:10
-    linkStyle default stroke-width:2px,stroke:#333333,opacity:0.8
-```
+![可恢复的错误经修复后重新校验，拒答、依据不足、预算耗尽或重验失败时转入兜底流程](./images/llm-api-engineering/validation-recovery.svg)
 
 修复后仍不符合契约的结果，应停在解析层。原始文本可以按业务规则展示给用户，但不能作为已经校验的参数传给下游。
 

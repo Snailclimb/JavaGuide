@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="528" height="290" viewBox="0 0 528 290" role="img" lang="zh-CN" aria-labelledby="heap-generations-title heap-generations-desc">
+  <title id="heap-generations-title">线程共享的 Java 堆中，对象如何在不同代之间移动？</title>
+  <desc id="heap-generations-desc">堆随虚拟机启动而创建，通常是 JVM 管理的最大内存区域，保存对象实例和数组。以常见的分代收集为例，新对象通常在 Eden 分配，存活的对象可在 S0 和 S1 之间交替复制，满足晋升条件后进入老年代。具体布局取决于收集器。</desc>
+  <rect width="528" height="290" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="heap-generations-heading">
+      <text x="20" y="32" font-size="17" font-weight="620">Java 堆</text>
+      <text x="508" y="32" text-anchor="end" font-size="15" fill="#535957">虚拟机启动时创建，所有线程共享</text>
+      <path d="M20 48H508" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="heap-generations-young">
+      <text x="21" y="81" font-size="17" fill="#315570" font-weight="610">新生代</text>
+      <text x="21" y="106" font-size="15" fill="#535957">分配对象和数组</text>
+      <rect x="20" y="122" width="121" height="47" rx="7" fill="#E3ECF2"/>
+      <text x="80" y="151" text-anchor="middle" font-size="17" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">Eden</text>
+      <path d="M145 145h44q8 0 8-8v-20q0-6 7-6" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <text x="169" y="133" text-anchor="middle" font-size="14" fill="#315570">存活</text>
+      <text x="249" y="81" text-anchor="middle" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">Survivor</text>
+      <rect x="208" y="92" width="82" height="37" rx="7" fill="#DDEFE5"/>
+      <text x="249" y="116" text-anchor="middle" font-size="17" fill="#216A53" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">S0</text>
+      <rect x="208" y="163" width="82" height="37" rx="7" fill="#DDEFE5"/>
+      <text x="249" y="187" text-anchor="middle" font-size="17" fill="#216A53" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">S1</text>
+      <path d="M230 133L230 159" fill="none" stroke="#216A53" stroke-width="1.8" data-connector="true"/>
+      <path d="M226 153L230 159 234 153" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <path d="M267 159L267 133" fill="none" stroke="#216A53" stroke-width="1.8" data-connector="true"/>
+      <path d="M271 139L267 133 263 139" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <path d="M198 107l6 4-6 4" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <text x="249" y="224" text-anchor="middle" font-size="15" fill="#216A53">交替复制</text>
+    </g>
+    <g id="heap-generations-old">
+      <path d="M381 66V228" fill="none" stroke="#D8D9D1" stroke-width="1.5" stroke-dasharray="4 5"/>
+      <text x="454" y="82" text-anchor="middle" font-size="17" fill="#96550F" font-weight="610">老年代</text>
+      <text x="347" y="113" text-anchor="middle" font-size="14" fill="#535957">满足条件</text>
+      <text x="347" y="137" text-anchor="middle" font-size="15" fill="#96550F" font-weight="600">晋升</text>
+      <path d="M293 111h10v71h-10" fill="none" stroke="#96550F" stroke-width="1.8"/>
+      <path d="M303 146L395 146" fill="none" stroke="#96550F" stroke-width="1.8" data-connector="true"/>
+      <path d="M389 150L395 146 389 142" fill="none" stroke="#96550F" stroke-width="1.8"/>
+      <rect x="400" y="122" width="109" height="47" rx="7" fill="#F6E8CF"/>
+      <text x="454" y="151" text-anchor="middle" font-size="17" fill="#96550F" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">Old</text>
+    </g>
+    <g id="heap-generations-collector">
+      <path d="M20 241H508" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="264" y="271" text-anchor="middle" font-size="15" fill="#535957">典型分代收集示意，实际布局取决于垃圾收集器</text>
+    </g>
+  </g>
+</svg>

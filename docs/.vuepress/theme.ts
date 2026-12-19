@@ -280,7 +280,6 @@ export default hopeTheme({
   markdown: {
     align: true,
     codeTabs: true,
-    mermaid: true,
     gfm: true,
     linksCheck: {
       build: "error",

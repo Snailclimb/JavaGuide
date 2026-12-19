@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="532" height="290" viewBox="0 0 532 290" role="img" lang="zh-CN" aria-labelledby="direct-byte-buffer-title direct-byte-buffer-desc">
+  <title id="direct-byte-buffer-title">DirectByteBuffer 对象和实际字节分别放在哪里？</title>
+  <desc id="direct-byte-buffer-desc">DirectByteBuffer 对象位于 Java 堆，缓冲区内容占用本地内存，不计入 Java 堆。直接内存不属于 JVM 规范定义的运行时数据区。部分 NIO 操作可减少中间复制，直接内存上限或可用本地内存不足时也可能抛出 OutOfMemoryError。</desc>
+  <rect width="532" height="290" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="direct-byte-buffer-regions">
+      <rect x="20" y="18" width="207" height="116" rx="7" fill="#E3ECF2"/>
+      <rect x="300" y="18" width="212" height="116" rx="7" fill="#DDEFE5"/>
+      <text x="123" y="49" text-anchor="middle" font-size="17" fill="#315570" font-weight="620">Java 堆</text>
+      <text x="406" y="49" text-anchor="middle" font-size="17" fill="#216A53" font-weight="620">本地内存</text>
+      <rect x="28" y="67" width="191" height="44" rx="7" fill="#FFFEFA"/>
+      <text x="123" y="95" text-anchor="middle" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">DirectByteBuffer</text>
+      <path d="M223 89L309 89" fill="none" stroke="#315570" stroke-width="1.8" data-connector="true"/>
+      <path d="M303 93L309 89 303 85" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <text x="266" y="77" text-anchor="middle" font-size="15" fill="#315570">指向</text>
+      <rect x="314" y="67" width="184" height="44" rx="7" fill="#FFFEFA"/>
+      <text x="325" y="95" text-anchor="middle" fill="#216A53" font-weight="560" font-family="Menlo, Consolas, monospace">7</text>
+      <path d="M337 67v44" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="348" y="95" text-anchor="middle" fill="#216A53" font-weight="560" font-family="Menlo, Consolas, monospace">2</text>
+      <path d="M360 67v44" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="371" y="95" text-anchor="middle" fill="#216A53" font-weight="560" font-family="Menlo, Consolas, monospace">5</text>
+      <path d="M383 67v44" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="394" y="95" text-anchor="middle" fill="#216A53" font-weight="560" font-family="Menlo, Consolas, monospace">6</text>
+      <path d="M406 67v44" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="417" y="95" text-anchor="middle" fill="#216A53" font-weight="560" font-family="Menlo, Consolas, monospace">2</text>
+      <path d="M429 67v44" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="440" y="95" text-anchor="middle" fill="#216A53" font-weight="560" font-family="Menlo, Consolas, monospace">0</text>
+      <path d="M452 67v44" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="463" y="95" text-anchor="middle" fill="#216A53" font-weight="560" font-family="Menlo, Consolas, monospace">0</text>
+      <path d="M475 67v44" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="486" y="95" text-anchor="middle" fill="#216A53" font-weight="560" font-family="Menlo, Consolas, monospace">0</text>
+    </g>
+    <g id="direct-byte-buffer-io">
+      <text x="20" y="168" font-weight="600">直接内存不计入 Java 堆</text>
+      <text x="20" y="195" font-size="15" fill="#535957">部分场景可减少中间复制</text>
+      <path d="M406 160L406 138" fill="none" stroke="#216A53" stroke-width="1.8" data-connector="true"/>
+      <path d="M410 144L406 138 402 144" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <rect x="333" y="164" width="146" height="39" rx="7" fill="#DDEFE5"/>
+      <text x="406" y="189" text-anchor="middle" fill="#216A53" font-weight="600" data-text-role="key">本地 I/O 写入</text>
+      <path d="M20 217H512" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="266" y="246" text-anchor="middle" font-size="15" fill="#535957">直接内存有分配上限，也受可用本地内存限制</text>
+      <text x="266" y="271" text-anchor="middle" font-size="15" fill="#A04331">空间不足时仍可能抛出 OutOfMemoryError</text>
+    </g>
+  </g>
+</svg>

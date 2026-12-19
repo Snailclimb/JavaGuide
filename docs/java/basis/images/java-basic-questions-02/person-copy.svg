@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="594" height="290" viewBox="0 0 594 290" role="img" lang="zh-CN" aria-labelledby="person-copy-title person-copy-desc">
+  <title id="person-copy-title">拷贝 Person 时，内部的 Address 是同一个对象吗？</title>
+  <desc id="person-copy-desc">两条引用分别用 p 和 q 表示。引用拷贝后，二者指向同一个 Person。浅拷贝创建新的 Person，但复制的 address 引用仍指向原来的 Address。深拷贝还复制内部的 Address，两个对象最初的地址名同为武汉，但修改一方不会影响另一方。</desc>
+  <rect width="594" height="290" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="person-copy-heading">
+      <text x="20" y="32" font-size="17" font-weight="620">p 是原引用，q 是拷贝后的引用</text>
+      <text x="574" y="32" text-anchor="end" font-size="15" fill="#535957">一个色块代表一个对象</text>
+      <path d="M20 48H574" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <path d="M201 66V272M393 66V272" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="person-copy-reference">
+      <text x="105" y="85" text-anchor="middle" font-size="18" font-weight="630">引用拷贝</text>
+      <text x="62" y="117" text-anchor="middle" font-size="17" fill="#315570" font-weight="580" font-family="Menlo, Consolas, monospace">p</text>
+      <path d="M62 124L83 143" fill="none" stroke="#315570" stroke-width="1.8" data-connector="true"/>
+      <path d="M75.87 141.94L83 143 81.23 136.01" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <text x="148" y="117" text-anchor="middle" font-size="17" fill="#315570" font-weight="580" font-family="Menlo, Consolas, monospace">q</text>
+      <path d="M148 124L126 143" fill="none" stroke="#315570" stroke-width="1.8" data-connector="true"/>
+      <path d="M127.93 136.05L126 143 133.16 142.11" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <rect x="66" y="148" width="78" height="31" rx="7" fill="#E3ECF2"/>
+      <text x="105" y="168" text-anchor="middle" font-size="15" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">Person</text>
+      <path d="M105 182L105 201" fill="none" stroke="#216A53" stroke-width="1.8" data-connector="true"/>
+      <path d="M101 195L105 201 109 195" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <rect x="65" y="206" width="80" height="31" rx="7" fill="#DDEFE5"/>
+      <text x="105" y="226" text-anchor="middle" font-size="15" fill="#216A53" font-weight="600" font-family="Menlo, Consolas, monospace">Address</text>
+      <text x="105" y="268" text-anchor="middle" font-size="15" fill="#216A53" font-weight="600" data-text-role="key">共享同一 Person</text>
+    </g>
+    <g id="person-copy-shallow">
+      <text x="297" y="85" text-anchor="middle" font-size="18" font-weight="630">浅拷贝</text>
+      <text x="254" y="117" text-anchor="middle" font-size="17" fill="#315570" font-weight="580" font-family="Menlo, Consolas, monospace">p</text>
+      <path d="M254 124L254 143" fill="none" stroke="#315570" stroke-width="1.8" data-connector="true"/>
+      <path d="M250 137L254 143 258 137" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <text x="340" y="117" text-anchor="middle" font-size="17" fill="#315570" font-weight="580" font-family="Menlo, Consolas, monospace">q</text>
+      <path d="M340 124L340 143" fill="none" stroke="#315570" stroke-width="1.8" data-connector="true"/>
+      <path d="M336 137L340 143 344 137" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <rect x="215" y="148" width="78" height="31" rx="7" fill="#E3ECF2"/>
+      <text x="254" y="168" text-anchor="middle" font-size="15" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">Person</text>
+      <path d="M254 182L275 201" fill="none" stroke="#216A53" stroke-width="1.8" data-connector="true"/>
+      <path d="M267.87 199.94L275 201 273.23 194.01" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <rect x="301" y="148" width="78" height="31" rx="7" fill="#E3ECF2"/>
+      <text x="340" y="168" text-anchor="middle" font-size="15" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">Person</text>
+      <path d="M340 182L318 201" fill="none" stroke="#216A53" stroke-width="1.8" data-connector="true"/>
+      <path d="M319.93 194.05L318 201 325.16 200.11" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <rect x="257" y="206" width="80" height="31" rx="7" fill="#DDEFE5"/>
+      <text x="297" y="226" text-anchor="middle" font-size="15" fill="#216A53" font-weight="600" font-family="Menlo, Consolas, monospace">Address</text>
+      <text x="297" y="268" text-anchor="middle" font-size="15" fill="#216A53" font-weight="600" data-text-role="key">共享同一 Address</text>
+    </g>
+    <g id="person-copy-deep">
+      <text x="489" y="85" text-anchor="middle" font-size="18" font-weight="630">深拷贝</text>
+      <text x="446" y="117" text-anchor="middle" font-size="17" fill="#315570" font-weight="580" font-family="Menlo, Consolas, monospace">p</text>
+      <path d="M446 124L446 143" fill="none" stroke="#315570" stroke-width="1.8" data-connector="true"/>
+      <path d="M442 137L446 143 450 137" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <text x="532" y="117" text-anchor="middle" font-size="17" fill="#315570" font-weight="580" font-family="Menlo, Consolas, monospace">q</text>
+      <path d="M532 124L532 143" fill="none" stroke="#315570" stroke-width="1.8" data-connector="true"/>
+      <path d="M528 137L532 143 536 137" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <rect x="407" y="148" width="78" height="31" rx="7" fill="#E3ECF2"/>
+      <text x="446" y="168" text-anchor="middle" font-size="15" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">Person</text>
+      <path d="M446 182L446 201" fill="none" stroke="#216A53" stroke-width="1.8" data-connector="true"/>
+      <path d="M442 195L446 201 450 195" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <rect x="493" y="148" width="78" height="31" rx="7" fill="#E3ECF2"/>
+      <text x="532" y="168" text-anchor="middle" font-size="15" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">Person</text>
+      <path d="M532 182L532 201" fill="none" stroke="#216A53" stroke-width="1.8" data-connector="true"/>
+      <path d="M528 195L532 201 536 195" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <rect x="406" y="206" width="80" height="31" rx="7" fill="#DDEFE5"/>
+      <text x="446" y="226" text-anchor="middle" font-size="15" fill="#216A53" font-weight="600" font-family="Menlo, Consolas, monospace">Address</text>
+      <rect x="492" y="206" width="80" height="31" rx="7" fill="#DDEFE5"/>
+      <text x="532" y="226" text-anchor="middle" font-size="15" fill="#216A53" font-weight="600" font-family="Menlo, Consolas, monospace">Address</text>
+      <text x="489" y="268" text-anchor="middle" font-size="15" fill="#216A53" font-weight="600" data-text-role="key">两个独立的 Address</text>
+    </g>
+  </g>
+</svg>

@@ -31,57 +31,13 @@ head:
 
 一次 RAG 调优是否有效，最终要落到答案的可用性、可追溯性、稳定性，以及为此付出的延迟和成本上。对每个失败样本，至少要留下五项检查结果：正确证据是否被召回、在候选中的排名、进入上下文的内容、回答是否受证据约束，以及改动能否在固定样本集上复现。缺少这些记录时，讨论向量库选型没有明确的判断依据。
 
-```mermaid
-flowchart LR
-    %% ========== classDef 配色声明 ==========
-    classDef client fill:#00838F,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef business fill:#E99151,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef infra fill:#9B59B6,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef success fill:#4CA497,color:#FFFFFF,stroke:none,rx:10,ry:10
-
-    %% ========== 节点声明 ==========
-    Doc[/原始文档/]:::client
-    Parse[文档解析]:::business
-    Chunk[Chunk 切分]:::business
-    Meta[Metadata 标注]:::infra
-    Index[建索引]:::infra
-    Query[用户 Query]:::client
-    Recall[混合召回]:::business
-    Rerank[Rerank 重排]:::business
-    Compress[上下文压缩]:::business
-    LLM[LLM 生成]:::business
-    Answer[最终答案]:::success
-
-    %% ========== 连线 ==========
-    Doc --> Parse --> Chunk --> Meta --> Index
-    Query --> Recall
-    Index --> Recall
-    Recall --> Rerank --> Compress --> LLM --> Answer
-
-    linkStyle default stroke-width:2px,stroke:#333333,opacity:0.8
-```
+![手册经解析、切块和元数据标注后建索引，提问时经混合召回、重排和上下文压缩生成答案](./images/rag-optimization/evidence-path.svg)
 
 ## RAG 优化闭环
 
 假设把表头补回去之后，刚才的问题答对了。其他表格里的问题是不是也能答对呢？这就需要把同一批问题拿出来，分别用修改前后的配置跑一遍。
 
-```mermaid
-flowchart LR
-    Q["线上问题<br/>失败样本"]:::client --> E["离线评估<br/>指标拆分"]:::infra
-    E --> L["定位瓶颈<br/>召回/重排/生成"]:::business
-    L --> T["策略调整<br/>Chunk/Query/Rerank"]:::warning
-    T --> G["灰度发布<br/>版本对比"]:::gateway
-    G --> M["监控反馈<br/>人工复核"]:::success
-    M --> Q
-
-    classDef gateway fill:#7B68EE,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef business fill:#E99151,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef infra fill:#9B59B6,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef client fill:#00838F,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef success fill:#4CA497,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef warning fill:#F39C12,color:#FFFFFF,stroke:none,rx:10,ry:10
-    linkStyle default stroke-width:2px,stroke:#333333,opacity:0.8
-```
+![用固定样本定位问题，对比调整前后的表现，灰度发布后将新失败案例补入评测集](./images/rag-optimization/optimization-loop.svg)
 
 对照两次结果，看看哪些问题由错变对，哪些问题原本能答对，现在却答错了。还可以比较每次查询的耗时、Token 用量和费用。
 
@@ -193,33 +149,7 @@ Parent-Child Chunk 将召回粒度与阅读粒度分开处理。以 300 Token �
 | “Java 线程池拒绝策略区别” | 语义理解较好         | 能匹配关键词   | 混合更稳          |
 | “最新 v3.2 价格政策”      | 需要语义和时间条件   | 可匹配版本号   | Metadata + Hybrid |
 
-```mermaid
-flowchart LR
-    %% ========== classDef 配色声明 ==========
-    classDef client fill:#00838F,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef business fill:#E99151,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef cache fill:#3498DB,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef success fill:#4CA497,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef warning fill:#F39C12,color:#FFFFFF,stroke:none,rx:10,ry:10
-
-    %% ========== 节点声明 ==========
-    Query[用户 Query]:::client
-    Vec[向量检索<br/>语义相似]:::cache
-    BM25[BM25 召回<br/>词项匹配]:::cache
-    RRF[RRF 融合]:::warning
-    Dedupe[去重合并]:::business
-    Rerank[Rerank]:::business
-    Final[Top-N 候选]:::success
-
-    %% ========== 连线 ==========
-    Query --> Vec
-    Query --> BM25
-    Vec --> RRF
-    BM25 --> RRF
-    RRF --> Dedupe --> Rerank --> Final
-
-    linkStyle default stroke-width:2px,stroke:#333333,opacity:0.8
-```
+![向量和 BM25 分别召回，按 RRF 融合名次后去重重排，再选 Top-N 候选](./images/rag-optimization/hybrid-rrf.svg)
 
 **两路检索各自返回了一批结果，怎么合并呢？**
 
@@ -265,33 +195,7 @@ flowchart LR
 - `rerank_top_n`：重排后保留，例如 5 到 10。
 - `context_top_n`：最终进入上下文，例如 3 到 6。
 
-```mermaid
-flowchart TB
-    %% ========== classDef 配色声明 ==========
-    classDef client fill:#00838F,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef business fill:#E99151,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef warning fill:#F39C12,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef success fill:#4CA497,color:#FFFFFF,stroke:none,rx:10,ry:10
-
-    %% ========== 节点声明 ==========
-    Start[用户 Query]:::client
-    Recall{粗召回<br/>recall_top_k}:::warning
-    Rerank{重排<br/>rerank_top_n}:::business
-    Context{上下文<br/>context_top_n}:::success
-    Candidates["30~100 条"]:::warning
-    TopN["5~10 条"]:::business
-    Final["3~6 条"]:::success
-
-    %% ========== 连线 ==========
-    Start --> Recall
-    Recall -->|候选池| Candidates
-    Candidates --> Rerank
-    Rerank -->|精选| TopN
-    TopN --> Context
-    Context -->|进入 Prompt| Final
-
-    linkStyle default stroke-width:2px,stroke:#333333,opacity:0.8
-```
+![粗召回 100 条全部打分，重排后保留 10 条，最后选 3 条进入 Prompt](./images/rag-optimization/candidate-counts.svg)
 
 假设采用逐条打分的重排模型，召回 100 个片段，重排后取前 10 个，再从中选 3 个放进 Prompt。把 `rerank_top_n` 从 10 改成 5，仍然需要对 100 个候选打分。要减少这部分计算量，可以先对候选去重，或者在保证召回效果的前提下减小 `recall_top_k`。
 
@@ -464,40 +368,7 @@ RAGAS、DeepEval、LangSmith 等工具都支持围绕上下文相关性、忠实
 
 线上 RAG 效果下降时，排查记录应先确认正确证据是否进入候选池，再检查排名、上下文和最终回答。这样可以避免同时修改 Prompt、模型和检索参数。
 
-```mermaid
-flowchart TB
-    %% ========== classDef 配色声明 ==========
-    classDef client fill:#00838F,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef business fill:#E99151,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef danger fill:#C44545,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef success fill:#4CA497,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef warning fill:#F39C12,color:#FFFFFF,stroke:none,rx:10,ry:10
-
-    %% ========== 节点声明 ==========
-    Start[失败样本]:::danger
-    Step1{正确证据<br/>进入候选池?}:::client
-    Step2{正确证据<br/>排名靠前?}:::business
-    Step3{上下文<br/>正确?}:::business
-    Step4{模型<br/>正确回答?}:::business
-    Step5[回归测试]:::success
-    RecallFix[查召回]:::warning
-    RerankFix[查排序]:::warning
-    ContextFix[查上下文]:::warning
-    PromptFix[查 Prompt]:::warning
-
-    %% ========== 连线 ==========
-    Start --> Step1
-    Step1 -->|否| RecallFix
-    Step1 -->|是| Step2
-    Step2 -->|否| RerankFix
-    Step2 -->|是| Step3
-    Step3 -->|否| ContextFix
-    Step3 -->|是| Step4
-    Step4 -->|是| Step5
-    Step4 -.->|否| PromptFix
-
-    linkStyle default stroke-width:2px,stroke:#333333,opacity:0.8
-```
+![沿召回、排名、上下文和生成逐步排查，全部通过后执行回归测试](./images/rag-optimization/failure-diagnosis.svg)
 
 ### 第一步：把失败样本分类
 

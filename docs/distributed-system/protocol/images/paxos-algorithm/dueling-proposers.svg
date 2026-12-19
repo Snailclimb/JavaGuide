@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="522" height="342" viewBox="0 0 522 342" role="img" lang="zh-CN" aria-labelledby="dueling-proposers-title dueling-proposers-desc">
+  <title id="dueling-proposers-title">两个提议者反复加大编号，为什么都无法选定提案？</title>
+  <desc id="dueling-proposers-desc">本例中，P1、P2 轮流用编号 1、2、3、4 发出 Prepare。每当一个提议者拿到承诺，另一个就以更大编号抢先取得承诺，接受者不再接受较小的编号。如此循环，两个提议者都无法收集多数派的 Accepted。</desc>
+  <rect width="522" height="342" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="dueling-proposers-columns">
+      <text x="68" y="35" font-size="17" font-weight="620" text-anchor="middle">提议者 P1</text>
+      <path d="M68 49V268" stroke="#BDBEB7" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
+      <text x="261" y="35" font-size="17" font-weight="620" text-anchor="middle">接受者</text>
+      <path d="M261 49V268" stroke="#BDBEB7" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
+      <text x="454" y="35" font-size="17" font-weight="620" text-anchor="middle">提议者 P2</text>
+      <path d="M454 49V268" stroke="#BDBEB7" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
+    </g>
+    <g id="dueling-proposers-n1">
+      <text x="164" y="66" fill="#315570" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="middle">Prepare(1)</text>
+      <path d="M68 76L261 76" stroke="#315570" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M261 76m-7-5 7 5-7 5" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <circle cx="68" cy="76" r="3" fill="#315570"/>
+      <circle cx="261" cy="76" r="4" fill="#315570"/>
+      <rect x="206" y="84" width="110" height="27" rx="7" fill="#F6E8CF"/>
+      <text x="261" y="102" fill="#96550F" font-size="15" font-weight="620" text-anchor="middle">承诺 N=1</text>
+    </g>
+    <g id="dueling-proposers-n2">
+      <text x="357" y="121" fill="#315570" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="middle">Prepare(2)</text>
+      <path d="M454 131L261 131" stroke="#315570" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M261 131m7-5-7 5 7 5" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <circle cx="454" cy="131" r="3" fill="#315570"/>
+      <circle cx="261" cy="131" r="4" fill="#315570"/>
+      <text x="164" y="136" fill="#A04331" font-size="15" font-weight="620" text-anchor="middle">编号 1 被超越</text>
+      <rect x="206" y="139" width="110" height="27" rx="7" fill="#F6E8CF"/>
+      <text x="261" y="157" fill="#96550F" font-size="15" font-weight="620" text-anchor="middle">承诺 N=2</text>
+    </g>
+    <g id="dueling-proposers-n3">
+      <text x="164" y="176" fill="#315570" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="middle">Prepare(3)</text>
+      <path d="M68 186L261 186" stroke="#315570" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M261 186m-7-5 7 5-7 5" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <circle cx="68" cy="186" r="3" fill="#315570"/>
+      <circle cx="261" cy="186" r="4" fill="#315570"/>
+      <text x="358" y="191" fill="#A04331" font-size="15" font-weight="620" text-anchor="middle">编号 2 被超越</text>
+      <rect x="206" y="194" width="110" height="27" rx="7" fill="#F6E8CF"/>
+      <text x="261" y="212" fill="#96550F" font-size="15" font-weight="620" text-anchor="middle">承诺 N=3</text>
+    </g>
+    <g id="dueling-proposers-n4">
+      <text x="357" y="231" fill="#315570" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="middle">Prepare(4)</text>
+      <path d="M454 241L261 241" stroke="#315570" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M261 241m7-5-7 5 7 5" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <circle cx="454" cy="241" r="3" fill="#315570"/>
+      <circle cx="261" cy="241" r="4" fill="#315570"/>
+      <text x="164" y="246" fill="#A04331" font-size="15" font-weight="620" text-anchor="middle">编号 3 被超越</text>
+      <rect x="206" y="249" width="110" height="27" rx="7" fill="#E3ECF2"/>
+      <text x="261" y="267" fill="#315570" font-size="15" font-weight="620" text-anchor="middle">承诺 N=4</text>
+    </g>
+    <g id="dueling-proposers-result">
+      <rect x="20" y="292" width="482" height="34" rx="7" fill="#F6E8CF"/>
+      <text x="261" y="314" fill="#96550F" font-weight="620" text-anchor="middle" data-text-role="key">编号交替升高，双方始终拿不到多数派的接受确认</text>
+    </g>
+  </g>
+</svg>

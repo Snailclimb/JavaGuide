@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="530" height="296" viewBox="0 0 530 296" role="img" lang="zh-CN" aria-labelledby="cap-acid-base-title cap-acid-base-desc">
+  <title id="cap-acid-base-title">CAP、ACID 和 BASE 各解决什么问题？</title>
+  <desc id="cap-acid-base-desc">CAP 解释副本之间分区时为何无法兼顾强一致和可用性。选择 AP 后需要考虑如何收敛。ACID 约束事务边界内的操作。当跨服务业务放宽对整体事务的要求时，可用 BASE 思路通过重试或补偿达到最终一致。</desc>
+  <rect width="530" height="296" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="cap-acid-base-constraints">
+      <rect x="22" y="18" width="232" height="34" rx="7" fill="#E3ECF2"/>
+      <text x="138" y="41" fill="#315570" font-size="17" font-weight="620" text-anchor="middle">CAP · 副本约束</text>
+      <text x="138" y="79" font-size="15" text-anchor="middle">网络分区时无法同时保证</text>
+      <text x="138" y="101" font-size="15" text-anchor="middle">强一致与可用性</text>
+      <path d="M138 112L138 133" stroke="#315570" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M138 133m-5-7 5 7 5-7" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <text x="138" y="155" fill="#315570" font-size="15" font-weight="620" text-anchor="middle">选择 AP，允许短暂不一致</text>
+      <rect x="276" y="18" width="232" height="34" rx="7" fill="#E3ECF2"/>
+      <text x="392" y="41" fill="#315570" font-size="17" font-weight="620" text-anchor="middle">ACID · 事务保障</text>
+      <text x="392" y="79" font-size="15" text-anchor="middle">事务内的修改一起提交</text>
+      <text x="392" y="101" font-size="15" text-anchor="middle">或一起回滚</text>
+      <path d="M392 112L392 133" stroke="#315570" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M392 133m-5-7 5 7 5-7" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <text x="392" y="155" fill="#315570" font-size="15" font-weight="620" text-anchor="middle">跨服务时放宽整体事务要求</text>
+    </g>
+    <g id="cap-acid-base-converge">
+      <path d="M138 166v6q0 6 6 6h242q6 0 6-6v-6" stroke="#315570" stroke-width="1.8" fill="none"/>
+      <path d="M265 178L265 195" stroke="#315570" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M265 195m-5-7 5 7 5-7" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="20" y="200" width="490" height="76" rx="7" fill="#DDEFE5"/>
+      <text x="265" y="228" fill="#216A53" font-size="17" font-weight="620" text-anchor="middle" data-text-role="key">BASE · 基本可用、软状态、最终一致</text>
+      <text x="265" y="257" fill="#216A53" text-anchor="middle">先允许中间态，再靠重试或补偿让各方状态收敛</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="536" height="284" viewBox="0 0 536 284" role="img" lang="zh-CN" aria-labelledby="candidate-counts-title candidate-counts-desc">
+  <title id="candidate-counts-title">召回 100 条，为什么 Prompt 只放 3 条？</title>
+  <desc id="candidate-counts-desc">示例将 100 条候选全部送给重排模型打分，重排后保留 10 条，最后选 3 条放进 Prompt。右侧区间只是示例，实际取值由评测决定。</desc>
+  <rect width="536" height="284" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="candidate-counts-controls">
+      <text x="20" y="32" text-anchor="start" font-size="17" fill="#232A2B" font-weight="610">一次查询，三个数量</text>
+      <text x="516" y="32" text-anchor="end" font-size="15" fill="#535957">示例范围</text>
+      <path d="M20 48H516" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+      <text x="20" y="82" text-anchor="start" font-size="16" fill="#315570" font-weight="610" font-family="Menlo, Consolas, monospace">recall_top_k</text>
+      <text x="20" y="104" text-anchor="start" font-size="14" fill="#535957">粗召回</text>
+      <text x="514" y="90" text-anchor="end" font-size="15" fill="#535957">30～100 条</text>
+      <rect x="174" y="70" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="181" y="70" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="188" y="70" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="195" y="70" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="202" y="70" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="209" y="70" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="216" y="70" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="223" y="70" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="230" y="70" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="237" y="70" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="244" y="70" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="251" y="70" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="258" y="70" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="265" y="70" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="272" y="70" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="279" y="70" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="286" y="70" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="293" y="70" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="300" y="70" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="307" y="70" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="314" y="70" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="321" y="70" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="328" y="70" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="335" y="70" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="342" y="70" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="174" y="78" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="181" y="78" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="188" y="78" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="195" y="78" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="202" y="78" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="209" y="78" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="216" y="78" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="223" y="78" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="230" y="78" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="237" y="78" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="244" y="78" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="251" y="78" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="258" y="78" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="265" y="78" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="272" y="78" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="279" y="78" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="286" y="78" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="293" y="78" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="300" y="78" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="307" y="78" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="314" y="78" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="321" y="78" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="328" y="78" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="335" y="78" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="342" y="78" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="174" y="86" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="181" y="86" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="188" y="86" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="195" y="86" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="202" y="86" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="209" y="86" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="216" y="86" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="223" y="86" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="230" y="86" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="237" y="86" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="244" y="86" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="251" y="86" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="258" y="86" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="265" y="86" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="272" y="86" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="279" y="86" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="286" y="86" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="293" y="86" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="300" y="86" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="307" y="86" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="314" y="86" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="321" y="86" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="328" y="86" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="335" y="86" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="342" y="86" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="174" y="94" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="181" y="94" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="188" y="94" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="195" y="94" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="202" y="94" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="209" y="94" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="216" y="94" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="223" y="94" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="230" y="94" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="237" y="94" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="244" y="94" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="251" y="94" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="258" y="94" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="265" y="94" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="272" y="94" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="279" y="94" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="286" y="94" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="293" y="94" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="300" y="94" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="307" y="94" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="314" y="94" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="321" y="94" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="328" y="94" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="335" y="94" width="5" height="6" rx="1" fill="#315570"/>
+      <rect x="342" y="94" width="5" height="6" rx="1" fill="#315570"/>
+      <text x="386" y="92" text-anchor="end" font-size="19" fill="#315570" font-weight="610" font-family="Menlo, Consolas, monospace" data-text-role="key">100</text>
+      <path d="M184 108L184 133" stroke="#535957" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M184 133m-4 -6 4 6 4 -6" stroke="#535957" stroke-width="1.9" fill="none"/>
+      <text x="20" y="146" text-anchor="start" font-size="16" fill="#96550F" font-weight="610" font-family="Menlo, Consolas, monospace">rerank_top_n</text>
+      <text x="20" y="168" text-anchor="start" font-size="14" fill="#535957">重排后保留</text>
+      <text x="514" y="154" text-anchor="end" font-size="15" fill="#535957">5～10 条</text>
+      <rect x="174" y="146" width="5" height="6" rx="1" fill="#96550F"/>
+      <rect x="181" y="146" width="5" height="6" rx="1" fill="#96550F"/>
+      <rect x="188" y="146" width="5" height="6" rx="1" fill="#96550F"/>
+      <rect x="195" y="146" width="5" height="6" rx="1" fill="#96550F"/>
+      <rect x="202" y="146" width="5" height="6" rx="1" fill="#96550F"/>
+      <rect x="209" y="146" width="5" height="6" rx="1" fill="#96550F"/>
+      <rect x="216" y="146" width="5" height="6" rx="1" fill="#96550F"/>
+      <rect x="223" y="146" width="5" height="6" rx="1" fill="#96550F"/>
+      <rect x="230" y="146" width="5" height="6" rx="1" fill="#96550F"/>
+      <rect x="237" y="146" width="5" height="6" rx="1" fill="#96550F"/>
+      <text x="386" y="156" text-anchor="end" font-size="19" fill="#96550F" font-weight="610" font-family="Menlo, Consolas, monospace" data-text-role="key">10</text>
+      <path d="M184 172L184 197" stroke="#535957" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M184 197m-4 -6 4 6 4 -6" stroke="#535957" stroke-width="1.9" fill="none"/>
+      <text x="20" y="210" text-anchor="start" font-size="16" fill="#216A53" font-weight="610" font-family="Menlo, Consolas, monospace">context_top_n</text>
+      <text x="20" y="232" text-anchor="start" font-size="14" fill="#535957">进入 Prompt</text>
+      <text x="514" y="218" text-anchor="end" font-size="15" fill="#535957">3～6 条</text>
+      <rect x="174" y="210" width="5" height="6" rx="1" fill="#216A53"/>
+      <rect x="181" y="210" width="5" height="6" rx="1" fill="#216A53"/>
+      <rect x="188" y="210" width="5" height="6" rx="1" fill="#216A53"/>
+      <text x="386" y="220" text-anchor="end" font-size="19" fill="#216A53" font-weight="610" font-family="Menlo, Consolas, monospace" data-text-role="key">3</text>
+      <path d="M20 243H516" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+      <text x="268" y="269" text-anchor="middle" font-size="16" fill="#232A2B" font-weight="610">重排仍需给 100 条打分，最终只选 3 条给模型</text>
+    </g>
+  </g>
+</svg>

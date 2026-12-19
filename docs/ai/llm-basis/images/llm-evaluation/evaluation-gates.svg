@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="554" height="266" viewBox="0 0 554 266" role="img" lang="zh-CN" aria-labelledby="evaluation-gates-title evaluation-gates-desc">
+  <title id="evaluation-gates-title">离线评测和 Trace 回放怎样阻断发布？</title>
+  <desc id="evaluation-gates-desc">开发阶段调整 Prompt、模型或检索后，依次跑 Golden Set 和生产 Trace 回放。任一阶段不达标都阻断发布，全部达标再逐步放量并监控。</desc>
+  <rect width="554" height="266" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="evaluation-gates-release">
+      <text x="20" y="32" text-anchor="start" font-size="17" fill="#232A2B" font-weight="610">修改 Prompt、模型或检索策略后</text>
+      <text x="534" y="32" text-anchor="end" font-size="15" fill="#535957">先验收，再逐步放量</text>
+      <path d="M20 48H534" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+      <rect x="18" y="72" width="148" height="60" rx="7" fill="#E3ECF2"/>
+      <text x="92" y="98" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">离线评测</text>
+      <text x="92" y="120" text-anchor="middle" font-size="14" fill="#535957">跑 Golden Set</text>
+      <rect x="203" y="72" width="148" height="60" rx="7" fill="#E3ECF2"/>
+      <text x="277" y="98" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">Trace 回放</text>
+      <text x="277" y="120" text-anchor="middle" font-size="14" fill="#535957">复现生产轨迹</text>
+      <rect x="388" y="72" width="148" height="60" rx="7" fill="#DDEFE5"/>
+      <text x="462" y="98" text-anchor="middle" font-size="16" fill="#216A53" font-weight="610">线上灰度</text>
+      <text x="462" y="120" text-anchor="middle" font-size="14" fill="#535957">1% → 10% → 100%</text>
+      <path d="M170 102L198 102" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M198 102m-6 -4 6 4 -6 4" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <text x="184" y="90" text-anchor="middle" font-size="14" fill="#216A53" font-weight="610">达标</text>
+      <path d="M355 102L383 102" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M383 102m-6 -4 6 4 -6 4" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <text x="369" y="90" text-anchor="middle" font-size="14" fill="#216A53" font-weight="610">达标</text>
+    </g>
+    <g id="evaluation-gates-gates">
+      <path d="M92 134L92 189" stroke="#A04331" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M92 189m-4 -6 4 6 4 -6" stroke="#A04331" stroke-width="1.9" fill="none"/>
+      <text x="104" y="169" text-anchor="start" font-size="15" fill="#A04331">未达标</text>
+      <path d="M277 134L277 189" stroke="#A04331" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M277 189m-4 -6 4 6 4 -6" stroke="#A04331" stroke-width="1.9" fill="none"/>
+      <text x="289" y="169" text-anchor="start" font-size="15" fill="#A04331">未达标</text>
+      <rect x="19" y="193" width="330" height="42" rx="7" fill="#F8E4DE"/>
+      <text x="184" y="220" text-anchor="middle" font-size="17" fill="#A04331" font-weight="610" data-text-role="key">阻断发布，通知排查</text>
+      <path d="M462 134L462 181" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M462 181m-4 -6 4 6 4 -6" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <rect x="388" y="184" width="148" height="60" rx="7" fill="#DDEFE5"/>
+      <text x="462" y="210" text-anchor="middle" font-size="16" fill="#216A53" font-weight="610">持续监控</text>
+      <text x="462" y="232" text-anchor="middle" font-size="14" fill="#535957">采样回评与告警</text>
+    </g>
+  </g>
+</svg>

@@ -4,7 +4,6 @@ import AuthorLink from "./components/AuthorLink.vue";
 import SiteAnnouncement from "./components/SiteAnnouncement.vue";
 import DeferredLayoutToggle from "./components/DeferredLayoutToggle.vue";
 import ClickImagePreview from "./components/ClickImagePreview.vue";
-import LazyMermaid from "./components/LazyMermaid.vue";
 import GlobalUnlock from "./components/unlock/GlobalUnlock.vue";
 
 const UnlockContent = defineAsyncComponent(
@@ -21,7 +20,6 @@ export default defineClientConfig({
   enhance({ app, router }) {
     app.component("AuthorLink", AuthorLink);
     app.component("SiteAnnouncement", SiteAnnouncement);
-    app.component("Mermaid", LazyMermaid);
     app.component("UnlockContent", UnlockContent);
 
     router.onError((error, to) => {

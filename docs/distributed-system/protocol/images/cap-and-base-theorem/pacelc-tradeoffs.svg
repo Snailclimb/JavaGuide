@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="554" height="286" viewBox="0 0 554 286" role="img" lang="zh-CN" aria-labelledby="pacelc-tradeoffs-title pacelc-tradeoffs-desc">
+  <title id="pacelc-tradeoffs-title">PACELC 在有分区和无分区时分别权衡什么？</title>
+  <desc id="pacelc-tradeoffs-desc">网络分区时，可选择继续响应或坚持一致性。无分区时，可选择低延迟或为一致性等待副本确认。MySQL 半同步复制会等待副本确认，但不自动保证读取到最新值。</desc>
+  <rect width="554" height="286" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="pacelc-tradeoffs-question">
+      <text x="277" y="32" font-size="18" font-weight="620" text-anchor="middle">网络分区是否发生？</text>
+      <path d="M277 43v12M140 67v-6q0-6 6-6h262q6 0 6 6v6" stroke="#BDBEB7" stroke-width="1.7" fill="none"/>
+      <path d="M277 73V224" stroke="#D8D9D1" stroke-width="1.3" fill="none"/>
+    </g>
+    <g id="pacelc-tradeoffs-partition">
+      <text x="140" y="85" fill="#315570" font-weight="620" text-anchor="middle">P · 发生分区</text>
+      <rect x="22" y="96" width="236" height="34" rx="7" fill="#E3ECF2"/>
+      <text x="140" y="119" fill="#315570" font-size="17" font-weight="620" text-anchor="middle" data-text-role="key">可用性 A 与一致性 C</text>
+      <text x="140" y="155" font-weight="620" text-anchor="middle">A  继续响应</text>
+      <text x="140" y="176" fill="#535957" font-size="14" text-anchor="middle">Cassandra 可用性优先配置</text>
+      <text x="140" y="207" font-weight="620" text-anchor="middle">C  必要时拒绝请求</text>
+      <text x="140" y="228" fill="#535957" font-size="14" text-anchor="middle">ZooKeeper 的一致性写入</text>
+    </g>
+    <g id="pacelc-tradeoffs-else">
+      <text x="414" y="85" fill="#216A53" font-weight="620" text-anchor="middle">E · 网络正常</text>
+      <rect x="296" y="96" width="236" height="34" rx="7" fill="#DDEFE5"/>
+      <text x="414" y="119" fill="#216A53" font-size="17" font-weight="620" text-anchor="middle" data-text-role="key">延迟 L 与一致性 C</text>
+      <text x="414" y="155" font-weight="620" text-anchor="middle">L  写入后尽快返回</text>
+      <text x="414" y="176" fill="#535957" font-size="14" text-anchor="middle">例如 MySQL 异步复制</text>
+      <text x="414" y="207" font-weight="620" text-anchor="middle">C  等待副本确认</text>
+      <text x="414" y="228" fill="#535957" font-size="14" text-anchor="middle">例如 MySQL 半同步复制</text>
+      <path d="M20 244H534" stroke="#D8D9D1" stroke-width="1.3" fill="none"/>
+      <text x="277" y="270" fill="#535957" font-size="15" text-anchor="middle">半同步复制多等一次确认，仍不能单独保证每次读都拿到最新值</text>
+    </g>
+  </g>
+</svg>

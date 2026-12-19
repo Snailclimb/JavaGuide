@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="265" viewBox="0 0 580 265" role="img" lang="zh-CN" aria-labelledby="evidence-path-title evidence-path-desc">
+  <title id="evidence-path-title">从文档到回答，证据经过了哪些步骤？</title>
+  <desc id="evidence-path-desc">以标准版上传限制的正确回答为例，手册先解析、切块、标注元数据并建索引。问题经过混合召回、重排和上下文压缩，再由大模型给出答案。</desc>
+  <rect width="580" height="265" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="evidence-path-offline">
+      <circle cx="31" cy="29" r="11" fill="#315570"/>
+      <text x="31" y="34" text-anchor="middle" font-size="14" fill="#FFFEFA" font-weight="610">1</text>
+      <text x="52" y="35" text-anchor="start" font-size="17" fill="#232A2B" font-weight="610">离线建索引</text>
+      <text x="558" y="35" text-anchor="end" font-size="15" fill="#315570" font-weight="610">手册中的标准版上限为 20 MB</text>
+      <rect x="20" y="62" width="84" height="36" rx="7" fill="#ECEDE9"/>
+      <text x="62" y="86" text-anchor="middle" font-size="16" fill="#535957" font-weight="610">原始文档</text>
+      <path d="M108 80L128 80" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M128 80m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="133" y="62" width="66" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="166" y="86" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">解析</text>
+      <path d="M203 80L223 80" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M223 80m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="228" y="62" width="66" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="261" y="86" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">切块</text>
+      <path d="M298 80L318 80" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M318 80m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="323" y="62" width="116" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="381" y="86" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">标注元数据</text>
+      <path d="M443 80L463 80" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M463 80m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="468" y="62" width="92" height="36" rx="7" fill="#DDEFE5"/>
+      <text x="514" y="86" text-anchor="middle" font-size="16" fill="#216A53" font-weight="610" data-text-role="key">建立索引</text>
+      <path d="M514 102v12q0 8-8 8H185q-8 0-8 8v39" stroke="#216A53" stroke-width="1.8" fill="none"/>
+      <path d="M177 169m-4 -6 4 6 4 -6" stroke="#216A53" stroke-width="1.9" fill="none"/>
+    </g>
+    <g id="evidence-path-online">
+      <circle cx="31" cy="147" r="11" fill="#315570"/>
+      <text x="31" y="152" text-anchor="middle" font-size="14" fill="#FFFEFA" font-weight="610">2</text>
+      <text x="52" y="153" text-anchor="start" font-size="17" fill="#232A2B" font-weight="610">在线问答</text>
+      <rect x="20" y="175" width="84" height="36" rx="7" fill="#ECEDE9"/>
+      <text x="62" y="199" text-anchor="middle" font-size="15" fill="#535957" font-weight="610">用户提问</text>
+      <path d="M108 193L127 193" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M127 193m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="132" y="175" width="88" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="176" y="199" text-anchor="middle" font-size="15" fill="#315570" font-weight="610">混合召回</text>
+      <path d="M224 193L243 193" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M243 193m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="248" y="175" width="58" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="277" y="199" text-anchor="middle" font-size="15" fill="#315570" font-weight="610">重排</text>
+      <path d="M310 193L329 193" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M329 193m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="334" y="175" width="104" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="386" y="199" text-anchor="middle" font-size="15" fill="#315570" font-weight="610">压缩上下文</text>
+      <path d="M442 193L461 193" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M461 193m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="466" y="175" width="92" height="36" rx="7" fill="#DDEFE5"/>
+      <text x="512" y="199" text-anchor="middle" font-size="15" fill="#216A53" font-weight="610" data-text-role="key">LLM 生成</text>
+      <text x="20" y="245" text-anchor="start" font-size="16" fill="#232A2B">标准版最多能上传多大的文件？</text>
+      <text x="558" y="245" text-anchor="end" font-size="17" fill="#216A53" font-weight="610" data-text-role="key">答案为 20 MB</text>
+    </g>
+  </g>
+</svg>

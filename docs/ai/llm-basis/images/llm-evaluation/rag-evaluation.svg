@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="292" viewBox="0 0 580 292" role="img" lang="zh-CN" aria-labelledby="rag-evaluation-title rag-evaluation-desc">
+  <title id="rag-evaluation-title">回答出错时，应该评测检索还是生成？</title>
+  <desc id="rag-evaluation-desc">检索层看候选段落能否覆盖正确证据，生成层看模型能否根据证据回答问题。例如相关文档为 A 和 B，前三篇只命中 A，Recall@3 为 50%。</desc>
+  <rect width="580" height="292" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="rag-evaluation-flow">
+      <rect x="20" y="22" width="58" height="36" rx="7" fill="#ECEDE9"/>
+      <text x="49" y="46" text-anchor="middle" font-size="15" fill="#535957" font-weight="610">问题</text>
+      <path d="M82 40L98 40" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M98 40m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="103" y="22" width="108" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="157" y="46" text-anchor="middle" font-size="15" fill="#315570" font-weight="610">混合检索</text>
+      <path d="M215 40L231 40" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M231 40m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="236" y="22" width="92" height="36" rx="7" fill="#ECEDE9"/>
+      <text x="282" y="46" text-anchor="middle" font-size="15" fill="#535957" font-weight="610">候选段落</text>
+      <path d="M332 40L348 40" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M348 40m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="353" y="22" width="124" height="36" rx="7" fill="#DDEFE5"/>
+      <text x="415" y="46" text-anchor="middle" font-size="15" fill="#216A53" font-weight="610">模型与 Prompt</text>
+      <path d="M481 40L497 40" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M497 40m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="502" y="22" width="58" height="36" rx="7" fill="#ECEDE9"/>
+      <text x="531" y="46" text-anchor="middle" font-size="15" fill="#535957" font-weight="610" data-text-role="key">回答</text>
+      <path d="M153 60V81M412 60V81" stroke="#889A9C" stroke-width="1.6" fill="none" stroke-dasharray="4 4"/>
+      <path d="M20 82H560" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+      <path d="M291 99V272" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+    </g>
+    <g id="rag-evaluation-retrieval">
+      <text x="147" y="114" text-anchor="middle" font-size="17" fill="#315570" font-weight="610" data-text-role="key">检索到了哪些证据？</text>
+      <text x="147" y="144" text-anchor="middle" font-size="15" fill="#535957">相关文档为 A、B，前三篇如下</text>
+      <rect x="50" y="158" width="56" height="30" rx="7" fill="#ECEDE9"/>
+      <text x="78" y="179" text-anchor="middle" font-size="17" fill="#535957" font-weight="610" font-family="Menlo, Consolas, monospace">C</text>
+      <rect x="119" y="158" width="56" height="30" rx="7" fill="#E3ECF2"/>
+      <text x="147" y="179" text-anchor="middle" font-size="17" fill="#315570" font-weight="610" font-family="Menlo, Consolas, monospace">A</text>
+      <rect x="188" y="158" width="56" height="30" rx="7" fill="#ECEDE9"/>
+      <text x="216" y="179" text-anchor="middle" font-size="17" fill="#535957" font-weight="610" font-family="Menlo, Consolas, monospace">D</text>
+      <text x="147" y="215" text-anchor="middle" font-size="16" fill="#315570" font-weight="610" font-family="Menlo, Consolas, monospace">Recall@3 = 1/2 = 50%</text>
+      <text x="147" y="243" text-anchor="middle" font-size="15" fill="#535957">还可看 Hit Rate@k、MRR</text>
+      <text x="147" y="267" text-anchor="middle" font-size="15" fill="#535957">上下文精确率与召回率</text>
+    </g>
+    <g id="rag-evaluation-generation">
+      <text x="436" y="114" text-anchor="middle" font-size="17" fill="#216A53" font-weight="610" data-text-role="key">模型用对证据了吗？</text>
+      <text x="311" y="150" text-anchor="start" font-size="15" fill="#216A53" font-weight="610">忠实度</text>
+      <text x="562" y="150" text-anchor="end" font-size="15" fill="#232A2B">事实有依据吗？</text>
+      <text x="311" y="189" text-anchor="start" font-size="15" fill="#216A53" font-weight="610">相关性</text>
+      <text x="562" y="189" text-anchor="end" font-size="15" fill="#232A2B">回答切题吗？</text>
+      <text x="311" y="228" text-anchor="start" font-size="15" fill="#216A53" font-weight="610">上下文使用度</text>
+      <text x="562" y="228" text-anchor="end" font-size="15" fill="#232A2B">用到关键段落吗？</text>
+      <text x="311" y="267" text-anchor="start" font-size="15" fill="#216A53" font-weight="610">噪声敏感度</text>
+      <text x="562" y="267" text-anchor="end" font-size="15" fill="#232A2B">受无关内容干扰吗？</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="572" height="414" viewBox="0 0 572 414" role="img" lang="zh-CN" aria-labelledby="hotspot-object-creation-title hotspot-object-creation-desc">
+  <title id="hotspot-object-creation-title">new Point(3) 如何变成一个初始化完成的对象？</title>
+  <desc id="hotspot-object-creation-desc">以含有 int 字段 x 的 Point 为例。先检查类的符号引用和加载情况，再分配内存。规整的堆可用指针碰撞，不规整时可用空闲列表，通过 TLAB 或 CAS 重试协调并发。然后设置零值和对象头，最后运行构造方法，把 x 从 0 设成 3。</desc>
+  <rect width="572" height="414" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="hotspot-object-creation-heading">
+      <text x="20" y="32" font-size="17" font-weight="620" font-family="Menlo, Consolas, monospace">new Point(3)</text>
+      <text x="552" y="32" text-anchor="end" font-size="15" fill="#535957">示例中构造方法将参数写入字段 x</text>
+      <path d="M20 48H552" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="hotspot-object-creation-steps">
+      <path d="M32 84V370" fill="none" stroke="#C4D0D5" stroke-width="1.7"/>
+      <circle cx="32" cy="82" r="12" fill="#315570"/>
+      <text x="32" y="87" text-anchor="middle" font-size="14" fill="#FFFEFA" font-weight="650">1</text>
+      <text x="55" y="88" font-weight="620">检查类</text>
+      <circle cx="32" cy="147" r="12" fill="#315570"/>
+      <text x="32" y="152" text-anchor="middle" font-size="14" fill="#FFFEFA" font-weight="650">2</text>
+      <text x="55" y="153" font-weight="620">分配内存</text>
+      <circle cx="32" cy="256" r="12" fill="#315570"/>
+      <text x="32" y="261" text-anchor="middle" font-size="14" fill="#FFFEFA" font-weight="650">3</text>
+      <text x="55" y="262" font-weight="620">字段置零</text>
+      <circle cx="32" cy="309" r="12" fill="#315570"/>
+      <text x="32" y="314" text-anchor="middle" font-size="14" fill="#FFFEFA" font-weight="650">4</text>
+      <text x="55" y="315" font-weight="620">设置对象头</text>
+      <circle cx="32" cy="372" r="12" fill="#216A53"/>
+      <text x="32" y="377" text-anchor="middle" font-size="14" fill="#FFFEFA" font-weight="650">5</text>
+      <text x="55" y="378" font-weight="620">执行构造方法</text>
+    </g>
+    <g id="hotspot-object-creation-check">
+      <text x="180" y="79" font-size="15">从常量池定位类符号引用</text>
+      <text x="180" y="102" font-size="15" fill="#535957">按需完成加载、解析和初始化</text>
+    </g>
+    <g id="hotspot-object-creation-allocate">
+      <rect x="180" y="121" width="177" height="60" rx="7" fill="#E3ECF2"/>
+      <text x="268" y="144" text-anchor="middle" font-size="15" fill="#315570" font-weight="530">堆规整</text>
+      <text x="268" y="168" text-anchor="middle" fill="#315570" font-weight="620">指针碰撞</text>
+      <rect x="375" y="121" width="177" height="60" rx="7" fill="#F6E8CF"/>
+      <text x="463" y="144" text-anchor="middle" font-size="15" fill="#96550F" font-weight="530">堆不规整</text>
+      <text x="463" y="168" text-anchor="middle" fill="#96550F" font-weight="620">空闲列表</text>
+      <text x="180" y="209" font-size="15" fill="#535957">通过 TLAB 或 CAS 重试保证并发分配安全</text>
+      <path d="M180 227H552" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="hotspot-object-creation-values">
+      <rect x="180" y="239" width="100" height="35" rx="7" fill="#F6E8CF"/>
+      <text x="230" y="262" text-anchor="middle" font-size="17" fill="#96550F" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">x = 0</text>
+      <text x="295" y="262" font-size="15" fill="#535957">实例字段先取得默认值</text>
+      <text x="180" y="304" font-size="15">Mark Word 保存锁状态、年龄等信息</text>
+      <text x="180" y="327" font-size="15">类型指针指向类元数据</text>
+      <rect x="180" y="354" width="158" height="38" rx="7" fill="#E3ECF2"/>
+      <text x="259" y="379" text-anchor="middle" font-size="17" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">&lt;init&gt;(3)</text>
+      <path d="M343 373L379 373" fill="none" stroke="#216A53" stroke-width="1.8" data-connector="true"/>
+      <path d="M373 377L379 373 373 369" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <rect x="385" y="354" width="108" height="38" rx="7" fill="#DDEFE5"/>
+      <text x="439" y="379" text-anchor="middle" font-size="17" fill="#216A53" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">x = 3</text>
+    </g>
+  </g>
+</svg>

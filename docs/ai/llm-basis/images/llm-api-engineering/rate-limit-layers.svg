@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="530" height="300" viewBox="0 0 530 300" role="img" lang="zh-CN" aria-labelledby="rate-limit-layers-title rate-limit-layers-desc">
+  <title id="rate-limit-layers-title">为什么只限制用户请求数还不够？</title>
+  <desc id="rate-limit-layers-desc">用户、租户、模型、供应商逐层限制用量。以一分钟内的 80 条用户消息为例，若有 30 次额外重试，供应商实际收到的调用可能达到 110 次，超过每分钟 100 次的配额。</desc>
+  <rect width="530" height="300" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="rate-limit-layers-layers">
+      <text x="20" y="32" text-anchor="start" font-size="17" fill="#232A2B" font-weight="610">同一条消息要经过四层限流</text>
+      <text x="510" y="32" text-anchor="end" font-size="15" fill="#535957">每次重试也占供应商配额</text>
+      <path d="M20 48H510" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+      <path d="M32 74V209" stroke="#ABBEC6" stroke-width="1.6" fill="none"/>
+      <circle cx="32" cy="76" r="11" fill="#315570"/>
+      <text x="32" y="81" text-anchor="middle" font-size="14" fill="#FFFEFA" font-weight="610">1</text>
+      <text x="55" y="82" text-anchor="start" font-size="16" fill="#315570" font-weight="610">用户</text>
+      <text x="130" y="82" text-anchor="start" font-size="15" fill="#232A2B">单个账号</text>
+      <text x="295" y="82" text-anchor="start" font-size="15" fill="#535957">每分钟请求数、每日 Token</text>
+      <circle cx="32" cy="120" r="11" fill="#315570"/>
+      <text x="32" y="125" text-anchor="middle" font-size="14" fill="#FFFEFA" font-weight="610">2</text>
+      <text x="55" y="126" text-anchor="start" font-size="16" fill="#315570" font-weight="610">租户</text>
+      <text x="130" y="126" text-anchor="start" font-size="15" fill="#232A2B">企业、团队或项目</text>
+      <text x="295" y="126" text-anchor="start" font-size="15" fill="#535957">月度配额、并发上限</text>
+      <circle cx="32" cy="164" r="11" fill="#315570"/>
+      <text x="32" y="169" text-anchor="middle" font-size="14" fill="#FFFEFA" font-weight="610">3</text>
+      <text x="55" y="170" text-anchor="start" font-size="16" fill="#315570" font-weight="610">模型</text>
+      <text x="130" y="170" text-anchor="start" font-size="15" fill="#232A2B">指定模型或模型族</text>
+      <text x="295" y="170" text-anchor="start" font-size="15" fill="#535957">令牌桶、切换备用模型</text>
+      <circle cx="32" cy="208" r="11" fill="#96550F"/>
+      <text x="32" y="213" text-anchor="middle" font-size="14" fill="#FFFEFA" font-weight="610">4</text>
+      <text x="55" y="214" text-anchor="start" font-size="16" fill="#96550F" font-weight="610">供应商</text>
+      <text x="130" y="214" text-anchor="start" font-size="15" fill="#232A2B">同一供应商的调用</text>
+      <text x="295" y="214" text-anchor="start" font-size="15" fill="#535957">全局 RPM、TPM 与熔断</text>
+    </g>
+    <g id="rate-limit-layers-budget">
+      <path d="M20 235H510" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+      <text x="20" y="273" text-anchor="start" font-size="16" fill="#315570" font-weight="610">每分钟 80 条消息 + 30 次重试</text>
+      <path d="M253 267L284 267" stroke="#96550F" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M284 267m-6 -4 6 4 -6 4" stroke="#96550F" stroke-width="1.9" fill="none"/>
+      <rect x="295" y="249" width="214" height="36" rx="7" fill="#F6E8CF"/>
+      <text x="402" y="273" text-anchor="middle" font-size="16" fill="#96550F" font-weight="610" data-text-role="key">110 次调用 &gt; 100 次配额</text>
+    </g>
+  </g>
+</svg>

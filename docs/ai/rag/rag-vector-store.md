@@ -255,33 +255,7 @@ IVFFLAT 用 K-Means 把向量空间切成多个桶。查询时先找最近的几
 
 可以先按下面这张图粗略判断：
 
-```mermaid
-flowchart TB
-    classDef gateway fill:#7B68EE,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef primaryDB fill:#E99151,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef search fill:#16A085,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef infra fill:#9B59B6,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef success fill:#4CA497,color:#FFFFFF,stroke:none,rx:10,ry:10
-
-    Start["向量数据库选型"]:::gateway
-    Ops{"不想自运维？"}:::gateway
-    Cloud["Pinecone / Zilliz Cloud<br/>Weaviate Cloud"]:::infra
-    Existing{"已有 PG / ES？"}:::gateway
-    ExistingStack["pgvector 或 ES 向量检索"]:::primaryDB
-    Scale{"需要分布式扩展<br/>或专用向量能力？"}:::gateway
-    Pro["Milvus / Qdrant / Weaviate"]:::search
-    Hybrid["评估精确检索或混合检索"]:::success
-
-    Start --> Ops
-    Ops -->|是| Cloud
-    Ops -->|否| Existing
-    Existing -->|是| ExistingStack
-    Existing -->|否| Scale
-    Scale -->|是| Pro
-    Scale -->|否| Hybrid
-
-    linkStyle default stroke-width:2px,stroke:#333333,opacity:0.8
-```
+![结合运维意愿、现有技术栈和扩展需求，选择托管服务、原有数据库或专用向量库](./images/rag-vector-store/vector-store-decision.svg)
 
 选型时先看现有技术栈和业务约束：
 

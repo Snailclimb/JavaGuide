@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="536" height="300" viewBox="0 0 536 300" role="img" lang="zh-CN" aria-labelledby="schema-retry-title schema-retry-desc">
+  <title id="schema-retry-title">校验失败后，什么时候应该停止修复？</title>
+  <desc id="schema-retry-desc">校验通过才能执行业务逻辑，校验失败时提取错误字段。示例中允许最多重试两次，每次携带本轮错误重新生成并校验，次数用尽则按业务情况降级。</desc>
+  <rect width="536" height="300" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="schema-retry-validation">
+      <rect x="22" y="25" width="116" height="36" rx="7" fill="#ECEDE9"/>
+      <text x="80" y="49" text-anchor="middle" font-size="16" fill="#535957" font-weight="610">模型输出</text>
+      <path d="M143 43L185 43" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M185 43m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="190" y="25" width="140" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="260" y="49" text-anchor="middle" font-size="16" fill="#315570" font-weight="610" data-text-role="key">Schema 校验</text>
+      <path d="M334 43L391 43" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M391 43m-6 -4 6 4 -6 4" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <text x="362" y="31" text-anchor="middle" font-size="14" fill="#216A53" font-weight="610">通过</text>
+      <rect x="396" y="25" width="120" height="36" rx="7" fill="#DDEFE5"/>
+      <text x="456" y="49" text-anchor="middle" font-size="16" fill="#216A53" font-weight="610">执行业务</text>
+      <path d="M260 64L260 102" stroke="#96550F" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M260 102m-4 -6 4 6 4 -6" stroke="#96550F" stroke-width="1.9" fill="none"/>
+      <text x="276" y="89" text-anchor="start" font-size="15" fill="#96550F" font-weight="610">失败</text>
+      <rect x="159" y="106" width="202" height="60" rx="7" fill="#F6E8CF"/>
+      <text x="260" y="132" text-anchor="middle" font-size="16" fill="#96550F" font-weight="610">提取字段及错误信息</text>
+      <text x="260" y="154" text-anchor="middle" font-size="14" fill="#535957">$.field: message</text>
+      <path d="M260 169L260 191" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M260 191m-4 -6 4 6 4 -6" stroke="#315570" stroke-width="1.9" fill="none"/>
+    </g>
+    <g id="schema-retry-retry">
+      <rect x="172" y="196" width="176" height="36" rx="7" fill="#F6E8CF"/>
+      <text x="260" y="220" text-anchor="middle" font-size="16" fill="#96550F" font-weight="610" data-text-role="key">已重试不足 2 次？</text>
+      <rect x="19" y="196" width="122" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="80" y="220" text-anchor="middle" font-size="15" fill="#315570" font-weight="610">带错误修正</text>
+      <path d="M170 214L145 214" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M145 214m6 -4 -6 4 6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <text x="157" y="202" text-anchor="middle" font-size="14" fill="#315570" font-weight="610">是</text>
+      <path d="M80 194V97q0-9 9-9h116V66" stroke="#315570" stroke-width="1.8" fill="none" stroke-dasharray="5 4"/>
+      <path d="M205 66m-4 6 4 -6 4 6" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <text x="139" y="109" text-anchor="middle" font-size="15" fill="#315570">重新校验</text>
+    </g>
+    <g id="schema-retry-degrade">
+      <path d="M351 214L380 214" stroke="#A04331" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M380 214m-6 -4 6 4 -6 4" stroke="#A04331" stroke-width="1.9" fill="none"/>
+      <text x="366" y="202" text-anchor="middle" font-size="14" fill="#A04331" font-weight="610">否</text>
+      <rect x="386" y="196" width="132" height="36" rx="7" fill="#F8E4DE"/>
+      <text x="452" y="220" text-anchor="middle" font-size="16" fill="#A04331" font-weight="610">停止重试</text>
+      <text x="452" y="258" text-anchor="middle" font-size="15" fill="#535957">转人工、按规则</text>
+      <text x="452" y="280" text-anchor="middle" font-size="15" fill="#535957">处理或追问用户</text>
+    </g>
+  </g>
+</svg>

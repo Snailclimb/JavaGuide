@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="536" height="306" viewBox="0 0 536 306" role="img" lang="zh-CN" aria-labelledby="object-oriented-features-title object-oriented-features-desc">
+  <title id="object-oriented-features-title">如何用一个学生对象理解封装、继承和多态？</title>
+  <desc id="object-oriented-features-desc">以 Student 继承 Person 为例。Student 将 id 设为私有，通过 getId() 对外读取。Java 类只能直接继承一个父类。Student 可以复用父类的方法，也可以重写其中的 getName()。当 Person 引用 p 指向 Student 对象时，调用 p.getName() 会执行子类重写的方法。</desc>
+  <rect width="536" height="306" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="object-oriented-features-encapsulation">
+      <text x="20" y="37" font-size="18" font-weight="620">封装</text>
+      <text x="20" y="60" font-size="14" fill="#535957" font-family="Menlo, Consolas, monospace">Encapsulation</text>
+      <rect x="159" y="19" width="137" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="227" y="43" text-anchor="middle" font-size="17" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">getId()</text>
+      <path d="M298 37L343 37" fill="none" stroke="#315570" stroke-width="1.8" data-connector="true"/>
+      <path d="M337 41L343 37 337 33" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <rect x="347" y="19" width="168" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="431" y="43" text-anchor="middle" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">private int id</text>
+      <text x="159" y="81" font-size="15" fill="#535957">外部通过公开方法读取私有字段</text>
+      <path d="M20 99H516" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="object-oriented-features-inheritance">
+      <text x="20" y="135" font-size="18" font-weight="620">继承</text>
+      <text x="20" y="158" font-size="14" fill="#535957" font-family="Menlo, Consolas, monospace">Inheritance</text>
+      <rect x="159" y="117" width="137" height="36" rx="7" fill="#DDEFE5"/>
+      <text x="227" y="141" text-anchor="middle" font-size="17" fill="#216A53" font-weight="600" font-family="Menlo, Consolas, monospace">Student</text>
+      <path d="M298 135L386 135" fill="none" stroke="#216A53" stroke-width="1.8" data-connector="true"/>
+      <path d="M380 139L386 135 380 131" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <text x="342" y="125" text-anchor="middle" font-size="14" fill="#216A53" font-family="Menlo, Consolas, monospace">extends</text>
+      <rect x="390" y="117" width="125" height="36" rx="7" fill="#DDEFE5"/>
+      <text x="452" y="141" text-anchor="middle" font-size="17" fill="#216A53" font-weight="600" font-family="Menlo, Consolas, monospace">Person</text>
+      <text x="159" y="179" font-size="15" fill="#535957">只能直接继承一个父类，可复用和扩展其功能</text>
+      <path d="M20 197H516" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="object-oriented-features-polymorphism">
+      <text x="20" y="234" font-size="18" font-weight="620">多态</text>
+      <text x="20" y="257" font-size="14" fill="#535957" font-family="Menlo, Consolas, monospace">Polymorphism</text>
+      <text x="159" y="228" fill="#315570" font-weight="580" font-family="Menlo, Consolas, monospace">Person p = new Student()</text>
+      <text x="159" y="271" font-weight="540" font-family="Menlo, Consolas, monospace">p.getName()</text>
+      <path d="M271 265L312 265" fill="none" stroke="#216A53" stroke-width="1.8" data-connector="true"/>
+      <path d="M306 269L312 265 306 261" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <rect x="318" y="247" width="197" height="36" rx="7" fill="#DDEFE5"/>
+      <text x="416" y="271" text-anchor="middle" fill="#216A53" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">Student#getName()</text>
+    </g>
+  </g>
+</svg>

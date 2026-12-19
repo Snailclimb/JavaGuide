@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="604" height="310" viewBox="0 0 604 310" role="img" lang="zh-CN" aria-labelledby="stock-lock-timeline-title stock-lock-timeline-desc">
+  <title id="stock-lock-timeline-title">两个订单实例同时抢最后一件商品，为什么只创建一笔订单？</title>
+  <desc id="stock-lock-timeline-desc">订单实例 A 和 B 都在访问商品 1001 前获取 Redis 锁，锁在业务期间始终有效。A 获锁后，B 首次争抢失败，不访问库存。A 查到 1 件，扣减并创建订单，事务提交后校验持有者再释放锁。B 重试成功，查到库存为 0，不再下单，校验身份后释放锁。</desc>
+  <rect width="604" height="310" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="stock-lock-timeline-lock">
+      <text x="20" y="32" font-size="17" font-weight="620" text-anchor="start">Redis 锁</text>
+      <text x="111" y="32" fill="#315570" font-size="17" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="start">lock:stock:1001</text>
+      <text x="496" y="32" fill="#535957" font-size="15" text-anchor="start">时间</text>
+      <path d="M541 26L581 26" stroke="#535957" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M581 26m-7-5 7 5-7 5" stroke="#535957" stroke-width="1.9" fill="none"/>
+      <path d="M20 48H584" stroke="#D8D9D1" stroke-width="1.3" fill="none"/>
+      <text x="353" y="73" fill="#315570" font-size="15" font-weight="620" text-anchor="middle">A 释放</text>
+      <text x="411" y="73" fill="#216A53" font-size="15" font-weight="620" text-anchor="middle">B 获锁</text>
+      <text x="554" y="73" fill="#216A53" font-size="15" font-weight="620" text-anchor="middle">B 释放</text>
+      <path d="M353 81V245" stroke="#BDBEB7" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
+      <path d="M411 81V245" stroke="#BDBEB7" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
+      <path d="M554 81V245" stroke="#BDBEB7" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
+    </g>
+    <g id="stock-lock-timeline-order-a">
+      <text x="20" y="109" font-weight="620" text-anchor="start">实例 A</text>
+      <rect x="112" y="87" width="241" height="34" rx="7" fill="#E3ECF2"/>
+      <text x="232" y="109" fill="#315570" font-size="15" font-weight="620" text-anchor="middle">持锁 · 查库存、扣减并创建订单</text>
+    </g>
+    <g id="stock-lock-timeline-order-b">
+      <text x="20" y="163" font-weight="620" text-anchor="start">实例 B</text>
+      <rect x="173" y="141" width="238" height="34" rx="7" fill="#F6E8CF"/>
+      <text x="292" y="163" fill="#96550F" font-size="15" font-weight="620" text-anchor="middle">抢锁失败，不操作库存，再重试</text>
+      <rect x="411" y="141" width="143" height="34" rx="7" fill="#DDEFE5"/>
+      <text x="482" y="163" fill="#216A53" font-size="15" font-weight="620" text-anchor="middle">持锁 · 重新查库</text>
+    </g>
+    <g id="stock-lock-timeline-business">
+      <text x="20" y="209" font-weight="620" text-anchor="start">数据库</text>
+      <rect x="112" y="189" width="185" height="37" rx="7" fill="#E3ECF2"/>
+      <rect x="297" y="189" width="257" height="37" rx="7" fill="#DDEFE5"/>
+      <text x="204" y="213" fill="#315570" font-size="18" font-weight="620" text-anchor="middle" data-text-role="key">库存 1</text>
+      <text x="425" y="213" fill="#216A53" font-size="18" font-weight="620" text-anchor="middle" data-text-role="key">库存 0</text>
+      <path d="M297 222v12" stroke="#315570" stroke-width="1.6" fill="none"/>
+      <text x="297" y="252" fill="#315570" font-size="15" font-weight="620" text-anchor="middle">A 提交事务</text>
+      <text x="483" y="252" fill="#216A53" font-size="15" font-weight="620" text-anchor="middle">B 不下单</text>
+      <path d="M20 266H584" stroke="#D8D9D1" stroke-width="1.3" fill="none"/>
+      <text x="302" y="293" fill="#535957" font-size="15" text-anchor="middle">两个实例都在释放锁前核对持有者，确保只释放自己的锁</text>
+    </g>
+  </g>
+</svg>

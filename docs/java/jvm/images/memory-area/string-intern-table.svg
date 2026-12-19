@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="548" height="324" viewBox="0 0 548 324" role="img" lang="zh-CN" aria-labelledby="string-intern-table-title string-intern-table-desc">
+  <title id="string-intern-table-title">为什么两个字符串字面量指向同一对象？</title>
+  <desc id="string-intern-table-desc">在现代 HotSpot 中，StringTable 通过弱句柄关联 Java 堆内的驻留字符串。重复读取相同的字面量会复用同一个字符串对象，示例中 aa == bb 成立。JDK 7 将驻留字符串从永久代迁到堆。StringTable 支持扩容、重哈希和清理，初始桶太少会加重哈希冲突，影响大量 intern 调用的性能。</desc>
+  <rect width="548" height="324" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="string-intern-table-heading">
+      <text x="20" y="32" font-size="17" font-weight="620">驻留字符串对象的位置</text>
+      <text x="528" y="32" text-anchor="end" font-size="15" fill="#535957">JDK 6 在永久代，JDK 7 起在堆中</text>
+      <path d="M20 48H528" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="string-intern-table-intern">
+      <text x="21" y="83" fill="#315570" font-weight="570" font-family="Menlo, Consolas, monospace">String aa = &quot;ab&quot;</text>
+      <text x="21" y="126" fill="#315570" font-weight="570" font-family="Menlo, Consolas, monospace">String bb = &quot;ab&quot;</text>
+      <rect x="316" y="62" width="211" height="92" rx="7" fill="#DDEFE5"/>
+      <text x="421" y="87" text-anchor="middle" font-size="15" fill="#216A53" font-weight="600">Java 堆</text>
+      <rect x="339" y="101" width="166" height="38" rx="7" fill="#FFFEFA"/>
+      <text x="422" y="126" text-anchor="middle" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">String &quot;ab&quot;</text>
+      <path d="M186 78L311 100" fill="none" stroke="#315570" stroke-width="1.8" data-connector="true"/>
+      <path d="M304.4 102.9L311 100 305.78 95.02" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <path d="M186 121L311 126" fill="none" stroke="#315570" stroke-width="1.8" data-connector="true"/>
+      <path d="M304.84 129.76L311 126 305.16 121.76" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <text x="130" y="158" text-anchor="middle" font-size="17" fill="#216A53" font-weight="600" font-family="Menlo, Consolas, monospace">aa == bb</text>
+      <text x="190" y="158" fill="#216A53" font-weight="600" data-text-role="key">为 true</text>
+    </g>
+    <g id="string-intern-table-table">
+      <rect x="20" y="183" width="200" height="42" rx="7" fill="#E3ECF2"/>
+      <text x="120" y="210" text-anchor="middle" font-size="17" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">StringTable</text>
+      <path d="M224 204H412q9 0 9-9" fill="none" stroke="#216A53" stroke-width="1.8" stroke-dasharray="5 4"/>
+      <path d="M421 195L421 159" fill="none" stroke="#216A53" stroke-width="1.8" stroke-dasharray="5 4" data-connector="true"/>
+      <path d="M425 165L421 159 417 165" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <text x="325" y="195" text-anchor="middle" font-size="15" fill="#216A53">弱句柄</text>
+      <text x="275" y="249" text-anchor="middle" font-size="15" fill="#535957">现代 HotSpot 使用并发哈希表，可扩容、重哈希和清理失效条目</text>
+      <path d="M20 263H528" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="274" y="284" text-anchor="middle" font-size="15" fill="#315570" font-weight="560">-XX:StringTableSize 设置初始桶数量</text>
+      <text x="274" y="308" text-anchor="middle" font-size="15" fill="#535957">桶太少容易发生哈希冲突，频繁调用 intern() 时开销更大</text>
+    </g>
+  </g>
+</svg>

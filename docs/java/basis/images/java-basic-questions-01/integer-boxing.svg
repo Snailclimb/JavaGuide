@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="496" height="234" viewBox="0 0 496 234" role="img" lang="zh-CN" aria-labelledby="integer-boxing-title integer-boxing-desc">
+  <title id="integer-boxing-title">Java 的自动装箱和拆箱分别调用哪个方法？</title>
+  <desc id="integer-boxing-desc">Integer i = 10 使用 Integer.valueOf(10) 得到包装对象。int n = i 调用 i.intValue()，取出基本类型的值 10。</desc>
+  <rect width="496" height="234" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="integer-boxing-assignment">
+      <text x="23" y="33" font-size="17" fill="#315570" font-weight="610">装箱</text>
+      <text x="475" y="33" text-anchor="end" font-size="17" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">Integer i = 10</text>
+      <path d="M20 50H476" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="integer-boxing-boxing">
+      <rect x="19" y="81" width="96" height="78" rx="7" fill="#E3ECF2"/>
+      <rect x="365" y="81" width="112" height="78" rx="7" fill="#DDEFE5"/>
+      <text x="67" y="108" text-anchor="middle" font-size="17" fill="#315570" font-weight="610" font-family="Menlo, Consolas, monospace">int</text>
+      <text x="67" y="140" text-anchor="middle" font-size="19" fill="#315570" font-weight="610" font-family="Menlo, Consolas, monospace" data-text-role="key">10</text>
+      <text x="421" y="108" text-anchor="middle" font-size="17" fill="#216A53" font-weight="610" font-family="Menlo, Consolas, monospace">Integer</text>
+      <text x="421" y="140" text-anchor="middle" font-size="19" fill="#216A53" font-weight="610" font-family="Menlo, Consolas, monospace" data-text-role="key">i</text>
+      <path d="M118 100L360 100" fill="none" stroke="#315570" stroke-width="1.8" data-connector="true"/>
+      <path d="M354 104L360 100 354 96" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <text x="239" y="87" text-anchor="middle" font-size="17" fill="#315570" font-weight="580" font-family="Menlo, Consolas, monospace" data-text-role="key">Integer.valueOf(10)</text>
+      <path d="M360 140L119 140" fill="none" stroke="#216A53" stroke-width="1.8" data-connector="true"/>
+      <path d="M125 136L119 140 125 144" fill="none" stroke="#216A53" stroke-width="1.8"/>
+      <text x="239" y="166" text-anchor="middle" font-size="17" fill="#216A53" font-weight="580" font-family="Menlo, Consolas, monospace" data-text-role="key">i.intValue()</text>
+    </g>
+    <g id="integer-boxing-unboxing">
+      <path d="M20 183H476" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="23" y="216" font-size="17" fill="#216A53" font-weight="610">拆箱</text>
+      <text x="475" y="216" text-anchor="end" font-size="17" fill="#216A53" font-weight="600" font-family="Menlo, Consolas, monospace">int n = i</text>
+    </g>
+  </g>
+</svg>

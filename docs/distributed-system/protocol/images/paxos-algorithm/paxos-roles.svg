@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="532" height="308" viewBox="0 0 532 308" role="img" lang="zh-CN" aria-labelledby="paxos-roles-title paxos-roles-desc">
+  <title id="paxos-roles-title">谁提案，谁接受，谁学习选定的值？</title>
+  <desc id="paxos-roles-desc">本例中，提议者先收集接受者的 Promise，再提交提案。接受者保留投票记录并回复 Accepted。提议者收到多数派对同一提案的 Accepted 后，通知学习者已选定的值。</desc>
+  <rect width="532" height="308" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="paxos-roles-roles">
+      <text x="87" y="32" font-size="17" font-weight="620" text-anchor="middle">提议者</text>
+      <text x="87" y="54" fill="#315570" font-size="15" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="middle">Proposer</text>
+      <text x="87" y="78" fill="#535957" font-size="15" text-anchor="middle">发起提案</text>
+      <path d="M87 88V285" stroke="#BDBEB7" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
+      <text x="265" y="32" font-size="17" font-weight="620" text-anchor="middle">接受者</text>
+      <text x="265" y="54" fill="#315570" font-size="15" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="middle">Acceptor</text>
+      <text x="265" y="78" fill="#535957" font-size="15" text-anchor="middle">保留投票记录</text>
+      <path d="M265 88V285" stroke="#BDBEB7" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
+      <text x="445" y="32" font-size="17" font-weight="620" text-anchor="middle">学习者</text>
+      <text x="445" y="54" fill="#315570" font-size="15" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="middle">Learner</text>
+      <text x="445" y="78" fill="#535957" font-size="15" text-anchor="middle">获知选定值</text>
+      <path d="M445 88V285" stroke="#BDBEB7" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
+    </g>
+    <g id="paxos-roles-prepare">
+      <text x="176" y="114" fill="#315570" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="middle">Prepare</text>
+      <path d="M87 124L265 124" stroke="#315570" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M265 124m-7-5 7 5-7 5" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <circle cx="87" cy="124" r="3" fill="#315570"/>
+      <text x="176" y="151" fill="#535957" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="middle">Promise</text>
+      <path d="M265 161L87 161" stroke="#535957" stroke-width="1.9" stroke-dasharray="6 5" fill="none" data-connector="true"/>
+      <path d="M87 161m7-5-7 5 7 5" stroke="#535957" stroke-width="1.9" fill="none"/>
+      <circle cx="265" cy="161" r="3" fill="#535957"/>
+      <text x="300" y="145" fill="#315570" font-size="15" text-anchor="start">第一阶段 · 收集承诺</text>
+    </g>
+    <g id="paxos-roles-accept">
+      <text x="176" y="191" fill="#315570" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="middle">Accept</text>
+      <path d="M87 201L265 201" stroke="#315570" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M265 201m-7-5 7 5-7 5" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <circle cx="87" cy="201" r="3" fill="#315570"/>
+      <text x="176" y="227" fill="#535957" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="middle">Accepted</text>
+      <path d="M265 237L87 237" stroke="#535957" stroke-width="1.9" stroke-dasharray="6 5" fill="none" data-connector="true"/>
+      <path d="M87 237m7-5-7 5 7 5" stroke="#535957" stroke-width="1.9" fill="none"/>
+      <circle cx="265" cy="237" r="3" fill="#535957"/>
+      <text x="300" y="221" fill="#315570" font-size="15" text-anchor="start">第二阶段 · 接受提案</text>
+    </g>
+    <g id="paxos-roles-learn">
+      <rect x="128" y="247" width="276" height="29" rx="7" fill="#DDEFE5"/>
+      <text x="266" y="267" fill="#216A53" font-weight="620" text-anchor="middle" data-text-role="key">收到多数派确认后，通知选定值</text>
+      <path d="M87 283L445 283" stroke="#216A53" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M445 283m-7-5 7 5-7 5" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <circle cx="87" cy="283" r="3" fill="#216A53"/>
+    </g>
+  </g>
+</svg>

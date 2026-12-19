@@ -41,29 +41,7 @@ TCP 三次握手和四次挥手很容易被背成一张流程图：客户端发 
 
 ### 什么是半连接队列和全连接队列？
 
-```mermaid
-sequenceDiagram
-  autonumber
-  participant C as 客户端 Client
-  participant K as 服务端内核 TCP
-  box 服务端内核队列
-    participant SQ as 半连接队列 SYN queue
-    participant AQ as 全连接队列 Accept queue
-  end
-  participant App as 用户态应用 Server app
-
-  C->>K: SYN
-  K-->>C: SYN+ACK
-  Note over SQ: 内核为该连接创建请求条目<br/>连接状态 SYN_RCVD<br/>放入 SYN queue
-
-  C->>K: ACK 第三次握手
-  Note over SQ,AQ: 内核收到 ACK 后完成握手<br/>将连接从 SYN queue 迁移到 Accept queue<br/>队列未满才可进入
-  Note over AQ: 连接已完成 可被 accept<br/>连接状态 ESTABLISHED
-
-  App->>K: accept
-  K-->>App: 返回已就绪的 socket
-  Note over AQ: 该连接从 Accept queue 移除
-```
+![服务端收到最终 ACK 后把连接从半连接队列移入未满的全连接队列，应用调用 accept() 取走连接](./images/tcp-connection-and-disconnection/connection-queues.svg)
 
 在 TCP 三次握手过程中，服务端内核通常会用两个队列来管理连接请求。下面以常见 Linux 行为为例，不同操作系统、内核版本、socket 选项和部署环境可能会有细节差异。
 
@@ -100,28 +78,7 @@ TCP 三次握手主要做两件事：**同步双方的初始序列号**，并且
 
 #### 1. 确认双方收发能力，并同步初始序列号
 
-```mermaid
-sequenceDiagram
-  autonumber
-  participant C as 客户端 Client
-  participant S as 服务端 Server
-
-  Note over C,S: 目标 同步双方 ISN 并确认双向可达
-
-  C->>S: SYN seq=ISN_C
-  Note right of S: 服务端知道 C→S 方向可达<br/>客户端能发 服务端能收
-  Note right of S: 服务端状态 SYN_RCVD
-
-  S->>C: SYN+ACK seq=ISN_S ack=ISN_C+1
-  Note left of C: 客户端知道 S→C 方向可达<br/>也知道服务端收到了自己的 SYN
-
-  C->>S: ACK seq=ISN_C+1 ack=ISN_S+1
-  Note left of C: 客户端状态 ESTABLISHED
-  Note right of S: 服务端知道客户端收到了 SYN+ACK<br/>握手闭环 双方 ISN 同步完成
-  Note right of S: 服务端状态 ESTABLISHED
-
-  Note over C,S: 连接建立 可以开始传输数据
-```
+![客户端通过 ack=x+1 确认双向可达，服务端收到第三次握手的 ack=y+1 后也确认双向可达](./images/tcp-connection-and-disconnection/handshake-isn.svg)
 
 TCP 依赖序列号（SEQ）和确认号（ACK）来保证数据有序、去重和重传。三次握手通过交换并确认双方的 ISN，让两端对“从哪个序号开始收发数据”达成一致，同时避免只凭单向信息就进入已建立状态。
 
@@ -137,33 +94,7 @@ TCP 依赖序列号（SEQ）和确认号（ACK）来保证数据有序、去重�
 
 #### 2. 防止已失效的连接请求被错误建立
 
-```mermaid
-sequenceDiagram
-    participant C as 客户端 Client
-    participant S as 服务端 Server
-
-    Note over C,S: 场景 旧的 SYN 报文在网络中滞留
-
-    C->>S: 1. 发送 SYN 旧请求 滞留中
-    Note over C: 客户端超时 放弃该请求
-
-    C->>S: 2. 发送 SYN 新请求
-    S-->>C: 3. 建立连接并正常释放
-
-    rect rgb(255, 240, 240)
-        Note right of S: 此时旧 SYN 终于到达服务端
-        S->>C: 4. 发送 SYN+ACK 针对旧请求
-
-        alt 如果是两次握手
-            Note right of S: 假设服务端回复 SYN+ACK 后<br/>就认为连接建立
-            Note right of S: 错误建立连接<br/>分配资源 造成浪费
-        else 如果是三次握手
-            Note left of C: 客户端无该连接状态<br/>或认为这是非期望报文
-            C->>S: 5. 发送 RST 或直接丢弃
-            Note right of S: 收到 RST 立即清理<br/>或等不到 ACK 后超时清理
-        end
-    end
-```
+![旧 SYN 迟到时，服务端还会等待最终 ACK，收到 RST 或超时后清理请求](./images/tcp-connection-and-disconnection/delayed-syn.svg)
 
 设想一个场景：客户端发送的第一个连接请求 SYN1 因网络延迟而滞留。客户端超时后，重新发送 SYN2，并成功建立连接，数据传输完毕后连接也释放了。此时，延迟的 SYN1 才到达服务端。
 
@@ -228,31 +159,7 @@ TCP 连接建立与关闭的常见状态迁移路径如下。图中省略了同�
 
 ### 为什么通常不能把服务端发送的 ACK 和 FIN 合并起来，变成三次挥手？
 
-```mermaid
-sequenceDiagram
-  autonumber
-  participant C as 客户端
-  participant K as 服务端内核
-  participant A as 服务端应用
-
-  Note over C,K: 客户端发起关闭
-  C->>K: FIN
-  Note right of K: 内核回复 ACK<br/>用于确认对端 FIN
-  K-->>C: ACK
-  Note right of K: 服务端状态变为 CLOSE_WAIT
-
-  Note over K,A: 应用处理阶段
-  K->>A: 通知本端应用<br/>对端已关闭发送方向 例如 read 返回 0
-  A->>A: 读取和处理剩余数据
-  A->>A: 发送最后响应
-  A->>K: 调用 close 或 shutdown
-
-  Note right of K: 发送本端 FIN<br/>并进入 LAST_ACK
-  K-->>C: FIN
-  Note left of C: 客户端回复 ACK<br/>并进入 TIME_WAIT
-  C->>K: ACK
-  Note right of K: 服务端收到最终 ACK<br/>进入 CLOSED
-```
+![服务端内核先回 ACK，应用处理完请求并调用 close() 后，内核才发 FIN](./images/tcp-connection-and-disconnection/close-wait.svg)
 
 关键原因是：**回复 ACK** 和 **发送 FIN** 的触发时机通常不同。
 
@@ -299,18 +206,7 @@ sequenceDiagram
 
 如果主动关闭方发完最后一个 ACK 后立刻进入 `CLOSED`，当对端重传 FIN 到达时，本端可能已经没有对应连接状态，只能回复 RST，导致对端看到异常关闭或连接被重置。
 
-```mermaid
-sequenceDiagram
-  participant A as 主动关闭方
-  participant B as 被动关闭方
-
-  B->>A: FIN
-  A-->>B: ACK 丢失
-  Note over A: A 进入 TIME_WAIT<br/>没有立刻释放连接
-  B->>A: 重传 FIN
-  A-->>B: 再次 ACK
-  Note over B: B 收到 ACK 后进入 CLOSED
-```
+![最后一个 ACK 丢失后，主动关闭方在 TIME_WAIT 期间收到重传的 FIN，再次回复 ACK](./images/tcp-connection-and-disconnection/time-wait-retry.svg)
 
 **MSL（Maximum Segment Lifetime）** 是报文段在网络中的最大生存时间。2MSL 不是一次请求-响应的最大 RTT，而是一个保守等待窗口：既给最后 ACK 丢失后的 FIN 重传留出处理机会，也尽量保证旧连接中的延迟报文从网络中消失。
 

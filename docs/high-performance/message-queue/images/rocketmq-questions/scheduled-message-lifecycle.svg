@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="222" viewBox="0 0 576 222" role="img" lang="zh-CN" aria-labelledby="scheduled-message-lifecycle-title scheduled-message-lifecycle-desc">
+  <title id="scheduled-message-lifecycle-title">何时能消费定时消息，何时会删除？</title>
+  <desc id="scheduled-message-lifecycle-desc">定时消息先在定时存储中等待，到期转入普通存储后才对消费者可见。消费者处理并提交结果后，消息仍保留到服务端按策略清理。</desc>
+  <rect width="576" height="222" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="scheduled-message-lifecycle-visibility">
+      <text x="23" y="35" text-anchor="start" fill="#315570" font-weight="600">生产者构建并发送消息</text>
+      <text x="550" y="35" text-anchor="end" fill="#535957" font-size="15">时间</text>
+      <path d="M445 29h61m-6-5 6 5-6 5" stroke="#535957" stroke-width="1.6" fill="none"/>
+      <path d="M110 56h91" stroke="#96550F" stroke-width="2" fill="none"/>
+      <text x="155" y="80" text-anchor="middle" fill="#96550F" font-size="15" font-weight="600">等待到期</text>
+      <path d="M212 75V56H479V75" stroke="#216A53" stroke-width="1.5" fill="none"/>
+      <text x="345" y="80" text-anchor="middle" fill="#216A53" font-weight="600" data-text-role="key">消费者可见</text>
+      <path d="M38 114H551" stroke="#535957" stroke-width="1.6" fill="none"/>
+      <rect x="19" y="95" width="70" height="38" rx="7" fill="#E3ECF2"/>
+      <text x="54" y="119" text-anchor="middle" fill="#315570" font-size="15" font-weight="600">初始化</text>
+      <rect x="116" y="95" width="70" height="38" rx="7" fill="#F6E8CF"/>
+      <text x="151" y="119" text-anchor="middle" fill="#96550F" font-size="15" font-weight="600">定时中</text>
+      <rect x="217" y="95" width="70" height="38" rx="7" fill="#DDEFE5"/>
+      <text x="252" y="119" text-anchor="middle" fill="#216A53" font-size="15" font-weight="600" data-text-role="key">待消费</text>
+      <rect x="306" y="95" width="70" height="38" rx="7" fill="#DDEFE5"/>
+      <text x="341" y="119" text-anchor="middle" fill="#216A53" font-size="15" font-weight="600">消费中</text>
+      <rect x="395" y="95" width="78" height="38" rx="7" fill="#DDEFE5"/>
+      <text x="434" y="119" text-anchor="middle" fill="#216A53" font-size="15" font-weight="600">消费提交</text>
+      <rect x="490" y="95" width="78" height="38" rx="7" fill="#E9ECE9"/>
+      <text x="529" y="119" text-anchor="middle" fill="#535957" font-size="15" font-weight="600">消息删除</text>
+    </g>
+    <g id="scheduled-message-lifecycle-retention">
+      <path d="M20 154H556" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+      <text x="288" y="181" text-anchor="middle" font-weight="600">提交消费结果后，消息仍可回溯</text>
+      <text x="288" y="205" text-anchor="middle" fill="#535957" font-size="15">保存到期或空间不足时，服务端才按策略清理</text>
+    </g>
+  </g>
+</svg>

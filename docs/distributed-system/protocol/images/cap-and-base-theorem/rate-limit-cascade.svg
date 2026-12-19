@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="538" height="338" viewBox="0 0 538 338" role="img" lang="zh-CN" aria-labelledby="rate-limit-cascade-title rate-limit-cascade-desc">
+  <title id="rate-limit-cascade-title">限流计数器读到旧值后，故障怎样沿调用链扩大？</title>
+  <desc id="rate-limit-cascade-desc">在主从分区且允许读旧副本的场景下，过时的计数器可能让限流放过过多请求。合理选型、本地缓存与熔断降级、限制超时和重试、按业务隔离实例，都可减少故障扩散。</desc>
+  <rect width="538" height="338" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="rate-limit-cascade-failure">
+      <text x="22" y="33" fill="#A04331" font-size="17" font-weight="620" text-anchor="start">故障传播</text>
+      <text x="317" y="33" fill="#216A53" font-size="17" font-weight="620" text-anchor="start">对应的防护措施</text>
+      <path d="M20 49H518" stroke="#D8D9D1" stroke-width="1.3" fill="none"/>
+      <path d="M35 74V303" stroke="#BDBEB7" stroke-width="1.8" fill="none"/>
+    </g>
+    <g id="rate-limit-cascade-step-1">
+      <circle cx="35" cy="75" r="12" fill="#96550F"/>
+      <text x="35" y="80" fill="#FFFEFA" font-size="14" font-weight="620" text-anchor="middle">1</text>
+      <text x="59" y="81" text-anchor="start">网络分区，Redis 主从失联</text>
+    </g>
+    <g id="rate-limit-cascade-step-2">
+      <circle cx="35" cy="120" r="12" fill="#96550F"/>
+      <text x="35" y="125" fill="#FFFEFA" font-size="14" font-weight="620" text-anchor="middle">2</text>
+      <text x="59" y="126" text-anchor="start" data-text-role="key">读到旧计数，限流误放行</text>
+      <path d="M256 120L303 120" stroke="#216A53" stroke-width="1.9" stroke-dasharray="6 5" fill="none" data-connector="true"/>
+      <path d="M303 120m-7-5 7 5-7 5" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <rect x="314" y="103" width="206" height="34" rx="7" fill="#DDEFE5"/>
+      <text x="417" y="125" fill="#216A53" font-size="15" text-anchor="middle">按分区时的读写行为选型</text>
+    </g>
+    <g id="rate-limit-cascade-step-3">
+      <circle cx="35" cy="165" r="12" fill="#96550F"/>
+      <text x="35" y="170" fill="#FFFEFA" font-size="14" font-weight="620" text-anchor="middle">3</text>
+      <text x="59" y="171" text-anchor="start">大量请求涌入后端</text>
+      <path d="M256 165L303 165" stroke="#216A53" stroke-width="1.9" stroke-dasharray="6 5" fill="none" data-connector="true"/>
+      <path d="M303 165m-7-5 7 5-7 5" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <rect x="314" y="148" width="206" height="34" rx="7" fill="#DDEFE5"/>
+      <text x="417" y="170" fill="#216A53" font-size="15" text-anchor="middle">本地缓存、熔断和降级</text>
+    </g>
+    <g id="rate-limit-cascade-step-4">
+      <circle cx="35" cy="210" r="12" fill="#A04331"/>
+      <text x="35" y="215" fill="#FFFEFA" font-size="14" font-weight="620" text-anchor="middle">4</text>
+      <text x="59" y="216" text-anchor="start">服务线程池耗尽</text>
+      <path d="M256 210L303 210" stroke="#216A53" stroke-width="1.9" stroke-dasharray="6 5" fill="none" data-connector="true"/>
+      <path d="M303 210m-7-5 7 5-7 5" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <rect x="314" y="193" width="206" height="34" rx="7" fill="#DDEFE5"/>
+      <text x="417" y="215" fill="#216A53" font-size="15" text-anchor="middle">限制超时时间与重试次数</text>
+    </g>
+    <g id="rate-limit-cascade-step-5">
+      <circle cx="35" cy="255" r="12" fill="#A04331"/>
+      <text x="35" y="260" fill="#FFFEFA" font-size="14" font-weight="620" text-anchor="middle">5</text>
+      <text x="59" y="261" text-anchor="start">RPC 调用超时堆积</text>
+      <path d="M256 255L303 255" stroke="#216A53" stroke-width="1.9" stroke-dasharray="6 5" fill="none" data-connector="true"/>
+      <path d="M303 255m-7-5 7 5-7 5" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <rect x="314" y="238" width="206" height="34" rx="7" fill="#DDEFE5"/>
+      <text x="417" y="260" fill="#216A53" font-size="15" text-anchor="middle">按业务隔离服务实例</text>
+    </g>
+    <g id="rate-limit-cascade-step-6">
+      <circle cx="35" cy="300" r="12" fill="#A04331"/>
+      <text x="35" y="305" fill="#FFFEFA" font-size="14" font-weight="620" text-anchor="middle">6</text>
+      <text x="59" y="306" fill="#A04331" font-weight="620" text-anchor="start" data-text-role="key">整条调用链发生雪崩</text>
+    </g>
+  </g>
+</svg>

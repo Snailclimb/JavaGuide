@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="574" height="366" viewBox="0 0 574 366" role="img" lang="zh-CN" aria-labelledby="leader-value-recovery-title leader-value-recovery-desc">
+  <title id="leader-value-recovery-title">新 Leader 如何恢复日志位置 5 上的已接受值？</title>
+  <desc id="leader-value-recovery-desc">旧 Leader 向 A1、A2 发 Accept(5, X)，只收到 A1 的确认就崩溃。新 Leader 用编号 10 对日志位置 5 发起 Prepare，收到多数响应，A1 有已接受值 X，A2 没有。新 Leader 复用 X 提交 Accept(10, X)，A1 和 A2 都接受，随后状态机按序执行 X。</desc>
+  <rect width="574" height="366" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="leader-value-recovery-actors">
+      <text x="21" y="33" font-size="17" font-weight="620" text-anchor="start">日志位置 index = 5</text>
+      <text x="358" y="33" font-size="17" font-weight="620" text-anchor="middle">接受者 A1</text>
+      <text x="488" y="33" font-size="17" font-weight="620" text-anchor="middle">接受者 A2</text>
+      <path d="M20 47H554" stroke="#D8D9D1" stroke-width="1.3" fill="none"/>
+    </g>
+    <g id="leader-value-recovery-former">
+      <text x="21" y="76" fill="#315570" font-weight="620" text-anchor="start">旧 Leader</text>
+      <text x="21" y="100" fill="#315570" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="start">Accept(5, X)</text>
+      <path d="M200 83L280 83" stroke="#315570" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M280 83m-7-5 7 5-7 5" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="301" y="65" width="114" height="34" rx="7" fill="#DDEFE5"/>
+      <text x="358" y="87" fill="#216A53" font-weight="620" text-anchor="middle">已接受 X</text>
+      <rect x="431" y="65" width="114" height="34" rx="7" fill="#F6E8CF"/>
+      <text x="488" y="87" fill="#96550F" font-size="15" font-weight="620" text-anchor="middle">未见其回复</text>
+      <text x="287" y="128" fill="#A04331" font-size="15" font-weight="620" text-anchor="middle">旧 Leader 只收到 A1 的确认就崩溃</text>
+      <path d="M20 145H554" stroke="#D8D9D1" stroke-width="1.3" fill="none"/>
+    </g>
+    <g id="leader-value-recovery-promise">
+      <text x="21" y="176" fill="#315570" font-weight="620" text-anchor="start">新 Leader</text>
+      <text x="21" y="201" fill="#315570" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="start">Prepare(10)</text>
+      <path d="M200 172L280 172" stroke="#315570" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M280 172m-7-5 7 5-7 5" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <path d="M280 201L200 201" stroke="#535957" stroke-width="1.9" stroke-dasharray="6 5" fill="none" data-connector="true"/>
+      <path d="M200 201m7-5-7 5 7 5" stroke="#535957" stroke-width="1.9" fill="none"/>
+      <text x="358" y="177" fill="#535957" font-size="15" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="middle">Promise</text>
+      <text x="488" y="177" fill="#535957" font-size="15" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="middle">Promise</text>
+      <text x="358" y="204" fill="#216A53" font-weight="620" text-anchor="middle" data-text-role="key">已接受 X</text>
+      <text x="488" y="204" fill="#535957" text-anchor="middle">无历史值</text>
+    </g>
+    <g id="leader-value-recovery-accept">
+      <text x="21" y="243" fill="#216A53" font-weight="620" text-anchor="start">复用 X</text>
+      <text x="21" y="268" fill="#315570" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="start">Accept(10, X)</text>
+      <path d="M200 239L280 239" stroke="#315570" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M280 239m-7-5 7 5-7 5" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <path d="M280 266L200 266" stroke="#216A53" stroke-width="1.9" stroke-dasharray="6 5" fill="none" data-connector="true"/>
+      <path d="M200 266m7-5-7 5 7 5" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <rect x="301" y="235" width="114" height="34" rx="7" fill="#DDEFE5"/>
+      <text x="358" y="257" fill="#216A53" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="middle">Accepted</text>
+      <rect x="431" y="235" width="114" height="34" rx="7" fill="#DDEFE5"/>
+      <text x="488" y="257" fill="#216A53" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="middle">Accepted</text>
+    </g>
+    <g id="leader-value-recovery-apply">
+      <path d="M20 292H554" stroke="#D8D9D1" stroke-width="1.3" fill="none"/>
+      <rect x="20" y="310" width="200" height="34" rx="7" fill="#DDEFE5"/>
+      <text x="120" y="332" fill="#216A53" font-weight="620" text-anchor="middle">多数派确认 X</text>
+      <path d="M231 327L324 327" stroke="#216A53" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M324 327m-7-5 7 5-7 5" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <text x="277" y="318" fill="#216A53" font-size="14" text-anchor="middle">按序回放</text>
+      <rect x="334" y="310" width="220" height="34" rx="7" fill="#DDEFE5"/>
+      <text x="444" y="333" fill="#216A53" font-size="17" font-weight="620" text-anchor="middle" data-text-role="key">状态机执行 X</text>
+    </g>
+  </g>
+</svg>

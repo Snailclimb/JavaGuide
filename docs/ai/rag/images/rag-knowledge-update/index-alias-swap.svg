@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="536" height="268" viewBox="0 0 536 268" role="img" lang="zh-CN" aria-labelledby="index-alias-swap-title index-alias-swap-desc">
+  <title id="index-alias-swap-title">重建索引期间，线上查询读哪个版本？</title>
+  <desc id="index-alias-swap-desc">线上一直访问 prod_index。后台重建 index_v2 并追平增量时，别名仍指向 index_v1。验证完成后将别名切换到 index_v2，旧索引留作回滚。</desc>
+  <rect width="536" height="268" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="index-alias-swap-alias">
+      <text x="20" y="32" text-anchor="start" font-size="17" fill="#232A2B" font-weight="610">查询入口保持不变</text>
+      <text x="516" y="32" text-anchor="end" font-size="15" fill="#535957">验证后只切换索引别名</text>
+      <path d="M20 48H516" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+      <path d="M268 66V250" stroke="#D8D9D1" stroke-width="1.3" fill="none"/>
+      <text x="134" y="83" text-anchor="middle" font-size="16" fill="#232A2B" font-weight="610">后台重建期间</text>
+      <rect x="57" y="101" width="154" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="134" y="125" text-anchor="middle" font-size="17" fill="#315570" font-weight="610" font-family="Menlo, Consolas, monospace">prod_index</text>
+      <path d="M134 141L134 164" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M134 164m-4 -6 4 6 4 -6" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <rect x="57" y="169" width="154" height="36" rx="7" fill="#DDEFE5"/>
+      <text x="134" y="193" text-anchor="middle" font-size="17" fill="#216A53" font-weight="610" font-family="Menlo, Consolas, monospace" data-text-role="key">index_v1</text>
+      <text x="402" y="83" text-anchor="middle" font-size="16" fill="#232A2B" font-weight="610">追平增量并验证后</text>
+      <rect x="325" y="101" width="154" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="402" y="125" text-anchor="middle" font-size="17" fill="#315570" font-weight="610" font-family="Menlo, Consolas, monospace">prod_index</text>
+      <path d="M402 141L402 164" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M402 164m-4 -6 4 6 4 -6" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <rect x="325" y="169" width="154" height="36" rx="7" fill="#DDEFE5"/>
+      <text x="402" y="193" text-anchor="middle" font-size="17" fill="#216A53" font-weight="610" font-family="Menlo, Consolas, monospace" data-text-role="key">index_v2</text>
+      <text x="134" y="237" text-anchor="middle" font-size="15" fill="#96550F">index_v2 正在重建</text>
+      <text x="402" y="237" text-anchor="middle" font-size="15" fill="#535957">保留 index_v1 以备回滚</text>
+    </g>
+  </g>
+</svg>

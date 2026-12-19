@@ -312,28 +312,7 @@ TTL 的核心逻辑可以概括为三个阶段（CRR）：
 
 不太好理解吧？可以看下我绘制的这张 CRR 时序图，更清晰直观一些：
 
-```mermaid
-sequenceDiagram
-    participant P as 父线程（Submitter）
-    participant W as TTL 包装器（TtlRunnable / Agent）
-    participant C as 线程池工作线程（Worker）
-
-    Note over P: 1. set context = "A"
-    P->>W: 2. 提交任务（Capture）
-    Note right of W: 捕获父线程中所有活跃的 TTL 变量快照
-
-    W->>C: 3. 执行任务 run()
-    Note over C: 4. Replay
-    Note right of C: 备份工作线程原有 TTL 值<br/>并设置 Capture 得到的值
-
-    Note over C: 5. 业务逻辑执行<br/>get context = "A"
-
-    Note over C: 6. Restore
-    Note right of C: 恢复工作线程原有 TTL 值<br/>防止上下文污染
-
-    C-->>P: 7. 任务执行结束
-
-```
+![TTL 捕获父线程的 A，任务执行前备份工作线程的 B，任务读到 A，结束后恢复 B](./images/java-concurrent-questions-03/ttl-context-transfer.svg)
 
 也就是说，TTL 的本质是在任务提交时 Capture 上下文，在任务执行前 Replay 上下文，在任务结束后 Restore 线程状态，从而安全地支持线程池中的 `ThreadLocal` 传递。
 

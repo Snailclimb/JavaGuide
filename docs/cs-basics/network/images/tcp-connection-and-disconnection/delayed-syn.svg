@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="336" viewBox="0 0 520 336" role="img" lang="zh-CN" aria-labelledby="tcp-delayed-syn-title tcp-delayed-syn-desc">
+  <title id="tcp-delayed-syn-title">迟到的 SYN1 为什么不会让服务端误建连接？</title>
+  <desc id="tcp-delayed-syn-desc">客户端发出 SYN1 后超时，改用 SYN2 建立新连接并正常释放。此时旧 SYN1 才到达，服务端回复 SYN+ACK。若只握手两次，服务端就会把旧请求误当成新连接。三次握手要求再收到合法 ACK，客户端可回复 RST 或丢弃报文，服务端收到 RST 或等待超时后清理请求。</desc>
+  <rect width="520" height="336" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="tcp-delayed-syn-timeline">
+      <path d="M50 80V43q0-10 10-10H178M342 33H460q10 0 10 10v29m-5-7 5 7 5-7" stroke="#96550F" fill="none" stroke-width="2"/>
+      <text x="260" y="39" text-anchor="middle" fill="#96550F" font-size="17" font-weight="600">SYN1 在网络中滞留</text>
+      <path d="M26 83H494m-6-5 6 5-6 5" fill="none" stroke="#929B98" stroke-width="1.5"/>
+      <path d="M176 83H340" stroke="#315570" stroke-width="4"/>
+      <g text-anchor="middle">
+        <text x="258" y="71" fill="#315570" font-size="15">新连接建立并传输数据</text>
+        <g fill="#96550F">
+          <circle cx="50" cy="83" r="5"/>
+          <circle cx="470" cy="83" r="5"/>
+          <text x="54" y="111">发出 SYN1</text>
+          <text x="458" y="111" font-weight="610">SYN1 才到达</text>
+        </g>
+        <g fill="#315570">
+          <circle cx="176" cy="83" r="5"/>
+          <circle cx="340" cy="83" r="5"/>
+          <text x="180" y="111">超时，改发 SYN2</text>
+          <text x="340" y="111">新连接释放</text>
+        </g>
+      </g>
+    </g>
+    <g id="tcp-delayed-syn-reply" text-anchor="middle">
+      <path d="M20 133H500" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="260" y="164" font-weight="600" font-size="17">服务端针对旧请求回复 <tspan font-family="Menlo, Consolas, monospace" fill="#315570">SYN+ACK</tspan></text>
+      <path d="M260 177v12M136 200v-5q0-6 6-6h236q6 0 6 6v5" fill="none" stroke="#A3ABA6" stroke-width="1.5"/>
+    </g>
+    <g id="tcp-delayed-syn-two" text-anchor="middle">
+      <text x="136" y="222" font-size="17" font-weight="600">假设只握手两次</text>
+      <text x="136" y="251" font-size="15">不等确认，直接建立连接</text>
+      <rect x="20" y="269" width="232" height="46" rx="8" fill="#F8E4DE"/>
+      <text x="136" y="298" fill="#A04331" font-weight="620" font-size="17" data-text-role="key">误建连接，浪费资源</text>
+    </g>
+    <g id="tcp-delayed-syn-three" text-anchor="middle">
+      <text x="384" y="222" font-size="17" font-weight="600">TCP 三次握手</text>
+      <text x="384" y="251" font-size="15">等最终 ACK，客户端不确认</text>
+      <rect x="268" y="269" width="232" height="46" rx="8" fill="#DDEFE5"/>
+      <text x="384" y="298" fill="#216A53" font-weight="620" font-size="17" data-text-role="key">收到 RST 或超时后清理</text>
+    </g>
+  </g>
+</svg>

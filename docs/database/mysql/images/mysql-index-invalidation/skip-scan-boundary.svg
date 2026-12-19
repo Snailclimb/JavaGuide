@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="322" viewBox="0 0 520 322" role="img" lang="zh-CN" aria-labelledby="skip-scan-boundary-title skip-scan-boundary-desc">
+  <title id="skip-scan-boundary-title">索引跳跃扫描为什么会漏掉第二段的记录？</title>
+  <desc id="skip-scan-boundary-desc">执行器先读前缀 A，InnoDB 返回记录，并保留该范围的结束边界 X。切换到前缀 B 时旧边界未清理，当前键大于 X 被错误地当成越界，扫描提前结束，导致查询结果缺少记录。</desc>
+  <rect width="520" height="322" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="skip-scan-boundary-first">
+      <text x="20" y="32" fill="#315570" font-size="17" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="start">MySQL 8.0.31</text>
+      <text x="500" y="32" fill="#535957" font-size="15" text-anchor="end">Index Skip Scan · #109145</text>
+      <path d="M20 47H500" stroke="#D8D9D1" stroke-width="1.3" fill="none"/>
+      <text x="77" y="77" font-size="17" font-weight="620" text-anchor="middle">执行器</text>
+      <path d="M77 91V265" stroke="#BDBEB7" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
+      <text x="425" y="77" font-size="17" font-weight="620" text-anchor="middle">InnoDB 索引</text>
+      <path d="M425 91V265" stroke="#BDBEB7" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
+      <text x="251" y="108" fill="#315570" font-weight="620" text-anchor="middle">扫描范围 1 · 前缀 A</text>
+      <path d="M77 118L425 118" stroke="#315570" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M425 118m-7-5 7 5-7 5" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <circle cx="77" cy="118" r="3" fill="#315570"/>
+      <text x="251" y="150" fill="#535957" font-weight="620" text-anchor="middle">返回记录，记下上界 X</text>
+      <path d="M425 160L77 160" stroke="#535957" stroke-width="1.9" stroke-dasharray="6 5" fill="none" data-connector="true"/>
+      <path d="M77 160m7-5-7 5 7 5" stroke="#535957" stroke-width="1.9" fill="none"/>
+      <circle cx="425" cy="160" r="3" fill="#535957"/>
+    </g>
+    <g id="skip-scan-boundary-second">
+      <text x="251" y="192" fill="#315570" font-weight="620" text-anchor="middle">扫描范围 2 · 前缀 B</text>
+      <path d="M77 202L425 202" stroke="#315570" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M425 202m-7-5 7 5-7 5" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <circle cx="77" cy="202" r="3" fill="#315570"/>
+      <rect x="139" y="212" width="236" height="34" rx="7" fill="#F6E8CF"/>
+      <text x="257" y="234" fill="#96550F" font-weight="620" text-anchor="middle" data-text-role="key">旧上界 X 未清理</text>
+      <path d="M425 257L77 257" stroke="#A04331" stroke-width="1.9" stroke-dasharray="6 5" fill="none" data-connector="true"/>
+      <path d="M77 257m7-5-7 5 7 5" stroke="#A04331" stroke-width="1.9" fill="none"/>
+      <circle cx="425" cy="257" r="3" fill="#A04331"/>
+      <rect x="20" y="274" width="480" height="34" rx="7" fill="#F8E4DE"/>
+      <text x="260" y="296" fill="#A04331" font-weight="620" text-anchor="middle" data-text-role="key">当前键 &gt; X，误判越界并停止扫描，结果漏行</text>
+    </g>
+  </g>
+</svg>

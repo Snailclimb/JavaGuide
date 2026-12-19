@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" role="img" lang="zh-CN" aria-labelledby="order-request-dependencies-title order-request-dependencies-desc">
+  <title id="order-request-dependencies-title">查询供应商需要等审批记录吗？</title>
+  <desc id="order-request-dependencies-desc">拿到订单 ID 后，订单和审批记录可以并行查询。订单响应提供供应商 ID，就能查询供应商。等两条路径都完成才展示详情。</desc>
+  <rect width="480" height="300" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="order-request-dependencies-fork">
+      <rect x="165" y="16" width="150" height="38" rx="7" fill="#E3ECF2"/>
+      <text x="240" y="41" text-anchor="middle" fill="#315570" font-weight="600">拿到订单 ID</text>
+      <path d="M240 54V70M125 70H355" stroke="#315570" stroke-width="2" fill="none"/>
+      <path d="M125 70V85m-5-6 5 6 5-6" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <path d="M355 70V85m-5-6 5 6 5-6" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="44" y="89" width="162" height="38" rx="7" fill="#E3ECF2"/>
+      <text x="125" y="114" text-anchor="middle" fill="#315570" font-weight="600">查询订单</text>
+      <rect x="274" y="89" width="162" height="38" rx="7" fill="#E3ECF2"/>
+      <text x="355" y="114" text-anchor="middle" fill="#315570" font-weight="600">查询审批记录</text>
+    </g>
+    <g id="order-request-dependencies-supplier">
+      <path d="M125 127V177m-5-6 5 6 5-6" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <text x="138" y="157" text-anchor="start" fill="#315570" font-size="15" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">supplierId</text>
+      <rect x="44" y="181" width="162" height="38" rx="7" fill="#E3ECF2"/>
+      <text x="125" y="206" text-anchor="middle" fill="#315570" font-weight="600">查询供应商</text>
+    </g>
+    <g id="order-request-dependencies-join">
+      <path d="M125 219v17H355V127" stroke="#216A53" stroke-width="2" fill="none"/>
+      <text x="368" y="172" text-anchor="start" fill="#535957" font-size="15">并行查询</text>
+      <circle cx="240" cy="236" r="4" fill="#216A53"/>
+      <path d="M240 236V251m-5-6 5 6 5-6" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <rect x="165" y="255" width="150" height="32" rx="7" fill="#DDEFE5"/>
+      <text x="240" y="277" text-anchor="middle" fill="#216A53" font-size="17" font-weight="600" data-text-role="key">展示详情</text>
+    </g>
+  </g>
+</svg>

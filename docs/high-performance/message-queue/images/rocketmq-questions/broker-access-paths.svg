@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="337" viewBox="0 0 600 337" role="img" lang="zh-CN" aria-labelledby="broker-access-paths-title broker-access-paths-desc">
+  <title id="broker-access-paths-title">生产者和消费者如何找到 Broker 并收发消息？</title>
+  <desc id="broker-access-paths-desc">Broker 向 NameServer 注册并上报心跳，Remoting 客户端查询路由后直连 Broker。新版 gRPC 客户端通过 5.0 引入的 Proxy 接入，Broker 负责消息存储和投递，底层通信使用 Netty。</desc>
+  <rect width="600" height="337" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="broker-access-paths-registry">
+      <rect x="212" y="17" width="176" height="42" rx="7" fill="#E3ECF2"/>
+      <text x="300" y="44" text-anchor="middle" fill="#315570" font-size="18" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">NameServer</text>
+      <path d="M96 130V38H209m-7-5 7 5-7 5" stroke="#315570" stroke-width="2" fill="none"/>
+      <path d="M510 130V38H391m7-5-7 5 7 5" stroke="#216A53" stroke-width="2" fill="none"/>
+      <text x="108" y="78" text-anchor="start" fill="#315570" font-size="15" font-weight="560">传统客户端查路由</text>
+      <text x="498" y="78" text-anchor="end" fill="#216A53" font-size="15" font-weight="560">注册与心跳</text>
+      <text x="300" y="81" text-anchor="middle" fill="#535957" font-size="15">维护 Broker 路由</text>
+    </g>
+    <g id="broker-access-paths-clients">
+      <text x="108" y="110" text-anchor="start" font-weight="600">客户端</text>
+      <rect x="20" y="130" width="152" height="125" rx="7" fill="#E3ECF2"/>
+      <text x="96" y="155" text-anchor="middle" fill="#315570" font-size="17" font-weight="620" font-family="Menlo, Consolas, monospace">Producer</text>
+      <text x="96" y="178" text-anchor="middle" fill="#315570" font-size="15">生产者</text>
+      <text x="96" y="219" text-anchor="middle" fill="#315570" font-size="17" font-weight="620" font-family="Menlo, Consolas, monospace">Consumer</text>
+      <text x="96" y="242" text-anchor="middle" fill="#315570" font-size="15">消费者</text>
+      <path d="M32 192H160" stroke="#FFFEFA" stroke-width="1.6" fill="none"/>
+    </g>
+    <g id="broker-access-paths-server">
+      <rect x="441" y="130" width="138" height="125" rx="7" fill="#DDEFE5"/>
+      <text x="510" y="156" text-anchor="middle" fill="#216A53" font-size="18" font-weight="620" font-family="Menlo, Consolas, monospace" data-text-role="key">Broker</text>
+      <rect x="468" y="172" width="18" height="26" rx="3" fill="#FFFEFA" stroke="#216A53" stroke-width="1.3"/>
+      <rect x="490" y="172" width="18" height="26" rx="3" fill="#FFFEFA" stroke="#216A53" stroke-width="1.3"/>
+      <rect x="512" y="172" width="18" height="26" rx="3" fill="#FFFEFA" stroke="#216A53" stroke-width="1.3"/>
+      <rect x="534" y="172" width="18" height="26" rx="3" fill="#FFFEFA" stroke="#216A53" stroke-width="1.3"/>
+      <text x="510" y="231" text-anchor="middle" fill="#216A53" font-weight="600">存储与投递</text>
+    </g>
+    <g id="broker-access-paths-transport">
+      <path d="M177 158H436" stroke="#315570" stroke-width="2" fill="none"/>
+      <path d="M429 153L436 158l-7 5" stroke="#315570" stroke-width="2" fill="none"/>
+      <path d="M184 153l-7 5 7 5" stroke="#315570" stroke-width="2" fill="none"/>
+      <text x="306" y="144" text-anchor="middle" fill="#315570" font-weight="610">Remoting 直连</text>
+      <path d="M177 223H254" stroke="#315570" stroke-width="2" fill="none"/>
+      <path d="M247 218L254 223l-7 5" stroke="#315570" stroke-width="2" fill="none"/>
+      <path d="M184 218l-7 5 7 5" stroke="#315570" stroke-width="2" fill="none"/>
+      <text x="214" y="210" text-anchor="middle" fill="#315570" font-size="15" font-weight="600" font-family="Menlo, Consolas, monospace">gRPC</text>
+      <rect x="259" y="203" width="116" height="40" rx="7" fill="#F6E8CF"/>
+      <text x="317" y="229" text-anchor="middle" fill="#96550F" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">Proxy</text>
+      <text x="317" y="265" text-anchor="middle" fill="#96550F" font-size="15">5.0+ 协议适配</text>
+      <path d="M380 223H436" stroke="#216A53" stroke-width="2" fill="none"/>
+      <path d="M429 218L436 223l-7 5" stroke="#216A53" stroke-width="2" fill="none"/>
+      <path d="M387 218l-7 5 7 5" stroke="#216A53" stroke-width="2" fill="none"/>
+      <path d="M20 282H580" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+      <text x="300" y="315" text-anchor="middle" fill="#535957" font-weight="560">底层网络通信使用 Netty</text>
+    </g>
+  </g>
+</svg>

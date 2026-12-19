@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="378" viewBox="0 0 580 378" role="img" lang="zh-CN" aria-labelledby="transaction-message-check-title transaction-message-check-desc">
+  <title id="transaction-message-check-title">本地事务的结果如何决定半事务消息的去向？</title>
+  <desc id="transaction-message-check-desc">生产者先发送半事务消息，Broker 持久化并确认，此时消息不可见。生产者执行本地事务，再通知 Broker 提交或回滚。若结果未知或未收到确认，Broker 发起回查，生产者查询本地事务后再次确认。</desc>
+  <rect width="580" height="378" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="transaction-message-check-prepare">
+      <text x="108" y="34" text-anchor="middle" font-size="18" font-weight="620">生产者</text>
+      <text x="466" y="34" text-anchor="middle" font-size="18" font-weight="620" font-family="Menlo, Consolas, monospace">Broker</text>
+      <path d="M108 47V217M466 47V217" stroke="#BDBEB7" stroke-width="1.5" fill="none" stroke-dasharray="5 5"/>
+      <text x="287" y="68" text-anchor="middle" fill="#315570" font-weight="560">发送半事务消息</text>
+      <path d="M108 79H464" stroke="#315570" stroke-width="2" fill="none"/>
+      <path d="M457 74L464 79l-7 5" stroke="#315570" stroke-width="2" fill="none"/>
+      <circle cx="108" cy="79" r="3.5" fill="#315570"/>
+      <rect x="371" y="91" width="190" height="34" rx="7" fill="#F6E8CF"/>
+      <text x="466" y="114" text-anchor="middle" fill="#96550F" font-weight="600">持久化，暂不可见</text>
+      <text x="287" y="141" text-anchor="middle" fill="#535957" font-size="15" font-weight="560">确认已保存</text>
+      <path d="M466 152H110" stroke="#535957" stroke-width="2" fill="none" stroke-dasharray="5 5"/>
+      <path d="M117 147L110 152l7 5" stroke="#535957" stroke-width="2" fill="none"/>
+      <circle cx="466" cy="152" r="3.5" fill="#535957"/>
+      <rect x="18" y="166" width="180" height="34" rx="7" fill="#E3ECF2"/>
+      <text x="108" y="189" text-anchor="middle" fill="#315570" font-weight="600">执行本地事务</text>
+    </g>
+    <g id="transaction-message-check-confirm">
+      <text x="287" y="217" text-anchor="middle" fill="#315570" font-weight="560">发送本地事务结果</text>
+      <path d="M108 228H464" stroke="#315570" stroke-width="2" fill="none"/>
+      <path d="M457 223L464 228l-7 5" stroke="#315570" stroke-width="2" fill="none"/>
+      <circle cx="108" cy="228" r="3.5" fill="#315570"/>
+      <path d="M466 228V244H102V258m-5-6 5 6 5-6M276 244V258m-5-6 5 6 5-6M466 244V258m-5-6 5 6 5-6" stroke="#535957" stroke-width="1.6" fill="none"/>
+      <rect x="19" y="263" width="166" height="64" rx="7" fill="#DDEFE5"/>
+      <text x="102" y="287" text-anchor="middle" fill="#216A53" font-weight="620" font-family="Menlo, Consolas, monospace" data-text-role="key">Commit</text>
+      <text x="102" y="314" text-anchor="middle" fill="#216A53" font-weight="600">提交，允许投递</text>
+      <rect x="193" y="263" width="166" height="64" rx="7" fill="#F8E4DE"/>
+      <text x="276" y="287" text-anchor="middle" fill="#A04331" font-weight="620" font-family="Menlo, Consolas, monospace" data-text-role="key">Rollback</text>
+      <text x="276" y="314" text-anchor="middle" fill="#A04331" font-weight="600">回滚，不投递</text>
+      <rect x="367" y="263" width="198" height="64" rx="7" fill="#F6E8CF"/>
+      <text x="466" y="287" text-anchor="middle" fill="#96550F" font-weight="620" font-family="Menlo, Consolas, monospace" data-text-role="key">Unknown / 未确认</text>
+      <text x="466" y="314" text-anchor="middle" fill="#96550F" font-weight="600">Broker 发起回查</text>
+    </g>
+    <g id="transaction-message-check-check">
+      <path d="M466 327v24H411M169 351H9V228H101m-6-5 6 5-6 5" stroke="#96550F" stroke-width="1.8" fill="none"/>
+      <text x="290" y="357" text-anchor="middle" fill="#96550F" font-weight="600">生产者查本地事务，再次确认</text>
+    </g>
+  </g>
+</svg>

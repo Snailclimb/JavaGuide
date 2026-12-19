@@ -313,28 +313,7 @@ Java 中的注释有三种：
 
 为了方便记忆，可以使用下面的口诀：**符号在前就先加/减，符号在后就后加/减**。
 
-```mermaid
-flowchart LR
-    %% 定义全局样式
-    classDef step fill:#4CA497,color:#fff,rx:10,ry:10
-    classDef example fill:#E99151,color:#fff,rx:10,ry:10
-
-    subgraph Prefix["前缀形式 ++a / --a"]
-        direction TB
-        style Prefix fill:#F5F7FA,stroke:#E0E6ED,stroke-width:1.5px
-        P1["第一步：变量自增/自减"]:::step --> P2["第二步：使用新值参与运算"]:::step
-        P3["示例：b = ++a<br先 a=a+1，再 b=a"]:::example
-    end
-
-    subgraph Suffix["后缀形式 a++ / a--"]
-        direction TB
-        style Suffix fill:#F5F7FA,stroke:#E0E6ED,stroke-width:1.5px
-        S1["第一步：使用当前值参与运算"]:::step --> S2["第二步：变量自增/自减"]:::step
-        S3["示例：b = a++<br先 b=a，再 a=a+1"]:::example
-    end
-
-    linkStyle default stroke-width:1.5px,opacity:0.8
-```
+![初始 a 为 9，前缀自增把 10 赋给 b，后缀自增把 9 赋给 b，两者都让 a 变为 10](./images/java-basic-questions-01/prefix-postfix.svg)
 
 下面来看一个考察自增自减运算符的高频笔试题：执行下面的代码后，`a`、`b`、 `c`、`d` 和 `e` 的值是？
 
@@ -380,44 +359,7 @@ static final int hash(Object key) {
 
 掌握最基本的移位运算符知识还是很有必要的，这不光可以帮助我们在代码中使用，还可以帮助我们理解源码中涉及到移位运算符的代码。
 
-```mermaid
-flowchart TB
-    %% 定义全局样式，保持统一风格
-    classDef left fill:#4CA497,color:#fff,rx:10,ry:10
-    classDef right fill:#00838F,color:#fff,rx:10,ry:10
-    classDef uright fill:#E99151,color:#fff,rx:10,ry:10
-
-    subgraph ShiftOps["Java 三种移位运算符"]
-        direction TB
-        style ShiftOps fill:#F0F2F5,stroke:#E0E6ED,stroke-width:1.5px
-
-        subgraph Left["左移 <<"]
-            style Left fill:#F5F7FA,stroke:#E0E6ED,stroke-width:1.5px
-            L1["操作：向左移动 n 位"]:::left
-            L2["规则：高位丢弃，低位补 0"]:::left
-            L3["效果：相当于 × 2^n"]:::left
-            L4["示例：8 << 2 = 32"]:::left
-        end
-
-        subgraph Right["带符号右移 >>"]
-            style Right fill:#F5F7FA,stroke:#E0E6ED,stroke-width:1.5px
-            R1["操作：向右移动 n 位"]:::right
-            R2["规则：低位丢弃，高位补符号位"]:::right
-            R3["效果：相当于 ÷ 2^n"]:::right
-            R4["示例：-8 >> 2 = -2"]:::right
-        end
-
-        subgraph URight["无符号右移 >>>"]
-            style URight fill:#F5F7FA,stroke:#E0E6ED,stroke-width:1.5px
-            U1["操作：向右移动 n 位"]:::uright
-            U2["规则：低位丢弃，高位补 0"]:::uright
-            U3["效果：逻辑右移"]:::uright
-            U4["示例：-8 >>> 2 = 1073741822"]:::uright
-        end
-    end
-
-    linkStyle default stroke-width:1.5px,opacity:0.8
-```
+![int 左移低位补 0，带符号右移高位补符号位，无符号右移高位补 0](./images/java-basic-questions-01/int-bit-shifts.svg)
 
 Java 中有三种移位运算符：
 
@@ -482,43 +424,7 @@ System.out.println("左移 10 位后的数据对应的二进制字符 " + Intege
 1. `return;`：直接使用 return 结束方法执行，用于没有返回值函数的方法
 2. `return value;`：return 一个特定值，用于有返回值函数的方法
 
-```mermaid
-flowchart TB
-    subgraph Method["方法体"]
-        direction TB
-        style Method fill:#F5F7FA,stroke:#E0E6ED,stroke-width:1.5px
-        Start["方法开始"] --> Loop
-
-        subgraph Loop["循环体 for/while"]
-            direction TB
-            style Loop fill:#F0F2F5,stroke:#E0E6ED,stroke-width:1.5px
-            L1["循环条件判断"] -->|"满足"| L2["执行循环体"]
-            L2 --> L3{{"遇到关键字？"}}
-            L3 -->|"continue"| Continue["跳过本次<br/>继续下一次循环"]
-            L3 -->|"break"| Break["跳出整个循环"]
-            L3 -->|"无"| L1
-            Continue --> L1
-        end
-
-        Break --> AfterLoop["循环后的代码"]
-        L1 -->|"不满足"| AfterLoop
-        AfterLoop --> L4{{"遇到 return？"}}
-        L4 -->|"是"| Return["结束整个方法"]
-        L4 -->|"否"| End["方法正常结束"]
-    end
-
-    classDef start fill:#E99151,color:#fff,rx:10,ry:10
-    classDef loop fill:#4CA497,color:#fff,rx:10,ry:10
-    classDef decision fill:#00838F,color:#fff,rx:10,ry:10
-    classDef alert fill:#C44545,color:#fff,rx:10,ry:10
-
-    class Start,End start
-    class L1,L2,AfterLoop loop
-    class L3,L4 decision
-    class Continue,Break,Return alert
-
-    linkStyle default stroke-width:1.5px,opacity:0.8
-```
+![for 循环中 continue 跳到更新表达式，break 转到循环后的代码，return 直接退出当前方法](./images/java-basic-questions-01/loop-control.svg)
 
 思考一下：下列语句的运行结果是什么？
 
@@ -574,36 +480,7 @@ Java 中有 8 种基本数据类型，分别为：
 - 1 种字符类型：`char`
 - 1 种布尔型：`boolean`。
 
-```mermaid
-flowchart TB
-    Root["Java 8种基本数据类型"] --> Numeric["数字类型（6种）"]
-    Root --> Char["字符类型"]
-    Root --> Bool["布尔类型"]
-
-    Numeric --> IntType["整数型（4种）"]
-    Numeric --> FloatType["浮点型（2种）"]
-
-    IntType --> byte["byte<br/>8位"]
-    IntType --> short["short<br/>16位"]
-    IntType --> int["int<br/>32位"]
-    IntType --> long["long<br/>64位"]
-
-    FloatType --> float["float<br/>32位"]
-    FloatType --> double["double<br/>64位"]
-
-    Char --> char["char<br/>16位"]
-    Bool --> boolean["boolean<br/>存储大小未规定"]
-
-    classDef root fill:#E99151,color:#fff,rx:10,ry:10
-    classDef category fill:#00838F,color:#fff,rx:10,ry:10
-    classDef type fill:#4CA497,color:#fff,rx:10,ry:10
-
-    class Root root
-    class Numeric,Char,Bool,IntType,FloatType category
-    class byte,short,int,long,float,double,char,boolean type
-
-    linkStyle default stroke-width:1.5px,opacity:0.8
-```
+![Java 八种基本类型中，整数占 8 到 64 位，浮点数占 32 或 64 位，char 占 16 位，boolean 存储位数未规定](./images/java-basic-questions-01/primitive-type-widths.svg)
 
 这 8 种基本数据类型的默认值以及所占空间的大小如下：
 
@@ -758,35 +635,7 @@ System.out.println(i1==i2);
 - **装箱（Boxing）**：将基本类型用它们对应的引用类型包装起来；
 - **拆箱（Unboxing）**：将包装类型转换为基本数据类型；
 
-```mermaid
-flowchart LR
-  subgraph Row["装箱与拆箱对比"]
-    direction LR
-    style Row fill:#F0F2F5,stroke:#E0E6ED,stroke-width:1.5px
-
-    subgraph Unboxing["拆箱过程"]
-      direction LR
-      style Unboxing fill:#F5F7FA,stroke:#E0E6ED,stroke-width:1.5px
-      D["Integer obj"] -->|"自动拆箱"| E["obj.intValue()"]
-      E --> F["int 基本类型"]
-    end
-
-    subgraph Boxing["装箱过程"]
-      direction LR
-      style Boxing fill:#F5F7FA,stroke:#E0E6ED,stroke-width:1.5px
-      A["int i = 10"] -->|"自动装箱"| B["Integer.valueOf(10)"]
-      B --> C["Integer 对象"]
-    end
-  end
-
-  classDef core fill:#4CA497,color:#fff,rx:10,ry:10
-  classDef highlight fill:#E99151,color:#fff,rx:10,ry:10
-
-  class A,D core
-  class C,F highlight
-
-  linkStyle default stroke-width:1.5px,opacity:0.8
-```
+![自动装箱通过 Integer.valueOf(10) 得到 Integer 对象，自动拆箱调用 i.intValue() 取出 int 值 10](./images/java-basic-questions-01/integer-boxing.svg)
 
 举例：
 

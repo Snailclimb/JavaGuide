@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="528" height="294" viewBox="0 0 528 294" role="img" lang="zh-CN" aria-labelledby="thread-program-counter-title thread-program-counter-desc">
+  <title id="thread-program-counter-title">线程切回时，为什么还能从自己的执行位置继续？</title>
+  <desc id="thread-program-counter-desc">程序计数器是每个线程独立持有的小块内存，随线程创建和销毁。示例中线程 A 暂停在地址 12，B 执行到 28，A 的位置仍为 12。Java 方法的计数器记录当前 JVM 指令地址，分支、循环和异常处理都可能改变执行位置。执行本地方法时该值未定义。规范未规定此区出现 OutOfMemoryError 的情况。</desc>
+  <rect width="528" height="294" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="thread-program-counter-heading">
+      <text x="20" y="32" font-size="17" font-weight="620">每个线程都有自己的程序计数器</text>
+      <text x="508" y="32" text-anchor="end" font-size="15" fill="#535957">随线程创建和销毁</text>
+      <path d="M20 48H508" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="thread-program-counter-switch">
+      <text x="137" y="79" text-anchor="middle" font-size="15" fill="#535957" font-weight="580">A 执行</text>
+      <text x="277" y="79" text-anchor="middle" font-size="15" fill="#535957" font-weight="580">切到 B</text>
+      <text x="417" y="79" text-anchor="middle" font-size="15" fill="#535957" font-weight="580">切回 A</text>
+      <path d="M207 90V188" fill="none" stroke="#A1B5B2" stroke-width="1.5" stroke-dasharray="4 5"/>
+      <path d="M347 90V188" fill="none" stroke="#A1B5B2" stroke-width="1.5" stroke-dasharray="4 5"/>
+      <text x="19" y="120" font-size="15" font-weight="600">线程 A</text>
+      <text x="19" y="167" font-size="15" font-weight="600">线程 B</text>
+      <rect x="74" y="96" width="131" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="139" y="120" text-anchor="middle" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">PC = 12</text>
+      <rect x="209" y="96" width="136" height="36" rx="7" fill="#F6E8CF"/>
+      <text x="277" y="120" text-anchor="middle" fill="#96550F" font-weight="600" data-text-role="key">保留 12</text>
+      <rect x="349" y="96" width="157" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="427" y="120" text-anchor="middle" fill="#315570" font-weight="600" data-text-role="key">从 12 继续</text>
+      <rect x="74" y="143" width="131" height="36" rx="7" fill="#ECEDE8"/>
+      <text x="139" y="167" text-anchor="middle" fill="#535957" font-weight="600">等待执行</text>
+      <rect x="209" y="143" width="136" height="36" rx="7" fill="#DDEFE5"/>
+      <text x="277" y="167" text-anchor="middle" fill="#216A53" font-weight="600" font-family="Menlo, Consolas, monospace">PC = 28</text>
+      <rect x="349" y="143" width="157" height="36" rx="7" fill="#F6E8CF"/>
+      <text x="427" y="167" text-anchor="middle" fill="#96550F" font-weight="600">保留 28</text>
+    </g>
+    <g id="thread-program-counter-instruction">
+      <path d="M20 198H508" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="21" y="225" font-size="15" fill="#315570" font-weight="610">Java 方法</text>
+      <text x="506" y="225" text-anchor="end" font-size="15">记录当前字节码指令地址，可分支、循环、跳转</text>
+      <text x="21" y="252" font-size="15" fill="#96550F" font-weight="610">native 方法</text>
+      <text x="506" y="252" text-anchor="end" font-size="15">未定义（Undefined）</text>
+      <text x="264" y="279" text-anchor="middle" font-size="15" fill="#535957">规范未规定程序计数器会抛出 OutOfMemoryError</text>
+    </g>
+  </g>
+</svg>

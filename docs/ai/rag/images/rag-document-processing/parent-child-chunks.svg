@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="536" height="310" viewBox="0 0 536 310" role="img" lang="zh-CN" aria-labelledby="parent-child-chunks-title parent-child-chunks-desc">
+  <title id="parent-child-chunks-title">为什么命中 300 Token 的子块，最后能读到 1200 Token 的父块？</title>
+  <desc id="parent-child-chunks-desc">示例将 1200 Token 的父段落切成四个 300 Token 的子块。子块用于向量检索，命中后按 parent_id 去重回查父段落，把完整上下文交给模型。</desc>
+  <rect width="536" height="310" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="parent-child-chunks-split">
+      <circle cx="29" cy="31" r="11" fill="#315570"/>
+      <text x="29" y="36" text-anchor="middle" font-size="14" fill="#FFFEFA" font-weight="610">1</text>
+      <text x="50" y="37" text-anchor="start" font-size="17" fill="#232A2B" font-weight="610">建索引</text>
+      <text x="514" y="37" text-anchor="end" font-size="16" fill="#315570" font-weight="610">原文父块 P  ·  1200 Token</text>
+      <rect x="20" y="57" width="496" height="42" rx="7" fill="#E3ECF2"/>
+      <text x="82" y="84" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">子块 1</text>
+      <path d="M144 58V98" stroke="#FAF9F6" stroke-width="3" fill="none"/>
+      <text x="206" y="84" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">子块 2</text>
+      <path d="M268 58V98" stroke="#FAF9F6" stroke-width="3" fill="none"/>
+      <text x="330" y="84" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">子块 3</text>
+      <path d="M392 58V98" stroke="#FAF9F6" stroke-width="3" fill="none"/>
+      <text x="454" y="84" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">子块 4</text>
+      <path d="M23 105v6H513v-6" stroke="#A0ACAF" stroke-width="1.5" fill="none"/>
+      <text x="20" y="137" text-anchor="start" font-size="15" fill="#232A2B">每个子块 300 Token，分别建向量索引</text>
+      <text x="516" y="137" text-anchor="end" font-size="15" fill="#315570" font-weight="610" font-family="Menlo, Consolas, monospace">parent_id = P</text>
+      <path d="M20 157H516" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+    </g>
+    <g id="parent-child-chunks-retrieve">
+      <circle cx="29" cy="183" r="11" fill="#216A53"/>
+      <text x="29" y="188" text-anchor="middle" font-size="14" fill="#FFFEFA" font-weight="610">2</text>
+      <text x="50" y="189" text-anchor="start" font-size="17" fill="#232A2B" font-weight="610">检索</text>
+      <text x="516" y="189" text-anchor="end" font-size="15" fill="#535957">按 parent_id 去重并回查</text>
+      <rect x="20" y="211" width="86" height="36" rx="7" fill="#ECEDE9"/>
+      <text x="63" y="235" text-anchor="middle" font-size="16" fill="#535957" font-weight="610">用户查询</text>
+      <path d="M111 229L155 229" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M155 229m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="160" y="211" width="128" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="224" y="235" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">命中子块 2</text>
+      <path d="M293 229L339 229" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M339 229m-6 -4 6 4 -6 4" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <rect x="346" y="211" width="170" height="36" rx="7" fill="#DDEFE5"/>
+      <text x="431" y="235" text-anchor="middle" font-size="16" fill="#216A53" font-weight="610" data-text-role="key">取回完整父块 P</text>
+      <text x="224" y="274" text-anchor="middle" font-size="16" fill="#315570" font-weight="610" font-family="Menlo, Consolas, monospace">300 Token</text>
+      <text x="431" y="274" text-anchor="middle" font-size="16" fill="#216A53" font-weight="610" font-family="Menlo, Consolas, monospace" data-text-role="key">1200 Token</text>
+      <text x="431" y="296" text-anchor="middle" font-size="14" fill="#535957">进入模型上下文</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="550" height="366" viewBox="0 0 550 366" role="img" lang="zh-CN" aria-labelledby="leader-gap-recovery-title leader-gap-recovery-desc">
+  <title id="leader-gap-recovery-title">新 Leader 遇到日志空洞时，哪些位置可以填入 NOP？</title>
+  <desc id="leader-gap-recovery-desc">新 Leader 执行 Prepare，从多数派收集历史，逐项检查日志。位置 1 和 2 复用已选定值 A 和 B。对多数派回复均无已接受值的空洞位置 3，提议并选定 NOP。补齐后按序回放，状态机跳过 NOP，再处理正常请求 C。</desc>
+  <rect width="550" height="366" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="leader-gap-recovery-phase-one">
+      <text x="275" y="33" fill="#315570" font-size="17" font-weight="620" text-anchor="middle">新 Leader 发出 Prepare，收集多数派的承诺</text>
+      <path d="M20 49H530" stroke="#D8D9D1" stroke-width="1.3" fill="none"/>
+      <text x="199" y="78" fill="#535957" font-size="15" font-weight="620" text-anchor="middle">位置 1</text>
+      <text x="293" y="78" fill="#535957" font-size="15" font-weight="620" text-anchor="middle">位置 2</text>
+      <text x="387" y="78" fill="#535957" font-size="15" font-weight="620" text-anchor="middle">位置 3</text>
+      <text x="481" y="78" fill="#535957" font-size="15" font-weight="620" text-anchor="middle">位置 4</text>
+    </g>
+    <g id="leader-gap-recovery-initial">
+      <text x="20" y="113" font-weight="620" text-anchor="start">恢复前</text>
+      <rect x="161" y="91" width="76" height="34" rx="7" fill="#E3ECF2"/>
+      <text x="199" y="114" fill="#315570" font-size="17" font-weight="620" text-anchor="middle">A</text>
+      <rect x="255" y="91" width="76" height="34" rx="7" fill="#E3ECF2"/>
+      <text x="293" y="114" fill="#315570" font-size="17" font-weight="620" text-anchor="middle">B</text>
+      <rect x="349" y="91" width="76" height="34" rx="7" fill="#F6E8CF"/>
+      <text x="387" y="114" fill="#96550F" font-size="17" font-weight="620" text-anchor="middle">空洞</text>
+      <rect x="443" y="91" width="76" height="34" rx="7" fill="#F0F0EB"/>
+      <text x="481" y="114" fill="#535957" font-size="17" font-weight="620" text-anchor="middle">—</text>
+    </g>
+    <g id="leader-gap-recovery-proposals">
+      <text x="199" y="155" fill="#315570" font-size="15" font-weight="620" text-anchor="middle">复用</text>
+      <path d="M199 164L199 187" stroke="#315570" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M199 187m-5-7 5 7 5-7" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <text x="293" y="155" fill="#315570" font-size="15" font-weight="620" text-anchor="middle">复用</text>
+      <path d="M293 164L293 187" stroke="#315570" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M293 187m-5-7 5 7 5-7" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <text x="387" y="155" fill="#96550F" font-size="15" font-weight="620" text-anchor="middle">提议 NOP</text>
+      <path d="M387 164L387 187" stroke="#96550F" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M387 187m-5-7 5 7 5-7" stroke="#96550F" stroke-width="1.9" fill="none"/>
+      <text x="481" y="155" fill="#216A53" font-size="15" font-weight="620" text-anchor="middle">恢复后写入</text>
+      <path d="M481 164L481 187" stroke="#216A53" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M481 187m-5-7 5 7 5-7" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <text x="20" y="218" font-weight="620" text-anchor="start">选定后</text>
+      <rect x="161" y="195" width="76" height="34" rx="7" fill="#DDEFE5"/>
+      <text x="199" y="218" fill="#216A53" font-size="18" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="middle">A</text>
+      <rect x="255" y="195" width="76" height="34" rx="7" fill="#DDEFE5"/>
+      <text x="293" y="218" fill="#216A53" font-size="18" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="middle">B</text>
+      <rect x="349" y="195" width="76" height="34" rx="7" fill="#F6E8CF"/>
+      <text x="387" y="218" fill="#96550F" font-size="18" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="middle" data-text-role="key">NOP</text>
+      <rect x="443" y="195" width="76" height="34" rx="7" fill="#DDEFE5"/>
+      <text x="481" y="218" fill="#216A53" font-size="18" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="middle">C</text>
+    </g>
+    <g id="leader-gap-recovery-replay">
+      <text x="20" y="262" font-weight="620" text-anchor="start">状态机回放</text>
+      <text x="199" y="262" fill="#216A53" font-weight="620" text-anchor="middle">执行 A</text>
+      <text x="293" y="262" fill="#216A53" font-weight="620" text-anchor="middle">执行 B</text>
+      <text x="387" y="262" fill="#96550F" font-weight="620" text-anchor="middle">跳过</text>
+      <text x="481" y="262" fill="#216A53" font-weight="620" text-anchor="middle">执行 C</text>
+      <path d="M20 280H530" stroke="#D8D9D1" stroke-width="1.3" fill="none"/>
+      <text x="275" y="310" font-size="15" text-anchor="middle">逐个检查待恢复的位置，有已接受值就复用其中编号最大的值</text>
+      <text x="275" y="338" fill="#96550F" font-weight="620" text-anchor="middle" data-text-role="key">多数派回复中均无已接受值的空洞才可填 NOP</text>
+    </g>
+  </g>
+</svg>

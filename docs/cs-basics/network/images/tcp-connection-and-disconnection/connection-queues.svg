@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="298" viewBox="0 0 600 298" role="img" lang="zh-CN" aria-labelledby="tcp-connection-queues-title tcp-connection-queues-desc">
+  <title id="tcp-connection-queues-title">从收到 SYN 到应用调用 accept()，同一条连接在哪个队列？</title>
+  <desc id="tcp-connection-queues-desc">以 Linux 上的常规握手为例。服务端收到 SYN 后回复 SYN+ACK，半连接队列保存 SYN_RCVD 请求。最后的 ACK 到达且全连接队列有空位时，已建立的连接进入全连接队列。应用调用 accept() 取走连接，拿到已连接的套接字。图中只跟踪这条连接。</desc>
+  <rect width="600" height="298" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="tcp-connection-queues-columns" font-weight="620">
+      <text x="22" y="40" font-size="17">跟踪同一条连接</text>
+      <g text-anchor="middle">
+        <text x="299" y="29" fill="#96550F" font-size="17">半连接队列</text>
+        <text x="497" y="29" fill="#216A53" font-size="17">全连接队列</text>
+        <g fill="#535957" font-size="14" font-weight="500" font-family="Menlo, Consolas, monospace">
+          <text x="299" y="50">SYN Queue</text>
+          <text x="497" y="50">Accept Queue</text>
+        </g>
+      </g>
+      <path d="M22 65H578" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="tcp-connection-queues-steps">
+      <path d="M33 102V250" stroke="#B5C3CB" stroke-width="1.5"/>
+      <g fill="#315570">
+        <circle cx="33" cy="102" r="12"/>
+        <circle cx="33" cy="176" r="12"/>
+        <circle cx="33" cy="250" r="12"/>
+      </g>
+      <g text-anchor="middle" font-weight="650" font-size="14" fill="#FFFEFA">
+        <text x="33" y="107">1</text>
+        <text x="33" y="181">2</text>
+        <text x="33" y="255">3</text>
+      </g>
+      <g font-weight="600">
+        <text x="58" y="98">内核收到 SYN</text>
+        <text x="58" y="172">收到最终 ACK</text>
+        <text x="58" y="246">应用调用 accept()</text>
+      </g>
+      <g fill="#535957" font-size="15">
+        <text x="58" y="121">回复 SYN+ACK</text>
+        <text x="58" y="195">全连接队列未满</text>
+        <text x="58" y="269">连接出队</text>
+      </g>
+    </g>
+    <g id="tcp-connection-queues-transfer" text-anchor="middle">
+      <g stroke="#CDCFC8" stroke-width="1.5" stroke-dasharray="5 5" fill="none">
+        <rect x="416" y="81" width="162" height="42" rx="7"/>
+        <rect x="218" y="155" width="162" height="42" rx="7"/>
+      </g>
+      <path d="M489 102h16M291 176h16" stroke="#ACB3AC" stroke-width="2"/>
+      <rect x="218" y="81" width="162" height="42" rx="7" fill="#F6E8CF"/>
+      <rect x="416" y="155" width="162" height="42" rx="7" fill="#DDEFE5"/>
+      <g font-family="Menlo, Consolas, monospace" font-size="18" font-weight="620" data-text-role="key">
+        <text x="299" y="108" fill="#96550F">SYN_RCVD</text>
+        <text x="497" y="182" fill="#216A53">ESTABLISHED</text>
+      </g>
+      <path d="M299 128v3q0 8 8 8h182q8 0 8 8v3m-5-6 5 6 5-6" fill="none" stroke="#216A53" stroke-width="2"/>
+      <path d="M497 202v31m-5-7 5 7 5-7" stroke="#216A53" stroke-width="2" fill="none"/>
+      <path d="M218 217H464M530 217H578" stroke="#D8D9D1" stroke-width="1.2" stroke-dasharray="5 5"/>
+    </g>
+    <g id="tcp-connection-queues-application" fill="#315570" font-weight="600">
+      <g transform="translate(244 240)" stroke="#315570" stroke-width="1.7" fill="#E3ECF2">
+        <rect width="32" height="26" rx="4"/>
+        <path d="M0 8h32M5 4h1m4 0h1M7 13l4 4-4 4m8 0h8" fill="none"/>
+      </g>
+      <text x="287" y="259">用户态应用</text>
+      <rect x="416" y="237" width="162" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="497" y="261" text-anchor="middle">已连接的 <tspan font-family="Menlo, Consolas, monospace" font-size="17">socket</tspan></text>
+    </g>
+  </g>
+</svg>

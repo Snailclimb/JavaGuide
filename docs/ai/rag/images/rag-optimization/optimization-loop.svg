@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="536" height="272" viewBox="0 0 536 272" role="img" lang="zh-CN" aria-labelledby="optimization-loop-title optimization-loop-desc">
+  <title id="optimization-loop-title">怎么判断一次 RAG 改动是否有效？</title>
+  <desc id="optimization-loop-desc">从线上失败样本出发，拆分指标、定位问题，调整切块、查询或重排策略。同一批样本对比后灰度发布，再监控和复核，将新问题补回评测集。</desc>
+  <rect width="536" height="272" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="optimization-loop-diagnose">
+      <rect x="17" y="26" width="142" height="60" rx="7" fill="#F6E8CF"/>
+      <text x="88" y="52" text-anchor="middle" font-size="16" fill="#96550F" font-weight="610">线上问题</text>
+      <text x="88" y="74" text-anchor="middle" font-size="14" fill="#535957">收集失败样本</text>
+      <rect x="197" y="26" width="142" height="60" rx="7" fill="#E3ECF2"/>
+      <text x="268" y="52" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">离线评估</text>
+      <text x="268" y="74" text-anchor="middle" font-size="14" fill="#535957">拆分各项指标</text>
+      <rect x="377" y="26" width="142" height="60" rx="7" fill="#E3ECF2"/>
+      <text x="448" y="52" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">定位瓶颈</text>
+      <text x="448" y="74" text-anchor="middle" font-size="14" fill="#535957">召回、重排或生成</text>
+      <path d="M164 56L192 56" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M192 56m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <path d="M344 56L372 56" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M372 56m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+    </g>
+    <g id="optimization-loop-feedback">
+      <path d="M448 90L448 180" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M448 180m-4 -6 4 6 4 -6" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <path d="M88 180L88 90" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M88 90m-4 6 4 -6 4 6" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <text x="268" y="128" text-anchor="middle" font-size="17" fill="#216A53" font-weight="610" data-text-role="key">用同一批问题对照新旧版本</text>
+      <text x="268" y="153" text-anchor="middle" font-size="15" fill="#535957">核对错题、延迟、Token 和费用</text>
+      <rect x="377" y="185" width="142" height="60" rx="7" fill="#E3ECF2"/>
+      <text x="448" y="211" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">调整策略</text>
+      <text x="448" y="233" text-anchor="middle" font-size="14" fill="#535957">切块、查询或重排</text>
+      <rect x="197" y="185" width="142" height="60" rx="7" fill="#DDEFE5"/>
+      <text x="268" y="211" text-anchor="middle" font-size="16" fill="#216A53" font-weight="610">灰度发布</text>
+      <text x="268" y="233" text-anchor="middle" font-size="14" fill="#535957">对比版本表现</text>
+      <rect x="17" y="185" width="142" height="60" rx="7" fill="#DDEFE5"/>
+      <text x="88" y="211" text-anchor="middle" font-size="16" fill="#216A53" font-weight="610">监控反馈</text>
+      <text x="88" y="233" text-anchor="middle" font-size="14" fill="#535957">人工复核并补样本</text>
+      <path d="M372 215L344 215" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M344 215m6 -4 -6 4 6 4" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <path d="M192 215L164 215" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M164 215m6 -4 -6 4 6 4" stroke="#216A53" stroke-width="1.9" fill="none"/>
+    </g>
+  </g>
+</svg>

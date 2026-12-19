@@ -105,32 +105,7 @@ RocketMQ 面试一般不会停在“消息队列是什么”。更常见的追�
 
 总结起来就是三个关键词：**异步、解耦、削峰**。这不仅是消息队列的核心价值，更是分布式架构设计的重要思想。
 
-```mermaid
-flowchart LR
-    subgraph MQ["消息队列三大应用场景"]
-        style MQ fill:#F0F2F5,stroke:#E0E6ED,stroke-width:1.5px
-        Async["异步处理"]
-        Decouple["解耦"]
-        Peak["削峰"]
-    end
-
-    Async --> A1["提高响应速度"]
-    Async --> A2["提升用户体验"]
-
-    Decouple --> D1["降低系统耦合"]
-    Decouple --> D2["提高扩展性"]
-
-    Peak --> P1["缓解系统压力"]
-    Peak --> P2["保证系统稳定"]
-
-    classDef app fill:#4CA497,color:#fff,rx:10,ry:10
-    classDef benefit fill:#00838F,color:#fff,rx:10,ry:10
-
-    class Async,Decouple,Peak app
-    class A1,A2,D1,D2,P1,P2 benefit
-
-    linkStyle default stroke-width:1.5px,opacity:0.8
-```
+![订单服务发消息后先响应，短信和积分服务各自处理，队列缓冲突发流量](./images/rocketmq-questions/mq-benefits.svg)
 
 ### 消息队列会带来副作用吗？
 
@@ -196,22 +171,7 @@ RocketMQ 具备高吞吐、低延迟、高可用的特点，经过了双十一�
 
 队列模型的特点：**一个消息只能被一个消费者消费**。
 
-```mermaid
-flowchart LR
-    P["生产者"] --> Q["队列"]
-    Q --> C1["消费者1"]
-    Q --> C2["消费者2"]
-
-    classDef producer fill:#4CA497,color:#fff,rx:10,ry:10
-    classDef queue fill:#E99151,color:#fff,rx:10,ry:10
-    classDef consumer fill:#00838F,color:#fff,rx:10,ry:10
-
-    class P producer
-    class Q queue
-    class C1,C2 consumer
-
-    linkStyle default stroke-width:1.5px,opacity:0.8
-```
+![队列中的 M1 交给消费者 1，M2 交给消费者 2，两人分担消息](./images/rocketmq-questions/queue-competing-consumers.svg)
 
 在一开始我跟你提到了一个 **“广播”** 的概念，也就是说如果我们此时我们需要将一个消息发送给多个消费者(比如此时我需要将信息发送给短信系统和邮件系统)，这个时候单个队列即不能满足需求了。
 
@@ -231,24 +191,7 @@ flowchart LR
 
 主题模型的特点：**一个 Topic 可以被多个消费者组订阅，每个消费者组都有独立的消费进度**。在集群消费模式下，同一消费者组内通常只由一个消费者实例处理某条消息；在广播消费模式下，同一消费者组内的每个消费者都会收到消息。
 
-```mermaid
-flowchart LR
-    P1["发布者1"] --> T["主题"]
-    P2["发布者2"] --> T
-    T --> S1["订阅者1"]
-    T --> S2["订阅者2"]
-    T --> S3["订阅者3"]
-
-    classDef publisher fill:#4CA497,color:#fff,rx:10,ry:10
-    classDef topic fill:#E99151,color:#fff,rx:10,ry:10
-    classDef subscriber fill:#00838F,color:#fff,rx:10,ry:10
-
-    class P1,P2 publisher
-    class T topic
-    class S1,S2,S3 subscriber
-
-    linkStyle default stroke-width:1.5px,opacity:0.8
-```
+![三个组订阅同一主题，组 1 已处理两条，组 2 只处理一条，组 3 还未开始](./images/rocketmq-questions/topic-independent-groups.svg)
 
 ### RocketMQ 中的消息模型
 
@@ -274,35 +217,7 @@ RocketMQ 中的消息模型就是按照 **主题模型** 所实现的。那么 *
 
 下面对比的是**同一消费者组内的集群消费（共享消费）**。负载均衡粒度取决于客户端类型和消费协议，不能只看 Broker 的版本：传统 3.x/4.x Remoting SDK 的消费者采用队列粒度；5.x 新版 SDK 的 PushConsumer、SimpleConsumer 采用消息粒度；PullConsumer 仍采用队列粒度。
 
-```mermaid
-flowchart TB
-    subgraph Queue["队列粒度：3 个队列，4 个消费者"]
-        style Queue fill:#F5F7FA,stroke:#E0E6ED,stroke-width:1.5px
-        direction TB
-        Q1["队列1"] --> C1["消费者1"]
-        Q2["队列2"] --> C2["消费者2"]
-        Q3["队列3"] --> C3["消费者3"]
-        C4["消费者4<br/>(无队列可分配)"]
-    end
-
-    subgraph Message["消息粒度：同一队列的不同普通消息由组内消费者分担"]
-        style Message fill:#F5F7FA,stroke:#E0E6ED,stroke-width:1.5px
-        direction TB
-        MQ1["队列1"] --> MC1["消费者1<br/>消费消息1"]
-        MQ1 --> MC2["消费者2<br/>消费消息2"]
-        MQ1 --> MC3["消费者3<br/>消费消息3"]
-    end
-
-    classDef queue fill:#4CA497,color:#fff,rx:10,ry:10
-    classDef consumer4x fill:#E99151,color:#fff,rx:10,ry:10
-    classDef consumer5x fill:#00838F,color:#fff,rx:10,ry:10
-
-    class Q1,Q2,Q3,MQ1 queue
-    class C1,C2,C3,C4 consumer4x
-    class MC1,MC2,MC3 consumer5x
-
-    linkStyle default stroke-width:1.5px,opacity:0.8
-```
+![按队列分配时第 4 个消费者空闲，按消息分配时同一队列的普通消息可以交给不同消费者](./images/rocketmq-questions/balance-granularity.svg)
 
 - **队列粒度负载均衡**：在分配稳定时，同一消费者组内，一个队列只分配给一个消费者实例；一个消费者可以分到多个队列。如果某个消费者挂掉，会通过重平衡把它的队列分配给组内其他消费者。如果消费者数多于队列数，就会有消费者分不到队列。这种模式容易出现负载不均：某个消费者处理速度较慢，或者分到的队列消息较多，就可能出现该消费者积压、其他消费者空闲的情况。不同消费者组可以分别消费同一个队列，不受组内独占分配的限制。
 - **消息粒度负载均衡**：5.x 新版 SDK 的 PushConsumer、SimpleConsumer 可以让同一消费者组内的多个消费者分担同一个队列中的不同消息。图中只是一次分配示例，消息不会固定绑定到某个消费者。消息被取走后，在不可见时间内不会再投递给**同组**其他消费者；消费失败或超时仍可能触发重试，因此不代表绝不会重复消费。这种方式可以缓解队列分配不均和消费者处理能力差异造成的积压，但不能消除业务处理慢等所有瓶颈。顺序消息还受消息组顺序约束，不能把同一消息组内的消息任意并行处理。
@@ -346,67 +261,7 @@ Q0 和 Q1 的 offset 分别在各自队列内递增。Group A 推进 Q0 的位�
 
 RocketMQ 的核心组件包括 **NameServer、Broker、Producer、Consumer**，在 5.0 版本中还引入了 **Proxy** 组件。
 
-```mermaid
-flowchart TB
-    subgraph RocketMQ["RocketMQ 系统架构"]
-        direction TB
-        style RocketMQ fill:#F0F2F5,stroke:#E0E6ED,stroke-width:1.5px
-
-        subgraph Components["核心组件"]
-            direction TB
-            style Components fill:#F5F7FA,stroke:#E0E6ED,stroke-width:1.5px
-            NS["NameServer<br/>注册中心"]
-            BK["Broker<br/>消息存储"]
-            PX["Proxy<br/>代理层（5.0+）"]
-            PD["Producer<br/>生产者"]
-            CM["Consumer<br/>消费者"]
-        end
-
-        subgraph Protocol["通信协议"]
-            direction LR
-            style Protocol fill:#F5F7FA,stroke:#E0E6ED,stroke-width:1.5px
-            RP["Remoting<br/>私有协议"]
-            GP["gRPC<br/>云原生协议"]
-        end
-
-        subgraph Network["网络层"]
-            style Network fill:#F5F7FA,stroke:#E0E6ED,stroke-width:1.5px
-            NB["Netty<br/>高性能通信框架"]
-        end
-    end
-
-    NS <--> BK
-    NS <--> PD
-    NS <--> CM
-    PD <--> PX
-    CM <--> PX
-    PX <--> BK
-    PD -.->|Remoting 直连| BK
-    CM -.->|Remoting 直连| BK
-    BK --> NB
-    RP --> NB
-    GP --> NB
-
-    classDef ns fill:#E99151,color:#fff,rx:10,ry:10
-    classDef broker fill:#4CA497,color:#fff,rx:10,ry:10
-    classDef proxy fill:#005D7B,color:#fff,rx:10,ry:10
-    classDef producer fill:#00838F,color:#fff,rx:10,ry:10
-    classDef consumer fill:#7E57C2,color:#fff,rx:10,ry:10
-    classDef remoting fill:#FFC107,color:#333,rx:10,ry:10
-    classDef grpc fill:#26A69A,color:#fff,rx:10,ry:10
-    classDef netty fill:#EF5350,color:#fff,rx:10,ry:10
-
-    class NS ns
-    class BK broker
-    class PX proxy
-    class PD producer
-    class CM consumer
-    class RP remoting
-    class GP grpc
-    class NB netty
-
-    linkStyle default stroke-width:1.5px,opacity:0.8
-```
+![Broker 注册路由，传统客户端通过 Remoting 直连 Broker，gRPC 客户端经 Proxy 访问 Broker](./images/rocketmq-questions/broker-access-paths.svg)
 
 ### 核心组件要点
 
@@ -429,32 +284,7 @@ NameServer 负责元数据的存储，扮演着集群“中枢神经系统”的
 
 **心跳机制：**
 
-```mermaid
-flowchart LR
-    subgraph Heartbeat["心跳机制"]
-        style Heartbeat fill:#F5F7FA,stroke:#E0E6ED,stroke-width:1.5px
-        direction TB
-        BK["Broker"] -->|启动时| Reg["注册元数据"]
-        BK -->|每隔30秒| HB["发送心跳包"]
-        HB --> NS["NameServer<br/>更新路由表"]
-        NS -->|每隔10秒检查| Check["检查心跳<br/>(120秒超时)"]
-        Check -->|超时| Down["标记Broker宕机"]
-    end
-
-    classDef broker fill:#4CA497,color:#fff,rx:10,ry:10
-    classDef ns fill:#E99151,color:#fff,rx:10,ry:10
-    classDef check fill:#FFC107,color:#333,rx:10,ry:10
-    classDef down fill:#EF5350,color:#fff,rx:10,ry:10
-    classDef default fill:#4CA497,color:#fff,rx:10,ry:10
-
-    class BK broker
-    class NS ns
-    class Check check
-    class Down down
-    class Reg,HB default
-
-    linkStyle default stroke-width:1.5px,opacity:0.8
-```
+![Broker 每 30 秒上报心跳，NameServer 每 10 秒检查，距上次心跳超过 120 秒才剔除路由](./images/rocketmq-questions/broker-heartbeat.svg)
 
 **元数据包含：**
 
@@ -484,32 +314,7 @@ Topic 消息量都比较均匀的情况下，如果某个 Broker 上的队列越
 
 **发送流程：**
 
-```mermaid
-flowchart TB
-    subgraph ProducerFlow["生产者发送流程"]
-        direction TB
-        style ProducerFlow fill:#F5F7FA,stroke:#E0E6ED,stroke-width:1.5px
-
-        P["Producer 启动"] -->|1.建立长连接| NS1["连接 NameServer<br/>获取路由表"]
-        NS1 -->|2.选择队列| LB["负载均衡算法<br/>选择 MessageQueue"]
-        LB -->|3.建立连接| BK["与 Broker 建立长连接"]
-        BK -->|4.发送消息| MSG["发送消息到<br/>MessageQueue"]
-    end
-
-    classDef producer fill:#00838F,color:#fff,rx:10,ry:10
-    classDef ns fill:#E99151,color:#fff,rx:10,ry:10
-    classDef lb fill:#FFC107,color:#333,rx:10,ry:10
-    classDef broker fill:#4CA497,color:#fff,rx:10,ry:10
-    classDef msg fill:#7E57C2,color:#fff,rx:10,ry:10
-
-    class P producer
-    class NS1 ns
-    class LB lb
-    class BK broker
-    class MSG msg
-
-    linkStyle default stroke-width:1.5px,opacity:0.8
-```
+![生产者获取路由后选定队列，连接对应的 Broker 并发送消息](./images/rocketmq-questions/producer-routing.svg)
 
 **三种发送方式：**
 
@@ -521,32 +326,7 @@ flowchart TB
 
 **消费流程：**
 
-```mermaid
-flowchart TB
-    subgraph ConsumerFlow["消费者消费流程"]
-        direction TB
-        style ConsumerFlow fill:#F5F7FA,stroke:#E0E6ED,stroke-width:1.5px
-
-        C["Consumer 启动"] -->|1.建立长连接| NS2["连接 NameServer<br/>获取路由表"]
-        NS2 -->|2.建立连接| BK2["与 Broker 建立连接"]
-        BK2 -->|3.消费消息| CONS["开始消费消息"]
-        CONS -->|4.提交位点| OFFSET["提交消费位点<br/>保存消费进度"]
-    end
-
-    classDef consumer fill:#7E57C2,color:#fff,rx:10,ry:10
-    classDef ns fill:#E99151,color:#fff,rx:10,ry:10
-    classDef broker fill:#4CA497,color:#fff,rx:10,ry:10
-    classDef consume fill:#00838F,color:#fff,rx:10,ry:10
-    classDef offset fill:#FFC107,color:#333,rx:10,ry:10
-
-    class C consumer
-    class NS2 ns
-    class BK2 broker
-    class CONS consume
-    class OFFSET offset
-
-    linkStyle default stroke-width:1.5px,opacity:0.8
-```
+![消费者先查路由，再从 Broker 获取消息，处理成功后提交消费位点](./images/rocketmq-questions/consumer-offset.svg)
 
 **三种消费模式：**
 
@@ -631,18 +411,7 @@ NameServer 是 **无状态的、各节点之间互不通信** 的。这与 ZooKe
 
 **普通消息生命周期**
 
-```mermaid
-  flowchart LR
-      N1["初始化"] --> N2["待消费"] --> N3["消费中"] --> N4["消费提交"] --> N5["消息删除"]
-
-      classDef default fill:#4CA497,color:#fff,rx:10,ry:10
-      classDef final fill:#00838F,color:#fff,rx:10,ry:10
-
-      class N1,N2,N3,N4 default
-      class N5 final
-
-      linkStyle default stroke-width:1.5px,opacity:0.8
-```
+![普通消息写入后即可消费，提交消费结果后由服务端按策略清理](./images/rocketmq-questions/message-lifecycle.svg)
 
 - 初始化：消息被生产者构建并完成初始化，待发送到服务端的状态。
 - 待消费：消息被发送到服务端，对消费者可见，等待消费者消费的状态。
@@ -689,18 +458,7 @@ RocketMQ 定时消息设置的定时时间是一个预期触发的系统时间�
 
 **定时消息生命周期**
 
-```mermaid
-  flowchart LR
-      T1["初始化"] --> T2["定时中"] --> T3["待消费"] --> T4["消费中"] --> T5["消费提交"] --> T6["消息删除"]
-
-      classDef default fill:#E99151,color:#fff,rx:10,ry:10
-      classDef final fill:#00838F,color:#fff,rx:10,ry:10
-
-      class T1,T2,T3,T4,T5 default
-      class T6 final
-
-      linkStyle default stroke-width:1.5px,opacity:0.8
-```
+![定时消息到期才进入待消费状态，提交消费结果后由服务端按策略清理](./images/rocketmq-questions/scheduled-message-lifecycle.svg)
 
 - **初始化**：消息被生产者构建并完成初始化，待发送到服务端的状态。
 - **定时中**：消息被发送到服务端，和普通消息不同的是，服务端不会直接构建消息索引，而是会将定时消息**单独存储在定时存储系统中**，等待定时时刻到达。
@@ -753,49 +511,7 @@ RocketMQ 顺序消息的顺序关系通过消息组（MessageGroup）判定和�
 
 基于消息组的顺序判定逻辑，支持按照业务逻辑做细粒度拆分，可以在满足业务局部顺序的前提下提高系统的并行度和吞吐能力。
 
-```mermaid
-flowchart TB
-    subgraph Order["订单系统"]
-        style Order fill:#F5F7FA,stroke:#E0E6ED,stroke-width:1.5px
-        O1["订单A<br/>消息组: orderA"]
-        O2["订单B<br/>消息组: orderB"]
-        O3["订单C<br/>消息组: orderC"]
-    end
-
-    subgraph Queue["队列"]
-        style Queue fill:#F5F7FA,stroke:#E0E6ED,stroke-width:1.5px
-        Q["队列1<br/>(混合存储不同消息组)"]
-    end
-
-    subgraph Storage["存储顺序"]
-        style Storage fill:#F5F7FA,stroke:#E0E6ED,stroke-width:1.5px
-        direction LR
-        S1["orderA-M1<br/>↓"]
-        S2["orderB-M1<br/>↓"]
-        S3["orderA-M2<br/>↓"]
-        S4["orderC-M1<br/>↓"]
-        S5["orderB-M2<br/>↓"]
-    end
-
-    O1 --> Q
-    O2 --> Q
-    O3 --> Q
-    Q --> Storage
-
-    classDef orderA fill:#4CA497,color:#fff,rx:10,ry:10
-    classDef orderB fill:#E99151,color:#fff,rx:10,ry:10
-    classDef orderC fill:#7E57C2,color:#fff,rx:10,ry:10
-    classDef queue fill:#00838F,color:#fff,rx:10,ry:10
-    classDef storage fill:#FFC107,color:#333,rx:10,ry:10
-
-    class O1 orderA
-    class O2 orderB
-    class O3 orderC
-    class Q queue
-    class S1,S2,S3,S4,S5 storage
-
-    linkStyle default stroke-width:1.5px,opacity:0.8
-```
+![队列 1 混存三个订单的消息，同一消息组内 M1 先于 M2，不同组之间可交错](./images/rocketmq-questions/message-group-order.svg)
 
 **说明**：
 
@@ -862,57 +578,7 @@ RocketMQ 事务消息的方案，具备高性能、可扩展、业务开发简�
 
 **事务消息处理流程**
 
-```mermaid
-flowchart TB
-    subgraph Phase1["阶段一: 发送半事务消息"]
-        direction TB
-        style Phase1 fill:#F5F7FA,stroke:#E0E6ED,stroke-width:1.5px
-        M1["生产者构建消息"] --> M2["发送至服务端"]
-        M2 --> M3["服务端持久化消息"]
-        M3 --> M4["返回 Ack 确认"]
-        M4 --> M5["消息标记为<br/>'暂不能投递'<br/>(半事务消息)"]
-    end
-
-    subgraph Phase2["阶段二: 执行本地事务"]
-        direction TB
-        style Phase2 fill:#F5F7FA,stroke:#E0E6ED,stroke-width:1.5px
-        L1["生产者开始执行<br/>本地事务逻辑"] --> L2{"本地事务<br/>执行结果"}
-        L2 -->|Commit| L3["提交二次确认 Commit"]
-        L2 -->|Rollback| L4["提交二次确认 Rollback"]
-        L2 -->|Unknown| L5["等待事务回查"]
-    end
-
-    subgraph Phase3["阶段三: 事务回查机制"]
-        direction TB
-        style Phase3 fill:#F5F7FA,stroke:#E0E6ED,stroke-width:1.5px
-        C1["服务端未收到确认<br/>或收到 Unknown"] --> C2["固定时间后<br/>发起消息回查"]
-        C2 --> C3["生产者检查本地事务<br/>最终状态"]
-        C3 --> C4["再次提交二次确认"]
-    end
-
-    subgraph Result["最终处理"]
-        style Result fill:#F5F7FA,stroke:#E0E6ED,stroke-width:1.5px
-        direction TB
-        R1["Commit: 消息投递给消费者"]
-        R2["Rollback: 回滚事务<br/>不投递消息"]
-    end
-
-    Phase1 --> Phase2
-    L3 --> R1
-    L4 --> R2
-    L5 --> Phase3
-    C4 --> R1
-
-    classDef normal fill:#4CA497,color:#fff,rx:10,ry:10
-    classDef decision fill:#E99151,color:#fff,rx:10,ry:10
-    classDef result fill:#00838F,color:#fff,rx:10,ry:10
-
-    class M1,M2,M3,M4,M5,L1,C1,C2,C3,C4 normal
-    class L2,L3,L4,L5 decision
-    class R1,R2 result
-
-    linkStyle default stroke-width:1.5px,opacity:0.8
-```
+![半事务消息先持久化，本地事务提交才可投递，回滚不投递，结果未知或确认丢失时由 Broker 回查](./images/rocketmq-questions/transaction-message-check.svg)
 
 1. 生产者将消息发送至 RocketMQ 服务端
 2. 服务端将消息持久化成功之后，向生产者返回 Ack 确认消息已经发送成功，此时消息被标记为“暂不能投递”，这种状态下的消息即为**半事务消息**
@@ -1221,49 +887,7 @@ RocketMQ 5.x 新版领域模型里，**生产者是轻量、匿名的运行实�
 
 **消费者组的核心作用：**
 
-```mermaid
-flowchart TB
-    subgraph ConsumerGroup["消费者组概念"]
-        direction TB
-        style ConsumerGroup fill:#F0F2F5,stroke:#E0E6ED,stroke-width:1.5px
-
-        subgraph Cluster["集群消费模式（以队列粒度为例）"]
-            direction TB
-            style Cluster fill:#F5F7FA,stroke:#E0E6ED,stroke-width:1.5px
-            CG["消费者组"] --> C1["消费者1<br/>消费队列1"]
-            CG --> C2["消费者2<br/>消费队列2"]
-            CG --> C3["消费者3<br/>空闲"]
-            Note1["任意一条消息<br/>只需被消费组内<br/>任意一个消费者处理"]
-        end
-
-        subgraph Broadcast["广播消费模式"]
-            direction TB
-            style Broadcast fill:#F5F7FA,stroke:#E0E6ED,stroke-width:1.5px
-            BG["消费者组"] --> B1["消费者1<br/>消费所有消息"]
-            BG --> B2["消费者2<br/>消费所有消息"]
-            BG --> B3["消费者3<br/>消费所有消息"]
-            Note2["每条消息<br/>推送给消费组<br/>所有消费者"]
-        end
-
-        %% 优化：调整注释连线，避免跨子图渲染异常
-        C1 -.-> Note1
-        C2 -.-> Note1
-        C3 -.-> Note1
-        B1 -.-> Note2
-        B2 -.-> Note2
-        B3 -.-> Note2
-    end
-
-    classDef cg fill:#4CA497,color:#fff,rx:10,ry:10
-    classDef consumer fill:#E99151,color:#fff,rx:10,ry:10
-    classDef note fill:#00838F,color:#fff,rx:10,ry:10
-
-    class CG,BG cg
-    class C1,C2,C3,B1,B2,B3 consumer
-    class Note1,Note2 note
-
-    linkStyle default stroke-width:1.5px,opacity:0.8
-```
+![同一消费组内，集群模式分担两个队列，广播模式每个实例都消费全部消息](./images/rocketmq-questions/cluster-and-broadcast.svg)
 
 消费者分组中的订阅关系、投递顺序性、消费重试策略是一致的。
 

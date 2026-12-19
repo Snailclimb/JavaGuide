@@ -299,47 +299,7 @@ RAG 出问题时，最终表现常常只有一句“答案不准”。但修复�
 
 所以 RAG 评测通常先拆两张账：检索层看相关内容有没有进上下文，生成层看模型有没有基于这些内容回答。
 
-```mermaid
-flowchart LR
-    Query["用户查询"]:::client
-    Retrieval["检索层\n向量检索 / 混合检索"]:::business
-    Context["检索结果\n候选段落"]:::external
-    Generation["生成层\n模型 + Prompt"]:::gateway
-    Answer["最终回答"]:::success
-
-    Query --> Retrieval --> Context --> Generation --> Answer
-
-    subgraph rMetrics["检索指标"]
-        direction TB
-        R1["Recall@k"]:::info
-        R2["Hit Rate@k"]:::info
-        R3["MRR"]:::info
-        R4["Context Precision / Recall"]:::info
-    end
-
-    subgraph gMetrics["生成指标"]
-        direction TB
-        G1["Faithfulness（事实忠实度）"]:::info
-        G2["Answer Relevance（答案相关性）"]:::info
-        G3["Context Usage（上下文使用度）"]:::info
-        G4["Noise Sensitivity（噪声敏感度）"]:::info
-    end
-
-    Retrieval -.-> rMetrics
-    Generation -.-> gMetrics
-
-    classDef client fill:#00838F,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef business fill:#E99151,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef gateway fill:#7B68EE,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef external fill:#607D8B,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef success fill:#4CA497,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef info fill:#95A5A6,color:#FFFFFF,stroke:none,rx:10,ry:10
-    linkStyle default stroke-width:2px,stroke:#333333,opacity:0.8
-    linkStyle 4,5 stroke-dasharray:5 5,opacity:0.8
-
-    style rMetrics fill:#F5F7FA,stroke:#005D7B,stroke-width:2px,rx:10,ry:10
-    style gMetrics fill:#F5F7FA,stroke:#005D7B,stroke-width:2px,rx:10,ry:10
-```
+![检索层评测文档召回与排序，生成层评测忠实度、相关性、上下文使用度与噪声敏感度](./images/llm-evaluation/rag-evaluation.svg)
 
 ### 检索指标
 
@@ -436,42 +396,7 @@ Outcome 是最后状态，比如订单有没有退款成功、代码测试有没
 
 参考轨迹只标出不可省略的动作，不把每一步的调用顺序写死。结果有效、权限合规且状态未被误改的运行，可以采用不同路径完成。
 
-```mermaid
-flowchart TB
-    Task["评测任务"]:::client
-
-    subgraph agent["Agent 执行轨迹"]
-        direction LR
-        Step1["Step 1\n工具 A 调用"]:::business
-        Step2["Step 2\n工具 B 调用"]:::business
-        Step3["Step 3\n工具 C 调用"]:::business
-        Step1 --> Step2 --> Step3
-    end
-
-    Result["最终结果"]:::success
-
-    subgraph metrics["评测维度（从粗到细）"]
-        direction TB
-        M1["任务完成率\n终点是否正确"]:::info
-        M2["工具选择\n精确率 / 召回率"]:::info
-        M3["参数准确率\n参数是否正确"]:::info
-        M4["轨迹准确率\n路径是否合理"]:::info
-        M5["不必要调用率\n有无多余步骤"]:::info
-        M6["错误恢复率\n工具失败后能否恢复"]:::info
-    end
-
-    Task --> agent --> Result
-    agent -.-> metrics
-
-    classDef client fill:#00838F,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef business fill:#E99151,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef success fill:#4CA497,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef info fill:#95A5A6,color:#FFFFFF,stroke:none,rx:10,ry:10
-    linkStyle default stroke-width:2px,stroke:#333333,opacity:0.8
-
-    style agent fill:#F5F7FA,stroke:#005D7B,stroke-width:2px,rx:10,ry:10
-    style metrics fill:#F5F7FA,stroke:#005D7B,stroke-width:2px,rx:10,ry:10
-```
+![会议邀请发出后，还要分别检查收件人、时间地点、工具选择、参数、执行路径和失败恢复](./images/llm-evaluation/agent-tool-evaluation.svg)
 
 ### 任务完成率
 
@@ -683,38 +608,7 @@ Skill 的输出也要贴着用途看。`grilling` 这类需求澄清 Skill，要
 
 只有 Golden Set 还不够。评测需要覆盖三个阶段：开发阶段发现问题，发布前阻断回归，上线后持续监控。
 
-```mermaid
-flowchart LR
-    Dev["开发 / 实验\n改 Prompt / 换模型 / 调检索策略"]:::client
-
-    Offline["离线评测\n跑 Golden Set"]:::business
-    Gate1{核心指标\n通过阈值？}
-
-    Replay["Trace 回放\n生产轨迹回放"]:::gateway
-    Gate2{回放指标\n通过？}
-
-    Gray["线上灰度\n1% → 10% → 100%"]:::infra
-    Monitor["持续监控\n采样回评 + 告警"]:::success
-
-    Fail(["阻断发布\n通知排查"]):::danger
-
-    Dev --> Offline --> Gate1
-    Gate1 -->|通过| Replay
-    Gate1 -->|不通过| Fail
-    Replay --> Gate2
-    Gate2 -->|通过| Gray
-    Gate2 -->|不通过| Fail
-    Gray --> Monitor
-
-    classDef client fill:#00838F,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef business fill:#E99151,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef gateway fill:#7B68EE,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef infra fill:#9B59B6,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef success fill:#4CA497,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef danger fill:#C44545,color:#FFFFFF,stroke:none,rx:10,ry:10
-    linkStyle default stroke-width:2px,stroke:#333333,opacity:0.8
-    linkStyle 3,6 stroke:#C44545,stroke-width:2px,stroke-dasharray:5 5
-```
+![离线评测和生产 Trace 回放依次达标后再灰度发布，任一环节未达标都阻断发布](./images/llm-evaluation/evaluation-gates.svg)
 
 ### 离线评测
 

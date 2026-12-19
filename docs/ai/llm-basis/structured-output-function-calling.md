@@ -224,53 +224,7 @@ OpenAI、Anthropic 和 Gemini 都已经提供原生结构化输出能力，不�
 
 JSON Mode 约束语法，JSON Schema 描述契约，Structured Outputs 在生成阶段应用契约。服务端仍要校验拒答、截断、权限和业务状态。
 
-```mermaid
-flowchart LR
-    %% ========== 配色声明 ==========
-    classDef layer1 fill:#607D8B,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef layer2 fill:#3498DB,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef layer3 fill:#E99151,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef capability fill:#4CA497,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef limitation fill:#C44545,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef client fill:#00838F,color:#FFFFFF,stroke:none,rx:10,ry:10
-
-    %% ========== 层次标签（左侧）==========
-    subgraph generation["生成阶段"]
-        direction TB
-        L1[JSON Mode<br/>语法层]:::layer1
-        L2[JSON Schema<br/>契约层]:::layer2
-        L3[Structured Outputs<br/>生成约束层]:::layer3
-    end
-
-    %% ========== 能力列（中间）==========
-    C1["✓ 合法 JSON 格式"]:::capability
-    C2["✓ 字段 / 类型 / 枚举 / 必填"]:::capability
-    C3["✓ 输出贴合 Schema"]:::capability
-
-    %% ========== 限制列（右侧）==========
-    X1["✗ 不保证字段完整"]:::limitation
-    X2["✗ 只描述，不执行生成"]:::limitation
-    X3["✗ 部分 Schema 关键字可能不支持"]:::limitation
-
-    %% ========== 用户输入节点 ==========
-    Input([用户输入]):::client
-
-    %% ========== 连线：层次纵向推进 + 能力限制横向展开 ==========
-    Input --> L1
-    L1 --> C1
-    L1 --> X1
-    L2 --> C2
-    L2 --> X2
-    L3 --> C3
-    L3 --> X3
-
-    L1 --> L2
-    L2 --> L3
-
-    %% ========== 样式 ==========
-    linkStyle default stroke-width:2px,stroke:#333333,opacity:0.8
-    style generation fill:#F5F7FA,color:#333333,stroke:#005D7B,stroke-width:2px,rx:10,ry:10
-```
+![JSON Mode 管语法，JSON Schema 描述契约，Structured Outputs 在生成时应用支持的约束](./images/structured-output-function-calling/schema-capabilities.svg)
 
 结构化输出在工程中有两类常见落点：
 
@@ -536,41 +490,7 @@ $.confidence: must be number
 
 这类修复可以限制为最多重试 1 到 2 次，每轮使用本次校验得到的错误；达到上限仍未通过，就按下一节的场景进入降级。失败样本按后文的白名单和脱敏规则记录，用于排查反复出现的字段错误，再判断需要调整 Schema 还是 Prompt。
 
-```mermaid
-flowchart TB
-    %% ========== 配色声明 ==========
-    classDef input fill:#00838F,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef process fill:#E99151,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef check fill:#F39C12,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef success fill:#4CA497,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef retry fill:#9B59B6,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef degrade fill:#C44545,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef measure fill:#607D8B,color:#FFFFFF,stroke:none,rx:10,ry:10
-
-    %% ========== 节点 ==========
-    Start([模型输出]):::input
-    Validate[Schema 校验]:::process
-    Check{校验<br/>通过？}:::check
-    Business[执行业务逻辑]:::success
-    Extract["提取具体错误<br/>$.field: message"]:::measure
-    RetryCheck{重试<br/>次数 < 2？}:::check
-    RetryPrompt["带上错误让模型修正"]:::retry
-    Degrade([降级处理<br/>人工 / 规则 / 追问]):::degrade
-
-    Start --> Validate --> Check
-    Check -->|通过| Business
-    Check -.->|失败| Extract
-
-    Extract --> RetryCheck
-    RetryCheck -->|是| RetryPrompt
-    RetryPrompt -.->|下一轮| Validate
-    RetryCheck -->|否| Degrade
-
-    %% ========== 样式 ==========
-    linkStyle default stroke-width:2px,stroke:#333333,opacity:0.8
-    linkStyle 3 stroke:#C44545,stroke-width:2px,stroke-dasharray:5 5
-    linkStyle 5 stroke:#9B59B6,stroke-width:2px,stroke-dasharray:5 5
-```
+![Schema 校验失败后带上字段错误重试，示例中重试两次仍然失败就降级](./images/structured-output-function-calling/schema-retry.svg)
 
 ### 7. 降级策略：别让一个 JSON 拖垮主流程
 
@@ -584,33 +504,7 @@ flowchart TB
 | 工具调用超时     | 返回“系统繁忙”，不继续让模型猜       |
 | 非关键字段缺失   | 使用默认值，但记录告警               |
 
-```mermaid
-flowchart TB
-    %% ========== 配色声明 ==========
-    classDef scenario fill:#00838F,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef strategy fill:#E99151,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef warning fill:#F39C12,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef note fill:#607D8B,color:#FFFFFF,stroke:none,rx:10,ry:10
-
-    %% ========== 核心原则 ==========
-    Core[“核心原则：可降级，但禁止模型编造事实”]:::warning
-
-    %% ========== 场景-策略矩阵 ==========
-    subgraph matrix[“降级策略矩阵”]
-        direction TB
-        S1[工单分类失败]:::scenario --> A1[“进入人工队列<br/>标记 AI_PARSE_FAILED”]:::strategy
-        S2[订单查询参数缺失]:::scenario --> A2[“追问用户补充订单号”]:::strategy
-        S3[风险评分失败]:::scenario --> A3[“使用规则引擎兜底评分”]:::strategy
-        S4[工具调用超时]:::scenario --> A4[“返回「系统繁忙」<br/>不让模型猜测结果”]:::strategy
-        S5[非关键字段缺失]:::scenario --> A5[“使用默认值<br/>记录告警”]:::strategy
-    end
-
-    Core --> matrix
-
-    %% ========== 样式 ==========
-    linkStyle default stroke-width:2px,stroke:#333333,opacity:0.8
-    style matrix fill:#F5F7FA,color:#333333,stroke:#005D7B,stroke-width:2px,rx:10,ry:10
-```
+![工单转人工，订单缺参时追问，风险评分用规则兜底，工具超时提示繁忙，非关键字段填默认值并告警](./images/structured-output-function-calling/structured-output-fallback.svg)
 
 例如订单查询超时，降级结果只能说明暂时无法查询，不能填一个猜测的物流状态。
 

@@ -6,6 +6,141 @@ const interactionPage =
 // 按 docs/ 下的文章路径和原图文件名配置例外，优先于系列默认值。
 // 高度按原图比例四舍五入，供加载前预留空间（CSS px）。
 export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
+  "ai-coding/practices/claudecode-commands.md": {
+    "simplify-parallel-review.svg": [584, 272],
+  },
+  "ai/llm-basis/llm-api-engineering.md": {
+    "llm-request-stream.svg": [540, 280],
+    "rate-limit-layers.svg": [530, 300],
+    "validation-recovery.svg": [590, 338],
+  },
+  "ai/llm-basis/llm-evaluation.md": {
+    "rag-evaluation.svg": [580, 292],
+    "agent-tool-evaluation.svg": [550, 286],
+    "evaluation-gates.svg": [554, 266],
+  },
+  "ai/llm-basis/llm-operation-mechanism.md": {
+    "token-budget.svg": [520, 263],
+  },
+  "ai/llm-basis/structured-output-function-calling.md": {
+    "schema-capabilities.svg": [604, 252],
+    "schema-retry.svg": [536, 300],
+    "structured-output-fallback.svg": [520, 294],
+  },
+  "ai/rag/embedding-reranker.md": {
+    "model-migration.svg": [530, 308],
+  },
+  "ai/rag/graphrag.md": {
+    "hybrid-routing.svg": [560, 316],
+  },
+  "ai/rag/rag-document-processing.md": {
+    "parent-child-chunks.svg": [536, 310],
+    "multimodal-retrieval.svg": [604, 368],
+  },
+  "ai/rag/rag-knowledge-update.md": {
+    "incremental-index-update.svg": [618, 396],
+    "index-alias-swap.svg": [536, 268],
+  },
+  "ai/rag/rag-optimization.md": {
+    "evidence-path.svg": [580, 265],
+    "optimization-loop.svg": [536, 272],
+    "hybrid-rrf.svg": [542, 316],
+    "candidate-counts.svg": [536, 284],
+    "failure-diagnosis.svg": [538, 382],
+  },
+  "ai/rag/rag-vector-store.md": {
+    "vector-store-decision.svg": [616, 316],
+  },
+  "ai/system-design/ai-application-architecture.md": {
+    "application-layers.svg": [566, 324],
+  },
+  "database/basis.md": {
+    "dbms-functions.svg": [560, 280],
+    "relational-keys.svg": [540, 310],
+    "student-enrollment.svg": [696, 360],
+    "stored-procedure.svg": [540, 286],
+    "database-design-cycle.svg": [540, 320],
+  },
+  "database/mysql/mysql-index-invalidation.md": {
+    "skip-scan-boundary.svg": [520, 322],
+  },
+  "database/redis/redis-stream-mq.md": {
+    "stream-pending-claim.svg": [574, 438],
+  },
+  "distributed-system/distributed-lock.md": {
+    "stock-lock-timeline.svg": [604, 310],
+  },
+  "distributed-system/protocol/cap-and-base-theorem.md": {
+    "cap-partition.svg": [530, 284],
+    "pacelc-tradeoffs.svg": [554, 286],
+    "rate-limit-cascade.svg": [538, 338],
+    "acid-base-transitions.svg": [586, 352],
+    "cap-acid-base.svg": [530, 296],
+  },
+  "distributed-system/protocol/paxos-algorithm.md": {
+    "paxos-roles.svg": [532, 308],
+    "paxos-majority.svg": [570, 330],
+    "dueling-proposers.svg": [522, 342],
+    "paxos-round-trips.svg": [558, 254],
+    "leader-value-recovery.svg": [574, 366],
+    "leader-gap-recovery.svg": [550, 366],
+  },
+  "high-performance/cdn.md": {
+    "dns-edge-routing.svg": [608, 448],
+  },
+  "high-performance/message-queue/rocketmq-questions.md": {
+    "mq-benefits.svg": [540, 280],
+    "queue-competing-consumers.svg": [480, 212],
+    "topic-independent-groups.svg": [520, 258],
+    "balance-granularity.svg": [560, 268],
+    "broker-access-paths.svg": [600, 337],
+    "broker-heartbeat.svg": [520, 268],
+    "producer-routing.svg": [520, 312],
+    "consumer-offset.svg": [520, 312],
+    "message-lifecycle.svg": [576, 222],
+    "scheduled-message-lifecycle.svg": [576, 222],
+    "message-group-order.svg": [546, 254],
+    "transaction-message-check.svg": [580, 378],
+    "cluster-and-broadcast.svg": [506, 260],
+  },
+  "java/basis/java-basic-questions-01.md": {
+    "prefix-postfix.svg": [480, 260],
+    "int-bit-shifts.svg": [564, 288],
+    "loop-control.svg": [526, 328],
+    "primitive-type-widths.svg": [514, 334],
+    "integer-boxing.svg": [496, 234],
+  },
+  "java/basis/java-basic-questions-02.md": {
+    "object-oriented-features.svg": [536, 306],
+    "person-copy.svg": [594, 290],
+  },
+  "java/jvm/memory-area.md": {
+    "thread-program-counter.svg": [528, 294],
+    "java-stack-frames.svg": [528, 322],
+    "native-stack.svg": [540, 298],
+    "heap-generations.svg": [528, 290],
+    "method-area-storage.svg": [536, 308],
+    "runtime-constant-pool.svg": [516, 254],
+    "string-intern-table.svg": [548, 324],
+    "direct-byte-buffer.svg": [532, 290],
+    "hotspot-object-creation.svg": [572, 414],
+  },
+  "cs-basics/network/tcp-connection-and-disconnection.md": {
+    "connection-queues.svg": [600, 298],
+    "handshake-isn.svg": [520, 344],
+    "delayed-syn.svg": [520, 336],
+    "close-wait.svg": [520, 404],
+    "time-wait-retry.svg": [480, 310],
+  },
+  "cs-basics/network/tcp-time-wait.md": {
+    "time-wait-retry.svg": [480, 310],
+  },
+  "java/concurrent/java-concurrent-questions-02.md": {
+    "stamped-lock-modes.svg": [480, 306],
+  },
+  "java/concurrent/java-concurrent-questions-03.md": {
+    "ttl-context-transfer.svg": [496, 252],
+  },
   "full-stack/javascript-typescript-for-backend.md": {
     "console-async-filter.webp": [360, 200],
     "default-values.svg": [420, 273],
@@ -49,6 +184,7 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "request-field-rollback.svg": [450, 259],
   },
   "full-stack/frontend-backend-performance.md": {
+    "order-request-dependencies.svg": [480, 300],
     "network-order-timing.webp": [480, 418],
     "performance-score-frames.webp": [540, 468],
     "performance-sort-duration.webp": [480, 330],

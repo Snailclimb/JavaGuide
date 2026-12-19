@@ -95,26 +95,7 @@ Embedding 模型和向量库只能处理输入给它们的文本。多栏 PDF �
 
 向量检索需要较小、主题聚焦的文本块来提高匹配精度，而生成模型需要包含前置条件和上下文的较长段落。Parent-Child Chunk（父子分块）将这两个目标拆开处理：用约 200–400 Token 的子块（Child Chunk）生成向量并建索引，同时通过 `parent_id` 关联到约 1000–1500 Token 的父块（Parent Chunk）或所属章节；在线检索命中子块后，按 `parent_id` 去重并拉取对应的父块送入 LLM 上下文。
 
-```mermaid
-flowchart TB
-    subgraph 索引阶段
-        Doc[原始文档] --> Split[切分成小块]
-        Doc --> Parent[标记父段落]
-        Split --> ChildChunk[子 Chunk<br/>300 Token]
-        Parent --> ParentChunk[父 Chunk<br/>1200 Token]
-        ChildChunk --> VecIndex[向量索引]
-        ChildChunk -->|关联| ParentChunk
-    end
-
-    subgraph 检索阶段
-        Query[用户 Query] --> VecIndex
-        VecIndex -->|命中| MatchedChild[匹配子 Chunk]
-        MatchedChild -->|查询关联| ParentChunk
-        ParentChunk --> Context[进入上下文]
-    end
-
-    linkStyle default stroke-width:2px,stroke:#333333,opacity:0.8
-```
+![子块按 300 Token 建索引，检索命中后依靠 parent_id 取回 1200 Token 的父块作为上下文](./images/rag-document-processing/parent-child-chunks.svg)
 
 这种模式在长篇技术手册、制度汇编和故障排查指南中很实用，代价是存储侧需要额外维护父块文档库（DocStore），且检索后多一次按主键批量回查。
 
@@ -351,55 +332,7 @@ retriever.vectorstore.add_documents([summary])
 
 将文本、表格和图片的解析、摘要索引与原始素材回传串联起来，完整的多模态处理架构如下：
 
-```mermaid
-flowchart LR
-    %% ========== 配色声明 ==========
-    classDef input fill:#00838F,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef process fill:#E99151,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef storage fill:#3498DB,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef llm fill:#9B59B6,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef success fill:#27AE60,color:#FFFFFF,stroke:none,rx:10,ry:10
-
-    %% ========== 节点声明 ==========
-    Doc[多格式文档]:::input
-    Parser[Layout 解析器<br/>LlamaParse/Docling]:::process
-    TextBranch[文本分支]:::process
-    TableBranch[表格分支]:::process
-    ImageBranch[图片分支]:::process
-
-    TextSum[文本切块与章节前缀]:::llm
-    TableSum[表格摘要与结构化]:::process
-    ImageSum[图片 MLLM 描述]:::llm
-
-    VecIndex[(向量与全文索引)]:::storage
-    DocStore[(DocStore<br/>原始段落/表格/原图)]:::storage
-
-    Query[用户 Query]:::input
-    Retrieve[多向量混合检索]:::process
-    Synthesize[多模态 LLM<br/>综合生成]:::llm
-    Answer[最终答案]:::success
-
-    Doc --> Parser
-    Parser --> TextBranch
-    Parser --> TableBranch
-    Parser --> ImageBranch
-
-    TextBranch --> TextSum --> VecIndex
-    TextBranch -->|原文| DocStore
-    TableBranch --> TableSum --> VecIndex
-    TableBranch -->|完整表格| DocStore
-    ImageBranch --> ImageSum --> VecIndex
-    ImageBranch -->|原始图片| DocStore
-
-    Query --> Retrieve
-    VecIndex --> Retrieve
-    Retrieve -->|按 doc_id 回查| DocStore
-    DocStore -->|原始素材| Synthesize
-    Retrieve -->|命中上下文| Synthesize
-    Synthesize --> Answer
-
-    linkStyle default stroke-width:2px,stroke:#333333,opacity:0.8
-```
+![文本、表格和图片的检索表示进入索引，命中后按 doc_id 回查原件，一并交给多模态模型](./images/rag-document-processing/multimodal-retrieval.svg)
 
 这套链路的核心设计是检索表示与生成素材分离：向量与全文索引中存储易于语义匹配的文本块、表格说明和图片描述；DocStore 中保留未压缩的完整表格、父段落与高清原图，检索命中后再按 `doc_id` 组装给生成模型。
 

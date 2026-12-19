@@ -66,26 +66,7 @@ Basic Paxos 中存在 3 个重要的角色：
 
 **角色交互关系图**：
 
-```mermaid
-flowchart LR
-    subgraph Roles["Paxos 三个核心角色"]
-        direction LR
-        Prop[Proposer<br/>提议者<br/>发起提案]
-        Acc[Acceptor<br/>接受者<br/>投票表决]
-        Lear[Learner<br/>学习者<br/>获取结果]
-    end
-
-    Prop -->|Prepare| Acc
-    Acc -->|Promise| Prop
-    Prop -->|Accept| Acc
-    Acc -->|Accepted| Prop
-    Prop -->|通知选定| Lear
-
-    style Roles fill:#F5F7FA,color:#333,stroke:#005D7B,stroke-width:2px
-    classDef role fill:#E99151,color:#FFFFFF,stroke:none,rx:10,ry:10
-
-    class Prop,Acc,Lear role
-```
+![提议者向接受者发出 Prepare 和 Accept，确认多数接受者已接受同一提案后，通知学习者](./images/paxos-algorithm/paxos-roles.svg)
 
 为了减少实现该算法所需的节点数，一个节点可以身兼多个角色。并且，一个提案被选定需要被半数以上的 Acceptor 接受。这样的话，Basic Paxos 算法还具备容错性，在少于一半的节点出现故障时，集群仍能正常工作。
 
@@ -93,30 +74,7 @@ flowchart LR
 
 Basic Paxos 通过两个阶段达成共识：**Prepare/Promise（准备/承诺）阶段**和 **Accept/Accepted（接受/已接受）阶段**。
 
-```mermaid
-sequenceDiagram
-    participant P as Proposer
-    participant A1 as Acceptor 1
-    participant A2 as Acceptor 2
-    participant A3 as Acceptor 3
-
-    note over P, A3: Phase 1: 准备阶段 (Prepare) - 争夺锁与获取历史
-    P->>A1: Prepare(ID=N)
-    P->>A2: Prepare(ID=N)
-    P->>A3: Prepare(ID=N)
-
-    A1-->>P: Promise(ID=N, 已接受值=null)
-    A2-->>P: Promise(ID=N, 已接受值=null)
-    note right of A3: 假设 A3 网络延迟未响应
-
-    note over P, A3: Phase 2: 接受阶段 (Accept) - 提交决议
-    P->>A1: Accept(ID=N, Value="Set X=1")
-    P->>A2: Accept(ID=N, Value="Set X=1")
-
-    A1-->>P: Accepted(ID=N)
-    A2-->>P: Accepted(ID=N)
-    note over P: 收到多数派 (2个) Accepted，决议达成 (Chosen)
-```
+![A1 和 A2 都承诺并接受了编号 N 的提案，已超过半数，即使 A3 未响应也能选定 Set X=1](./images/paxos-algorithm/paxos-majority.svg)
 
 #### Phase 1: Prepare/Promise（准备/承诺阶段）
 
@@ -176,31 +134,7 @@ Basic Paxos 存在**活锁（Livelock）**风险：
 
 **活锁时序图**：
 
-```mermaid
-sequenceDiagram
-    participant P1 as Proposer 1
-    participant A as Acceptors
-    participant P2 as Proposer 2
-
-    Note over P1,P2: 活锁场景：Dueling Proposers
-
-    P1->>A: Prepare(N=1)
-    P2->>A: Prepare(N=2)
-    A-->>P1: Promise(拒绝, N=2 更大)
-    A-->>P2: Promise(接受, N=2)
-
-    Note over P1: 编号被超越，递增
-    P1->>A: Prepare(N=3)
-    A-->>P2: Promise(拒绝, N=3 更大)
-    A-->>P1: Promise(接受, N=3)
-
-    Note over P2: 编号被超越，递增
-    P2->>A: Prepare(N=4)
-    A-->>P1: Promise(拒绝, N=4 更大)
-    A-->>P2: Promise(接受, N=4)
-
-    Note over P1,P2: ... 循环往复，永远无法进入 Phase 2
-```
+![P1 和 P2 交替提高提案编号，接受者不断承诺更大的编号，始终没有提案获得多数派确认](./images/paxos-algorithm/dueling-proposers.svg)
 
 **解决方案**：通过 Multi-Paxos 引入稳定的 Leader 机制。
 
@@ -248,31 +182,7 @@ Multi-Paxos 的核心优化思想是**复用 Leader**：通过 Basic Paxos 选�
 
 **性能优化对比图**：
 
-```mermaid
-flowchart LR
-    subgraph Basic["Basic Paxos (首次提案)"]
-        direction TB
-        C1[客户端请求] --> P1[Phase 1: Prepare/Promise<br/>1-RTT]
-        P1 --> P2[Phase 2: Accept/Accepted<br/>1-RTT]
-        P2 --> D1[提案选定<br/>总延迟: 2-RTT]
-    end
-
-    subgraph Multi["Multi-Paxos (Leader 稳定后)"]
-        direction TB
-        C2[客户端请求] --> A[Phase 2: Accept/Accepted<br/>1-RTT<br/>跳过 Phase 1]
-        A --> D2[提案选定<br/>总延迟: 1-RTT]
-    end
-
-    style Basic fill:#FFF5F5,color:#333,stroke:#C44545,stroke-width:2px
-    style Multi fill:#F0FFF4,color:#333,stroke:#4CA497,stroke-width:2px
-    classDef phase fill:#F39C12,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef client fill:#00838F,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef done fill:#4CA497,color:#FFFFFF,stroke:none,rx:10,ry:10
-
-    class C1,C2 client
-    class P1,P2,A phase
-    class D1,D2 done
-```
+![Basic Paxos 需要准备和接受两轮往返，Multi-Paxos 在 Leader 稳定后可跳过准备阶段，节省一轮](./images/paxos-algorithm/paxos-round-trips.svg)
 
 #### 3. 日志序号
 
@@ -310,36 +220,7 @@ Index 4: 提交 Value=C (正常业务日志)
 
 **空洞与已接受值恢复流程**：
 
-```mermaid
-sequenceDiagram
-    participant OldL as 前任 Leader
-    participant A1 as Acceptor 1
-    participant A2 as Acceptor 2
-    participant NewL as 新 Leader
-    participant SM as 状态机
-
-    Note over OldL, A2: 前任 Leader 崩溃前
-    OldL->>A1: Accept(ID=5, Value="X")
-    OldL->>A2: Accept(ID=5, Value="X")
-    A1-->>OldL: Accepted(ID=5)
-    Note over OldL: 崩溃！未收到 A2 响应<br/>Value="X" 已被 A1 接受
-
-    Note over NewL, A2: 新 Leader 上线
-    NewL->>A1: Prepare(ID=10, index=5)
-    NewL->>A2: Prepare(ID=10, index=5)
-    A1-->>NewL: Promise(已接受值="X")
-    A2-->>NewL: Promise(已接受值=null)
-
-    Note over NewL: 发现 A1 已接受 "X"<br/>必须复用该值
-    NewL->>A1: Accept(ID=10, index=5, Value="X")
-    NewL->>A2: Accept(ID=10, index=5, Value="X")
-    A1-->>NewL: Accepted(ID=10)
-    A2-->>NewL: Accepted(ID=10)
-
-    Note over NewL, SM: 提交并回放
-    NewL->>SM: Apply Value="X"
-    Note over SM: 状态机执行 "X"<br/>（空洞/已接受值已安全处理）
-```
+![新 Leader 从 A1 收到已接受值 X，沿用 X 重新提案，获得多数确认后交由状态机执行](./images/paxos-algorithm/leader-value-recovery.svg)
 
 ### Multi-Paxos 执行流程
 
@@ -357,33 +238,7 @@ sequenceDiagram
 
 **新 Leader 恢复流程图**：
 
-```mermaid
-flowchart TB
-    subgraph Recovery["新 Leader 恢复流程"]
-        direction TB
-        Start[新 Leader 上线] --> Phase1[执行 Phase 1: Prepare<br/>收集已接受值]
-
-        Phase1 --> Check{有空洞位置?}
-
-        Check -->|是| NOP[提交 NOP 日志<br/>填补空洞]
-        Check -->|否| Next[继续下一条]
-
-        NOP --> Next
-        Next --> More{还有未处理?}
-
-        More -->|是| Phase1
-        More -->|否| Done[恢复完成<br/>开始正常服务]
-    end
-
-    style Recovery fill:#F5F7FA,color:#333,stroke:#005D7B,stroke-width:2px
-    classDef step fill:#E99151,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef decision fill:#3498DB,color:#FFFFFF,stroke:none,rx:10,ry:10
-    classDef success fill:#4CA497,color:#FFFFFF,stroke:none,rx:10,ry:10
-
-    class Start,Phase1,NOP,Next step
-    class Check,More decision
-    class Done success
-```
+![新 Leader 先取得多数派承诺，复用已有提案值，只在没有已接受值的空洞填入 NOP，状态机跳过 NOP](./images/paxos-algorithm/leader-gap-recovery.svg)
 
 ⚠️ **注意**：Multi-Paxos 只是一种思想，这种思想的核心就是通过多个 Basic Paxos 实例就一系列值达成共识。也就是说，Basic Paxos 是 Multi-Paxos 思想的核心，Multi-Paxos 就是多执行几次 Basic Paxos。
 

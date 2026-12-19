@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="574" height="438" viewBox="0 0 574 438" role="img" lang="zh-CN" aria-labelledby="stream-pending-claim-title stream-pending-claim-desc">
+  <title id="stream-pending-claim-title">消费者崩溃后，谁来确认消息 1001？</title>
+  <desc id="stream-pending-claim-desc">生产者向 my_stream 写入消息，示例将消息 ID 简写为 1001。group_a 中 consumer-1 读到消息后，last_delivered_id 推进，PEL 记录归属。正常处理后直接确认。若未确认就崩溃，consumer-2 用 XPENDING 查找待确认消息，达到 60000 毫秒的最小空闲时间后可用 XCLAIM 认领，处理完再 XACK。确认只移除该组的待确认记录。</desc>
+  <rect width="574" height="438" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="stream-pending-claim-read">
+      <text x="75" y="34" font-size="17" font-weight="620" text-anchor="middle">生产者</text>
+      <path d="M75 48V139" stroke="#BDBEB7" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
+      <text x="269" y="34" font-size="17" font-weight="620" text-anchor="middle">my_stream</text>
+      <path d="M269 48V139" stroke="#BDBEB7" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
+      <text x="493" y="34" font-size="17" font-weight="620" text-anchor="middle">consumer-1</text>
+      <path d="M493 48V139" stroke="#BDBEB7" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
+      <text x="172" y="55" fill="#315570" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="middle">XADD</text>
+      <path d="M75 65L269 65" stroke="#315570" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M269 65m-7-5 7 5-7 5" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <circle cx="75" cy="65" r="3" fill="#315570"/>
+      <text x="172" y="84" fill="#535957" font-weight="620" text-anchor="middle">ID 简写为 1001</text>
+      <path d="M269 94L75 94" stroke="#535957" stroke-width="1.9" stroke-dasharray="6 5" fill="none" data-connector="true"/>
+      <path d="M75 94m7-5-7 5 7 5" stroke="#535957" stroke-width="1.9" fill="none"/>
+      <circle cx="269" cy="94" r="3" fill="#535957"/>
+      <text x="381" y="98" fill="#315570" font-weight="620" text-anchor="middle">XREADGROUP 读取新消息</text>
+      <path d="M493 108L269 108" stroke="#315570" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M269 108m7-5-7 5 7 5" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <circle cx="493" cy="108" r="3" fill="#315570"/>
+      <text x="381" y="127" fill="#535957" font-weight="620" text-anchor="middle">投递 1001</text>
+      <path d="M269 137L493 137" stroke="#535957" stroke-width="1.9" stroke-dasharray="6 5" fill="none" data-connector="true"/>
+      <path d="M493 137m-7-5 7 5-7 5" stroke="#535957" stroke-width="1.9" fill="none"/>
+      <circle cx="269" cy="137" r="3" fill="#535957"/>
+    </g>
+    <g id="stream-pending-claim-pel">
+      <rect x="20" y="145" width="534" height="61" rx="7" fill="#E3ECF2"/>
+      <text x="287" y="169" fill="#315570" font-weight="620" text-anchor="middle">group_a 的 last_delivered_id 推进到 1001</text>
+      <text x="287" y="191" fill="#315570" font-weight="620" text-anchor="middle" data-text-role="key">待确认列表 PEL 记录 1001 归 consumer-1 处理</text>
+      <path d="M287 207v14M124 232v-5q0-6 6-6h272q6 0 6 6v5" stroke="#BDBEB7" stroke-width="1.7" fill="none"/>
+    </g>
+    <g id="stream-pending-claim-success">
+      <path d="M244 237V361" stroke="#D8D9D1" stroke-width="1.3" fill="none"/>
+      <text x="125" y="252" fill="#216A53" font-size="17" font-weight="620" text-anchor="middle">正常处理完成</text>
+      <text x="125" y="283" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="middle">consumer-1</text>
+      <path d="M125 298L125 379" stroke="#216A53" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M125 379m-5-7 5 7 5-7" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <text x="141" y="336" fill="#216A53" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="start">XACK</text>
+    </g>
+    <g id="stream-pending-claim-retry">
+      <text x="405" y="252" fill="#96550F" font-weight="620" text-anchor="middle">确认前崩溃，1001 留在 PEL</text>
+      <text x="405" y="281" fill="#535957" font-size="15" text-anchor="middle">consumer-2 用 XPENDING 查空闲时长</text>
+      <rect x="270" y="295" width="270" height="34" rx="7" fill="#F6E8CF"/>
+      <text x="405" y="317" fill="#96550F" font-size="15" font-weight="620" text-anchor="middle" data-text-role="key">空闲至少 60000 ms 后用 XCLAIM</text>
+      <text x="405" y="354" font-size="15" text-anchor="middle">接手 1001，处理后发送 XACK</text>
+      <path d="M407 360L407 379" stroke="#216A53" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M407 379m-5-7 5 7 5-7" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <rect x="20" y="386" width="534" height="34" rx="7" fill="#DDEFE5"/>
+      <text x="287" y="408" fill="#216A53" font-weight="620" text-anchor="middle" data-text-role="key">group_a 从 PEL 移除 1001，流中的消息仍保留</text>
+    </g>
+  </g>
+</svg>

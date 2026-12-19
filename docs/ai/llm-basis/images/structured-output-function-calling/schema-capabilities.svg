@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="604" height="252" viewBox="0 0 604 252" role="img" lang="zh-CN" aria-labelledby="schema-capabilities-title schema-capabilities-desc">
+  <title id="schema-capabilities-title">JSON Mode、JSON Schema 与 Structured Outputs 分别保证什么？</title>
+  <desc id="schema-capabilities-desc">JSON Mode 约束语法，JSON Schema 定义字段、类型、枚举和必填约束，Structured Outputs 在生成时应用支持的约束。服务端仍需检查拒答、截断以及业务权限。</desc>
+  <rect width="604" height="252" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="schema-capabilities-matrix">
+      <text x="20" y="33" text-anchor="start" font-size="17" fill="#232A2B" font-weight="610">生成阶段</text>
+      <text x="210" y="33" text-anchor="start" font-size="17" fill="#216A53" font-weight="610">能力</text>
+      <text x="400" y="33" text-anchor="start" font-size="17" fill="#96550F" font-weight="610">边界</text>
+      <path d="M20 49H584" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+      <text x="20" y="87" text-anchor="start" font-size="15" fill="#315570" font-weight="610" font-family="Menlo, Consolas, monospace">JSON Mode</text>
+      <rect x="201" y="64" width="178" height="36" rx="7" fill="#DDEFE5"/>
+      <text x="290" y="88" text-anchor="middle" font-size="15" fill="#216A53" font-weight="610">约束 JSON 语法</text>
+      <rect x="398" y="64" width="186" height="36" rx="7" fill="#F6E8CF"/>
+      <text x="491" y="88" text-anchor="middle" font-size="15" fill="#96550F" font-weight="610">可能漏掉必填字段</text>
+      <text x="20" y="139" text-anchor="start" font-size="15" fill="#315570" font-weight="610" font-family="Menlo, Consolas, monospace">JSON Schema</text>
+      <rect x="201" y="116" width="178" height="36" rx="7" fill="#DDEFE5"/>
+      <text x="290" y="140" text-anchor="middle" font-size="15" fill="#216A53" font-weight="610">定义字段、类型、枚举</text>
+      <rect x="398" y="116" width="186" height="36" rx="7" fill="#F6E8CF"/>
+      <text x="491" y="140" text-anchor="middle" font-size="15" fill="#96550F" font-weight="610">本身不执行生成</text>
+      <text x="20" y="191" text-anchor="start" font-size="15" fill="#315570" font-weight="610" font-family="Menlo, Consolas, monospace">Structured Outputs</text>
+      <rect x="201" y="168" width="178" height="36" rx="7" fill="#DDEFE5"/>
+      <text x="290" y="192" text-anchor="middle" font-size="15" fill="#216A53" font-weight="610" data-text-role="key">生成时约束输出结构</text>
+      <rect x="398" y="168" width="186" height="36" rx="7" fill="#F6E8CF"/>
+      <text x="491" y="192" text-anchor="middle" font-size="15" fill="#96550F" font-weight="610">部分关键字可能不支持</text>
+      <path d="M20 214H584" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+      <text x="302" y="239" text-anchor="middle" font-size="15" fill="#232A2B">服务端仍需检查拒答、截断、权限和业务状态</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="566" height="324" viewBox="0 0 566 324" role="img" lang="zh-CN" aria-labelledby="application-layers-title application-layers-desc">
+  <title id="application-layers-title">一次 AI 请求如何经过业务编排、知识检索、工具和模型网关？</title>
+  <desc id="application-layers-desc">客户端经入口鉴权后进入业务编排。按需通过 Prompt 和上下文管理获取知识与记忆，或访问工具运行时和模型网关。检索、工具调用、模型调用都接入评测与观测。</desc>
+  <rect width="566" height="324" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="application-layers-entry">
+      <rect x="20" y="22" width="90" height="36" rx="7" fill="#ECEDE9"/>
+      <text x="65" y="46" text-anchor="middle" font-size="16" fill="#535957" font-weight="610">客户端</text>
+      <path d="M114 40L158 40" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M158 40m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="163" y="22" width="114" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="220" y="46" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">入口层</text>
+      <path d="M281 40L351 40" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M351 40m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="356" y="22" width="190" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="451" y="46" text-anchor="middle" font-size="17" fill="#315570" font-weight="610" data-text-role="key">业务编排层</text>
+      <text x="220" y="86" text-anchor="middle" font-size="15" fill="#535957">鉴权与限流</text>
+      <text x="451" y="86" text-anchor="middle" font-size="15" fill="#535957">按任务选择执行路径</text>
+      <path d="M451 93v15M103 132V108H463V176M283 108V176" stroke="#315570" stroke-width="1.8" fill="none"/>
+      <path d="M103 132m-4 -6 4 6 4 -6" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <path d="M283 176m-4 -6 4 6 4 -6" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <path d="M463 176m-4 -6 4 6 4 -6" stroke="#315570" stroke-width="1.9" fill="none"/>
+    </g>
+    <g id="application-layers-runtime">
+      <rect x="17" y="136" width="172" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="103" y="160" text-anchor="middle" font-size="15" fill="#315570" font-weight="610">Prompt 与上下文</text>
+      <path d="M103 176L103 188" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M103 188m-4 -6 4 6 4 -6" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="17" y="191" width="172" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="103" y="215" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">知识与记忆层</text>
+      <rect x="208" y="180" width="150" height="60" rx="7" fill="#E3ECF2"/>
+      <text x="283" y="206" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">工具运行时</text>
+      <text x="283" y="228" text-anchor="middle" font-size="14" fill="#535957">查询业务数据</text>
+      <rect x="388" y="180" width="150" height="60" rx="7" fill="#E3ECF2"/>
+      <text x="463" y="206" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">模型网关</text>
+      <text x="463" y="228" text-anchor="middle" font-size="14" fill="#535957">路由与降级</text>
+    </g>
+    <g id="application-layers-measure">
+      <path d="M103 231L103 263" stroke="#216A53" stroke-width="1.8" fill="none" stroke-dasharray="4 4" data-connector="true"/>
+      <path d="M103 263m-4 -6 4 6 4 -6" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <path d="M283 245L283 263" stroke="#216A53" stroke-width="1.8" fill="none" stroke-dasharray="4 4" data-connector="true"/>
+      <path d="M283 263m-4 -6 4 6 4 -6" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <path d="M463 245L463 263" stroke="#216A53" stroke-width="1.8" fill="none" stroke-dasharray="4 4" data-connector="true"/>
+      <path d="M463 263m-4 -6 4 6 4 -6" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <rect x="22" y="268" width="522" height="36" rx="7" fill="#DDEFE5"/>
+      <text x="283" y="292" text-anchor="middle" font-size="16" fill="#216A53" font-weight="610" data-text-role="key">评测与观测     ·     关联检索证据、工具调用与模型输出</text>
+    </g>
+  </g>
+</svg>

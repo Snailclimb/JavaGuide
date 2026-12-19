@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="294" viewBox="0 0 520 294" role="img" lang="zh-CN" aria-labelledby="structured-output-fallback-title structured-output-fallback-desc">
+  <title id="structured-output-fallback-title">结构化输出失败，业务还能怎样继续？</title>
+  <desc id="structured-output-fallback-desc">按失败场景决定如何处理。工单转人工，订单缺参时追问，风险评分由规则引擎接管，调用超时不猜结果，非关键字段缺失时采用默认值并告警。</desc>
+  <rect width="520" height="294" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="structured-output-fallback-policy">
+      <text x="20" y="32" text-anchor="start" font-size="17" fill="#232A2B" font-weight="610">业务可以降级，不能编造事实</text>
+      <path d="M20 48H500" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+      <text x="20" y="84" text-anchor="start" font-size="16" fill="#232A2B">工单分类失败</text>
+      <path d="M147 79L181 79" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M181 79m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="187" y="63" width="106" height="32" rx="7" fill="#E3ECF2"/>
+      <text x="240" y="85" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">转人工</text>
+      <text x="315" y="84" text-anchor="start" font-size="15" fill="#535957">标记 AI_PARSE_FAILED</text>
+      <text x="20" y="130" text-anchor="start" font-size="16" fill="#232A2B">订单查询缺参</text>
+      <path d="M147 125L181 125" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M181 125m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="187" y="109" width="106" height="32" rx="7" fill="#E3ECF2"/>
+      <text x="240" y="131" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">追问</text>
+      <text x="315" y="130" text-anchor="start" font-size="15" fill="#535957">请用户补充订单号</text>
+      <text x="20" y="176" text-anchor="start" font-size="16" fill="#232A2B">风险评分失败</text>
+      <path d="M147 171L181 171" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M181 171m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="187" y="155" width="106" height="32" rx="7" fill="#E3ECF2"/>
+      <text x="240" y="177" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">规则兜底</text>
+      <text x="315" y="176" text-anchor="start" font-size="15" fill="#535957">改用规则引擎评分</text>
+      <text x="20" y="222" text-anchor="start" font-size="16" fill="#232A2B">工具调用超时</text>
+      <path d="M147 217L181 217" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M181 217m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="187" y="201" width="106" height="32" rx="7" fill="#F6E8CF"/>
+      <text x="240" y="223" text-anchor="middle" font-size="16" fill="#96550F" font-weight="610" data-text-role="key">暂停</text>
+      <text x="315" y="222" text-anchor="start" font-size="15" fill="#535957">提示系统繁忙，不猜结果</text>
+      <text x="20" y="268" text-anchor="start" font-size="16" fill="#232A2B">非关键字段缺失</text>
+      <path d="M147 263L181 263" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M181 263m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="187" y="247" width="106" height="32" rx="7" fill="#E3ECF2"/>
+      <text x="240" y="269" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">填默认值</text>
+      <text x="315" y="268" text-anchor="start" font-size="15" fill="#535957">同时记录告警</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="558" height="254" viewBox="0 0 558 254" role="img" lang="zh-CN" aria-labelledby="paxos-round-trips-title paxos-round-trips-desc">
+  <title id="paxos-round-trips-title">稳定的 Leader 节省了哪一轮往返？</title>
+  <desc id="paxos-round-trips-desc">以提议者和多数接受者之间的网络往返为单位，忽略额外延迟。Basic Paxos 首次提案先 Prepare 和 Promise，再 Accept 和 Accepted。稳定 Leader 的 Multi-Paxos 后续提案直接进入第二阶段，所需往返从两次变为一次。</desc>
+  <rect width="558" height="254" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="paxos-round-trips-axis">
+      <text x="154" y="33" fill="#535957" font-size="15" font-weight="620" text-anchor="middle">收到请求</text>
+      <path d="M154 46V197" stroke="#BDBEB7" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
+      <text x="325" y="33" fill="#535957" font-size="15" font-weight="620" text-anchor="middle">1 RTT</text>
+      <path d="M325 46V197" stroke="#BDBEB7" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
+      <text x="496" y="33" fill="#535957" font-size="15" font-weight="620" text-anchor="middle">2 RTT</text>
+      <path d="M496 46V197" stroke="#BDBEB7" stroke-width="1.5" stroke-dasharray="4 5" fill="none"/>
+      <path d="M154 48L530 48" stroke="#535957" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M530 48m-7-5 7 5-7 5" stroke="#535957" stroke-width="1.9" fill="none"/>
+    </g>
+    <g id="paxos-round-trips-basic">
+      <text x="18" y="88" font-size="17" font-weight="620" text-anchor="start">Basic Paxos</text>
+      <text x="18" y="111" fill="#535957" font-size="15" text-anchor="start">首次提案</text>
+      <rect x="154" y="72" width="171" height="42" rx="7" fill="#E3ECF2"/>
+      <text x="239" y="98" fill="#315570" font-size="15" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="middle">Prepare / Promise</text>
+      <rect x="325" y="72" width="171" height="42" rx="7" fill="#DDEFE5"/>
+      <text x="410" y="98" fill="#216A53" font-size="15" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="middle">Accept / Accepted</text>
+      <circle cx="496" cy="93" r="4" fill="#216A53"/>
+      <text x="504" y="99" fill="#216A53" font-size="15" font-weight="620" text-anchor="start">选定</text>
+    </g>
+    <g id="paxos-round-trips-multi">
+      <text x="18" y="160" font-size="17" font-weight="620" text-anchor="start">Multi-Paxos</text>
+      <text x="18" y="183" fill="#535957" font-size="15" text-anchor="start">Leader 稳定后</text>
+      <rect x="154" y="144" width="171" height="42" rx="7" fill="#DDEFE5"/>
+      <text x="239" y="170" fill="#216A53" font-size="15" font-weight="620" font-family="Menlo, Consolas, monospace" text-anchor="middle">Accept / Accepted</text>
+      <circle cx="325" cy="165" r="4" fill="#216A53"/>
+      <text x="334" y="171" fill="#216A53" font-size="15" font-weight="620" text-anchor="start">选定</text>
+      <path d="M20 207H538" stroke="#D8D9D1" stroke-width="1.3" fill="none"/>
+      <text x="279" y="235" fill="#216A53" font-weight="620" text-anchor="middle" data-text-role="key">后续提案跳过第一阶段，从 2 RTT 缩短为 1 RTT</text>
+    </g>
+  </g>
+</svg>

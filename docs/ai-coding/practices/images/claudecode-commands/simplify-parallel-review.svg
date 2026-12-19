@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="584" height="272" viewBox="0 0 584 272" role="img" lang="zh-CN" aria-labelledby="simplify-parallel-review-title simplify-parallel-review-desc">
+  <title id="simplify-parallel-review-title">四个 Agent 如何并行审查同一份改动？</title>
+  <desc id="simplify-parallel-review-desc">四个 Agent 读取同一份 git diff，分别检查代码复用、简化、效率和抽象层级。最后汇总发现并应用清理类修复。</desc>
+  <rect width="584" height="272" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="simplify-parallel-review-diff">
+      <rect x="16" y="74" width="108" height="124" rx="7" fill="#E3ECF2"/>
+      <text x="70" y="101" text-anchor="middle" fill="#315570" font-size="17" font-weight="620" font-family="Menlo, Consolas, monospace" data-text-role="key">git diff</text>
+      <path d="M38 121h10M57 121h42" stroke="#A04331" stroke-width="2.5" fill="none"/>
+      <path d="M38 139h10M43 134v10M57 139h32M38 156h10M43 151v10M57 156h44" stroke="#216A53" stroke-width="2.5" fill="none"/>
+      <text x="70" y="184" text-anchor="middle" fill="#315570" font-size="15">完整差异</text>
+      <path d="M124 136H142M142 43V229" stroke="#315570" stroke-width="1.8" fill="none"/>
+      <path d="M438 43V229M438 136h5" stroke="#216A53" stroke-width="1.8" fill="none"/>
+    </g>
+    <g id="simplify-parallel-review-agent-1">
+      <path d="M142 43H162" stroke="#315570" stroke-width="2" fill="none"/>
+      <path d="M155 38L162 43l-7 5" stroke="#315570" stroke-width="2" fill="none"/>
+      <path d="M412 43H438" stroke="#216A53" stroke-width="2" fill="none"/>
+      <path d="M431 38L438 43l-7 5" stroke="#216A53" stroke-width="2" fill="none"/>
+      <rect x="166" y="17" width="246" height="52" rx="8" fill="#FFFEFA" stroke="#D8D9D1" stroke-width="1.3"/>
+      <circle cx="189" cy="43" r="11" fill="#315570"/>
+      <text x="189" y="48" text-anchor="middle" fill="#FFFEFA" font-size="14" font-weight="650">1</text>
+      <text x="215" y="39" text-anchor="start" fill="#315570" font-size="15" font-weight="620" font-family="Menlo, Consolas, monospace">Code Reuse</text>
+      <text x="215" y="60" text-anchor="start" font-size="15">能否复用已有实现？</text>
+    </g>
+    <g id="simplify-parallel-review-agent-2">
+      <path d="M142 105H162" stroke="#315570" stroke-width="2" fill="none"/>
+      <path d="M155 100L162 105l-7 5" stroke="#315570" stroke-width="2" fill="none"/>
+      <path d="M412 105H438" stroke="#216A53" stroke-width="2" fill="none"/>
+      <path d="M431 100L438 105l-7 5" stroke="#216A53" stroke-width="2" fill="none"/>
+      <rect x="166" y="79" width="246" height="52" rx="8" fill="#FFFEFA" stroke="#D8D9D1" stroke-width="1.3"/>
+      <circle cx="189" cy="105" r="11" fill="#315570"/>
+      <text x="189" y="110" text-anchor="middle" fill="#FFFEFA" font-size="14" font-weight="650">2</text>
+      <text x="215" y="101" text-anchor="start" fill="#315570" font-size="15" font-weight="620" font-family="Menlo, Consolas, monospace">Simplification</text>
+      <text x="215" y="122" text-anchor="start" font-size="15">哪些分支可以简化？</text>
+    </g>
+    <g id="simplify-parallel-review-agent-3">
+      <path d="M142 167H162" stroke="#315570" stroke-width="2" fill="none"/>
+      <path d="M155 162L162 167l-7 5" stroke="#315570" stroke-width="2" fill="none"/>
+      <path d="M412 167H438" stroke="#216A53" stroke-width="2" fill="none"/>
+      <path d="M431 162L438 167l-7 5" stroke="#216A53" stroke-width="2" fill="none"/>
+      <rect x="166" y="141" width="246" height="52" rx="8" fill="#FFFEFA" stroke="#D8D9D1" stroke-width="1.3"/>
+      <circle cx="189" cy="167" r="11" fill="#315570"/>
+      <text x="189" y="172" text-anchor="middle" fill="#FFFEFA" font-size="14" font-weight="650">3</text>
+      <text x="215" y="163" text-anchor="start" fill="#315570" font-size="15" font-weight="620" font-family="Menlo, Consolas, monospace">Efficiency</text>
+      <text x="215" y="184" text-anchor="start" font-size="15">有没有重复计算？</text>
+    </g>
+    <g id="simplify-parallel-review-agent-4">
+      <path d="M142 229H162" stroke="#315570" stroke-width="2" fill="none"/>
+      <path d="M155 224L162 229l-7 5" stroke="#315570" stroke-width="2" fill="none"/>
+      <path d="M412 229H438" stroke="#216A53" stroke-width="2" fill="none"/>
+      <path d="M431 224L438 229l-7 5" stroke="#216A53" stroke-width="2" fill="none"/>
+      <rect x="166" y="203" width="246" height="52" rx="8" fill="#FFFEFA" stroke="#D8D9D1" stroke-width="1.3"/>
+      <circle cx="189" cy="229" r="11" fill="#315570"/>
+      <text x="189" y="234" text-anchor="middle" fill="#FFFEFA" font-size="14" font-weight="650">4</text>
+      <text x="215" y="225" text-anchor="start" fill="#315570" font-size="15" font-weight="620" font-family="Menlo, Consolas, monospace">Abstraction Level</text>
+      <text x="215" y="246" text-anchor="start" font-size="15">业务规则放对层了吗？</text>
+    </g>
+    <g id="simplify-parallel-review-cleanup">
+      <path d="M438 136H456" stroke="#216A53" stroke-width="2" fill="none"/>
+      <path d="M449 131L456 136l-7 5" stroke="#216A53" stroke-width="2" fill="none"/>
+      <rect x="460" y="83" width="108" height="106" rx="7" fill="#DDEFE5"/>
+      <text x="514" y="112" text-anchor="middle" fill="#216A53" font-size="17" font-weight="620" data-text-role="key">汇总发现</text>
+      <path d="M514 124V145m-5-6 5 6 5-6" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <text x="514" y="172" text-anchor="middle" fill="#216A53" font-weight="600">清理代码</text>
+    </g>
+  </g>
+</svg>

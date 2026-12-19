@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="344" viewBox="0 0 520 344" role="img" lang="zh-CN" aria-labelledby="tcp-handshake-isn-title tcp-handshake-isn-desc">
+  <title id="tcp-handshake-isn-title">三次握手中，两端分别在什么时候确认双向可达？</title>
+  <desc id="tcp-handshake-isn-desc">客户端和服务端的初始序列号分别为 x 和 y。客户端从第二次握手的 ack=x+1 得知自己的 SYN 已送达，服务端从第三次握手的 ack=y+1 得知客户端收到了自己的 SYN。双方随后都处于 ESTABLISHED 状态。</desc>
+  <rect width="520" height="344" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="tcp-handshake-isn-hosts" text-anchor="middle" font-size="18" font-weight="620">
+      <text x="85" y="34">客户端</text>
+      <text x="435" y="34">服务端</text>
+      <path d="M85 49V308M435 49V308" stroke="#BDBEB7" stroke-width="1.5" stroke-dasharray="4 5"/>
+    </g>
+    <g id="tcp-handshake-isn-syn" text-anchor="middle">
+      <circle cx="85" cy="81" r="12" fill="#315570"/>
+      <text x="85" y="86" font-size="14" font-weight="650" fill="#FFFEFA">1</text>
+      <path d="M97 81H433m-8-5 8 5-8 5" fill="none" stroke="#315570" stroke-width="2.2"/>
+      <text x="260" y="69" font-family="Menlo, Consolas, monospace" font-size="17" fill="#315570" font-weight="600">SYN<tspan dx="18">seq=x</tspan></text>
+      <text x="420" y="107" text-anchor="end" font-size="15">服务端收到 x，进入 <tspan fill="#96550F" font-family="Menlo, Consolas, monospace" font-weight="600">SYN_RCVD</tspan></text>
+    </g>
+    <g id="tcp-handshake-isn-syn-ack" text-anchor="middle">
+      <circle cx="435" cy="165" r="12" fill="#315570"/>
+      <text x="435" y="170" font-size="14" font-weight="650" fill="#FFFEFA">2</text>
+      <path d="M423 165H87" stroke="#535957" stroke-width="2" stroke-dasharray="6 5"/>
+      <path d="M95 160l-8 5 8 5" fill="none" stroke="#535957" stroke-width="2.2"/>
+      <g font-family="Menlo, Consolas, monospace" font-size="17" font-weight="600">
+        <text x="174" y="153" fill="#315570">SYN+ACK</text>
+        <text x="265" y="153" fill="#315570">seq=y</text>
+        <rect x="309" y="131" width="97" height="28" rx="6" fill="#DDEFE5"/>
+        <text x="357.5" y="151" fill="#216A53" data-text-role="key">ack=x+1</text>
+      </g>
+      <text x="100" y="191" text-anchor="start" fill="#216A53" font-weight="600">客户端确认双向可达</text>
+    </g>
+    <g id="tcp-handshake-isn-ack" text-anchor="middle">
+      <circle cx="85" cy="249" r="12" fill="#315570"/>
+      <text x="85" y="254" font-size="14" font-weight="650" fill="#FFFEFA">3</text>
+      <path d="M97 249H433m-8-5 8 5-8 5" fill="none" stroke="#315570" stroke-width="2.2"/>
+      <g font-family="Menlo, Consolas, monospace" font-size="17" font-weight="600">
+        <text x="174" y="237" fill="#315570">ACK</text>
+        <text x="257" y="237" fill="#315570">seq=x+1</text>
+        <rect x="309" y="215" width="97" height="28" rx="6" fill="#DDEFE5"/>
+        <text x="357.5" y="235" fill="#216A53" data-text-role="key">ack=y+1</text>
+      </g>
+      <text x="420" y="275" text-anchor="end" fill="#216A53" font-weight="600">服务端也确认双向可达</text>
+    </g>
+    <g id="tcp-handshake-isn-established" text-anchor="middle" font-weight="600" fill="#216A53">
+      <path d="M85 312H435" stroke="#96BCAC" stroke-width="1.5"/>
+      <rect x="18" y="295" width="134" height="34" rx="7" fill="#DDEFE5"/>
+      <rect x="368" y="295" width="134" height="34" rx="7" fill="#DDEFE5"/>
+      <rect x="210" y="298" width="100" height="28" fill="#FAF9F6"/>
+      <text x="260" y="318">连接已建立</text>
+      <g font-family="Menlo, Consolas, monospace">
+        <text x="85" y="318">ESTABLISHED</text>
+        <text x="435" y="318">ESTABLISHED</text>
+      </g>
+    </g>
+  </g>
+</svg>

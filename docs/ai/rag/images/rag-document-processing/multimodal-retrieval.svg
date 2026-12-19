@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="604" height="368" viewBox="0 0 604 368" role="img" lang="zh-CN" aria-labelledby="multimodal-retrieval-title multimodal-retrieval-desc">
+  <title id="multimodal-retrieval-title">多模态 RAG 如何从摘要找回原始图表？</title>
+  <desc id="multimodal-retrieval-desc">版面解析器将文档拆成文本、表格和图片。检索用文本切块、表格摘要和图片描述，DocStore 保留原段落、完整表格和原图。混合检索后按 doc_id 回查，把命中内容和原始素材一起交给多模态模型。</desc>
+  <rect width="604" height="368" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="multimodal-retrieval-layout">
+      <text x="20" y="32" text-anchor="start" font-size="17" fill="#232A2B" font-weight="610">文档版面解析</text>
+      <text x="584" y="32" text-anchor="end" font-size="15" fill="#535957">LlamaParse / Docling</text>
+      <path d="M20 48H584" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+      <text x="63" y="78" text-anchor="middle" font-size="16" fill="#232A2B" font-weight="610">内容</text>
+      <text x="251" y="78" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">向量与全文索引</text>
+      <text x="487" y="78" text-anchor="middle" font-size="16" fill="#216A53" font-weight="610">DocStore 原件</text>
+      <path d="M22 101h18M22 108h18M22 115h12" stroke="#535957" stroke-width="1.8" fill="none"/>
+      <text x="75" y="113" text-anchor="middle" font-size="15" fill="#232A2B">文本</text>
+      <rect x="145" y="92" width="212" height="32" rx="7" fill="#E3ECF2"/>
+      <text x="251" y="114" text-anchor="middle" font-size="15" fill="#315570" font-weight="610">文本切块与章节前缀</text>
+      <rect x="392" y="92" width="190" height="32" rx="7" fill="#DDEFE5"/>
+      <text x="487" y="114" text-anchor="middle" font-size="15" fill="#216A53" font-weight="610">原始段落</text>
+      <path d="M22 140h19v16H22zM22 146h19M30 140v16" stroke="#535957" stroke-width="1.4" fill="none"/>
+      <text x="75" y="153" text-anchor="middle" font-size="15" fill="#232A2B">表格</text>
+      <rect x="145" y="132" width="212" height="32" rx="7" fill="#E3ECF2"/>
+      <text x="251" y="154" text-anchor="middle" font-size="15" fill="#315570" font-weight="610">表格摘要与结构化数据</text>
+      <rect x="392" y="132" width="190" height="32" rx="7" fill="#DDEFE5"/>
+      <text x="487" y="154" text-anchor="middle" font-size="15" fill="#216A53" font-weight="610">完整表格</text>
+      <path d="M22 180h19v16H22zM24 193l6-6 6 6M34 191l3-3 3 3" stroke="#535957" stroke-width="1.4" fill="none"/>
+      <circle cx="36" cy="184" r="1.6" fill="#535957"/>
+      <text x="75" y="193" text-anchor="middle" font-size="15" fill="#232A2B">图片</text>
+      <rect x="145" y="172" width="212" height="32" rx="7" fill="#E3ECF2"/>
+      <text x="251" y="194" text-anchor="middle" font-size="15" fill="#315570" font-weight="610">多模态模型生成描述</text>
+      <rect x="392" y="172" width="190" height="32" rx="7" fill="#DDEFE5"/>
+      <text x="487" y="194" text-anchor="middle" font-size="15" fill="#216A53" font-weight="610">原图</text>
+      <path d="M251 209V229" stroke="#315570" stroke-width="1.6" fill="none" stroke-dasharray="4 4"/>
+      <path d="M251 229m-4 -6 4 6 4 -6" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <path d="M487 209V229" stroke="#216A53" stroke-width="1.6" fill="none" stroke-dasharray="4 4"/>
+      <path d="M487 229m-4 -6 4 6 4 -6" stroke="#216A53" stroke-width="1.9" fill="none"/>
+    </g>
+    <g id="multimodal-retrieval-retrieval">
+      <rect x="19" y="235" width="88" height="36" rx="7" fill="#ECEDE9"/>
+      <text x="63" y="259" text-anchor="middle" font-size="16" fill="#535957" font-weight="610">用户查询</text>
+      <path d="M111 253L144 253" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M144 253m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="148" y="235" width="206" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="251" y="259" text-anchor="middle" font-size="16" fill="#315570" font-weight="610">多向量混合检索</text>
+      <path d="M358 253L398 253" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M398 253m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="403" y="235" width="168" height="36" rx="7" fill="#DDEFE5"/>
+      <text x="487" y="259" text-anchor="middle" font-size="16" fill="#216A53" font-weight="610" data-text-role="key">按 doc_id 回查</text>
+      <path d="M251 274v51H293" stroke="#315570" stroke-width="1.8" fill="none"/>
+      <path d="M293 325m-6 -4 6 4 -6 4" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <path d="M487 274v51H451" stroke="#216A53" stroke-width="1.8" fill="none"/>
+      <path d="M451 325m6 -4 -6 4 6 4" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <text x="241" y="302" text-anchor="end" font-size="15" fill="#315570">命中上下文</text>
+      <text x="495" y="302" text-anchor="start" font-size="15" fill="#216A53">原始素材</text>
+      <rect x="298" y="295" width="148" height="60" rx="7" fill="#DDEFE5"/>
+      <text x="372" y="321" text-anchor="middle" font-size="16" fill="#216A53" font-weight="610">多模态 LLM</text>
+      <text x="372" y="343" text-anchor="middle" font-size="14" fill="#535957">生成最终答案</text>
+    </g>
+  </g>
+</svg>

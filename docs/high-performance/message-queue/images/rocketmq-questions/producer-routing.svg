@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="312" viewBox="0 0 520 312" role="img" lang="zh-CN" aria-labelledby="producer-routing-title producer-routing-desc">
+  <title id="producer-routing-title">生产者如何选定队列并发消息？</title>
+  <desc id="producer-routing-desc">生产者启动后连接 NameServer 获取路由，按负载均衡策略选定一个队列，与对应 Broker 建立长连接并发送消息。</desc>
+  <rect width="520" height="312" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="producer-routing-routing">
+      <text x="70" y="33" text-anchor="middle" font-size="17" font-weight="620">Producer</text>
+      <path d="M70 47V286" stroke="#BDBEB7" stroke-width="1.5" fill="none" stroke-dasharray="5 5"/>
+      <text x="266" y="33" text-anchor="middle" font-size="17" font-weight="620">NameServer</text>
+      <path d="M266 47V130" stroke="#BDBEB7" stroke-width="1.5" fill="none" stroke-dasharray="5 5"/>
+      <text x="451" y="33" text-anchor="middle" font-size="17" font-weight="620">Broker</text>
+      <path d="M451 47V286" stroke="#BDBEB7" stroke-width="1.5" fill="none" stroke-dasharray="5 5"/>
+      <text x="168" y="70" text-anchor="middle" fill="#315570" font-size="15" font-weight="560">启动时建立长连接</text>
+      <path d="M70 81H264" stroke="#315570" stroke-width="2" fill="none"/>
+      <path d="M257 76L264 81l-7 5" stroke="#315570" stroke-width="2" fill="none"/>
+      <circle cx="70" cy="81" r="3.5" fill="#315570"/>
+      <text x="168" y="114" text-anchor="middle" fill="#535957" font-size="15" font-weight="560">返回路由表</text>
+      <path d="M266 125H72" stroke="#535957" stroke-width="2" fill="none" stroke-dasharray="5 5"/>
+      <path d="M79 120L72 125l7 5" stroke="#535957" stroke-width="2" fill="none"/>
+      <circle cx="266" cy="125" r="3.5" fill="#535957"/>
+    </g>
+    <g id="producer-routing-send">
+      <rect x="18" y="148" width="324" height="48" rx="7" fill="#E3ECF2"/>
+      <text x="34" y="178" text-anchor="start" fill="#315570" font-size="15" font-weight="580">按负载均衡策略选择队列</text>
+      <rect x="228" y="155" width="47" height="34" rx="7" fill="#E9ECE9"/>
+      <text x="251" y="177" text-anchor="middle" fill="#535957" font-size="15" font-weight="600" font-family="Menlo, Consolas, monospace">Q1</text>
+      <rect x="283" y="155" width="47" height="34" rx="7" fill="#315570"/>
+      <text x="306" y="178" text-anchor="middle" fill="#FFFEFA" font-size="17" font-weight="620" font-family="Menlo, Consolas, monospace" data-text-role="key">Q2</text>
+      <text x="260" y="225" text-anchor="middle" fill="#315570" font-size="15" font-weight="560">与 Q2 所在的 Broker 建立长连接</text>
+      <path d="M70 236H449" stroke="#315570" stroke-width="2" fill="none"/>
+      <path d="M442 231L449 236l-7 5" stroke="#315570" stroke-width="2" fill="none"/>
+      <circle cx="70" cy="236" r="3.5" fill="#315570"/>
+      <text x="260" y="275" text-anchor="middle" fill="#216A53" font-weight="560">把消息发往 Q2</text>
+      <path d="M70 286H449" stroke="#216A53" stroke-width="2" fill="none"/>
+      <path d="M442 281L449 286l-7 5" stroke="#216A53" stroke-width="2" fill="none"/>
+      <circle cx="70" cy="286" r="3.5" fill="#216A53"/>
+    </g>
+  </g>
+</svg>

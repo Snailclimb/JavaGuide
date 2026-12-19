@@ -206,14 +206,7 @@ const supplier = await get(`/api/suppliers/${order.supplierId}`);
 
 对照上面的表格，拿到订单 ID 的时候，订单和审批记录就都可以查了。**查询供应商要等订单接口返回供应商 ID，用得着等审批记录吗？**
 
-```mermaid
-flowchart TD
-    A["拿到订单 ID"] --> B["查询订单"]
-    A --> C["查询审批记录"]
-    B --> D["查询供应商"]
-    D --> E["展示详情"]
-    C --> E
-```
+![订单和审批记录可以并行查询，拿到订单中的供应商 ID 后就能查供应商，两路完成后展示详情](./images/frontend-backend-performance/order-request-dependencies.svg)
 
 顺着左边这条线走，订单一查完就能查供应商了。两条线汇合的地方是“展示详情”，到这一步才需要等审批记录也查完。
 
