@@ -119,6 +119,14 @@ JVM の部分は主に [JVM 仕様 - Java 8](https://docs.oracle.com/javase/spec
 - [Go ランタイムに関するよくある面接問題](./docs/go/go-runtime-questions.md)
 - [Go を使ったバックエンド開発に関するよくある面接問題](./docs/go/go-backend-questions.md)
 
+## Python
+
+- [Python バックエンド面接ガイド](./docs/python/README.md)
+- [Python の基礎に関するよくある面接問題](./docs/python/python-basic-questions.md)
+- [Python の並行プログラミングに関するよくある面接問題](./docs/python/python-concurrency-questions.md)
+- [Python ランタイムに関するよくある面接問題](./docs/python/python-runtime-questions.md)
+- [Python を使ったバックエンド開発に関するよくある面接問題](./docs/python/python-backend-questions.md)
+
 ## コンピュータ基礎
 
 ### オペレーティングシステム

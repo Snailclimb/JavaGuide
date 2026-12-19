@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="240" viewBox="0 0 520 240" role="img" lang="zh-CN" aria-labelledby="download-pool-title download-pool-desc">
+  <title id="download-pool-title">查询结束后，两条连接什么时候归还？</title>
+  <desc id="download-pool-desc">以两个下载请求都查完权限为零秒。登录请求等到第一秒仍拿不到连接，两个下载请求在第三十秒结束发送后才归还连接。时间轴中间省略了一段时间。</desc>
+  <rect width="520" height="240" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" text-anchor="middle" fill="#232A2B" stroke-linejoin="round" stroke-linecap="round">
+    <g id="download-pool-axis">
+      <text x="100" y="25" font-weight="600">查完权限</text>
+      <text x="457" y="25" font-weight="600" fill="#216A53">发完文件</text>
+      <g fill="#535957" data-text-role="aux">
+        <text x="100" y="49">0 秒</text>
+        <text x="244" y="49" fill="#8C5017">1 秒</text>
+        <text x="457" y="49">30 秒</text>
+      </g>
+      <path d="M100 61H344 M363 61H457 M100 57V65 M244 57V65 M457 57V65" stroke="#8B989A" stroke-width="1.5" fill="none"/>
+      <path d="M353 54l-6 14 M361 54l-6 14" stroke="#535957" stroke-width="1.7"/>
+    </g>
+    <g id="download-pool-holders" font-weight="600">
+      <text x="49" y="100">下载 A</text>
+      <text x="49" y="147">下载 B</text>
+      <path d="M100 76H342l-10 36H100Z M369 76H457v36H359Z" fill="#DFEBF3"/>
+      <path d="M100 123H342l-10 36H100Z M369 123H457v36H359Z" fill="#DFEBF3"/>
+      <g fill="#315570" font-size="17">
+        <text x="170" y="100">占用连接 1</text>
+        <text x="170" y="147">占用连接 2</text>
+      </g>
+      <path d="M457 65V160" stroke="#337860" stroke-width="2"/>
+      <circle cx="457" cy="94" r="4" fill="#216A53"/>
+      <circle cx="457" cy="141" r="4" fill="#216A53"/>
+      <g fill="#216A53">
+        <text x="487" y="100">归还</text>
+        <text x="487" y="147">归还</text>
+      </g>
+    </g>
+    <g id="download-pool-login">
+      <path d="M244 65V207" stroke="#B0782D" stroke-dasharray="4 4" stroke-width="1.6"/>
+      <text x="49" y="198" font-weight="600">登录</text>
+      <rect x="100" y="174" width="144" height="36" rx="6" fill="#F8E6C8"/>
+      <text x="172" y="198" fill="#8C5017" font-weight="600">等待连接</text>
+      <circle cx="244" cy="192" r="10" fill="#AE503E"/>
+      <path d="M240 188l8 8 M248 188l-8 8" fill="none" stroke="#FFFEFA" stroke-width="2"/>
+      <text x="374" y="199" fill="#983F30" font-size="20" font-weight="600" data-text-role="key">等了 1 秒，取连接超时</text>
+    </g>
+  </g>
+</svg>

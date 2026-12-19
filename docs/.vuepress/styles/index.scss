@@ -62,6 +62,13 @@ body {
   }
 }
 
+@media (max-width: 439px) {
+  .python-guide .vp-page-title h1 {
+    font-size: clamp(1.5rem, 8vw, 2.2rem);
+    word-break: keep-all;
+  }
+}
+
 #markdown-content img,
 .vp-content img,
 .theme-hope-content img {

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="544" height="228" viewBox="0 0 544 228" lang="zh-CN" role="img" aria-labelledby="py-arena-title py-arena-desc">
+  <title id="py-arena-title">为什么只剩一个 block 在用，整个 arena 也不能归还？</title>
+  <desc id="py-arena-desc">pymalloc 的一个 arena 包含多个 pool。两侧的 pool 已空闲，中间的 pool 划分为等大的 block，仅一个仍在使用。空闲空间可以复用，但这个 arena 还不能整体归还。图中数量和尺寸仅作示意。</desc>
+  <rect width="544" height="228" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#232A2B">
+    <g id="py-arena-region">
+      <rect x="16" y="14" width="512" height="162" rx="12" fill="#FFFEFA" stroke="#9DA7A7" stroke-width="1.5" data-node="false"/>
+      <text x="32" y="42" font-weight="600">一个 arena（示意）</text>
+      <rect x="404" y="27" width="18" height="16" rx="4" fill="#DDEFE5" stroke="#8BB8A3"/>
+      <text x="432" y="41" font-size="16" fill="#216A53">空闲可复用</text>
+    </g>
+    <g id="py-arena-free-pools" text-anchor="middle" fill="#216A53">
+      <rect x="32" y="56" width="152" height="104" rx="8" fill="#DDEFE5" stroke="#8BB8A3"/>
+      <rect x="360" y="56" width="152" height="104" rx="8" fill="#DDEFE5" stroke="#8BB8A3"/>
+      <text x="108" y="114">空闲 pool</text>
+      <text x="436" y="114">空闲 pool</text>
+    </g>
+    <g id="py-arena-used-pool" text-anchor="middle">
+      <rect x="196" y="56" width="152" height="104" rx="8" fill="#FFFEFA" stroke="#9DA7A7" stroke-width="1.5" data-node="false"/>
+      <text x="272" y="80" font-size="16">pool 内各块等大</text>
+      <g fill="#DDEFE5" stroke="#8BB8A3">
+        <rect x="204" y="90" width="42" height="28" rx="4"/>
+        <rect x="251" y="90" width="42" height="28" rx="4"/>
+        <rect x="298" y="90" width="42" height="28" rx="4"/>
+        <rect x="204" y="123" width="42" height="28" rx="4"/>
+        <rect x="298" y="123" width="42" height="28" rx="4"/>
+      </g>
+      <rect id="py-arena-live-block" data-node="true" x="251" y="123" width="42" height="28" rx="4" fill="#F9EBCD" stroke="#A46923" stroke-width="1.5"/>
+      <text x="272" y="143" fill="#8C5017" font-weight="600">在用</text>
+    </g>
+    <text x="272" y="209" font-size="20.5" font-weight="600" text-anchor="middle" data-text-role="key"><tspan fill="#8C5017">还有 1 个 block 在用</tspan>，整个 arena 暂时不能归还</text>
+  </g>
+</svg>

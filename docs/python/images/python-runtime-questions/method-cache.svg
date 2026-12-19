@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="232" viewBox="0 0 640 232" lang="zh-CN" role="img" aria-labelledby="py-method-title py-method-desc">
+  <title id="py-method-title">allowed 只返回 True，为什么缓存还留着 128 份数据？</title>
+  <desc id="py-method-desc">第 873 到第 1000 次请求的 user_id 都是 117。每条缓存记录的键中都有 self，分别指向各次请求创建的 Query 实例。每个实例的 data 又指向各自的 1 MiB 数据，合计 128 MiB。</desc>
+  <rect width="640" height="232" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#232A2B" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <g id="py-method-headings" font-weight="600">
+      <text x="54" y="30">缓存值</text>
+      <text x="187" y="30">缓存键</text>
+      <text x="409" y="30">Query 实例</text>
+      <text x="576" y="30">数据</text>
+    </g>
+    <g id="py-method-entries" font-family="Menlo, Consolas, monospace">
+      <rect x="20" y="46" width="266" height="44" rx="8" fill="#E7EBED"/>
+      <rect x="20" y="130" width="266" height="44" rx="8" fill="#E7EBED"/>
+      <rect id="py-method-self-873" data-node="true" x="88" y="46" width="198" height="44" rx="8" fill="#E2ECF3"/>
+      <rect id="py-method-self-1000" data-node="true" x="88" y="130" width="198" height="44" rx="8" fill="#F9EBCD"/>
+      <path d="M88 46v44 M88 130v44" stroke="#FAF9F6" stroke-width="3"/>
+      <path d="M221 54v28 M221 138v28" stroke="#FFFEFA" stroke-width="2"/>
+      <g fill="#475558">
+        <text x="54" y="74">True</text>
+        <text x="54" y="158">True</text>
+      </g>
+      <text x="155" y="74">user_id=117</text>
+      <text x="155" y="158">user_id=117</text>
+      <g data-text-role="key" font-size="18" font-weight="600">
+        <text x="254" y="74" fill="#315570">self</text>
+        <text x="254" y="158" fill="#8C5017">self</text>
+      </g>
+    </g>
+    <g id="py-method-instances">
+      <rect id="py-method-query-873" data-node="true" x="326" y="46" width="166" height="44" rx="8" fill="#E2ECF3"/>
+      <rect id="py-method-query-1000" data-node="true" x="326" y="130" width="166" height="44" rx="8" fill="#F9EBCD"/>
+      <path d="M427 46v44 M427 130v44" stroke="#FFFEFA" stroke-width="2"/>
+      <text x="376" y="74">请求 873</text>
+      <text x="376" y="158">请求 1000</text>
+      <g font-family="Menlo, Consolas, monospace" font-weight="600" font-size="17">
+        <text x="460" y="74" fill="#315570">data</text>
+        <text x="460" y="158" fill="#8C5017">data</text>
+      </g>
+    </g>
+    <g id="py-method-data" font-size="18" font-weight="600">
+      <rect id="py-method-data-873" data-node="true" x="532" y="46" width="88" height="44" rx="8" fill="#E2ECF3"/>
+      <rect id="py-method-data-1000" data-node="true" x="532" y="130" width="88" height="44" rx="8" fill="#F9EBCD"/>
+      <text x="576" y="74" fill="#315570">1 MiB</text>
+      <text x="576" y="158" fill="#8C5017">1 MiB</text>
+    </g>
+    <g id="py-method-references" fill="none" stroke-width="2">
+      <g stroke="#315570">
+        <path d="M286 68H324" data-connector="true" data-from="py-method-self-873" data-to="py-method-query-873"/>
+        <path d="M492 68H530" data-connector="true" data-from="py-method-query-873" data-to="py-method-data-873"/>
+        <path d="M317 63l7 5-7 5 M523 63l7 5-7 5"/>
+      </g>
+      <g stroke="#995B1D">
+        <path d="M286 152H324" data-connector="true" data-from="py-method-self-1000" data-to="py-method-query-1000"/>
+        <path d="M492 152H530" data-connector="true" data-from="py-method-query-1000" data-to="py-method-data-1000"/>
+        <path d="M317 147l7 5-7 5 M523 147l7 5-7 5"/>
+      </g>
+    </g>
+    <g id="py-method-omitted" fill="#535957" font-size="15" data-text-role="aux">
+      <text x="153" y="115">中间省略 126 条</text>
+      <path d="M20 110H84 M222 110H286" stroke="#BDBEB7" stroke-dasharray="4 5"/>
+      <path d="M409 102v16 M576 102v16" fill="none" stroke="#737D7C" stroke-width="3" stroke-dasharray="0.1 7.9"/>
+    </g>
+    <g id="py-method-total" font-size="17" font-weight="600">
+      <path d="M20 189H620" stroke="#D8D9D1"/>
+      <text x="153" y="215">128 条缓存记录</text>
+      <text x="409" y="215">128 个实例</text>
+      <text x="576" y="215" font-size="19" data-text-role="key">128 MiB</text>
+    </g>
+  </g>
+</svg>

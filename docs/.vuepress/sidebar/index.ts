@@ -7,6 +7,7 @@ import { books } from "./books.js";
 import { csBasics } from "./cs-basics.js";
 import { highQualityTechnicalArticles } from "./high-quality-technical-articles.js";
 import { openSourceProject } from "./open-source-project.js";
+import { python } from "./python.js";
 import { roadmap } from "./roadmap.js";
 import { zhuanlan } from "./zhuanlan.js";
 import {
@@ -245,6 +246,7 @@ export default sidebar({
         "go-backend-questions",
       ],
     },
+    python,
     {
       text: "数据库",
       icon: ICONS.DATABASE,

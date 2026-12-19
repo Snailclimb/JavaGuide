@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="664" height="224" viewBox="0 0 664 224" role="img" lang="zh-CN" aria-labelledby="py-cycle-title py-cycle-desc">
+  <title id="py-cycle-title">B 的临时计数都是 0，为什么只有第二种情况能回收？</title>
+  <desc id="py-cycle-desc">本次只分析互相强引用的 A 和 B。root 指向 A 时，两者的实际引用计数分别为 2 和 1。循环 GC 在计数副本中扣除组内引用，得到 1 和 0。从 A 还能到达 B，因此两个对象都保留。执行 del root 后，两者的实际引用计数都是 1，临时计数都是 0，外部无法到达它们，两个对象都可回收。</desc>
+  <rect width="664" height="224" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#232A2B" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <g id="py-cycle-headings" font-weight="600">
+      <text x="117" y="29">强引用关系</text>
+      <text x="278" y="29">实际引用计数</text>
+      <text x="438" y="29">扣除组内引用后的临时计数</text>
+      <text x="588" y="29">判断结果</text>
+      <path d="M20 43H644 M20 131H644" stroke="#D8D9D1"/>
+    </g>
+    <g id="py-cycle-objects" font-family="Menlo, Consolas, monospace">
+      <rect id="py-cycle-root" data-node="true" x="20" y="69" width="60" height="36" rx="8" fill="#DDEFE5"/>
+      <text x="50" y="93" fill="#216A53" font-size="17" font-weight="600">root</text>
+      <text x="16" y="181" text-anchor="start" font-size="15" fill="#535957">del root<tspan font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif"> 后</tspan></text>
+      <rect id="py-cycle-linked-a" data-node="true" x="116" y="69" width="36" height="36" rx="8" fill="#E2ECF3"/>
+      <rect id="py-cycle-linked-b" data-node="true" x="184" y="69" width="36" height="36" rx="8" fill="#F9EBCD"/>
+      <rect id="py-cycle-isolated-a" data-node="true" x="116" y="157" width="36" height="36" rx="8" fill="#E2ECF3"/>
+      <rect id="py-cycle-isolated-b" data-node="true" x="184" y="157" width="36" height="36" rx="8" fill="#F9EBCD"/>
+      <g font-size="19" font-weight="600">
+        <text x="134" y="94" fill="#315570">A</text>
+        <text x="202" y="94" fill="#8C5017">B</text>
+        <text x="134" y="182" fill="#315570">A</text>
+        <text x="202" y="182" fill="#8C5017">B</text>
+      </g>
+      <g fill="none" stroke-width="2">
+        <g stroke="#216A53">
+          <path d="M80 87H114" data-connector="true" data-from="py-cycle-root" data-to="py-cycle-linked-a"/>
+          <path d="M108 82l6 5-6 5"/>
+        </g>
+        <g stroke="#315570">
+          <path d="M152 80H182" data-connector="true" data-from="py-cycle-linked-a" data-to="py-cycle-linked-b"/>
+          <path d="M152 168H182" data-connector="true" data-from="py-cycle-isolated-a" data-to="py-cycle-isolated-b"/>
+          <path d="M176 75l6 5-6 5 M176 163l6 5-6 5"/>
+        </g>
+        <g stroke="#995B1D">
+          <path d="M184 94H154" data-connector="true" data-from="py-cycle-linked-b" data-to="py-cycle-linked-a"/>
+          <path d="M184 182H154" data-connector="true" data-from="py-cycle-isolated-b" data-to="py-cycle-isolated-a"/>
+          <path d="M160 89l-6 5 6 5 M160 177l-6 5 6 5"/>
+        </g>
+      </g>
+    </g>
+    <g id="py-cycle-actual" font-family="Menlo, Consolas, monospace" font-size="18" font-weight="600">
+      <g fill="#315570">
+        <text x="262" y="79">A</text>
+        <text x="262" y="167">A</text>
+      </g>
+      <g fill="#8C5017">
+        <text x="262" y="108">B</text>
+        <text x="262" y="196">B</text>
+      </g>
+      <text x="302" y="79">2</text>
+      <text x="302" y="108">1</text>
+      <text x="302" y="167">1</text>
+      <text x="302" y="196">1</text>
+    </g>
+    <g id="py-cycle-temporary" font-family="Menlo, Consolas, monospace" font-size="18">
+      <g fill="#535957">
+        <text x="417" y="79">2 − 1 =</text>
+        <text x="417" y="108">1 − 1 =</text>
+        <text x="417" y="167">1 − 1 =</text>
+        <text x="417" y="196">1 − 1 =</text>
+      </g>
+      <g font-size="19" font-weight="600" data-text-role="key">
+        <text x="473" y="79" fill="#216A53">1</text>
+        <text x="473" y="108">0</text>
+        <text x="473" y="167">0</text>
+        <text x="473" y="196">0</text>
+      </g>
+    </g>
+    <g id="py-cycle-reachability">
+      <text x="588" y="79">从 A 能找到 B</text>
+      <text x="588" y="167">没有外部引用</text>
+      <g font-weight="600" font-size="18" data-text-role="key">
+        <text x="588" y="108" fill="#216A53">两个都保留</text>
+        <text x="588" y="196" fill="#8C5017">两个都可回收</text>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -67,6 +67,32 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
   "go/go-runtime-questions.md": {
     "gmp-download.webp": [540, 360],
   },
+  "python/python-basic-questions.md": {
+    "decorator-cache-hit.webp": [480, 320],
+    "sqlite-except-scope.svg": [660, 374],
+    "shallow-copy.svg": [480, 216],
+    "generator-consumption.svg": [480, 242],
+  },
+  "python/python-concurrency-questions.md": {
+    "event-loop.webp": [540, 360],
+    "queue-put-get.webp": [480, 320],
+    "await-scheduling.svg": [640, 264],
+    "group-failure.svg": [680, 328],
+    "thread-timeout.svg": [620, 268],
+  },
+  "python/python-runtime-questions.md": {
+    "import-client-twice.webp": [540, 360],
+    "exception-retention.svg": [660, 350],
+    "cycle-counts.svg": [664, 224],
+    "method-cache.svg": [640, 232],
+    "pymalloc-arena.svg": [544, 228],
+  },
+  "python/python-backend-questions.md": {
+    "fastapi-response-filter.webp": [480, 320],
+    "orm-n-plus-one.webp": [540, 360],
+    "worker-pools.svg": [540, 236],
+    "download-timeout.svg": [520, 240],
+  },
 };
 
 // 两篇全栈配套文章的图片分别保存在各自栏目对应的 OSS 目录下。
