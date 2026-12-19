@@ -12,15 +12,15 @@ export const fullStack = arraySidebar([
     prefix: "/full-stack/",
     children: [
       { text: "全栈开发实战导读", link: "" },
-      { text: "前端技术栈怎么选？", link: "frontend-stack-selection" },
+      { text: "⭐前端技术栈怎么选？", link: "frontend-stack-selection" },
       {
         text: "读懂 JavaScript 和 TypeScript",
         link: "javascript-typescript-for-backend",
       },
       { text: "如何看懂 Vue 和 React 项目？", link: "vue-react-for-backend" },
-      { text: "前后端交互常见面试题", link: interactionArticle },
+      { text: "⭐前后端交互常见面试题", link: interactionArticle },
       { text: "接口如何保证向后兼容？", link: "spring-dto-compatibility" },
-      { text: "AI 生成的测试有效吗？", link: "ai-generated-tests" },
+      { text: "⭐AI 生成的测试有效吗？", link: "ai-generated-tests" },
       {
         text: "前后端分离项目部署常见问题",
         link: "frontend-backend-deployment",

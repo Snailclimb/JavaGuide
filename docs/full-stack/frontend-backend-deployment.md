@@ -14,25 +14,25 @@ head:
       content: 前后端分离部署,Nginx配置,Vite打包,前端环境变量,Vue刷新404,跨域,try_files,proxy_pass,Spring Boot,静态资源缓存,滚动发布,前端回滚
 ---
 
-前后端分离的项目，前端和后端一定要分开部署吗？Nginx 已经配了反向代理，为什么浏览器还是报跨域错误？
+部署前后端分离的项目，我建议大家先弄清楚，**浏览器请求一个页面、一个 JS 文件和一个后端接口，分别由谁来处理？**
 
-还有一个问题，大家在部署 Vue 或者 React 项目的时候可能遇到过。从列表页点进详情页一切正常，按一下浏览器的刷新按钮，怎么就 404 了呢？
+从列表页点进详情页一切正常，刷新却报 404。接口请求明明返回了 200，拿到的却是一段 HTML。这两类问题都可以从这里查起。
 
-这里整理了一些前后端分离项目部署相关的常见问题。文中的例子用 Vite 打包前端项目，Nginx 提供静态文件并转发接口请求，后端用的是 Spring Boot。
+下面用 Vite 打包前端项目，Nginx 提供静态文件并转发接口请求，后端用的是 Spring Boot。
 
 ## 前端项目的打包和部署
 
 ### 前后端分离一定要分开部署吗？
 
-不一定。前端负责页面展示和交互，后端通过接口提供数据，至于前端打包后的文件放在哪儿，有多种选择。
+不一定。简单的管理后台，可以把前端打包后的文件放到 Spring Boot 项目的 `src/main/resources/static/` 目录下，和后端代码一起打成一个 JAR 包。
 
-比如，Spring Boot 默认就可以提供[静态资源](https://docs.spring.io/spring-boot/reference/web/servlet.html#web.servlet.spring-mvc.static-content)。对于一个简单的管理后台，可以把前端打包后的文件放到 `src/main/resources/static/` 目录下，和后端代码一起打成一个 JAR 包。
-
-这样做挺方便，不过只改了一行前端代码，也得重新打包、部署这个 JAR 包。想单独发布前端的话，可以把静态文件交给 Nginx 处理。
+这样部署比较方便，不过只改了一行前端代码，也得重新打包、部署这个 JAR 包。想单独发布前端的话，可以把静态文件交给 Nginx 处理。
 
 ### Vue、React 项目部署时需要安装 Node.js 吗？
 
-假设咱们用 Vite 构建的是一个在浏览器中运行的单页应用（Single Page Application，简称 SPA）。项目的 `package.json` 中有这样一段配置。
+**用 Vite 打包单页应用（SPA），构建时需要 Node.js，提供静态文件的服务器上可以不装。** 如果项目还要用 Node.js 做服务端渲染（SSR），部署时就得提供相应的运行环境。
+
+看一下项目 `package.json` 里的 `scripts` 配置。
 
 ```json
 {
@@ -44,7 +44,7 @@ head:
 }
 ```
 
-装好依赖之后，执行 `npm run build`，[Vite](https://vite.dev/guide/static-deploy.html) 默认会把构建结果放到 `dist` 目录下。简化一下，目录结构如下。
+按这份配置，装好依赖后执行 `npm run build`，Vite 默认把构建结果放到 `dist` 目录下。
 
 ```text
 dist/
@@ -54,13 +54,13 @@ dist/
     └── index-CIU-wJRQ.css
 ```
 
-把 `dist` 目录下的文件连同子目录一起复制到 Nginx 的网站根目录，浏览器就可以下载这些文件并执行 JavaScript 了。**在这种部署方式下，构建项目时需要 Node.js，提供静态文件的服务器上可以不装。**
-
-`npm run dev` 用于本地开发，`npm run preview` 用于在本地预览构建结果，两者都不建议用作生产服务器。假如项目还需要在服务端运行 Node.js 做服务端渲染（SSR），那就另当别论了。
+把 `dist` 里的文件连同子目录复制到 Nginx 的网站根目录就可以了。`npm run dev` 用于本地开发，`npm run preview` 用于在本地预览构建结果，都不建议用作生产服务器。
 
 ### 修改了服务器上的环境变量，为什么前端请求的还是旧地址？
 
-假设前端项目的 `.env.production` 文件中有这样一行配置。
+**Vite 在构建时就已经把前端代码中用到的环境变量替换掉了。** 改了 Nginx 容器的环境变量，之前生成的 JS 文件可不会跟着变。
+
+比如，`.env.production` 中配置了接口地址。
 
 ```text
 VITE_API_BASE=https://api.example.com
@@ -72,25 +72,19 @@ VITE_API_BASE=https://api.example.com
 fetch(`${import.meta.env.VITE_API_BASE}/users/1`);
 ```
 
-用默认的生产模式执行 `vite build`，假设没有其他配置覆盖这个值，打包之后的代码相当于 `fetch("https://api.example.com/users/1")`。
+默认生产模式下，没有其他配置覆盖这个值的话，打包后的代码就相当于 `fetch("https://api.example.com/users/1")`。
 
-假如打好包之后，又把 Nginx 容器里的 `VITE_API_BASE` 改成了新地址，咱们看看浏览器最后拿到的 JS 文件里写的是什么。
+![Vite 在构建时将接口地址写入 JS 文件](https://oss.javaguide.cn/github/javaguide/full-stack/vite-build-env.webp)
 
-![vite build 把旧地址写进了 JS 文件。部署后只修改 Nginx 容器的环境变量，浏览器仍然请求旧地址](https://oss.javaguide.cn/github/javaguide/full-stack/vite-build-env.webp)
+想让测试环境和生产环境共用一份构建结果，可以统一请求 `/api/users/1`，由各个环境的反向代理决定请求转发到哪个后端服务。
 
-还是 `https://api.example.com/users/1`。**[Vite 环境变量](https://vite.dev/guide/env-and-mode.html)的值在构建时就已经被替换到前端代码中了。** 改了容器的环境变量，之前生成的 JS 文件可不会跟着变。
-
-那测试环境和生产环境的接口地址不一样，就得打两次包吗？
-
-不一定。可以让前端统一请求 `/api/users/1`，由各个环境的反向代理决定转发到哪个后端服务。这样，两个环境就可以用同一份构建结果了。
-
-另外，默认情况下，`VITE_` 开头的自定义环境变量可以在客户端代码中访问。数据库密码、模型 API Key 等敏感信息千万别放在这里，打包后的 JS 文件用户自己就能下载。
+顺便提醒一下，默认情况下，`VITE_` 开头的自定义环境变量可以在客户端代码中访问。打包后的 JS 文件用户自己就能下载，数据库密码、模型 API Key 等敏感信息千万别放在这里。
 
 ## 接口代理与跨域
 
 ### Vite 配置了代理，为什么部署后接口还是访问不了？
 
-在本地开发时，可以通过 Vite 的 [`server.proxy`](https://vite.dev/config/server-options.html#server-proxy) 配置代理。比如在 `vite.config.js` 中加上下面的配置。
+`vite.config.js` 里的 `server.proxy` 配置的是 Vite 开发服务器的代理。
 
 ```js
 export default {
@@ -102,15 +96,13 @@ export default {
 };
 ```
 
-假设前端开发服务器的地址为 `http://localhost:5173`，Spring Boot 监听的是 18081 端口。调用 `fetch("/api/users")` 查询用户列表，打开 Network 面板，怎么只看到一条发往 5173 端口的请求？
+本地开发时，页面地址为 `http://localhost:5173/`。执行 `fetch("/api/users")`，浏览器请求的是 `http://localhost:5173/api/users`，再由 Vite 转发给 18081 端口上的 Spring Boot 应用。
 
 ![浏览器请求 5173，Vite 保留 /api/users 转发到 18081](./images/frontend-backend-deployment/vite-proxy.svg)
 
-看一下图中两次请求分别是谁发的。浏览器只请求了 `http://localhost:5173/api/users`，接下来访问 `http://127.0.0.1:18081/api/users` 的是 Vite 开发服务器。第二次请求自然不会出现在浏览器的 Network 面板里。
+浏览器的 Network 面板里只能看到第一条请求。第二条请求由 Vite 发出，部署到 Nginx 上的 `dist` 目录里可没有这个开发服务器。
 
-部署到 Nginx 上的时候，咱们只复制了 `dist` 目录下的静态文件。**Vite 开发服务器没跟着过去，谁来转发请求呢？**
-
-可以在 Nginx 的 `server` 中配置反向代理。假设 Nginx 和 Spring Boot 运行在同一台机器上，Spring Boot 监听 `127.0.0.1:18081`。
+要让 Nginx 继续转发请求，可以在 `server` 中加上下面这段配置。这里 Nginx 和 Spring Boot 运行在同一台机器上，Spring Boot 监听 `127.0.0.1:18081`。
 
 ```nginx
 location /api/ {
@@ -118,93 +110,71 @@ location /api/ {
 }
 ```
 
-这时浏览器只需要访问 Nginx，具体请求交给哪个后端服务处理，由 Nginx 决定。
+**验证代理配置，记得从 Nginx 提供的地址打开页面。** 按上面的配置，`npm run preview` 启动的 Vite 预览服务器默认沿用 `server.proxy`。即使 Nginx 没启动，预览页面也可能查到数据。
 
-**AI 改完 Nginx 配置，执行了 `npm run build` 和 `npm run preview`，打开预览页面也查到了用户。能说明配置改对了吗？**
-
-看一下它打开的是哪个地址。按前面 `package.json` 里的写法，`npm run preview` 启动的是 Vite 预览服务器，[预览服务器的代理配置](https://vite.dev/config/preview-options.html#preview-proxy)默认沿用 `server.proxy`。即使 Nginx 压根没启动，照样可能查到用户。
-
-假设 Nginx 监听的是 18080 端口，咱们把 `dist` 部署过去，停掉 Vite 的开发和预览服务器，再从 `http://127.0.0.1:18080/` 打开页面查一次。对照 Network 里的 Request URL 和后端访问日志，看看发往 18080 端口的 `/api/users` 到了后端没有。
+本地测试时可以停掉 Vite 的开发和预览服务器，再从 Nginx 监听的地址（本文用的是 `http://127.0.0.1:18080/`）打开页面。对照 Network 里的 Request URL 和后端访问日志，确认 `/api/users` 到了后端。
 
 ### Nginx 配了反向代理，为什么浏览器还报跨域错误？
 
-假设页面地址是 `https://a.test/`，上面的 `location /api/` 也配在了 `a.test` 上。打开 Network 面板，点开查询用户的请求，看看 Headers 里的 **Request URL**。
+我建议先看一下 Network 面板中这条请求的 **Request URL**。
 
-假如看到的是 `https://b.test/api/users`，浏览器请求的就是 `b.test`。哪怕两个域名指向同一台服务器，给 `a.test` 配的代理也用不上。
+页面部署在 `https://a.test/`，反向代理也配在 `a.test` 上。如果前端直接请求 `https://b.test/api/users`，即使两个域名指向同一台服务器，也用不上 `a.test` 的代理。
 
-这时候，我建议先查一下前端请求方法里的 `baseURL` 和打包时的环境变量。改成请求 `/api/users`，重新打包部署，再查一次。Network 里看到的应该是 `https://a.test/api/users`。至于 Nginx 把请求转发给了谁，得去看 Nginx 和后端的访问日志。
+检查一下前端请求方法里的 `baseURL` 和打包时的环境变量。改成请求 `/api/users`，重新打包部署，浏览器访问的就应该是 `https://a.test/api/users`。
 
-假如项目要求浏览器直接访问 `b.test`，再对照[跨域与登录状态](./frontend-backend-interaction-interview-questions.md#跨域与登录状态)里的例子，检查预检请求和 Cookie。
+项目确实需要浏览器直接访问 `b.test` 的话，再检查[跨域预检请求和 Cookie](./frontend-backend-interaction-interview-questions.md#跨域与登录状态)。
 
 ### Nginx 的 proxy_pass 后面加不加斜杠有什么区别？
 
-假设匹配请求的是 `location /api/`，请求路径为 `/api/orders/21`。不使用变量，也没有其他路径改写规则。大家看看下面三种写法，后端收到的路径分别是什么？
+以 `location /api/` 匹配到的 `/api/orders/21` 为例，不使用变量，也没有其他路径改写规则。
 
 ```nginx
-# 写法一
+# 后端收到 /api/orders/21
 proxy_pass http://127.0.0.1:18081;
 
-# 写法二
+# 后端收到 /orders/21
 proxy_pass http://127.0.0.1:18081/;
 
-# 写法三
+# 后端收到 /v1/orders/21
 proxy_pass http://127.0.0.1:18081/v1/;
 ```
 
-先看下图右边，三种写法里的 `orders/21` 都没变，区别就在它前面的 `/api/` 上。
+![proxy_pass 是否指定 URI 对后端请求路径的影响](./images/frontend-backend-deployment/proxy-prefix.svg)
 
-![请求 /api/orders/21 时，proxy_pass 不指定 URI 会保留 /api/，指定 / 或 /v1/ 则只替换这一前缀](./images/frontend-backend-deployment/proxy-prefix.svg)
+第一种写法只指定上游服务器地址，原请求路径会传给后端。后两种写法给 [`proxy_pass`](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass) 指定了 URI，Nginx 会把请求路径中匹配 `location` 的前缀替换掉。**第二种写法多出来的那个 `/` 本身就是一个 URI。**
 
-第一种写法只指定了上游服务器的地址，原请求路径会传给后端。后两种写法给 [`proxy_pass`](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass) 指定了 URI，Nginx 会把请求路径中匹配 `location` 的那一部分替换掉。
-
-第二种写法最容易搞混，多出来的那个 `/` 本身就是一个 URI。把 `/api/` 替换成 `/`，后端收到的就是 `/orders/21`。
-
-本地测试用的 Spring Boot 项目中，Controller 上有 `@RequestMapping("/api")`，方法上有 `@GetMapping("/orders/{id}")`。第一种写法能查到数据，换成第二种就收到了后端返回的 404。假如后端本来就只提供 `/orders/21`，那第二种写法反倒合适。
+本地测试用的 Spring Boot 项目中，Controller 上有 `@RequestMapping("/api")`，方法上有 `@GetMapping("/orders/{id}")`。第一种写法能查到数据，换成第二种，后端就返回了 404。
 
 ### Nginx 和 Spring Boot 分别部署在两个 Docker 容器中，为什么会报 502？
 
-假如 Nginx 的错误日志里有 `Connection refused`，先看看它连接的是哪个地址。
+遇到 `Connection refused`，先看 Nginx 错误日志里连接的地址。两个容器有各自独立的网络命名空间时，Nginx 容器里的 `127.0.0.1` 指向它自己。
 
-两个容器使用各自独立的网络命名空间时，Nginx 容器里的 `127.0.0.1` 指向它自己。Spring Boot 在另一个容器里启动得好好的，Nginx 去自己容器的 18081 端口找它，自然连不上。
+同一个 Docker Compose 默认网络里的容器，可以通过服务名和容器端口互相访问。后端服务名为 `backend`，Spring Boot 在容器内监听 `0.0.0.0:8080`，即使端口映射为 `18081:8080`，Nginx 也应该写 `proxy_pass http://backend:8080;`。18081 是映射到宿主机上的端口。
 
-假设两个服务加入了同一个 Docker Compose 默认网络，后端服务名为 `backend`，应用在容器内监听 `0.0.0.0:8080`，端口映射为 `18081:8080`。那 Nginx 转发请求的时候，端口该填 18081 还是 8080 呢？
+![同一 Compose 网络里的 Nginx 通过 backend:8080 访问 Spring Boot](https://oss.javaguide.cn/github/javaguide/full-stack/compose-backend-address.webp)
 
-![同一个 Compose 网络里，Nginx 访问 127.0.0.1:18081 找到的是自己，访问 backend:8080 才能连到另一个容器里的 Spring Boot](https://oss.javaguide.cn/github/javaguide/full-stack/compose-backend-address.webp)
-
-18081 是映射到宿主机上的端口。Nginx 通过[服务名和容器端口](https://docs.docker.com/compose/how-tos/networking/)直接访问后端，写成 `proxy_pass http://backend:8080;` 就可以了。不确定两个容器是不是在同一个网络里，可以用 [`docker inspect`](../tools/docker/docker-in-action.md#常见排查命令) 看一下。
+不确定两个容器是不是在同一个网络里，可以用 [`docker inspect`](../tools/docker/docker-in-action.md#常见排查命令) 看一下。
 
 ## 前端路由与静态资源
 
 ### 单页应用为什么从列表点进详情页正常，刷新却报 404？
 
-先区分两个容易混淆的地址。
+以使用 History 模式的单页应用为例，`/orders/21` 是订单详情页的地址，`/api/orders/21` 是查询详情的接口地址。
 
-- `/orders/21` 是页面地址。
-- `/api/orders/21` 是查询详情的接口地址。
+打开 Network 面板，选中 Doc（文档），对比一下这两种操作。
 
-以 Vue Router 的 [HTML5 模式](https://router.vuejs.org/zh/guide/essentials/history-mode.html)为例。从列表页点击 `RouterLink` 跳转到详情页时，前端路由修改了浏览器地址栏，JavaScript 根据路由参数去查询详情。
+- **从列表页点击详情链接**。前端路由修改浏览器地址栏，切换页面。Doc 里看不到新的文档请求，切换到 Fetch/XHR 能看到查询详情的接口请求。
+- **在详情页按刷新键**。浏览器先向服务器请求 `/orders/21` 这个文档。Nginx 按路径找不到对应的文件，又没有配置回退，就会返回 404。
 
-你可以在 Network 面板里选中 Doc（文档），再点一次详情链接。这时看不到新加载的 `/orders/21` 文档。换成 Fetch/XHR，就能看到查询详情的接口请求。
+![站内跳转和刷新详情页时，浏览器发出的请求不同](https://oss.javaguide.cn/github/javaguide/full-stack/spa-link-vs-reload.webp)
 
-**按一下刷新试试。** 这次浏览器得先拿到一个网页。
+解决办法是让 Nginx 收到这类页面请求时返回入口文件 `index.html`，浏览器加载并执行 JS 之后，再由前端路由决定展示哪个页面。
 
-```http
-GET /orders/21 HTTP/1.1
-```
-
-假如 Nginx 只按路径查找静态文件，它就会去网站根目录下找 `orders/21`。前端打包后只有一份入口文件 `index.html`，哪有一张订单对应一个 HTML 文件？
-
-![同样是 /orders/21，站内点击由前端路由切换页面，刷新时浏览器要请求文档，Nginx 找不到文件又没有配置回退就会返回 404](https://oss.javaguide.cn/github/javaguide/full-stack/spa-link-vs-reload.webp)
-
-要解决这个问题，需要让 Nginx 在收到这类页面请求时返回 `index.html`，浏览器加载并执行 JS 之后，再由前端路由决定展示哪个页面。
-
-**为什么换成 Hash 模式就没这个问题了？** 假设访问的地址是 `https://www.example.com/#/orders/21`，`#` 及其后面的内容不会发送给服务器。刷新时，服务器收到的文档请求路径依然是 `/`。
+用 Hash 模式访问 `https://www.example.com/#/orders/21` 就没有这个问题。`#` 及其后面的内容不会发送给服务器，刷新时请求的文档路径依然是 `/`。
 
 ### 部署到子目录后，为什么 JS 和 CSS 文件都报 404？
 
-假设网站的后台管理系统部署在 `https://www.example.com/admin/` 下，JS 文件放在 `/admin/assets/` 下。打开首页，浏览器却跑到 `/assets/` 下找文件了。
-
-这种情况先看一下打包后的 `index.html`，检查 `script` 标签的 `src` 和 `link` 标签的 `href`。使用 Vite 的话，可以在 `vite.config.js` 中配置[公共基础路径 `base`](https://vite.dev/guide/build.html#public-base-path)。
+项目部署在 `/admin/` 下，浏览器却去 `/assets/` 下找文件，先看打包后 `index.html` 中 `script` 的 `src` 和 `link` 的 `href`。使用 Vite 的话，在 `vite.config.js` 中配置公共基础路径。
 
 ```js
 export default {
@@ -214,13 +184,13 @@ export default {
 
 重新打包之后，原来的 `/assets/index-xxx.js` 就变成了 `/admin/assets/index-xxx.js`。
 
-如果用到了前端路由，还要核对路由的根路径。比如，Vue Router 可以使用 `createWebHistory("/admin/")`，React Router 的 [`BrowserRouter`](https://reactrouter.com/api/declarative-routers/BrowserRouter#basename) 可以设置 `basename="/admin"`。刷新 `/admin/users/1` 时，Nginx 也得能返回 `/admin/index.html`。
+前端路由的根路径也得改。Vue Router 可以用 `createWebHistory("/admin/")`，React Router 的 `BrowserRouter` 可以设置 `basename="/admin"`。刷新 `/admin/users/1` 时，Nginx 也得能返回 `/admin/index.html`。
 
 注意，`base` 改了，代码里手写的 `fetch("/api/users/1")` 依然请求网站根路径下的 `/api/users/1`。
 
 ### Nginx 的 try_files 有什么用？
 
-很多同学在解决刷新 404 的问题时，都会用到下面这段配置。
+解决刷新 404 的问题时，大家可能见过下面这段配置。
 
 ```nginx
 location / {
@@ -228,17 +198,17 @@ location / {
 }
 ```
 
-[`try_files`](https://nginx.org/en/docs/http/ngx_http_core_module.html#try_files) 会按顺序检查文件是否存在。这里先根据当前请求的 URI 查找文件，如果找不到，就内部重定向到 `/index.html`。浏览器地址栏中的地址不会变。
+`try_files` 先根据当前请求的 URI 查找文件，找不到就内部重定向到 `/index.html`。浏览器地址栏中的地址不会变。
 
-**假如只保留上面这一个 `location`，请求 `/api/orders/21` 会怎么样？**
+**如果只配了这一个 `location`，接口和静态文件也可能拿到入口 HTML。** 前端调用 `response.json()` 解析一段以 `<!doctype html>` 开头的内容会报错。请求不存在的 JS 文件拿到 HTML，浏览器加载模块时还可能提示 MIME 类型错误。
 
-找不到对应的文件，同样返回 `index.html`！前端拿着一段以 `<!doctype html>` 开头的 HTML 去调用 `response.json()`，自然会报错。再请求一个不存在的 JS 文件，服务器还是返回这段 HTML，浏览器加载模块时就可能提示 MIME 类型错误。
-
-如果原来的 `location /api/` 还在，只有这两条前缀规则，`/api/` 匹配的前缀更长，接口请求依然会被转发给后端。看 AI 给出的 Nginx 配置时，别漏看它删掉的那几行。
+项目里另有 `location /api/` 的话，在这两条前缀规则中，`/api/` 匹配的前缀更长，接口请求依然会被转发给后端。
 
 ### 如何让 Nginx 区分页面、静态资源和接口请求？
 
-这里给出一种写法。假设项目部署在网站根路径下，只有首页、订单列表和数字订单号详情这几条页面路由，`/assets/` 下都是带内容哈希的公开静态文件。下面几段放在同一个 `server` 中，`root` 已指向打包后的静态文件目录，上层已配置好 MIME 类型。
+下面的项目部署在网站根路径下，页面只有首页、订单列表和数字订单号的详情页。`/assets/` 下都是文件名带内容哈希的公开静态资源。
+
+这几段配置放在同一个 `server` 中，`root` 已指向打包后的静态文件目录，上层已配置好 MIME 类型。
 
 ```nginx
 location ^~ /api/ {
@@ -260,15 +230,13 @@ location / {
 }
 ```
 
-按 Nginx 的 [`location` 匹配规则](https://nginx.org/en/docs/http/ngx_http_core_module.html#location)，假如匹配到的最长前缀带有 `^~`，就不用再匹配正则表达式了。这里把 `/api/` 交给后端，`/assets/` 下的文件不存在就返回 404。
+按 Nginx 的 [`location` 匹配规则](https://nginx.org/en/docs/http/ngx_http_core_module.html#location)，最长的匹配前缀带有 `^~`，就不用再匹配正则表达式了。这里 `/api/` 下的请求交给后端，`/assets/` 下的文件找不到就返回 404。
 
-页面路径用正则表达式匹配。比如，`/orders/21` 会命中第三个 `location`。这里的 `try_files /index.html =404` 会检查入口文件本身是否存在，找不到就返回 404。
+`/orders/21` 会匹配第三个 `location`。`try_files /index.html =404` 检查的是入口文件本身。只要入口文件存在，即使没有 21 号订单，页面也能拿到 HTML。订单是否存在，还得看 `/api/orders/21` 的响应。
 
-拿 21 号订单的详情页、详情接口，再加一个不存在的 JS 文件，对照上面的配置走一遍。这三条请求中，只有一条会转发给后端。
+![Nginx 分别处理详情页、详情接口和不存在的 JS 文件](https://oss.javaguide.cn/github/javaguide/full-stack/nginx-route-targets.webp)
 
-![按示例配置，Nginx 给详情页返回 index.html，把详情接口转给后端，找不到的 JS 文件返回 404](https://oss.javaguide.cn/github/javaguide/full-stack/nginx-route-targets.webp)
-
-**换成用户详情页，刷新 `/users/42` 能拿到入口 HTML 吗？** 按上面的配置，`/users/42` 匹配不到第三个 `location`，会走到最后的 `return 404`。假如项目里还有登录页、用户列表和用户详情页，用户 ID 也是数字，可以把第三个 `location` 换成下面这段。
+这里容易漏掉的是**项目中其他的页面路由**。按上面的配置，刷新 `/users/42` 会走到最后的 `return 404`。要支持登录页、用户列表和数字用户 ID 的详情页，可以把第三个 `location` 换成下面这段。
 
 ```nginx
 location ~ ^/((orders|users)(/[0-9]+)?|login|index\.html)?$ {
@@ -277,29 +245,13 @@ location ~ ^/((orders|users)(/[0-9]+)?|login|index\.html)?$ {
 }
 ```
 
-这样刷新 `/users/42` 就能拿到入口 HTML，查询用户详情的 `/api/users/42` 仍然由第一个 `location` 转发给后端。
+网站根目录下的 `favicon.ico` 也需要单独处理，可以加上 `location = /favicon.ico { try_files $uri =404; }`。
 
-这种写法有个麻烦，每次增加新的页面路由，都得考虑要不要改 Nginx 的配置。页面比较多的项目，可以把管理后台统一放到 `/admin/` 下，给这个前缀配置入口回退，静态资源和 API 再单独处理。
+这种写法每增加一类页面路由，都得检查 Nginx 配置。页面较多的项目，可以把管理后台统一放到 `/admin/` 下，给这个前缀配置入口回退，静态资源和 API 再单独处理。
 
-**这段配置能直接复制到自己的项目中吗？** 假如你的网站根目录下还有个 `favicon.ico`，它会匹配到最后的 `return 404`。即使文件还在，网站图标也没了。需要的话可以单独加一条 `location = /favicon.ico { try_files $uri =404; }`。
+### 怎么验证 Nginx 配置？
 
-### 怎么检查 AI 改的 Nginx 配置有没有问题？
-
-配置改完之后，可以先用 [`nginx -t`](https://nginx.org/en/docs/switches.html) 检查语法，Nginx 还会尝试打开配置中引用的文件。检查通过了，实际请求就一定能拿到预期的结果吗？
-
-拿刷新 404 的问题来说。假如只验证“能不能刷新详情页”，把所有找不到的文件都指向首页的配置也能通过。
-
-下面是本地用 Nginx 1.28.3 和 Spring Boot 4.1.3 测试的结果。第一种配置保留了 API 代理，其他请求使用 `try_files $uri $uri/ =404`。第二种只保留了 `location /`，统一回退到首页。第三种把请求分开处理。
-
-| 请求        | 第一种   | 第二种   | 第三种   |
-| ----------- | -------- | -------- | -------- |
-| 详情页      | 404      | 200 HTML | 200 HTML |
-| 详情接口    | 200 JSON | 200 HTML | 200 JSON |
-| 不存在的 JS | 404      | 200 HTML | 404      |
-
-对照前面那张图，第三种配置才符合预期。第二种配置三次请求全都返回了 200，拿到的却是同一份 `index.html`。
-
-大家也可以把下面的端口和路径换成自己项目的，选一个详情页、一条能查到数据的接口和一个确定不存在的 JS 文件试试。
+配置改完之后，先用 `nginx -t` 检查语法，Nginx 还会尝试打开配置中引用的文件。重新加载配置后，我建议大家分别请求**一个详情页、一条能查到数据的接口和一个确定不存在的 JS 文件**。
 
 ```bash
 curl -i http://127.0.0.1:18080/orders/21
@@ -307,91 +259,80 @@ curl -i http://127.0.0.1:18080/api/orders/21
 curl -i http://127.0.0.1:18080/assets/missing.js
 ```
 
-除了状态码，还要看响应头中的 `Content-Type` 和响应正文。页面应该拿到 `text/html`，里面引用的 JS 文件也得能正常加载。这里的接口应该返回 `application/json`，再核对一下正文里的订单号。
+下面是本地用 Nginx 1.28.3 和 Spring Boot 4.1.3 测试的结果。第一种配置保留 API 代理，其他请求用 `try_files $uri $uri/ =404`。第二种只保留 `location /`，找不到文件就回退到首页。第三种按前面的配置分别处理。
 
-还可以再查一张不存在的订单。访问 `/orders/999`，Nginx 仍然返回 200 和入口 HTML。它只知道这个地址符合详情页的格式。有没有 999 号订单，得看 `/api/orders/999` 的响应。这个例子里，后者返回 404 和 `{"message":"订单不存在"}`。
+| 请求        | 找不到文件就返回 404 | 统一回退到首页 | 分别处理 |
+| ----------- | -------------------- | -------------- | -------- |
+| 详情页      | 404                  | 200 HTML       | 200 HTML |
+| 详情接口    | 200 JSON             | 200 HTML       | 200 JSON |
+| 不存在的 JS | 404                  | 200 HTML       | 404      |
 
-**接口返回了 HTML，就一定是 Nginx 配错了吗？**
+第二种配置下，三次请求全都返回了 200，拿到的却是同一份 `index.html`。让 AI 帮忙解决刷新 404 的问题时，记得检查它有没有保留原来的接口代理和静态文件配置。
 
-再看一种情况。我在本地模拟了登录失效后的跳转，前端只调用了一次 `fetch("/api/orders/21")`。下图上半部分是 Network 里的请求记录，下半部分是第一条请求的 Headers。返回 200 的是哪一条？
+除了状态码，还要看 `Content-Type` 和响应正文。这里的接口应该返回 `application/json`，正文里的订单号应该是 21。详情页应该拿到 `text/html`，里面引用的 JS 文件也得能正常加载。
 
-![订单接口返回 302，响应头中的 Location 指向 /login，随后登录页返回 200](https://oss.javaguide.cn/github/javaguide/full-stack/network-login-redirect.webp)
+**接口返回 HTML 还有一个常见原因，登录失效后请求被重定向到了登录页。** 下面是我在本地模拟登录失效时的请求记录。
 
-订单接口返回的是 302。顺着响应头里的 `Location: /login` 往上找，第二条请求正好就是 `login`。返回 200 的是登录页，前端拿到的自然也是登录页的 HTML。
+![订单接口返回 302，浏览器根据 Location 请求登录页并收到 200](https://oss.javaguide.cn/github/javaguide/full-stack/network-login-redirect.webp)
 
-所以，排查需要登录才能访问的接口时，建议大家直接在已登录的浏览器里再试一次，看看这次请求还会不会重定向。
+前端只调用了一次 `fetch("/api/orders/21")`。订单接口返回 302，响应头中的 `Location` 指向 `/login`，返回 200 的是登录页。排查时可以在已登录的浏览器里再试一次，看看请求还会不会重定向。
 
 ## 静态资源缓存
 
 ### index.html 和 JS、CSS 文件的缓存策略有什么区别？
 
-大家可以打开一个网站，看看入口 HTML 和它引用的 JS 文件的响应头。下面是两种常见的 [`Cache-Control`](https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Reference/Headers/Cache-Control) 配置。
+入口 HTML 的地址固定，发版后内容可能会变。JS、CSS 文件名里通常带有内容哈希，内容变了，文件名也会跟着变。两类文件可以分别设置缓存策略。
 
 | 文件                | Cache-Control                         |
 | ------------------- | ------------------------------------- |
 | `index.html`        | `no-cache`                            |
 | `index-B59bsV6j.js` | `public, max-age=31536000, immutable` |
 
-入口 HTML 的地址固定，内容却经常会变。**`no-cache` 允许缓存，不过再次使用之前需要先向服务器验证。**
+- **`no-cache` 允许缓存，再次使用之前要先向服务器验证。** 上次响应带有 `ETag: "v1"`，浏览器可以带上 `If-None-Match: "v1"` 发起请求。文件没变，服务器返回 304，浏览器就能复用本地的 HTML。
+- 前面的 Nginx 配置用了 **`no-store`**，要求缓存不存储这次响应。浏览器没有本地副本，文件没变也得再下载一遍。
 
-**前面的 Nginx 配置里用的是 `no-store`，这里怎么又用上 `no-cache` 了？**
+![文件未变时，no-cache 可验证后复用，no-store 需要重新下载](./images/frontend-backend-deployment/html-revalidation.svg)
 
-`no-store` 要求缓存不存储这次响应。假设咱们分别清空缓存，用这两种配置各访问两次 `index.html`。服务器返回了 `ETag: "v1"`，两次访问之间文件没变。再看第二次请求，有什么区别呢？
+只是担心发版后浏览器还在用旧的入口 HTML，用 `no-cache` 就可以了。具体可以看一下[强缓存和协商缓存](../cs-basics/network/the-whole-process-of-accessing-web-pages.md#浏览器缓存检查)。
 
-![文件没变时，使用 no-cache 的浏览器带上 If-None-Match 验证，收到 304 后复用本地 HTML。使用 no-store 时没有保存副本，第二次要重新下载正文](./images/frontend-backend-deployment/html-revalidation.svg)
-
-两种情况下，浏览器都发了请求。区别在于，用 `no-cache` 的这次请求带上了 `If-None-Match: "v1"`。服务器发现文件没变，返回 304，浏览器就能复用本地的 HTML。用 `no-store` 的话，本地没有副本，文件没变也得再下载一遍。
-
-假如只是担心发版后浏览器还在用旧的入口 HTML，用 `no-cache` 就可以了。关于这块的知识，可以看一下[强缓存和协商缓存](../cs-basics/network/the-whole-process-of-accessing-web-pages.md#浏览器缓存检查)。
-
-JS、CSS 文件名里通常会带上内容哈希。文件内容变了，文件名也会跟着变。对于这类公开静态文件，可以把缓存时间设置得长一些。这里的 `31536000` 秒就是 365 天，`immutable` 表示在有效期内资源内容不会变。
-
-如果项目里还有一个文件名固定的 `config.js`，每次发布都可能修改它的内容，就不建议照搬这个配置了。否则服务器上已经改了接口地址，浏览器却还在用缓存里的旧配置。
+带内容哈希的公开静态文件可以缓存得久一些。这里的 `31536000` 秒就是 365 天，`immutable` 表示在有效期内资源内容不会变。文件名固定、内容可能更新的 `config.js` 就不适合这么配了。
 
 ### Nginx 配置了缓存，为什么原来的响应头没了？
 
-假设 `server` 中有一行 `add_header X-Release v1;`，现在想给 JS 文件加个缓存策略，在 `location` 里又写了一行 `add_header Cache-Control ...;`。
+默认情况下，只有当前层级没有配置任何 `add_header` 指令时，才会继承上一级的 `add_header` 配置。即使 `server` 中设置的是 `X-Release`，`location` 中只添加了 `Cache-Control`，原来的 `X-Release` 也会丢失。
 
-再去请求 JS 文件，`Cache-Control` 有了，`X-Release` 却没了。明明设置的是两个不同的响应头，怎么还会有影响呢？
-
-默认情况下，只有当前层级没有配置任何 [`add_header`](https://nginx.org/en/docs/http/ngx_http_headers_module.html#add_header) 指令时，才会继承上一级的 `add_header` 配置。
-
-本地用 Nginx 1.28.3 验证时，把 `add_header X-Release v1;` 放到一个公共配置文件里，在 `server` 和设置了缓存的两个 `location` 中分别通过 `include` 引入。重新请求入口 HTML 和 JS 文件，两边都拿到了 `X-Release: v1`，各自的缓存策略也保留了下来。Nginx 1.29.3 起还可以通过 `add_header_inherit merge;` 合并上下两层的配置。
+本地用 Nginx 1.28.3 验证时，我把 `add_header X-Release v1;` 放到公共配置文件里，在 `server` 和设置了缓存的两个 `location` 中分别通过 `include` 引入。入口 HTML 和 JS 文件都拿到了 `X-Release: v1`，各自的缓存策略也保留了下来。Nginx 1.29.3 起还可以用 [`add_header_inherit merge;`](https://nginx.org/en/docs/http/ngx_http_headers_module.html#add_header_inherit) 合并上下两层的配置。
 
 ## 版本发布与回滚
 
 ### 为什么滚动发布时，偶尔会有 JS 文件报 404？
 
-假设有两台 Nginx 服务器，A 已经发布了新版，B 还在跑旧版。用户从 A 拿到了新版的 `index.html`，接下来请求里面引用的 JS 文件，恰好被转发到了 B。这时候 B 上哪有这个文件呢？
+滚动发布期间，浏览器有可能从已经更新的节点拿到新版 `index.html`，却去还没更新的节点下载新版 JS 文件。
 
-我在 macOS 上用 Vite 8.4.4 构建了两次，只修改了页面显示的版本号 `VITE_RELEASE`。再用 Nginx 的两个本地端口模拟两个节点，各自只放一个版本的文件。直接向两个端口请求两版入口脚本，结果如下。
+我在 macOS 上用 Vite 8.4.4 构建了两次，只修改页面显示的版本号 `VITE_RELEASE`。用 Nginx 的两个本地端口模拟两个节点，A 只放 v2，B 只放 v1。分别向两个端口请求两版入口脚本。
 
 | 请求路径                          | A（v2） | B（v1） |
 | --------------------------------- | ------- | ------- |
 | `/assets/index-B59bsV6j.js`（v1） | 404     | 200     |
 | `/assets/index-DUkY022W.js`（v2） | 200     | 404     |
 
-看表格右下角的 404，B 上缺少的是 v2 的 JS 文件。咱们先不动两个节点的入口 HTML，给它们都补齐新旧两版的静态资源。
+两个节点的入口 HTML 都不动，给它们都补齐新旧两版的静态资源。再发同样的 4 次请求，这次全部返回了 200。
 
-![浏览器从 A 拿到 v2 页面，再向 B 请求 v2 脚本，补齐资源前返回 404，补齐后返回 200](./images/frontend-backend-deployment/rolling-assets.svg)
+![节点 B 补齐新版静态资源后，来自节点 A 的页面可以正常加载脚本](./images/frontend-backend-deployment/rolling-assets.svg)
 
-再发同样的 4 次请求，这次全部返回了 200。
-
-所以，滚动发布的时候，可以**先把新版的静态资源同步到所有节点，确认能够访问，再逐步切换入口 HTML**。静态资源统一放在对象存储上的话，也要先确认新文件能通过实际的资源地址访问。
+所以我建议**先把新版静态资源同步到所有节点，确认能够访问，再逐步切换入口 HTML**。静态资源统一放在对象存储上的话，也要先确认能通过实际的资源地址访问新文件。
 
 ### 新版本发布完了，旧版的 JS 文件就可以删了吗？
 
-别急着删。比如，你上午打开了网站，一直没关。下午发布新版本之后，第一次点进某个[按需加载的页面](https://vite.dev/guide/build.html#load-error-handling)，旧代码这时才去下载对应的 JS 文件。
+别急着删。用户一直没关的旧页面，可能在发版后才第一次访问某个按需加载的页面。对应的 JS 文件之前根本没下载过，缓存时间设得再长也没用。
 
-**这个文件之前根本没下载过，缓存一年有什么用呢？**
-
-发布的时候如果先清空原来的目录，旧页面请求这个文件就会报 404。保留多久要看用户可能停留多久、要支持多久的回滚，以及存储成本。除了入口 HTML 里直接引用的文件，按需加载的 JS、CSS 等资源也要一起保留。
+旧版的 JS、CSS 等资源要保留多久，得看用户可能停留多久、需要支持多久的回滚，以及存储成本。
 
 ### 前端项目怎么回滚？
 
-假如前端版本之间只有入口 HTML 和带哈希的静态资源发生了变化，两版资源都还在，就可以直接换回上个版本的入口 HTML。怎么判断回滚成功了呢？在 Network 面板中找到文档请求，看一下 Response 中的 `<script src="...">` 引用了哪个文件，再看浏览器能不能正常加载它。
+如果两版前端只有入口 HTML 和带哈希的静态资源发生了变化，两版资源都还在，就可以直接换回上个版本的入口 HTML。
 
-下面是本地先发布 v1、再发布 v2，最后换回 v1 入口文件的测试结果。每次切换后，都根据打包时保存的文件清单逐个请求 `assets/` 下的静态文件。
+我在本地先发布 v1，再发布 v2，最后换回 v1 的入口文件。每次切换后，都根据打包时保存的文件清单逐个请求 `assets/` 下的静态文件。
 
 | 操作                | 入口 HTML 引用的 JS | 能正常读取的静态文件数 |
 | ------------------- | ------------------- | ---------------------- |
@@ -401,16 +342,16 @@ JS、CSS 文件名里通常会带上内容哈希。文件内容变了，文件�
 
 两个版本的 `assets/` 目录下各有 9 个文件，其中 8 个文件相同，所以一共只有 10 个。
 
-**前端回滚了，之前通过新版页面提交的数据也会回滚吗？**
+大家可以打开 Network 面板，找到文档请求，看看 Response 里的 `<script src="...">` 引用了哪个文件，再确认浏览器能正常加载它。
 
-本地测试时，在 v2 发布后调用接口审批了一张测试订单，保留后端进程和数据，只把入口 HTML 换回 v1。再次请求 `/api/orders/21`，拿到的依然是这条记录。
+**前端回滚不会撤销后端已经处理完的业务操作。** 本地测试时，在 v2 发布后审批了一张订单，保留后端进程和数据，只把入口 HTML 换回 v1。再次请求 `/api/orders/21`，拿到的依然是这条记录。
 
 ```json
 { "id": "21", "dept": "A", "status": "approved", "opinion": "同意" }
 ```
 
-![入口 HTML 改回引用 v1 脚本，服务器仍保留两版共 10 个静态文件，21 号订单的审批状态仍为 approved](./images/frontend-backend-deployment/entry-rollback.svg)
+![入口文件回滚到 v1，订单的审批状态仍为 approved](./images/frontend-backend-deployment/entry-rollback.svg)
 
-前端回滚不会撤销后端已经处理完的审批。假如新版接口还把 `opinion` 改成了别的名字，旧页面只认 `opinion`，即使所有 JS 文件都加载成功，审批意见也可能显示不出来。所以发布之前，我建议大家再用旧页面调一下新接口，检查一下[接口的向后兼容性](./spring-dto-compatibility.md)。
+发布之前，我建议大家用旧页面调一下新接口，检查[接口的向后兼容性](./spring-dto-compatibility.md)。即使旧版静态文件都能正常加载，接口不再返回旧页面用到的字段，页面照样可能显示不全。
 
 <!-- @include: @article-footer.snippet.md -->
