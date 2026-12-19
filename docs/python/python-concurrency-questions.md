@@ -41,6 +41,12 @@ head:
 
 两个请求在同一段时间内都得到了处理，这就是**并发**。如果两个 CPU 核心在同一时刻分别执行两个任务，这就是**并行**。
 
+再看图里的订单 1001。假设咱们又开了一个工作进程，两个进程都在本地缓存了这笔订单，状态都是“待发货”。进程 1 把自己的缓存更新为“已发货”后，哪些线程能读到新状态？
+
+![进程 1 的两个线程共享已更新的订单缓存，进程 2 仍读到待发货。线程 1 里协程 A 等物流时，协程 B 可以运行](./images/python-concurrency-questions/process-thread-coroutine.svg)
+
+线程 1 和线程 2 查的是同一个字典，都能读到“已发货”。线程 3 在另一个进程里，查自己的字典，读到的还是“待发货”。
+
 写过 Go 的朋友可能会想到 [goroutine](../go/go-concurrency-questions.md)。Go 运行时可以把多个 goroutine 调度到不同的操作系统线程上执行。给同一个 `asyncio` 事件循环提交 100 个任务，这些任务里的 Python 代码仍然由运行这个事件循环的线程执行。
 
 ### ⭐️ Python 有 GIL，为什么多线程还有用？
@@ -50,6 +56,8 @@ GIL（Global Interpreter Lock，全局解释器锁）是 CPython 用来保护解
 假设用两个线程分别调用两个耗时 1 秒的 HTTP 接口，绝大部分时间都花在等网络响应上。线程 A 发完请求，阻塞在读取响应的操作上时，CPython 会[释放 GIL](https://docs.python.org/zh-cn/3.14/c-api/threads.html#thread-states-and-the-global-interpreter-lock)。线程 B 就有机会拿到 GIL，发出另一个请求。
 
 这样一来，两次网络请求等待响应的时间就可以重叠，顺利的话，1 秒多就能拿到两个结果。
+
+![线程 A 等网络响应时释放 GIL，线程 B 可以发出请求，两个线程等响应的时间能重叠](./images/python-concurrency-questions/gil-network-wait.svg)
 
 把任务换成用纯 Python 循环做大量计算，两个线程都得争着拿 GIL 执行字节码。即使机器有多个 CPU 核心，也很难靠增加线程数来加速这部分计算。有些 C 扩展会在计算期间释放 GIL，情况又不一样。
 
@@ -91,6 +99,8 @@ CPython 从 3.13 开始提供可选的[自由线程构建版](https://docs.pytho
 
 要统计实际耗时，可以在包装函数里先记下开始时间，执行 `await query_order()`，再记下结束时间。要是想在普通 Python 脚本里跑这次查询，可以用 [`asyncio.run(query_order())`](https://docs.python.org/zh-cn/3.14/library/asyncio-runner.html#asyncio.run)。它会创建事件循环，运行协程，最后做清理工作并关闭事件循环。
 
+![只计时调用 query_order 的过程，测到的只有协程创建时间。等查询返回再结束计时，才能测出约 300 毫秒的耗时](./images/python-concurrency-questions/coroutine-timing.svg)
+
 **在 FastAPI 的异步接口里，也可以用 `asyncio.run()` 吗？**
 
 不行。执行这个异步接口的线程里已经有一个事件循环在运行了，再调用 `asyncio.run()` 会抛出 `RuntimeError`。直接用 `await` 就行。
@@ -109,6 +119,8 @@ CPython 从 3.13 开始提供可选的[自由线程构建版](https://docs.pytho
 这里有个细节，**数据到了，任务 A 就能马上继续执行吗？**
 
 假如 B 此时正在用一个循环处理十万条订单，一直没有挂起，也没有执行完，A 就得等着。`asyncio` 采用的是[协作式调度](https://docs.python.org/zh-cn/3.14/library/asyncio-task.html#asyncio.Task)，同一个事件循环在同一时刻只运行一个任务。即使 A 等的只是一个 100 毫秒的定时器，也可能过了好几百毫秒才轮到它。
+
+![物流响应到达时 B 仍在处理十万条订单，B 交还执行权后，事件循环才处理 I/O，A 随后恢复](./images/python-concurrency-questions/event-loop-ready.svg)
 
 ### 执行到 await 时，当前协程一定会让出执行权吗？
 
@@ -174,6 +186,8 @@ asyncio.run(main())
 
 假设把 `/chat` 改成了 `def`，40 个请求正在等模型返回，占满了这 40 个名额。这时，异步接口 `/health` 依然可以很快返回。可要是给它加一个用 `def` 写的鉴权依赖呢？光是等着执行鉴权就得排队。调大 `asyncio` 的默认线程池也没用，鉴权等的是 AnyIO 的名额。
 
+![同一事件循环里 40 个同步聊天请求占满了 AnyIO 的名额，异步健康检查可以直接响应，加了同步鉴权依赖却要排队](./images/python-concurrency-questions/anyio-capacity.svg)
+
 再多问一句，**机器只有一个 CPU 核心，还有必要把耗时的计算移出事件循环吗？**
 
 有必要。假设一次计算要 2 秒，直接在事件循环里算，其他请求就可能跟着等 2 秒。把它放到另一个进程里，操作系统可以在两个进程之间分配 CPU 时间，事件循环还有机会响应其他请求。单核下计算本身未必更快，改善的是其他请求的响应时间。
@@ -190,13 +204,21 @@ asyncio.run(main())
 
 `asyncio.Task` 继承自 [`asyncio.Future`](https://docs.python.org/zh-cn/3.14/library/asyncio-future.html#asyncio.Future)。普通 Future 的结果通常由别的代码设置。Task 的结果取决于协程返回了什么，执行过程中抛出的异常也会记录在 Task 上。
 
+![Task 驱动查询协程，协程等待 Future 时挂起。异步库填入结果，事件循环再调度 Task，协程拿到订单](./images/python-concurrency-questions/task-future.svg)
+
 用过 Java [`Future`](../java/concurrent/completablefuture-intro.md#future-介绍) 的朋友要注意，调用 `get()` 可能会阻塞当前线程。换成 `asyncio.Future`，结果还没准备好就调用 `result()` 会直接抛出 `InvalidStateError`。想等结果，用 `await`。
 
 **两个地方都要用这笔订单的信息，可以把同一个协程对象 `await` 两次吗？**
 
-不可以。假设 `coro = query_order()`，第一次 `await coro` 已经执行完了，再次 `await coro` 会抛出 `RuntimeError: cannot reuse already awaited coroutine`。
+不可以。假设 `coro = query_order()`，第一次 `await coro` 已经成功，再次 `await coro` 会抛出 `RuntimeError: cannot reuse already awaited coroutine`。换成 Task，结果就不一样了。
 
-换成同一个 Task 就可以。第一次等待时查询已经成功，第二次 `await task` 可以直接拿到之前的结果，数据库只查了一次。写成两次 `await query_order()` 呢？每次都创建了新的协程对象，数据库就要查两次。
+| 等两次         | 第二次的结果   | 查询次数 |
+| -------------- | -------------- | -------- |
+| 同一个协程对象 | 报错           | 1 次     |
+| 同一个 Task    | 拿到上次的结果 | 1 次     |
+| 每次新建协程   | 拿到新结果     | 2 次     |
+
+所以，想复用第一次的查询结果，可以两次都写 `await task`。写两次 `await query_order()`，每次都会创建新的协程对象。
 
 ### 连续写三个 await，三个请求会并发执行吗？
 
@@ -250,6 +272,8 @@ async def main():
 
 可以用 `asyncio.as_completed()`，按完成顺序逐个取结果。为了知道查到的是哪笔订单，可以让每个查询一起返回订单号和物流信息。
 
+![as_completed 依次取到商品、价格和库存，gather 等齐后按传入顺序返回库存、价格和商品](./images/python-concurrency-questions/gather-order.svg)
+
 再换个需求，同一份数据在两个机房都有副本，谁先查到就用谁的。把两个查询任务交给 `asyncio.wait()`，设置 `return_when=asyncio.FIRST_COMPLETED`，就能在有任务完成时拿到两个集合，已完成的任务在 `done` 里，剩下的在 `pending` 里。从 `done` 里取一个结果就行了吧？
 
 这里还有个坑。**先完成的可能是先报错的。** 比如，机房 A 10 毫秒就返回了连接错误，机房 B 50 毫秒能返回数据。拿到 A 的错误就取消 B，原本能查到的数据也拿不到了。
@@ -264,7 +288,12 @@ async def main():
 
 **为什么在脚本里测试，商品查询一报错，库存查询也被取消了？**
 
-看看 `main()` 是不是跟着结束了。用 `asyncio.run(main())` 运行脚本，主协程退出后，`asyncio.run()` 收尾时会取消尚未完成的任务。可以在 `main()` 里捕获 `ValueError`，再等一下之前创建的库存查询任务，看看它能不能正常返回。
+看看 `main()` 是不是跟着结束了。用 `asyncio.run(main())` 跑同一个脚本，只改一处，看看库存查询的结果有什么不同。
+
+| 商品查询在第 100 毫秒报错后         | 库存查询会怎样                               |
+| ----------------------------------- | -------------------------------------------- |
+| `main()` 捕获异常，继续等待库存任务 | 第 300 毫秒拿到结果                          |
+| 异常传出 `main()`，主协程退出       | `asyncio.run()` 收尾时取消还没完成的库存任务 |
 
 还有个容易写错的地方。等你捕获了 `ValueError`，再对这次 [`gather()`](https://docs.python.org/zh-cn/3.14/library/asyncio-task.html#asyncio.gather) 返回的对象调用 `cancel()`，已经晚了。它已经结束，取消请求传不到仍在运行的库存查询任务。
 
@@ -301,6 +330,8 @@ Python 3.11 引入的[任务组（TaskGroup）](https://docs.python.org/zh-cn/3.
 3. 两个人都有资格。A 恢复执行，扣掉 1 张，余量变成 0。B 恢复执行，又扣掉 1 张，余量变成了 -1。
 
 整个过程只用了一个线程。问题出在**判断有余量和实际扣减之间，另一个任务有机会修改余量**。
+
+![任务 A 和 B 在挂起前都读到还剩 1 张券，恢复后先后扣减，余量从 1 变成 0，又变成负 1](./images/python-concurrency-questions/coupon-race.svg)
 
 如果资格校验跟余量无关，可以先查资格，等结果回来后，再把判断余量和扣减放在一起。对于同一事件循环上的这些任务，普通的同步代码连续执行，中间没有挂起点，其他任务就没机会插进来。要是这几步之间确实需要挂起，可以让所有操作这份数据的任务共用一把 [`asyncio.Lock`](https://docs.python.org/zh-cn/3.14/library/asyncio-sync.html#asyncio.Lock)，通过 `async with lock` 保护这段代码。
 
@@ -351,7 +382,12 @@ asyncio.run(main())
 
 不能。**并发数限制的是同一时刻有多少个请求在执行，请求速率限制的是一段时间内能发出多少个请求。**
 
-假设每次调用只要 10 毫秒，10 个名额一直有人用，忽略其他开销，1 秒钟就能发出约 1000 个请求。反过来，假设每个请求都要 5 秒才返回，同样 10 个名额，平均每秒只能完成 2 个请求。
+假设 10 个名额一直有人用，忽略其他开销。下游返回得越快，名额就能越早给下一个请求用。长期平均下来，差别有多大？
+
+| 每次调用耗时 | 单个名额每秒完成 | 合计每秒完成 |
+| ------------ | ---------------- | ------------ |
+| 10 毫秒      | 100 次           | 1000 次      |
+| 5 秒         | 0.2 次           | 2 次         |
 
 如果下游要求每秒最多发起 10 次请求，还要按对方的计数规则限制请求速率。比如，对方按最近 1 秒的请求数统计，可以用滑动窗口来控制。失败后重试也会发出新的请求，得一起算进去。
 
@@ -360,6 +396,8 @@ asyncio.run(main())
 假设每个进程只有一个事件循环，进程里的所有请求共用一个 `Semaphore(10)`。开 4 个进程，同时调用同一个下游的请求就可能有 40 个。假如对方给的是整个账号共用的额度，就得在多个进程和实例之间分配额度，或者交给统一的网关来控制。
 
 再看看前面的例子。信号量建在 `main()` 里面，只管这一批订单。要是把这个写法原样搬进接口，每次请求都会新建一个信号量。哪怕只有一个进程，两批订单一起查，也可能有 20 个查询同时执行。想让它们共用 10 个名额，可以在应用启动时创建信号量，后续请求复用它。
+
+![同一事件循环里，两批订单各建一个信号量最多可同时查 20 笔，共用一个信号量时合计最多查 10 笔](./images/python-concurrency-questions/semaphore-scope.svg)
 
 调用大模型接口时还可能碰到每分钟请求数（RPM）和每分钟 Token 数（TPM）的限制，具体可以看[大模型 API 调用中的限流和重试](../ai/llm-basis/llm-api-engineering.md)。
 
@@ -392,6 +430,8 @@ asyncio.run(main())
 
 不一定。到时间了，[`wait_for()`](https://docs.python.org/zh-cn/3.14/library/asyncio-task.html#asyncio.wait_for) 会请求取消正在等待的查询，接下来还得等查询处理这次取消。假设查询在 `finally` 里关闭连接又花了 200 毫秒，调用方拿到 `TimeoutError` 时，就已经过去 1.2 秒左右了。要是事件循环本身被同步代码阻塞了，连发出取消请求的时间都可能推迟。
 
+![等待物流 1 秒后请求取消，finally 关闭连接又用了 200 毫秒，调用方约 1.2 秒后收到 TimeoutError](./images/python-concurrency-questions/wait-for-cleanup.svg)
+
 **查订单和查物流加起来只能等 1 秒，怎么办？**
 
 可以用 Python 3.11 新增的 [`asyncio.timeout()`](https://docs.python.org/zh-cn/3.14/library/asyncio-task.html#asyncio.timeout)，把两次查询都放到 `async with asyncio.timeout(1)` 里面。`wait_for()` 限制的是等一次查询的时间，`timeout()` 可以给整段代码设置超时。
@@ -409,6 +449,8 @@ asyncio.run(main())
 假设用户打开订单详情页，接口先查订单，再拿快递单号查物流。给两个调用各设 3 秒超时，整个接口能在 3 秒内返回吗？
 
 咱们算一下。查订单用了 500 毫秒，等物流接口的并发名额用了 800 毫秒，还打算给组装和返回结果留 200 毫秒。等到真正发出物流请求时，**能用来查物流的时间就只剩 1.5 秒了**。
+
+![3 秒里查订单和排队已用 1.3 秒，预留 0.2 秒返回结果，查物流只剩 1.5 秒](./images/python-concurrency-questions/order-deadline.svg)
 
 写过 Go 的朋友可能用过 [`context.WithDeadline`](../go/go-concurrency-questions.md)。这里也可以在请求刚进来时就定好截止时间，后面每一步都按这个时间算。
 
@@ -474,6 +516,8 @@ asyncio.run(main())
 
 直接 `await` 同一个 Task 时，一个等待方被取消，取消请求可能传给共享任务，另一个等待方也会受影响。可以让各个等待方用 [`await asyncio.shield(task)`](https://docs.python.org/zh-cn/3.14/library/asyncio-task.html#asyncio.shield) 等结果。这样，等待方自己依然会收到 `CancelledError`，这次取消却不会传给共享任务。
 
+![取消 A 时，A 直接等待的 B、通过 gather 等待的 B 和因 A 取消而退出的任务组中的 B 都会收到取消请求。独立运行或受 shield 保护的 B 可继续执行](./images/python-concurrency-questions/cancel-propagation.svg)
+
 要是直接对共享任务调用 `task.cancel()`，`shield()` 就保护不了它了。负责创建共享任务的代码还得保存好任务引用，处理它的结果和异常，想好最后一个等待方也离开时，这个查询还有没有必要继续。
 
 ### ⭐️ 请求已经超时或者用户已经取消了，为什么后台任务还在运行？
@@ -493,6 +537,8 @@ asyncio.run(main())
 **如果要求两个同步调用绝对不能重叠，怎么改？**
 
 假设只有一个进程，可以在服务启动时给这个 SDK 建一个 `ThreadPoolExecutor(max_workers=1)`，所有请求都通过 `loop.run_in_executor()` 把调用提交到同一个线程池。A 的协程等了 1 秒就返回了，唯一的工作线程还在查 A。B 就算已经提交了，也得等到第 3 秒才能开始。
+
+![共用一个工作线程时，B 在第 1 秒提交，排队 2 秒，第 3 秒等 A 执行完才开始调用 SDK](./images/python-concurrency-questions/thread-pool-single.svg)
 
 如果 B 从第 1 秒提交后也只愿意等 1 秒呢？这时候 B 还在排队，超时后取消等待，排队的任务就有可能被取消，SDK 压根儿没收到 B 这次调用。A 和 B 的区别就在于，取消时工作线程有没有开始执行这次调用。
 

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="596" height="193" viewBox="0 0 596 193" lang="zh-CN" role="img" aria-labelledby="clty-title clty-desc">
+  <title id="clty-title">order 是谁的实例？Order 呢？</title>
+  <desc id="clty-desc">order 是 Order 的实例，Order 是 type 的实例。这里的 Order 使用默认元类。</desc>
+  <defs>
+    <marker id="clty-arr" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="#42637A"/>
+    </marker>
+  </defs>
+  <rect width="596" height="193" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <text x="298" y="38" text-anchor="middle" font-size="24" fill="#232A2B" font-weight="620" font-family="Menlo, Consolas, monospace" data-text-role="key">order = Order()</text>
+    <g id="clty-instance">
+      <rect x="16" y="65" width="118" height="81" rx="7" fill="#DCEFE6"/>
+      <text x="75" y="99" text-anchor="middle" font-size="23" fill="#125D4D" font-weight="680" font-family="Menlo, Consolas, monospace" data-text-role="key">order</text>
+      <text x="75" y="129" text-anchor="middle" font-size="17" fill="#125D4D" font-weight="590">实例</text>
+    </g>
+    <g id="clty-class">
+      <rect x="239" y="65" width="118" height="81" rx="7" fill="#E0EDF6"/>
+      <text x="298" y="99" text-anchor="middle" font-size="23" fill="#254F73" font-weight="680" font-family="Menlo, Consolas, monospace" data-text-role="key">Order</text>
+      <text x="298" y="129" text-anchor="middle" font-size="17" fill="#254F73" font-weight="590">类</text>
+    </g>
+    <g id="clty-metaclass">
+      <rect x="462" y="65" width="118" height="81" rx="7" fill="#FAEBCF"/>
+      <text x="521" y="99" text-anchor="middle" font-size="23" fill="#805019" font-weight="680" font-family="Menlo, Consolas, monospace" data-text-role="key">type</text>
+      <text x="521" y="129" text-anchor="middle" font-size="17" fill="#805019" font-weight="590">元类</text>
+    </g>
+    <path d="M138 118h96" fill="none" stroke="#42637A" stroke-width="1.9" marker-end="url(#clty-arr)"/>
+    <text x="186" y="97" text-anchor="middle" font-size="15" fill="#232A2B" font-weight="530" font-family="Menlo, Consolas, monospace">type(order)</text>
+    <path d="M361 118h96" fill="none" stroke="#42637A" stroke-width="1.9" marker-end="url(#clty-arr)"/>
+    <text x="409" y="97" text-anchor="middle" font-size="15" fill="#232A2B" font-weight="530" font-family="Menlo, Consolas, monospace">type(Order)</text>
+    <text x="17" y="178" text-anchor="start" font-size="15" fill="#465458" font-weight="450">沿箭头读出 type() 的返回值，注意大小写。</text>
+    <text x="579" y="178" text-anchor="end" font-size="14" fill="#465458" font-weight="650">JavaGuide</text>
+  </g>
+</svg>

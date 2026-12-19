@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="258" viewBox="0 0 640 258" lang="zh-CN" role="img" aria-labelledby="latency-title latency-desc">
+  <title id="latency-title">列表处理少花 80% 的时间，用户为什么只少等了 4%？</title>
+  <desc id="latency-desc">步骤依次执行，两条时间条比例一致。等待下游 1800 毫秒，其他操作 100 毫秒。列表处理由 100 毫秒缩短到 20 毫秒，接口总耗时从 2000 毫秒降到 1920 毫秒。同样省下 80 毫秒，相对列表处理时间为 80%，相对接口总耗时为 4%。</desc>
+  <rect width="640" height="258" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="latency-labels">
+      <text x="17" y="26" font-size="17" font-weight="620">各步骤依次执行</text>
+      <text x="622" y="26" text-anchor="end" fill="#465458">两次都等了 1.8 秒下游响应</text>
+      <text x="86" y="58" fill="#535957">其余 100 ms</text>
+      <path d="M98 63V73 M98 111V127" stroke="#818A87" stroke-width="1.6"/>
+      <text x="548" y="58" text-anchor="end" fill="#784910" font-weight="600">列表处理 100 ms</text>
+      <path d="M552 53H560V73" stroke="#9B672C" stroke-width="1.6" fill="none"/>
+    </g>
+    <g id="latency-before">
+      <text x="17" y="99" font-size="17" font-weight="580">优化前</text>
+      <rect x="86" y="74" width="24" height="36" rx="3" fill="#C2C9C7"/>
+      <rect x="110" y="74" width="432" height="36" fill="#DCE9F2"/>
+      <text x="326" y="98" text-anchor="middle" font-size="17" font-weight="600" fill="#264E70">等待下游 1800 ms</text>
+      <rect x="542" y="74" width="24" height="36" rx="2" fill="#DB963F"/>
+      <text x="622" y="99" text-anchor="end" font-size="19" font-weight="620">2 秒</text>
+    </g>
+    <g id="latency-after">
+      <text x="17" y="153" font-size="17" font-weight="580">优化后</text>
+      <rect x="86" y="128" width="24" height="36" rx="3" fill="#C2C9C7"/>
+      <rect x="110" y="128" width="432" height="36" fill="#DCE9F2"/>
+      <text x="326" y="152" text-anchor="middle" font-size="17" font-weight="600" fill="#264E70">等待下游 1800 ms</text>
+      <rect x="542" y="128" width="4.8" height="36" fill="#DB963F"/>
+      <rect x="546.8" y="128" width="19.2" height="36" rx="2" fill="none" stroke="#7E9690" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <text x="631" y="153" text-anchor="end" font-size="17" font-weight="620" fill="#135F4C">1.92 秒</text>
+      <path d="M544.4 165V179H532" stroke="#9B672C" stroke-width="1.6" fill="none"/>
+      <text x="525" y="185" text-anchor="end" fill="#784910" font-weight="600">列表处理 20 ms</text>
+    </g>
+    <g id="latency-comparison">
+      <path d="M17 197H623" stroke="#D4D7D1"/>
+      <text x="17" y="224" font-weight="600">同样省下 80 ms</text>
+      <text x="213" y="224" fill="#784910">列表耗时减少</text>
+      <text x="321" y="225" fill="#784910" font-size="25" font-weight="680" data-text-role="key">80%</text>
+      <text x="421" y="224" fill="#135F4C">总耗时减少</text>
+      <text x="513" y="225" fill="#135F4C" font-size="25" font-weight="680" data-text-role="key">4%</text>
+    </g>
+    <text x="622" y="246" text-anchor="end" font-size="14" font-weight="650" fill="#536262">JavaGuide</text>
+  </g>
+</svg>

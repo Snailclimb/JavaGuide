@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="236" viewBox="0 0 640 236" lang="zh-CN" role="img" aria-labelledby="budget-title budget-desc">
+  <title id="budget-title">总预算 3 秒，查物流还能等多久？</title>
+  <desc id="budget-desc">订单查询用时 0.5 秒，等待并发名额又用去 0.8 秒。留出 0.2 秒组装并返回，查询截止时间是请求开始后的 2.8 秒。从 1.3 秒发出物流请求到截止，剩余 1.5 秒。图中画的是时间预算。</desc>
+  <rect width="640" height="236" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" font-size="16" text-anchor="middle">
+    <text x="20" y="29" font-size="19" font-weight="630" text-anchor="start">订单详情接口 · 总预算 3 秒</text>
+    <text x="620" y="28" text-anchor="end" fill="#465458">组装和返回预留 0.2 秒</text>
+    <g id="budget-stages">
+      <rect x="20" y="82" width="100" height="68" rx="6" fill="#DFEAF4"/>
+      <rect x="120" y="82" width="160" height="68" rx="6" fill="#F8E9CC"/>
+      <rect x="280" y="82" width="300" height="68" rx="6" fill="#DAEEE5"/>
+      <rect x="580" y="82" width="40" height="68" rx="6" fill="#E3E5E1"/>
+      <text x="70" y="108" font-size="17" font-weight="600" fill="#284E70">查订单</text>
+      <text x="70" y="136" font-size="20" fill="#284E70">0.5 秒</text>
+      <text x="200" y="108" font-size="17" font-weight="600" fill="#764513">等并发名额</text>
+      <text x="200" y="136" font-size="20" fill="#764513">0.8 秒</text>
+      <text x="430" y="108" font-size="17" font-weight="600" fill="#15594A">查物流最多还能等</text>
+      <text x="430" y="139" font-size="26" font-weight="700" fill="#125D4D" data-text-role="key">1.5 秒</text>
+      <text x="600" y="111" fill="#4A5659">预</text>
+      <text x="600" y="133" fill="#4A5659">留</text>
+    </g>
+    <g id="budget-axis">
+      <path d="M20 152V161 M120 152V161 M280 69V161 M620 152V161" stroke="#788689" stroke-width="1.5" fill="none"/>
+      <path d="M580 68V161" stroke="#96381D" stroke-width="2"/>
+      <text x="280" y="61" font-size="16" fill="#125D4D" font-weight="600">发出物流请求</text>
+      <text x="580" y="61" font-size="16" fill="#96381D" font-weight="600">查询截止</text>
+      <text x="20" y="182" text-anchor="start">0</text>
+      <text x="120" y="182">0.5</text>
+      <text x="280" y="182" font-size="18" font-weight="600" fill="#15594A">1.3</text>
+      <text x="573" y="182" font-size="18" font-weight="600" fill="#96381D">2.8</text>
+      <text x="620" y="182">3</text>
+    </g>
+    <text x="20" y="219" text-anchor="start" font-size="17" fill="#465458">从请求进入时开始计时，等名额的 0.8 秒也要算进去。</text>
+    <text x="620" y="219" text-anchor="end" font-size="14" font-weight="650" fill="#536262">JavaGuide</text>
+  </g>
+</svg>

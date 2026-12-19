@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="300" viewBox="0 0 620 300" lang="zh-CN" role="img" aria-labelledby="route-order-title route-order-desc">
+  <title id="route-order-title">同样请求 GET /users/me，调换路由顺序后为什么从 422 变成了 200？</title>
+  <desc id="route-order-desc">FastAPI 按声明顺序选择路由。动态路径在前时，/users/{user_id} 已匹配，取出参数 me 后才校验整数类型，默认返回 422，不会再尝试下一条路由。固定路径在前时，/users/me 匹配成功，调用 get_me() 返回当前用户。</desc>
+  <rect width="620" height="300" rx="13" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#232A2B">
+    <g id="route-order-request">
+      <text x="18" y="30" font-family="Menlo, Consolas, monospace" font-size="21" font-weight="650"><tspan fill="#315570">GET</tspan> /users/<tspan fill="#8B5017">me</tspan></text>
+      <text x="602" y="29" text-anchor="end" fill="#465458">按声明顺序从上往下匹配</text>
+    </g>
+    <g id="route-order-dynamic">
+      <rect x="10" y="46" width="294" height="214" rx="10" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <text x="157" y="75" text-anchor="middle" font-size="19" font-weight="650">动态路径在前</text>
+      <g id="route-order-dynamic-paths">
+        <rect x="20" y="88" width="274" height="37" rx="6" fill="#DFEBF3"/>
+        <text x="32" y="113" font-family="Menlo, Consolas, monospace" font-size="18" font-weight="600">/users/<tspan fill="#824806">{user_id}</tspan></text>
+        <text x="282" y="113" text-anchor="end" fill="#265779" font-weight="650">选中</text>
+        <text x="32" y="151" font-family="Menlo, Consolas, monospace" font-size="18" fill="#606B6D">/users/me</text>
+        <text x="282" y="151" text-anchor="end" fill="#606B6D">跳过</text>
+      </g>
+      <path d="M21 164 H293" stroke="#D8D9D1"/>
+      <text x="157" y="191" text-anchor="middle" font-family="Menlo, Consolas, monospace" font-size="18" font-weight="580">user_id = <tspan fill="#824806">"me"</tspan></text>
+      <g id="route-order-invalid">
+        <rect x="20" y="204" width="274" height="46" rx="7" fill="#F9E9DE"/>
+        <text x="35" y="235" font-size="24" font-weight="700" data-text-role="key" fill="#96381D">422</text>
+        <text x="101" y="233" font-size="17" font-weight="550" fill="#893C23">"me" 无法转为 int</text>
+      </g>
+    </g>
+    <g id="route-order-static">
+      <rect x="316" y="46" width="294" height="214" rx="10" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <text x="463" y="75" text-anchor="middle" font-size="19" font-weight="650">固定路径在前</text>
+      <g id="route-order-static-paths">
+        <rect x="326" y="88" width="274" height="37" rx="6" fill="#DFEBF3"/>
+        <text x="338" y="113" font-family="Menlo, Consolas, monospace" font-size="18" font-weight="600">/users/<tspan fill="#824806">me</tspan></text>
+        <text x="588" y="113" text-anchor="end" fill="#265779" font-weight="650">选中</text>
+        <text x="338" y="151" font-family="Menlo, Consolas, monospace" font-size="18" fill="#606B6D">/users/{user_id}</text>
+        <text x="588" y="151" text-anchor="end" fill="#606B6D">跳过</text>
+      </g>
+      <path d="M327 164 H599" stroke="#D8D9D1"/>
+      <text x="463" y="191" text-anchor="middle" font-size="18" font-weight="580">调用 <tspan font-family="Menlo, Consolas, monospace">get_me()</tspan></text>
+      <g id="route-order-current-user">
+        <rect x="326" y="204" width="274" height="46" rx="7" fill="#DFEFE7"/>
+        <text x="341" y="235" font-size="24" font-weight="700" data-text-role="key" fill="#11604C">200</text>
+        <text x="407" y="233" font-family="Menlo, Consolas, monospace" font-size="17" font-weight="550" fill="#15594A">{"name": "小 G"}</text>
+      </g>
+    </g>
+    <text x="18" y="285" fill="#465458">先选定路由，再校验参数。校验失败也不会再试下一条路由。</text>
+    <text x="602" y="285" text-anchor="end" font-size="14" font-weight="650" fill="#536262">JavaGuide</text>
+  </g>
+</svg>

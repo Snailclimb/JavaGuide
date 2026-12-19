@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="258" viewBox="0 0 660 258" lang="zh-CN" role="img" aria-labelledby="stop-title stop-desc">
+  <title id="stop-title">容器只剩 30 秒，正在发送的文件能发完吗？</title>
+  <desc id="stop-desc">示例中，Uvicorn 收到 SIGTERM 后停止接受新连接。假设这时容器还剩 30 秒，Uvicorn 本身不会更早超时。第一种情况在期限内发完文件，清理资源后正常退出。第二种情况还需要 60 秒才能发完，进程在 30 秒后可能被强制结束，虚线表示尚未完成的部分。</desc>
+  <rect width="660" height="258" rx="13" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#232A2B" stroke-linecap="round">
+    <text x="16" y="28" font-size="17" font-weight="630">Uvicorn 收到 <tspan font-family="Menlo, Consolas, monospace">SIGTERM</tspan>，停止接受新连接</text>
+    <text x="643" y="28" text-anchor="end" fill="#465458">假设容器还剩 30 秒</text>
+    <g id="stop-deadline">
+      <path d="M112 79H636" fill="none" stroke="#7D8C8D" stroke-width="1.5"/>
+      <path d="M635 74L644 79L635 84Z" fill="#7D8C8D"/>
+      <path d="M112 73V212" stroke="#A4B1B5" stroke-dasharray="3 4"/>
+      <path d="M376 72V217" stroke="#AA4227" stroke-width="2" stroke-dasharray="5 4"/>
+      <text x="112" y="62" text-anchor="middle" font-size="17" fill="#315570">0 秒</text>
+      <text x="376" y="62" text-anchor="middle" fill="#96381D" font-size="21" font-weight="650">30 秒 · 宽限期结束</text>
+      <text x="643" y="62" text-anchor="end" font-size="17" fill="#465458">60 秒</text>
+    </g>
+    <g id="stop-finish" text-anchor="middle">
+      <text x="54" y="123" font-size="17" font-weight="620">来得及</text>
+      <rect x="112" y="94" width="134" height="44" rx="6" fill="#DFEBF3"/>
+      <rect x="248" y="94" width="63" height="44" rx="6" fill="#DFEFE7"/>
+      <rect x="313" y="94" width="55" height="44" rx="6" fill="#15594A"/>
+      <text x="179" y="122" font-size="18" fill="#315570" font-weight="580">发完文件</text>
+      <text x="279" y="122" font-size="18" fill="#15594A" font-weight="580">清理</text>
+      <text x="340" y="122" font-size="18" fill="#FFF" font-weight="600">退出</text>
+    </g>
+    <g id="stop-interrupted" text-anchor="middle">
+      <text x="54" y="173" font-size="17" font-weight="620">还需要</text>
+      <text x="54" y="199" font-size="22" font-weight="680" data-text-role="key">60 秒</text>
+      <rect x="112" y="156" width="262" height="52" rx="6" fill="#F9E6D9"/>
+      <rect x="379" y="156" width="261" height="52" rx="6" fill="none" stroke="#B96B54" stroke-width="1.6" stroke-dasharray="6 4"/>
+      <text x="238" y="189" fill="#893C23" font-size="20" font-weight="620">仍在发文件</text>
+      <text x="515" y="189" fill="#96381D" font-size="20" font-weight="620" data-text-role="key">还差 30 秒</text>
+      <circle cx="376" cy="182" r="13" fill="#AA4227"/>
+      <path d="M371 177L381 187M371 187L381 177" stroke="#FFF" stroke-width="2.5"/>
+      <path d="M376 146H396L408 134" fill="none" stroke="#AA4227" stroke-width="1.6"/>
+      <text x="417" y="140" text-anchor="start" fill="#96381D" font-size="17" font-weight="590">进程可能被强制结束</text>
+    </g>
+    <text x="16" y="242" fill="#465458" font-size="15">虚线框是来不及完成的部分。清理连接池和 HTTP 客户端也要留时间。</text>
+    <text x="643" y="242" text-anchor="end" font-size="14" fill="#536262" font-weight="650">JavaGuide</text>
+  </g>
+</svg>

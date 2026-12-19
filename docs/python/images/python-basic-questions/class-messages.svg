@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="268" viewBox="0 0 640 268" lang="zh-CN" role="img" aria-labelledby="msg-title msg-desc">
+  <title id="msg-title">给 a.messages 重新赋值，为什么 b.messages 里还有消息？</title>
+  <desc id="msg-desc">a 和 b 起初都没有自己的 messages 属性。先通过 a 追加“查物流”，两个实例读到的都是类上的同一个列表。再给 a.messages 赋一个新列表，a 读到自己的空列表，b 仍然从 ChatSession 类上读到含有“查物流”的列表。</desc>
+  <rect width="640" height="268" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <text x="17" y="28" font-size="17" font-weight="600">起初，a 和 b 共用类上的空列表 <tspan font-family="Menlo, Consolas, monospace" fill="#315570">ChatSession.messages</tspan></text>
+    <g id="msg-append">
+      <rect x="10" y="43" width="304" height="185" rx="10" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <path d="M20 43 H304 Q314 43 314 53 V87 H10 V53 Q10 43 20 43Z" fill="#E1ECF4"/>
+      <text x="162" y="71" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace" font-weight="600">a.messages.<tspan fill="#235574">append("查物流")</tspan></text>
+      <g fill="#315570" font-family="Menlo, Consolas, monospace" font-size="17">
+        <text x="21" y="131">a.messages</text>
+        <text x="21" y="196">b.messages</text>
+      </g>
+      <g text-anchor="middle" fill="#315570">
+        <rect id="msg-shared" data-node="true" x="162" y="100" width="141" height="115" rx="8" fill="#EDF3F7" stroke="#B7CAD7"/>
+        <text x="232.5" y="146" font-size="17">类属性</text>
+        <text x="232.5" y="179" font-size="24" font-weight="650" data-text-role="key">["查物流"]</text>
+      </g>
+      <g fill="none" stroke="#315570" stroke-width="2">
+        <path d="M129 125 H160" data-to="msg-shared" data-connector="true"/>
+        <path d="M129 190 H160" data-to="msg-shared" data-connector="true"/>
+        <path d="M153 120 L160 125 L153 130 M153 185 L160 190 L153 195"/>
+      </g>
+    </g>
+    <g id="msg-assign">
+      <rect x="326" y="43" width="304" height="185" rx="10" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <path d="M336 43 H620 Q630 43 630 53 V87 H326 V53 Q326 43 336 43Z" fill="#DFEFE7"/>
+      <text x="478" y="71" text-anchor="middle" font-size="17" font-family="Menlo, Consolas, monospace" font-weight="600">a.messages <tspan fill="#11604C">= []</tspan></text>
+      <g fill="#315570" font-family="Menlo, Consolas, monospace" font-size="17">
+        <text x="337" y="131">a.messages</text>
+        <text x="337" y="196">b.messages</text>
+      </g>
+      <g text-anchor="middle" fill="#11604C">
+        <rect id="msg-private" data-node="true" x="478" y="96" width="141" height="58" rx="8" fill="#EDF5EF" stroke="#AECFBD"/>
+        <text x="548.5" y="117">a 的实例属性</text>
+        <text x="548.5" y="144" font-family="Menlo, Consolas, monospace" font-size="24" font-weight="650" data-text-role="key">[]</text>
+      </g>
+      <g text-anchor="middle" fill="#315570">
+        <rect id="msg-original" data-node="true" x="478" y="161" width="141" height="58" rx="8" fill="#EDF3F7" stroke="#B7CAD7"/>
+        <text x="548.5" y="181">类属性</text>
+        <text x="548.5" y="210" font-size="24" font-weight="650" data-text-role="key">["查物流"]</text>
+      </g>
+      <g fill="none" stroke="#315570" stroke-width="2">
+        <path d="M445 125 H476" data-to="msg-private" data-connector="true"/>
+        <path d="M445 190 H476" data-to="msg-original" data-connector="true"/>
+        <path d="M469 120 L476 125 L469 130 M469 185 L476 190 L469 195"/>
+      </g>
+    </g>
+    <text x="17" y="254" fill="#465458" font-size="15">先往共享列表里追加消息，再给 a 单独分配一个空列表。</text>
+    <text x="622" y="254" text-anchor="end" font-size="14" font-weight="650" fill="#536262">JavaGuide</text>
+  </g>
+</svg>

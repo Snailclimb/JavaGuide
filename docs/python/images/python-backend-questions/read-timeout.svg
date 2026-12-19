@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="282" viewBox="0 0 640 282" lang="zh-CN" role="img" aria-labelledby="reti-title reti-desc">
+  <title id="reti-title">读取超时设成 10 秒，传 30 秒的文件会失败吗？</title>
+  <desc id="reti-desc">上游每秒都有新数据可以读取时，Nginx 可以连续传输 30 秒。若第 15 秒起一直没有数据，约第 25 秒会读超时，已经发给客户端的 200 状态码不会改变。</desc>
+  <rect width="640" height="282" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="reti-ruler">
+      <text x="42" y="34" text-anchor="middle" font-size="16" fill="#465458" font-weight="550">0 秒</text>
+      <path d="M42 44V178" fill="none" stroke="#CED6D5" stroke-width="1.25" stroke-dasharray="4 5"/>
+      <text x="134" y="34" text-anchor="middle" font-size="16" fill="#465458" font-weight="550">5 秒</text>
+      <path d="M134 44V178" fill="none" stroke="#CED6D5" stroke-width="1.25" stroke-dasharray="4 5"/>
+      <text x="226" y="34" text-anchor="middle" font-size="16" fill="#465458" font-weight="550">10 秒</text>
+      <path d="M226 44V178" fill="none" stroke="#CED6D5" stroke-width="1.25" stroke-dasharray="4 5"/>
+      <text x="318" y="34" text-anchor="middle" font-size="16" fill="#465458" font-weight="550">15 秒</text>
+      <path d="M318 44V178" fill="none" stroke="#CED6D5" stroke-width="1.25" stroke-dasharray="4 5"/>
+      <text x="410" y="34" text-anchor="middle" font-size="16" fill="#465458" font-weight="550">20 秒</text>
+      <path d="M410 44V178" fill="none" stroke="#CED6D5" stroke-width="1.25" stroke-dasharray="4 5"/>
+      <text x="501.99999999999994" y="34" text-anchor="middle" font-size="16" fill="#465458" font-weight="550">25 秒</text>
+      <path d="M501.99999999999994 44V178" fill="none" stroke="#CED6D5" stroke-width="1.25" stroke-dasharray="4 5"/>
+      <text x="594" y="34" text-anchor="middle" font-size="16" fill="#465458" font-weight="550">30 秒</text>
+      <path d="M594 44V178" fill="none" stroke="#CED6D5" stroke-width="1.25" stroke-dasharray="4 5"/>
+    </g>
+    <g id="reti-ok">
+      <rect x="38" y="53" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="56.4" y="53" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="74.8" y="53" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="93.19999999999999" y="53" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="111.6" y="53" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="130" y="53" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="148.39999999999998" y="53" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="166.79999999999998" y="53" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="185.2" y="53" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="203.6" y="53" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="222" y="53" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="240.39999999999998" y="53" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="258.79999999999995" y="53" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="277.2" y="53" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="295.59999999999997" y="53" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="314" y="53" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="332.4" y="53" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="350.79999999999995" y="53" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="369.2" y="53" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="387.59999999999997" y="53" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="406" y="53" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="424.4" y="53" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="442.79999999999995" y="53" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="461.2" y="53" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="479.59999999999997" y="53" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="497.99999999999994" y="53" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="516.4" y="53" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="534.8" y="53" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="553.1999999999999" y="53" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="571.5999999999999" y="53" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="590" y="53" width="8" height="30" rx="3" fill="#337966"/>
+      <text x="43" y="112" text-anchor="start" font-size="18" fill="#125D4D" font-weight="600">每秒都读到数据</text>
+      <text x="598" y="112" text-anchor="end" font-size="20" fill="#125D4D" font-weight="650" data-text-role="key">30 秒，下载完成</text>
+    </g>
+    <g id="reti-timeout">
+      <rect x="38" y="147" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="56.4" y="147" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="74.8" y="147" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="93.19999999999999" y="147" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="111.6" y="147" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="130" y="147" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="148.39999999999998" y="147" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="166.79999999999998" y="147" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="185.2" y="147" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="203.6" y="147" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="222" y="147" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="240.39999999999998" y="147" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="258.79999999999995" y="147" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="277.2" y="147" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="295.59999999999997" y="147" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="314" y="147" width="8" height="30" rx="3" fill="#337966"/>
+      <rect x="322" y="147" width="180" height="30" rx="1" fill="#FBE5DC"/>
+      <text x="412" y="169" text-anchor="middle" font-size="17" fill="#9A3B20" font-weight="600">10 秒没有新数据</text>
+      <path d="M502 138V187" fill="none" stroke="#9A3B20" stroke-width="3"/>
+      <text x="43" y="211" text-anchor="start" font-size="17" fill="#465458" font-weight="550">15 秒，最后一次读到数据</text>
+      <text x="598" y="211" text-anchor="end" font-size="20" fill="#9A3B20" font-weight="650" data-text-role="key">约 25 秒，读取超时</text>
+      <text x="598" y="239" text-anchor="end" font-size="17" fill="#9A3B20" font-weight="550">客户端拿到的文件不完整</text>
+    </g>
+    <text x="17" y="267" text-anchor="start" font-size="15" fill="#465458" font-weight="450">假设 Nginx 已经发出了 200 响应头，读取超时为 10 秒。</text>
+    <text x="623" y="267" text-anchor="end" font-size="14" fill="#465458" font-weight="650">JavaGuide</text>
+  </g>
+</svg>

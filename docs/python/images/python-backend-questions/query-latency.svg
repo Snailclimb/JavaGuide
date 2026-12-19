@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="648" height="246" viewBox="0 0 648 246" lang="zh-CN" role="img" aria-labelledby="ql-title ql-desc">
+  <title id="ql-title">命中主键索引，为什么更新订单 1001 还要等？</title>
+  <desc id="ql-desc">事务 A 更新订单 1001 后，还没提交就去调用外部接口，期间仍持有这笔订单的行锁。事务 B 按主键定位到同一行后等待获取行锁。示例中，A 提交释放锁后，B 获得锁才继续更新。</desc>
+  <rect width="648" height="246" rx="13" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <text x="16" y="28" font-size="18" font-weight="620">两个事务都要更新订单 1001</text>
+    <text x="631" y="27" fill="#465458" text-anchor="end">同一行，按主键查找</text>
+    <g id="ql-time">
+      <path d="M86 69H626" stroke="#7D8C8D" stroke-width="1.5"/>
+      <path d="M624 64L633 69L624 74Z" fill="#7D8C8D"/>
+      <text x="42" y="75" text-anchor="middle" fill="#465458">时间</text>
+      <text x="86" y="56" fill="#315570" font-weight="590">A 加锁</text>
+      <text x="482" y="56" fill="#15594A" text-anchor="middle" font-weight="625">A 提交，释放锁</text>
+      <circle cx="86" cy="69" r="4" fill="#315570"/>
+      <circle cx="482" cy="69" r="4" fill="#15594A"/>
+      <path d="M482 76V205" stroke="#27816E" stroke-width="1.7" stroke-dasharray="4 4"/>
+    </g>
+    <g id="ql-transaction-a" text-anchor="middle">
+      <text x="42" y="116" font-size="18" font-weight="630">事务 A</text>
+      <rect x="86" y="83" width="127" height="48" rx="6" fill="#DFEBF3"/>
+      <rect x="215" y="83" width="265" height="48" rx="6" fill="#FAE8C6"/>
+      <text x="149" y="113" fill="#315570" font-size="17" font-weight="590">更新订单</text>
+      <text x="348" y="114" fill="#784910" font-size="18" font-weight="590">等待外部接口返回</text>
+      <path d="M86 135V144H480V135" stroke="#A86A20" stroke-width="1.7" fill="none"/>
+      <rect x="184" y="133" width="198" height="24" fill="#FAF9F6"/>
+      <text x="283" y="150" fill="#784910" font-size="16" font-weight="600">一直持有订单 1001 的行锁</text>
+    </g>
+    <g id="ql-transaction-b" text-anchor="middle">
+      <text x="42" y="190" font-size="18" font-weight="630">事务 B</text>
+      <rect x="214" y="161" width="105" height="46" rx="6" fill="#DFEBF3"/>
+      <rect x="321" y="161" width="159" height="46" rx="6" fill="#F9E6D9"/>
+      <rect x="484" y="161" width="147" height="46" rx="6" fill="#DFEFE7"/>
+      <text x="266" y="190" fill="#315570" font-size="17" font-weight="580">主键定位</text>
+      <text x="400" y="192" fill="#96381D" font-size="24" font-weight="660" data-text-role="key">等待行锁</text>
+      <text x="557" y="190" fill="#15594A" font-size="18" font-weight="600">拿到锁，更新</text>
+    </g>
+    <text x="16" y="233" fill="#465458" font-size="15">A 在等外部接口，即使没有执行 SQL，也会让 B 等锁。</text>
+    <text x="631" y="233" text-anchor="end" font-size="14" fill="#536262" font-weight="650">JavaGuide</text>
+  </g>
+</svg>

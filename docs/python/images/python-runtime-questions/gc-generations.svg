@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="282" viewBox="0 0 640 282" lang="zh-CN" role="img" aria-labelledby="gens-title gens-desc">
+  <title id="gens-title">回收第 1 代时，第 0 代的列表会去哪儿？</title>
+  <desc id="gens-desc">在 CPython 3.14.6 中，假设两个空列表各只有一个强引用，期间没有其他回收。先创建 a，执行 gc.collect(0) 后它进入第 1 代。再创建 b，执行 gc.collect(1)，第 1 代的 a 和第 0 代的 b 都进入第 2 代。删除 a 后，它的引用计数归零，无须等待第 2 代回收。</desc>
+  <defs>
+    <marker id="gens-a" viewBox="0 0 9 9" refX="8.5" refY="4.5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 9 4.5 0 9Z" fill="#315570"/>
+    </marker>
+    <marker id="gens-b" viewBox="0 0 9 9" refX="8.5" refY="4.5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 9 4.5 0 9Z" fill="#17705B"/>
+    </marker>
+  </defs>
+  <rect width="640" height="282" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <text x="17" y="26" font-size="17" font-weight="620">CPython 3.14.6</text>
+    <text x="622" y="26" text-anchor="end" fill="#465458">每个列表只有一个强引用，期间无其他回收</text>
+    <g id="gens-stages" text-anchor="middle">
+      <g font-size="17" font-family="Menlo, Consolas, monospace" font-weight="600">
+        <text x="148" y="57">a = []</text>
+        <text x="330" y="57">gc.collect(0)</text>
+        <text x="528" y="57">gc.collect(1)</text>
+      </g>
+      <g fill="#465458" font-size="15">
+        <text x="148" y="80">新建列表 a</text>
+        <text x="330" y="80">只查第 0 代，再建 b = []</text>
+        <text x="528" y="80">一起查第 0、1 代</text>
+      </g>
+    </g>
+    <g id="gens-rows">
+      <rect x="13" y="93" width="614" height="43" rx="7" fill="#EDEDE7"/>
+      <rect x="13" y="140" width="614" height="43" rx="7" fill="#EDEDE7"/>
+      <rect x="13" y="187" width="614" height="43" rx="7" fill="#EDEDE7"/>
+      <g font-size="17" font-weight="600" fill="#455557">
+        <text x="24" y="121">第 0 代</text>
+        <text x="24" y="168">第 1 代</text>
+        <text x="24" y="215">第 2 代</text>
+      </g>
+      <path d="M96 94V229 M228 94V229 M430 94V229" stroke="#B8C3C0" stroke-dasharray="4 5" fill="none"/>
+    </g>
+    <g id="gens-list-a">
+      <path d="M173 114L302 160" stroke="#315570" stroke-width="2.2" fill="none" data-from="gens-a0" data-to="gens-a1" marker-end="url(#gens-a)"/>
+      <path d="M355 161L473 208" stroke="#315570" stroke-width="2.2" fill="none" data-from="gens-a1" data-to="gens-a2" marker-end="url(#gens-a)"/>
+      <g fill="#315570">
+        <rect id="gens-a0" data-node="true" x="124" y="97" width="48" height="35" rx="10"/>
+        <rect id="gens-a1" data-node="true" x="306" y="144" width="48" height="35" rx="10"/>
+        <rect id="gens-a2" data-node="true" x="477" y="191" width="48" height="35" rx="10"/>
+      </g>
+      <g text-anchor="middle" fill="#FFFFFF" font-family="Menlo, Consolas, monospace" font-size="24" font-weight="650" data-text-role="key">
+        <text x="148" y="122">a</text>
+        <text x="330" y="169">a</text>
+        <text x="501" y="216">a</text>
+      </g>
+    </g>
+    <g id="gens-list-b">
+      <path d="M355 114L555 189" stroke="#17705B" stroke-width="2.2" fill="none" data-from="gens-b0" data-to="gens-b2" marker-end="url(#gens-b)"/>
+      <rect id="gens-b0" data-node="true" x="306" y="97" width="48" height="35" rx="10" fill="#17705B"/>
+      <rect id="gens-b2" data-node="true" x="531" y="191" width="48" height="35" rx="10" fill="#17705B"/>
+      <g text-anchor="middle" fill="#FFFFFF" font-family="Menlo, Consolas, monospace" font-size="24" font-weight="650" data-text-role="key">
+        <text x="330" y="122">b</text>
+        <text x="555" y="216">b</text>
+      </g>
+    </g>
+    <text x="17" y="262" font-size="16" fill="#465458">此时执行 <tspan font-family="Menlo, Consolas, monospace" fill="#96381D" font-weight="600">del a</tspan>，列表引用计数归零，无须等第 2 代回收。</text>
+    <text x="622" y="262" text-anchor="end" font-size="14" font-weight="650" fill="#536262">JavaGuide</text>
+  </g>
+</svg>

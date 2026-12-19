@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="646" height="265" viewBox="0 0 646 265" lang="zh-CN" role="img" aria-labelledby="tafu-title tafu-desc">
+  <title id="tafu-title">异步查询订单，谁负责让协程继续执行？</title>
+  <desc id="tafu-desc">查询协程由 Task 驱动。协程等待还未完成的 Future 时挂起。异步库收到数据并设置结果，事件循环再调度 Task，协程从等待处继续。</desc>
+  <defs>
+    <marker id="tafu-arr" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="#42637A"/>
+    </marker>
+  </defs>
+  <rect width="646" height="265" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <text x="323" y="33" text-anchor="middle" font-size="20" fill="#232A2B" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">task = asyncio.create_task(query_order())</text>
+    <g id="tafu-task">
+      <rect x="17" y="54" width="282" height="168" rx="7" fill="#E0EDF6"/>
+      <text x="158" y="84" text-anchor="middle" font-size="21" fill="#254F73" font-weight="650" data-text-role="key">Task 驱动查询协程</text>
+      <rect x="30" y="98" width="256" height="49" rx="7" fill="#FFFEFB"/>
+      <text x="158" y="129" text-anchor="middle" font-size="19" fill="#254F73" font-weight="600" font-family="Menlo, Consolas, monospace">order = await future</text>
+      <text x="158" y="176" text-anchor="middle" font-size="18" fill="#232A2B" font-weight="550">等待期间挂起</text>
+      <text x="158" y="204" text-anchor="middle" font-size="18" fill="#125D4D" font-weight="650">恢复后拿到订单</text>
+    </g>
+    <g id="tafu-future">
+      <rect x="424" y="54" width="205" height="168" rx="7" fill="#DCEFE6"/>
+      <text x="526" y="84" text-anchor="middle" font-size="22" fill="#125D4D" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">Future</text>
+      <rect x="436" y="98" width="181" height="37" rx="7" fill="#FFFEFB"/>
+      <text x="526" y="123" text-anchor="middle" font-size="18" fill="#465458" font-weight="570">结果还没到</text>
+      <text x="526" y="158" text-anchor="middle" font-size="16" fill="#232A2B" font-weight="500">异步库调用</text>
+      <text x="526" y="182" text-anchor="middle" font-size="18" fill="#125D4D" font-weight="600" font-family="Menlo, Consolas, monospace">set_result()</text>
+      <text x="526" y="208" text-anchor="middle" font-size="18" fill="#125D4D" font-weight="650">结果已就绪</text>
+    </g>
+    <g id="tafu-wait">
+      <path d="M303 120H418" fill="none" stroke="#42637A" stroke-width="1.9" marker-end="url(#tafu-arr)"/>
+      <text x="360" y="108" text-anchor="middle" font-size="17" fill="#254F73" font-weight="620">等待</text>
+      <path d="M418 200H303" fill="none" stroke="#42637A" stroke-width="1.9" marker-end="url(#tafu-arr)"/>
+      <text x="360" y="188" text-anchor="middle" font-size="17" fill="#125D4D" font-weight="620">安排唤醒</text>
+    </g>
+    <text x="17" y="250" text-anchor="start" font-size="15" fill="#465458" font-weight="450">Future 完成后，等事件循环调度到这个 Task，协程才继续。</text>
+    <text x="629" y="250" text-anchor="end" font-size="14" fill="#465458" font-weight="650">JavaGuide</text>
+  </g>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="606" height="228" viewBox="0 0 606 228" lang="zh-CN" role="img" aria-labelledby="scpr-title scpr-desc">
+  <title id="scpr-title">运行 python app.py 会多出几个进程？</title>
+  <desc id="scpr-desc">终端启动一个解释器进程。脚本 app.py 在这个进程中执行，脚本里读到的进程号就是解释器的进程号。</desc>
+  <defs>
+    <marker id="scpr-arr" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="#42637A"/>
+    </marker>
+  </defs>
+  <rect width="606" height="228" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="scpr-terminal">
+      <rect x="15" y="54" width="220" height="100" rx="7" fill="#243341"/>
+      <rect x="28" y="66" width="10" height="10" rx="5" fill="#FB997C"/>
+      <rect x="44" y="66" width="10" height="10" rx="5" fill="#F7D48D"/>
+      <rect x="60" y="66" width="10" height="10" rx="5" fill="#8FD3B6"/>
+      <text x="31" y="102" text-anchor="start" font-size="20" fill="#FFFEFB" font-weight="580" font-family="Menlo, Consolas, monospace" data-text-role="key">$ python app.py</text>
+      <text x="31" y="136" text-anchor="start" font-size="23" fill="#8FD3B6" font-weight="680" font-family="Menlo, Consolas, monospace" data-text-role="key">4217</text>
+    </g>
+    <g id="scpr-interpreter">
+      <rect x="302" y="16" width="288" height="175" rx="7" fill="#E0EDF6"/>
+      <text x="446" y="48" text-anchor="middle" font-size="20" fill="#254F73" font-weight="630" data-text-role="key">Python 进程</text>
+      <text x="446" y="76" text-anchor="middle" font-size="19" fill="#254F73" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">PID 4217</text>
+      <rect x="317" y="87" width="258" height="94" rx="7" fill="#FFFEFB"/>
+      <text x="446" y="110" text-anchor="middle" font-size="18" fill="#232A2B" font-weight="620" font-family="Menlo, Consolas, monospace">app.py</text>
+      <text x="446" y="138" text-anchor="middle" font-size="18" fill="#232A2B" font-weight="520" font-family="Menlo, Consolas, monospace">import os</text>
+      <text x="446" y="165" text-anchor="middle" font-size="19" fill="#125D4D" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">print(os.getpid())</text>
+    </g>
+    <path d="M238 99H298" fill="none" stroke="#42637A" stroke-width="1.9" marker-end="url(#scpr-arr)"/>
+    <text x="268" y="87" text-anchor="middle" font-size="16" fill="#465458" font-weight="570">启动</text>
+    <path d="M316 145H274V134H238" fill="none" stroke="#42637A" stroke-width="1.9" marker-end="url(#scpr-arr)"/>
+    <text x="17" y="213" text-anchor="start" font-size="15" fill="#465458" font-weight="450">假设脚本没有另起进程，进程号 4217 仅作示例。</text>
+    <text x="589" y="213" text-anchor="end" font-size="14" fill="#465458" font-weight="650">JavaGuide</text>
+  </g>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="638" height="234" viewBox="0 0 638 234" lang="zh-CN" role="img" aria-labelledby="thposi-title thposi-desc">
+  <title id="thposi-title">把 SDK 调用都交给同一个工作线程，B 何时开始？</title>
+  <desc id="thposi-desc">协程 A 在第 1 秒超时，同一时刻 B 提交并排队。唯一的工作线程在第 3 秒才执行完 A，此时才可开始 B。B 愿意等待，且调用耗时 1 秒。</desc>
+  <rect width="638" height="234" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <text x="319" y="32" text-anchor="middle" font-size="21" fill="#232A2B" font-weight="640" font-family="Menlo, Consolas, monospace" data-text-role="key">ThreadPoolExecutor(max_workers=1)</text>
+    <g id="thposi-ticks">
+      <text x="132" y="65" text-anchor="middle" font-size="16" fill="#465458" font-weight="580">0 秒</text>
+      <path d="M132 75V194" fill="none" stroke="#CED6D5" stroke-width="1.4" stroke-dasharray="4 4"/>
+      <text x="249" y="65" text-anchor="middle" font-size="16" fill="#465458" font-weight="580">1 秒</text>
+      <path d="M249 75V194" fill="none" stroke="#91A29D" stroke-width="1.4" stroke-dasharray="4 4"/>
+      <text x="366" y="65" text-anchor="middle" font-size="16" fill="#465458" font-weight="580">2 秒</text>
+      <path d="M366 75V194" fill="none" stroke="#CED6D5" stroke-width="1.4" stroke-dasharray="4 4"/>
+      <text x="483" y="65" text-anchor="middle" font-size="16" fill="#465458" font-weight="580">3 秒</text>
+      <path d="M483 75V194" fill="none" stroke="#91A29D" stroke-width="1.4" stroke-dasharray="4 4"/>
+      <text x="600" y="65" text-anchor="middle" font-size="16" fill="#465458" font-weight="580">4 秒</text>
+      <path d="M600 75V194" fill="none" stroke="#CED6D5" stroke-width="1.4" stroke-dasharray="4 4"/>
+    </g>
+    <g id="thposi-caller">
+      <text x="69" y="108" text-anchor="middle" font-size="17" fill="#232A2B" font-weight="580">等待结果</text>
+      <rect x="132" y="82" width="117" height="39" rx="7" fill="#FBE5DC"/>
+      <text x="190" y="108" text-anchor="middle" font-size="17" fill="#9A3B20" font-weight="630">A 等 1 秒</text>
+      <rect x="249" y="82" width="234" height="39" rx="7" fill="#FAEBCF"/>
+      <text x="366" y="108" text-anchor="middle" font-size="19" fill="#805019" font-weight="630" data-text-role="key">B 排队 2 秒</text>
+      <rect x="483" y="82" width="117" height="39" rx="7" fill="#E0EDF6"/>
+      <text x="541" y="108" text-anchor="middle" font-size="17" fill="#254F73" font-weight="600">B 等结果</text>
+    </g>
+    <g id="thposi-sdk">
+      <text x="69" y="172" text-anchor="middle" font-size="17" fill="#232A2B" font-weight="580">工作线程</text>
+      <rect x="132" y="144" width="351" height="42" rx="7" fill="#DCEFE6"/>
+      <text x="307" y="172" text-anchor="middle" font-size="20" fill="#125D4D" font-weight="680" data-text-role="key">执行 A，耗时 3 秒</text>
+      <rect x="483" y="144" width="117" height="42" rx="7" fill="#E0EDF6"/>
+      <text x="541" y="172" text-anchor="middle" font-size="20" fill="#254F73" font-weight="650" data-text-role="key">执行 B</text>
+    </g>
+    <text x="17" y="219" text-anchor="start" font-size="15" fill="#465458" font-weight="450">第 1 秒 A 等待超时，B 提交。假设 B 愿意等到结果。</text>
+    <text x="621" y="219" text-anchor="end" font-size="14" fill="#465458" font-weight="650">JavaGuide</text>
+  </g>
+</svg>
