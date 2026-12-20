@@ -163,7 +163,7 @@ POST /refunds
 
 OpenTelemetry 已经提供 GenAI 语义约定，覆盖模型、Agent 和部分工作流操作。当前 Agent Span 文档包含 `invoke_agent`、`invoke_workflow`、`plan`、`execute_tool` 等操作名。
 
-不过，截至本文编写时，[OpenTelemetry GenAI 语义约定](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/README.md)和 [Agent Span 约定](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md)仍标记为 `Development`。这意味着属性和命名还有调整的可能。
+不过，截至本文编写时，[OpenTelemetry GenAI 语义约定](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/README.md)和 [Agent Span 约定](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/invoke-agent.md)仍标记为 `Development`。这意味着属性和命名还有调整的可能。
 
 工程上可以优先复用已经定义的通用字段，再为业务阶段增加自己的命名空间，例如 `ai.rag.*`、`ai.guardrail.*`。同时把约定版本写进埋点库，升级时集中适配，不要把厂商私有字段直接当成稳定标准散落在业务代码里。
 
@@ -778,8 +778,8 @@ Trace 还原“系统做了什么”，Evaluation 判断“做得好不好”。
 ## 参考资料
 
 - [OpenTelemetry：Generative AI Semantic Conventions](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/README.md)
-- [OpenTelemetry：Semantic Conventions for GenAI Agent Spans](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md)
-- [OpenTelemetry：Semantic Conventions for GenAI Metrics](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-metrics.md)
+- [OpenTelemetry：Semantic Conventions for GenAI Agent Spans](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/invoke-agent.md)
+- [OpenTelemetry：Semantic Conventions for GenAI Metrics](https://github.com/open-telemetry/semantic-conventions-genai/tree/main/docs/gen-ai/registry/metrics)
 - [OpenTelemetry：Java API 与 Context 传播](https://opentelemetry.io/docs/languages/java/api/)
 - [OpenTelemetry：Java Agent Instrumentation Annotations](https://opentelemetry.io/docs/zero-code/java/agent/annotations/)
 - [OpenTelemetry Collector：Tail Sampling Processor](https://explorer.opentelemetry.io/collector/components/contrib-tailsamplingprocessor?type=processor)
