@@ -145,6 +145,10 @@ export const aiCoding = arraySidebar([
         text: "Kimi K3：全栈开发与 Java 改造",
         link: "cases/kimi-k3",
       },
+      {
+        text: "Codex + Blender 实战：从一张照片到 3D 模型",
+        link: "cases/codex-blender",
+      },
     ],
   },
 ]);

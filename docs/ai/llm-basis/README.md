@@ -33,6 +33,7 @@ sidebar: false
 2. [大模型 API 调用工程实践](./llm-api-engineering.md)介绍如何接收流式响应、处理超时和限流，以及哪些请求可以重试。
 3. [大模型结构化输出详解](./structured-output-function-calling.md)以工单分类和订单查询为例，介绍 JSON Schema、结构化输出和工具调用。
 4. [AI 应用评测体系](./llm-evaluation.md)介绍如何构建评测集、比较两个版本的回答，并找出改动后反而答错的问题。
+5. [大模型怎么选？](./llm-model-selection.md)介绍如何比较模型的回答质量、响应速度和成本，以及为什么用户提问的比例变了，选型结论也会变。
 
 ## 高频问题
 

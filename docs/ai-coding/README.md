@@ -111,6 +111,7 @@ AI 生成的代码，一定要过测试、审查和可回滚的提交管理。�
 - [DeepSeek V4 + Claude Code 实战](./cases/deepseek-v4-claude-code.md)：实测代码审计、Flyway 集成、多模型协同这些更贴近项目的任务。
 - [MiniMax M3 + Claude Code 实战](./cases/cc-m3.md)：用线上 Redis SCAN 故障排查、SCAN 游标算法跨语言复刻、监控面板搭建三个案例实测 M3。
 - [Kimi K3 多场景实战](./cases/kimi-k3.md)：通过热点追踪系统、Java 项目改造和 3A 游戏 Demo，实测 K3 处理长程任务、多模态和复杂工程交付的表现。
+- [Codex + Blender 实战：从一张照片到 3D 模型](./cases/codex-blender.md)：从一张照片还原书桌，调整手机支架的槽宽，再换个机位拍仙鹤转身。
 - [IDEA + CC GUI 插件实战](./project/cc-guide.md)：想在 IDEA 里用 GUI 管 Claude Code 和 Codex，可以看这个开源插件案例。
 
 ## 高频问题

@@ -9,6 +9,9 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
   "ai-coding/practices/claudecode-commands.md": {
     "simplify-parallel-review.svg": [584, 272],
   },
+  "ai/agent/agent-basis.md": {
+    "llm-vs-ai-agent.webp": [480, 320],
+  },
   "ai/framework/agentscope-java.md": {
     "agent-timeout-background-task.webp": [480, 320],
     "runtime-context-agent-state.webp": [480, 320],
