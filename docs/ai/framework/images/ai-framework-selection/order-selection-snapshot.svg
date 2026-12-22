@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="206" viewBox="0 0 480 206" role="img" lang="zh-CN" aria-labelledby="order-selection-snapshot-title order-selection-snapshot-desc">
+  <title id="order-selection-snapshot-title">用户说的第二副耳机是哪一单？</title>
+  <desc id="order-selection-snapshot-desc">同样选第 2 笔，按展示时的列表选中 B，按刷新后的列表却选中 A。</desc>
+  <rect width="480" height="206" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="order-selection-snapshot-header">
+      <text x="18" y="30" text-anchor="start" font-size="17" font-weight="650" fill="#232A2B">用户选了第 2 笔订单</text>
+      <text x="462" y="30" text-anchor="end" font-size="15" font-weight="500" fill="#535E60">selectedPosition = 2</text>
+      <path d="M18 45H462" stroke="#D8D9D1" stroke-width="1.3" fill="none"/>
+    </g>
+    <g id="order-selection-snapshot-positions">
+      <text x="183" y="70" text-anchor="middle" font-size="15" font-weight="500" fill="#535E60">第 1 笔</text>
+      <text x="264" y="70" text-anchor="middle" font-size="16" font-weight="650" fill="#315570">第 2 笔</text>
+    </g>
+    <g id="order-selection-snapshot-displayed">
+      <text x="18" y="106" text-anchor="start" font-size="16" font-weight="550" fill="#232A2B">展示给用户时</text>
+      <rect x="147" y="80" width="72" height="40" rx="7" fill="#EFEFEA"/>
+      <text x="183" y="106" text-anchor="middle" font-size="18" font-weight="500" fill="#535E60">A</text>
+      <rect x="228" y="80" width="72" height="40" rx="7" fill="#DDEFE5" stroke="#216A53" stroke-width="1.3"/>
+      <text x="264" y="107" text-anchor="middle" font-size="20" font-weight="650" fill="#216A53" data-text-role="key">B</text>
+      <path d="M308 100H338" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M333 96.4L338 100L333 103.6" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <text x="353" y="106" text-anchor="start" font-size="18" font-weight="650" fill="#216A53" data-text-role="key">用户要选 B</text>
+    </g>
+    <g id="order-selection-snapshot-refreshed">
+      <text x="18" y="164" text-anchor="start" font-size="16" font-weight="550" fill="#232A2B">重新查询后</text>
+      <rect x="147" y="138" width="72" height="40" rx="7" fill="#EFEFEA"/>
+      <text x="183" y="164" text-anchor="middle" font-size="18" font-weight="500" fill="#535E60">C</text>
+      <rect x="228" y="138" width="72" height="40" rx="7" fill="#F9E5DF" stroke="#A24334" stroke-width="1.3"/>
+      <text x="264" y="165" text-anchor="middle" font-size="20" font-weight="650" fill="#A24334" data-text-role="key">A</text>
+      <path d="M308 158H338" stroke="#A24334" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M333 154.4L338 158L333 161.6" stroke="#A24334" stroke-width="1.9" fill="none"/>
+      <text x="353" y="164" text-anchor="start" font-size="18" font-weight="650" fill="#A24334" data-text-role="key">选错了 A</text>
+    </g>
+  </g>
+</svg>

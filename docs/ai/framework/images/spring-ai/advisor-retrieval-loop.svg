@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="242" viewBox="0 0 480 242" role="img" lang="zh-CN" aria-labelledby="advisor-retrieval-loop-title advisor-retrieval-loop-desc">
+  <title id="advisor-retrieval-loop-title">检索 Advisor 在工具循环的哪一侧？</title>
+  <desc id="advisor-retrieval-loop-desc">模型调用两轮时，放在工具循环内的检索执行两次，放在循环外的检索只执行一次。</desc>
+  <rect width="480" height="242" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="advisor-retrieval-loop-inside">
+      <text x="18" y="25" text-anchor="start" font-size="18" font-weight="650" fill="#315570" data-text-role="key">检索 2 次</text>
+      <text x="462" y="25" text-anchor="end" font-size="16" font-weight="600" fill="#232A2B">工具循环内检索</text>
+      <rect x="16" y="44" width="448" height="64" rx="10" fill="none" stroke="#869998" stroke-width="1.3" stroke-dasharray="5 4"/>
+      <rect x="30" y="36" width="164" height="16" rx="0" fill="#FAF9F6"/>
+      <text x="112" y="49" text-anchor="middle" font-size="15" font-weight="550" fill="#535E60">ToolCallingAdvisor</text>
+      <rect x="28" y="60" width="66" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="61" y="83.6" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">检索</text>
+      <path d="M99 78H112" stroke="#535E60" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M107 74.4L112 78L107 81.6" stroke="#535E60" stroke-width="1.9" fill="none"/>
+      <rect x="117" y="60" width="66" height="36" rx="7" fill="#EFEFEA"/>
+      <text x="150" y="83.6" text-anchor="middle" font-size="16" font-weight="620" fill="#232A2B">模型</text>
+      <path d="M188 78H201" stroke="#535E60" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M196 74.4L201 78L196 81.6" stroke="#535E60" stroke-width="1.9" fill="none"/>
+      <rect x="206" y="60" width="66" height="36" rx="7" fill="#F9EDCF"/>
+      <text x="239" y="83.6" text-anchor="middle" font-size="16" font-weight="620" fill="#815619">查单</text>
+      <path d="M277 78H290" stroke="#535E60" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M285 74.4L290 78L285 81.6" stroke="#535E60" stroke-width="1.9" fill="none"/>
+      <rect x="295" y="60" width="66" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="328" y="83.6" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">检索</text>
+      <path d="M366 78H379" stroke="#535E60" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M374 74.4L379 78L374 81.6" stroke="#535E60" stroke-width="1.9" fill="none"/>
+      <rect x="384" y="60" width="66" height="36" rx="7" fill="#EFEFEA"/>
+      <text x="417" y="83.6" text-anchor="middle" font-size="16" font-weight="620" fill="#232A2B">模型</text>
+    </g>
+    <g id="advisor-retrieval-loop-outside">
+      <text x="18" y="138" text-anchor="start" font-size="18" font-weight="650" fill="#315570" data-text-role="key">检索 1 次</text>
+      <text x="462" y="138" text-anchor="end" font-size="16" font-weight="600" fill="#232A2B">工具循环外检索</text>
+      <rect x="119" y="157" width="345" height="64" rx="10" fill="none" stroke="#869998" stroke-width="1.3" stroke-dasharray="5 4"/>
+      <rect x="133" y="149" width="164" height="16" rx="0" fill="#FAF9F6"/>
+      <text x="215" y="162" text-anchor="middle" font-size="15" font-weight="550" fill="#535E60">ToolCallingAdvisor</text>
+      <rect x="17" y="173" width="68" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="51" y="196.6" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">检索</text>
+      <path d="M90 191H131" stroke="#535E60" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M126 187.4L131 191L126 194.6" stroke="#535E60" stroke-width="1.9" fill="none"/>
+      <rect x="136" y="173" width="68" height="36" rx="7" fill="#EFEFEA"/>
+      <text x="170" y="196.6" text-anchor="middle" font-size="16" font-weight="620" fill="#232A2B">模型</text>
+      <path d="M209 191H253" stroke="#535E60" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M248 187.4L253 191L248 194.6" stroke="#535E60" stroke-width="1.9" fill="none"/>
+      <rect x="258" y="173" width="68" height="36" rx="7" fill="#F9EDCF"/>
+      <text x="292" y="196.6" text-anchor="middle" font-size="16" font-weight="620" fill="#815619">查单</text>
+      <path d="M331 191H375" stroke="#535E60" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M370 187.4L375 191L370 194.6" stroke="#535E60" stroke-width="1.9" fill="none"/>
+      <rect x="380" y="173" width="68" height="36" rx="7" fill="#EFEFEA"/>
+      <text x="414" y="196.6" text-anchor="middle" font-size="16" font-weight="620" fill="#232A2B">模型</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="244" viewBox="0 0 480 244" role="img" lang="zh-CN" aria-labelledby="interrupt-timing-title interrupt-timing-desc">
+  <title id="interrupt-timing-title">同样收到中断请求，补寄单提交了吗？</title>
+  <desc id="interrupt-timing-desc">第一次等待模型时中断，尚未提交补寄单，第二次等待时中断，提交工具早已返回单号 B26。</desc>
+  <rect width="480" height="244" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="interrupt-timing-header">
+      <text x="18" y="30" text-anchor="start" font-size="17" font-weight="650" fill="#232A2B">同一张确认单 D17</text>
+      <text x="462" y="30" text-anchor="end" font-size="15" font-weight="500" fill="#535E60">中断时机与提交次数</text>
+      <path d="M18 45H462" stroke="#D8D9D1" stroke-width="1.3" fill="none"/>
+    </g>
+    <g id="interrupt-timing-stages">
+      <text x="73" y="74" text-anchor="middle" font-size="16" font-weight="500" fill="#535E60">等模型回复</text>
+      <text x="207" y="74" text-anchor="middle" font-size="16" font-weight="500" fill="#535E60">提交补寄单</text>
+      <text x="337" y="74" text-anchor="middle" font-size="16" font-weight="500" fill="#535E60">等模型回复</text>
+    </g>
+    <g id="interrupt-timing-before-submit">
+      <rect x="18" y="94" width="110" height="28" rx="5" fill="#E3ECF2"/>
+      <rect x="134" y="94" width="146" height="28" rx="5" fill="#EFEFEA"/>
+      <rect x="286" y="94" width="102" height="28" rx="5" fill="#EFEFEA"/>
+      <text x="73" y="151" text-anchor="middle" font-size="15" font-weight="600" fill="#A24334">中断</text>
+      <path d="M73 89v40" stroke="#A24334" stroke-width="2.1" fill="none"/>
+      <circle cx="73" cy="108" r="7" fill="#A24334"/>
+      <path d="M70 108h6" stroke="#FFFEFA" stroke-width="2.2" fill="none"/>
+      <text x="207" y="113.5" text-anchor="middle" font-size="15" font-weight="500" fill="#535E60">尚未提交</text>
+      <text x="462" y="114" text-anchor="end" font-size="18" font-weight="650" fill="#232A2B" data-text-role="key">0 次</text>
+    </g>
+    <g id="interrupt-timing-after-submit">
+      <rect x="18" y="174" width="110" height="28" rx="5" fill="#E3ECF2"/>
+      <rect x="134" y="174" width="146" height="28" rx="5" fill="#DDEFE5"/>
+      <rect x="286" y="174" width="102" height="28" rx="5" fill="#E3ECF2"/>
+      <text x="337" y="231" text-anchor="middle" font-size="15" font-weight="600" fill="#A24334">中断</text>
+      <path d="M337 169v40" stroke="#A24334" stroke-width="2.1" fill="none"/>
+      <circle cx="337" cy="188" r="7" fill="#A24334"/>
+      <path d="M334 188h6" stroke="#FFFEFA" stroke-width="2.2" fill="none"/>
+      <text x="207" y="193.5" text-anchor="middle" font-size="15" font-weight="620" fill="#216A53">提交成功 · B26</text>
+      <text x="462" y="194" text-anchor="end" font-size="18" font-weight="650" fill="#216A53" data-text-role="key">1 次</text>
+      <text x="462" y="74" text-anchor="end" font-size="16" font-weight="600" fill="#232A2B">提交</text>
+    </g>
+  </g>
+</svg>

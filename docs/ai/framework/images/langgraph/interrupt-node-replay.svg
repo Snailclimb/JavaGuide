@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="250" viewBox="0 0 480 250" role="img" lang="zh-CN" aria-labelledby="interrupt-node-replay-title interrupt-node-replay-desc">
+  <title id="interrupt-node-replay-title">恢复时会重新进入 approve 节点</title>
+  <desc id="interrupt-node-replay-desc">编辑只确认一次，approve 从头执行两次，第二次到达 interrupt() 时才得到 True，写在它前面的通知可能重复发送。</desc>
+  <rect width="480" height="250" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="interrupt-node-replay-first">
+      <text x="18" y="30" text-anchor="start" font-size="18" font-weight="650" fill="#315570" data-text-role="key">首次进入 approve</text>
+      <text x="462" y="30" text-anchor="end" font-size="15" font-weight="500" fill="#535E60">第 2 版稿件</text>
+      <rect x="18" y="45" width="120" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="78" y="68.6" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">读取版本号</text>
+      <path d="M143 63H172" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M167 59.4L172 63L167 66.6" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="177" y="45" width="126" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="240" y="68.6" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">interrupt()</text>
+      <path d="M308 63H337" stroke="#815619" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M332 59.4L337 63L332 66.6" stroke="#815619" stroke-width="1.9" fill="none"/>
+      <rect x="342" y="45" width="120" height="36" rx="7" fill="#F9EDCF"/>
+      <text x="402" y="68.6" text-anchor="middle" font-size="16" font-weight="620" fill="#815619">暂停等确认</text>
+    </g>
+    <g id="interrupt-node-replay-resume">
+      <path d="M402 86V105Q402 114 393 114H87Q78 114 78 123V161" stroke="#815619" stroke-width="1.8" fill="none" stroke-dasharray="5 4" data-connector="true"/>
+      <path d="M74 156l4 5 4 -5" stroke="#815619" stroke-width="1.8" fill="none"/>
+      <rect x="111" y="96" width="263" height="34" rx="7" fill="#FAF9F6"/>
+      <text x="242" y="119" text-anchor="middle" font-size="15" font-weight="620" fill="#815619">编辑同意 · Command(resume=True)</text>
+    </g>
+    <g id="interrupt-node-replay-second">
+      <text x="462" y="151" text-anchor="end" font-size="18" font-weight="650" fill="#216A53" data-text-role="key">从头进入 approve</text>
+      <rect x="18" y="166" width="120" height="36" rx="7" fill="#DDEFE5"/>
+      <text x="78" y="189.6" text-anchor="middle" font-size="16" font-weight="620" fill="#216A53">再读版本号</text>
+      <path d="M143 184H172" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M167 180.4L172 184L167 187.6" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <rect x="177" y="166" width="126" height="36" rx="7" fill="#DDEFE5"/>
+      <text x="240" y="189.6" text-anchor="middle" font-size="16" font-weight="620" fill="#216A53">interrupt()</text>
+      <path d="M308 184H337" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M332 180.4L337 184L332 187.6" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <rect x="342" y="166" width="120" height="36" rx="7" fill="#DDEFE5"/>
+      <text x="402" y="189.25" text-anchor="middle" font-size="15" font-weight="620" fill="#216A53">更新 approved</text>
+      <text x="78" y="231" text-anchor="middle" font-size="15" font-weight="600" fill="#815619">重新执行前半段</text>
+      <text x="240" y="231" text-anchor="middle" font-size="18" font-weight="650" fill="#216A53" data-text-role="key">返回 True</text>
+    </g>
+  </g>
+</svg>

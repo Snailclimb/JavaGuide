@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="284" viewBox="0 0 480 284" role="img" lang="zh-CN" aria-labelledby="routing-output-keys-title routing-output-keys-desc">
+  <title id="routing-output-keys-title">汇总节点从哪里读取子 Agent 的回答？</title>
+  <desc id="routing-output-keys-desc">售后和发票都执行后，汇总节点按 outputKey 读取回答，缺少发票输出键时只能取到换货答复。</desc>
+  <rect width="480" height="284" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="routing-output-keys-header">
+      <text x="54" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="#232A2B">分支</text>
+      <text x="201" y="30" text-anchor="middle" font-size="17" font-weight="650" fill="#232A2B">outputKey</text>
+      <text x="395" y="30" text-anchor="middle" font-size="16" font-weight="600" fill="#232A2B">汇总结果</text>
+      <path d="M18 45H462" stroke="#D8D9D1" stroke-width="1.3" fill="none"/>
+    </g>
+    <g id="routing-output-keys-with-keys">
+      <rect x="18" y="60" width="72" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="54" y="83.6" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">售后</text>
+      <rect x="18" y="110" width="72" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="54" y="133.6" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">发票</text>
+      <path d="M95 78H120" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M115 74.4L120 78L115 81.6" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <path d="M95 128H120" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M115 124.4L120 128L115 131.6" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="125" y="60" width="152" height="36" rx="7" fill="#DDEFE5"/>
+      <text x="201" y="83.6" text-anchor="middle" font-size="16" font-weight="620" fill="#216A53">returnAnswer</text>
+      <rect x="125" y="110" width="152" height="36" rx="7" fill="#DDEFE5"/>
+      <text x="201" y="133.6" text-anchor="middle" font-size="16" font-weight="620" fill="#216A53">invoiceAnswer</text>
+      <path d="M282 78H301V128H282" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M301 103H325" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M320 99.4L325 103L320 106.6" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <rect x="330" y="60" width="132" height="86" rx="7" fill="#DDEFE5"/>
+      <text x="396" y="94" text-anchor="middle" font-size="16" font-weight="550" fill="#216A53">模型汇总</text>
+      <text x="396" y="122" text-anchor="middle" font-size="18" font-weight="650" fill="#216A53" data-text-role="key">换货和发票</text>
+    </g>
+    <g id="routing-output-keys-missing-key">
+      <path d="M18 163H462" stroke="#D8D9D1" stroke-width="1.3" fill="none"/>
+      <rect x="18" y="180" width="72" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="54" y="203.6" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">售后</text>
+      <path d="M95 198H120" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M115 194.4L120 198L115 201.6" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="125" y="180" width="152" height="36" rx="7" fill="#DDEFE5"/>
+      <text x="201" y="203.6" text-anchor="middle" font-size="16" font-weight="620" fill="#216A53">returnAnswer</text>
+      <rect x="18" y="230" width="72" height="36" rx="7" fill="#F9EDCF"/>
+      <text x="54" y="253.6" text-anchor="middle" font-size="16" font-weight="620" fill="#815619">发票</text>
+      <path d="M95 248H120" stroke="#815619" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M115 244.4L120 248L115 251.6" stroke="#815619" stroke-width="1.9" fill="none"/>
+      <rect x="125" y="230" width="152" height="36" rx="7" fill="#F9EDCF"/>
+      <text x="201" y="253.6" text-anchor="middle" font-size="16" font-weight="620" fill="#815619">未配置</text>
+      <path d="M282 198H298Q302 198 302 202V219Q302 223 306 223H325" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M320 219.4L325 223L320 226.6" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <path d="M282 248H302" stroke="#815619" stroke-width="1.8" fill="none" stroke-dasharray="4 4" data-connector="true"/>
+      <path d="M302 240V256" stroke="#815619" stroke-width="2.4" fill="none"/>
+      <rect x="330" y="180" width="132" height="86" rx="7" fill="#F9EDCF"/>
+      <text x="396" y="214" text-anchor="middle" font-size="16" font-weight="500" fill="#815619">直接返回</text>
+      <text x="396" y="242" text-anchor="middle" font-size="18" font-weight="650" fill="#815619" data-text-role="key">只有换货</text>
+    </g>
+  </g>
+</svg>

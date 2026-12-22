@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="264" viewBox="0 0 520 264" role="img" lang="zh-CN" aria-labelledby="vector-store-lookup-title vector-store-lookup-desc">
+  <title id="vector-store-lookup-title">向量存储没有保存文本时，原文从哪里取？</title>
+  <desc id="vector-store-lookup-desc">向量检索返回向量 ID 和分数，VectorStoreIndex 根据索引结构找到节点 ID，再从 Document Store 取回原文。</desc>
+  <rect width="520" height="264" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="vector-store-lookup-index">
+      <text x="18" y="32" text-anchor="start" font-size="18" font-weight="650" fill="#232A2B">VectorStoreIndex</text>
+      <text x="502" y="32" text-anchor="end" font-size="15" font-weight="500" fill="#535E60">向量存储不保存原文</text>
+      <path d="M18 46H502" stroke="#D8D9D1" stroke-width="1.3" fill="none"/>
+    </g>
+    <g id="vector-store-lookup-store-0">
+      <rect x="16" y="62" width="148" height="69" rx="7" fill="#E3ECF2"/>
+      <text x="90" y="90" text-anchor="middle" font-size="16" font-weight="640" fill="#315570">Vector Store</text>
+      <text x="90" y="115" text-anchor="middle" font-size="15" font-weight="500" fill="#232A2B">向量和检索数据</text>
+      <path d="M90 137V179" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M86 174l4 5 4 -5" stroke="#315570" stroke-width="1.8" fill="none"/>
+      <rect x="51" y="144" width="78" height="25" rx="3" fill="#FAF9F6"/>
+      <text x="90" y="162" text-anchor="middle" font-size="15" font-weight="500" fill="#315570">检索</text>
+      <rect x="16" y="185" width="148" height="55" rx="7" fill="#FFFEFA" stroke="#D8D9D1" stroke-width="1.3"/>
+      <text x="90" y="219" text-anchor="middle" font-size="18" font-weight="650" fill="#315570" data-text-role="key">向量 ID 和分数</text>
+      <path d="M168 212H182" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M177 208.4L182 212L177 215.6" stroke="#315570" stroke-width="1.9" fill="none"/>
+    </g>
+    <g id="vector-store-lookup-store-1">
+      <rect x="186" y="62" width="148" height="69" rx="7" fill="#E3ECF2"/>
+      <text x="260" y="90" text-anchor="middle" font-size="16" font-weight="640" fill="#315570">Index Store</text>
+      <text x="260" y="115" text-anchor="middle" font-size="15" font-weight="500" fill="#232A2B">索引中的 ID 映射</text>
+      <path d="M260 137V179" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M256 174l4 5 4 -5" stroke="#315570" stroke-width="1.8" fill="none"/>
+      <rect x="221" y="144" width="78" height="25" rx="3" fill="#FAF9F6"/>
+      <text x="260" y="162" text-anchor="middle" font-size="15" font-weight="500" fill="#315570">查映射</text>
+      <rect x="186" y="185" width="148" height="55" rx="7" fill="#FFFEFA" stroke="#D8D9D1" stroke-width="1.3"/>
+      <text x="260" y="219" text-anchor="middle" font-size="18" font-weight="650" fill="#315570" data-text-role="key">节点 ID</text>
+      <path d="M338 212H352" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M347 208.4L352 212L347 215.6" stroke="#315570" stroke-width="1.9" fill="none"/>
+    </g>
+    <g id="vector-store-lookup-store-2">
+      <rect x="356" y="62" width="148" height="69" rx="7" fill="#DDEFE5"/>
+      <text x="430" y="90" text-anchor="middle" font-size="16" font-weight="640" fill="#216A53">Document Store</text>
+      <text x="430" y="115" text-anchor="middle" font-size="15" font-weight="500" fill="#232A2B">节点内容</text>
+      <path d="M430 137V179" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M426 174l4 5 4 -5" stroke="#216A53" stroke-width="1.8" fill="none"/>
+      <rect x="391" y="144" width="78" height="25" rx="3" fill="#FAF9F6"/>
+      <text x="430" y="162" text-anchor="middle" font-size="15" font-weight="500" fill="#216A53">读取</text>
+      <rect x="356" y="185" width="148" height="55" rx="7" fill="#FFFEFA" stroke="#D8D9D1" stroke-width="1.3"/>
+      <text x="430" y="219" text-anchor="middle" font-size="18" font-weight="650" fill="#216A53" data-text-role="key">节点原文</text>
+    </g>
+  </g>
+</svg>

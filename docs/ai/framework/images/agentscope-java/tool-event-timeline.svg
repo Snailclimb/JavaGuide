@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="272" viewBox="0 0 520 272" role="img" lang="zh-CN" aria-labelledby="tool-event-timeline-title tool-event-timeline-desc">
+  <title id="tool-event-timeline-title">工具请求生成完了，补寄单就创建好了吗？</title>
+  <desc id="tool-event-timeline-desc">ToolCallEndEvent 表示模型已输出工具请求，随后程序才进入 submit，ToolResultEndEvent 只说明结果已输出完，还要看结果里有没有补寄单号。</desc>
+  <rect width="520" height="272" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="tool-event-timeline-events">
+      <text x="18" y="30" text-anchor="start" font-size="17" font-weight="650" fill="#232A2B">这次调用的关键事件</text>
+      <text x="502" y="30" text-anchor="end" font-size="15" font-weight="550" fill="#535E60">此时发生了什么？</text>
+      <path d="M18 44H502" stroke="#D8D9D1" stroke-width="1.3" fill="none"/>
+      <path d="M27 74V173" stroke="#D8D9D1" stroke-width="2" fill="none"/>
+      <circle cx="27" cy="72" r="10" fill="#FAF9F6"/>
+      <circle cx="27" cy="72" r="6" fill="#315570"/>
+      <text x="46" y="78" text-anchor="start" font-size="17" font-weight="640" fill="#315570">ToolCallEndEvent</text>
+      <path d="M232 72H265" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M260 68.4L265 72L260 75.6" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <text x="284" y="78" text-anchor="start" font-size="16" font-weight="550" fill="#232A2B">模型已给出工具名和参数</text>
+      <circle cx="27" cy="120" r="10" fill="#FAF9F6"/>
+      <circle cx="27" cy="120" r="6" fill="#815619"/>
+      <text x="46" y="126" text-anchor="start" font-size="17" font-weight="640" fill="#815619">进入 submit 方法</text>
+      <path d="M232 120H265" stroke="#815619" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M260 116.4L265 120L260 123.6" stroke="#815619" stroke-width="1.9" fill="none"/>
+      <text x="284" y="126" text-anchor="start" font-size="16" font-weight="550" fill="#232A2B">程序开始提交确认单 D17</text>
+      <circle cx="27" cy="168" r="10" fill="#FAF9F6"/>
+      <circle cx="27" cy="168" r="6" fill="#216A53"/>
+      <text x="46" y="174" text-anchor="start" font-size="17" font-weight="640" fill="#216A53">ToolResultEndEvent</text>
+      <path d="M232 168H265" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M260 164.4L265 168L260 171.6" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <text x="284" y="174" text-anchor="start" font-size="16" font-weight="550" fill="#232A2B">工具结果已输出完</text>
+    </g>
+    <g id="tool-event-timeline-outcomes">
+      <path d="M363 182V194H136V206M363 194H385V206" stroke="#535E60" stroke-width="1.5" fill="none" data-connector="true"/>
+      <path d="M132 201l4 5 4 -5M381 201l4 5 4 -5" stroke="#535E60" stroke-width="1.7" fill="none"/>
+      <rect x="18" y="211" width="236" height="43" rx="7" fill="#DDEFE5"/>
+      <rect x="266" y="211" width="236" height="43" rx="7" fill="#F9EDCF"/>
+      <text x="136" y="239" text-anchor="middle" font-size="18" font-weight="650" fill="#216A53" data-text-role="key">返回 B26 · 已建单</text>
+      <text x="384" y="239" text-anchor="middle" font-size="18" font-weight="650" fill="#815619" data-text-role="key">确认单过期 · 提交失败</text>
+    </g>
+  </g>
+</svg>

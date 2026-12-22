@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="224" viewBox="0 0 480 224" role="img" lang="zh-CN" aria-labelledby="pending-writes-recovery-title pending-writes-recovery-desc">
+  <title id="pending-writes-recovery-title">第 1 版审核中断后如何恢复？</title>
+  <desc id="pending-writes-recovery-desc">原任务恢复时复用技术审核已保存的写入，只重跑超时的文字审核，取得两份意见后再汇总。</desc>
+  <rect width="480" height="224" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="pending-writes-recovery-header">
+      <text x="18" y="30" text-anchor="start" font-size="17" font-weight="650" fill="#232A2B">第 1 版稿件</text>
+      <text x="462" y="30" text-anchor="end" font-size="15" font-weight="500" fill="#535E60">thread_id = review-42</text>
+      <path d="M18 45H462" stroke="#D8D9D1" stroke-width="1.3" fill="none"/>
+    </g>
+    <g id="pending-writes-recovery-stages">
+      <text x="91" y="71" text-anchor="middle" font-size="15" font-weight="500" fill="#535E60">任务退出前</text>
+      <text x="266" y="71" text-anchor="middle" font-size="15" font-weight="500" fill="#535E60">恢复原任务后</text>
+      <text x="427" y="71" text-anchor="middle" font-size="15" font-weight="500" fill="#535E60">下一步</text>
+    </g>
+    <g id="pending-writes-recovery-reuse">
+      <rect x="18" y="84" width="146" height="46" rx="7" fill="#DDEFE5"/>
+      <text x="91" y="113" text-anchor="middle" font-size="16" font-weight="620" fill="#216A53">技术意见已保存</text>
+      <path d="M171 107H191" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M186 103.4L191 107L186 110.6" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <rect x="198" y="84" width="136" height="46" rx="7" fill="#DDEFE5"/>
+      <text x="266" y="113" text-anchor="middle" font-size="18" font-weight="650" fill="#216A53" data-text-role="key">沿用技术意见</text>
+    </g>
+    <g id="pending-writes-recovery-retry">
+      <rect x="18" y="153" width="146" height="46" rx="7" fill="#F9EDCF"/>
+      <text x="91" y="182" text-anchor="middle" font-size="16" font-weight="620" fill="#815619">文字审核超时</text>
+      <path d="M171 176H191" stroke="#815619" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M186 172.4L191 176L186 179.6" stroke="#815619" stroke-width="1.9" fill="none"/>
+      <rect x="198" y="153" width="136" height="46" rx="7" fill="#E3ECF2"/>
+      <text x="266" y="182" text-anchor="middle" font-size="18" font-weight="650" fill="#315570" data-text-role="key">重跑文字审核</text>
+    </g>
+    <g id="pending-writes-recovery-join">
+      <path d="M340 107H354Q362 107 362 115V168Q362 176 354 176H340" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M362 142H390" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M385 138.4L390 142L385 145.6" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="396" y="107" width="66" height="70" rx="7" fill="#E3ECF2"/>
+      <text x="429" y="136" text-anchor="middle" font-size="17" font-weight="650" fill="#315570">汇总</text>
+      <text x="429" y="159" text-anchor="middle" font-size="17" font-weight="650" fill="#315570">意见</text>
+    </g>
+  </g>
+</svg>

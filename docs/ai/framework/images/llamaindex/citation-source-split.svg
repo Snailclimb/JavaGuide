@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="240" viewBox="0 0 480 240" role="img" lang="zh-CN" aria-labelledby="citation-source-split-title citation-source-split-desc">
+  <title id="citation-source-split-title">两个检索节点，为什么有三条引用？</title>
+  <desc id="citation-source-split-desc">第 6 页的节点 A 分成 Source 1 和 Source 2，均沿用 1.0 分，第 9 页的节点 B 对应 Source 3，沿用 0.8 分。</desc>
+  <rect width="480" height="240" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="citation-source-split-header">
+      <text x="86" y="30" text-anchor="middle" font-size="17" font-weight="650" fill="#232A2B">检索到的节点</text>
+      <text x="265" y="30" text-anchor="middle" font-size="17" font-weight="650" fill="#232A2B">按行切分后的材料</text>
+      <text x="434" y="30" text-anchor="middle" font-size="15" font-weight="500" fill="#535E60">分数</text>
+      <path d="M18 46H462" stroke="#D8D9D1" stroke-width="1.3" fill="none"/>
+    </g>
+    <g id="citation-source-split-node-a">
+      <rect x="18" y="60" width="136" height="103" rx="7" fill="#E3ECF2"/>
+      <text x="86" y="105" text-anchor="middle" font-size="18" font-weight="650" fill="#315570" data-text-role="key">节点 A</text>
+      <text x="86" y="131" text-anchor="middle" font-size="16" font-weight="500" fill="#315570">第 6 页</text>
+      <path d="M160 111H172V83H188M172 111V140H188" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M183 79.4L188 83L183 86.6" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <path d="M183 136.4L188 140L183 143.6" stroke="#315570" stroke-width="1.9" fill="none"/>
+    </g>
+    <g id="citation-source-split-node-b">
+      <rect x="18" y="174" width="136" height="46" rx="7" fill="#DDEFE5"/>
+      <text x="62" y="203" text-anchor="middle" font-size="18" font-weight="650" fill="#216A53" data-text-role="key">节点 B</text>
+      <text x="120" y="203" text-anchor="middle" font-size="15" font-weight="500" fill="#216A53">第 9 页</text>
+      <path d="M160 197H188" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M183 193.4L188 197L183 200.6" stroke="#216A53" stroke-width="1.9" fill="none"/>
+    </g>
+    <g id="citation-source-split-source-1">
+      <rect x="194" y="60" width="268" height="46" rx="7" fill="#FFFEFA" stroke="#D8D9D1" stroke-width="1.3"/>
+      <text x="241" y="89" text-anchor="middle" font-size="17" font-weight="650" fill="#315570">Source 1</text>
+      <text x="340" y="89" text-anchor="middle" font-size="16" font-weight="500" fill="#232A2B">随箱配件</text>
+      <rect x="408" y="67" width="47" height="32" rx="7" fill="#E3ECF2"/>
+      <text x="431.5" y="89" text-anchor="middle" font-size="17" font-weight="650" fill="#315570">1.0</text>
+    </g>
+    <g id="citation-source-split-source-2">
+      <rect x="194" y="117" width="268" height="46" rx="7" fill="#FFFEFA" stroke="#D8D9D1" stroke-width="1.3"/>
+      <text x="241" y="146" text-anchor="middle" font-size="17" font-weight="650" fill="#315570">Source 2</text>
+      <text x="340" y="146" text-anchor="middle" font-size="16" font-weight="500" fill="#232A2B">补寄期限</text>
+      <rect x="408" y="124" width="47" height="32" rx="7" fill="#E3ECF2"/>
+      <text x="431.5" y="146" text-anchor="middle" font-size="17" font-weight="650" fill="#315570">1.0</text>
+    </g>
+    <g id="citation-source-split-source-3">
+      <rect x="194" y="174" width="268" height="46" rx="7" fill="#FFFEFA" stroke="#D8D9D1" stroke-width="1.3"/>
+      <text x="241" y="203" text-anchor="middle" font-size="17" font-weight="650" fill="#216A53">Source 3</text>
+      <text x="340" y="203" text-anchor="middle" font-size="16" font-weight="500" fill="#232A2B">补寄运费</text>
+      <rect x="408" y="181" width="47" height="32" rx="7" fill="#DDEFE5"/>
+      <text x="431.5" y="203" text-anchor="middle" font-size="17" font-weight="650" fill="#216A53">0.8</text>
+    </g>
+  </g>
+</svg>

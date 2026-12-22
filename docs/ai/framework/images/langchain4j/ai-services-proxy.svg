@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="273" viewBox="0 0 520 273" role="img" lang="zh-CN" aria-labelledby="ai-services-proxy-title ai-services-proxy-desc">
+  <title id="ai-services-proxy-title">AI Services 怎样使用方法声明的返回类型？</title>
+  <desc id="ai-services-proxy-desc">代理用注解和实参构造消息，用 Category 指定回答格式，再把模型返回的文本解析为枚举值。</desc>
+  <rect width="520" height="273" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="ai-services-proxy-method">
+      <text x="18" y="31" text-anchor="start" font-size="18" font-weight="640" fill="#232A2B">router.classify(text)</text>
+      <text x="502" y="31" text-anchor="end" font-size="16" font-weight="550" fill="#535E60">AI Services 动态代理</text>
+      <path d="M18 46H502" stroke="#D8D9D1" stroke-width="1.3" fill="none"/>
+    </g>
+    <g id="ai-services-proxy-request">
+      <rect x="18" y="63" width="160" height="40" rx="7" fill="#E3ECF2"/>
+      <text x="98" y="88.95" text-anchor="middle" font-size="17" font-weight="620" fill="#315570">注解和实参</text>
+      <path d="M183 83H214" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M209 79.4L214 83L209 86.6" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="219" y="63" width="134" height="40" rx="7" fill="#E3ECF2"/>
+      <text x="286" y="88.6" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">填充消息模板</text>
+      <rect x="18" y="126" width="160" height="50" rx="7" fill="#F9EDCF"/>
+      <text x="98" y="157" text-anchor="middle" font-size="18" font-weight="650" fill="#815619" data-text-role="key">返回类型 Category</text>
+      <path d="M183 151H214" stroke="#815619" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M209 147.4L214 151L209 154.6" stroke="#815619" stroke-width="1.9" fill="none"/>
+      <rect x="219" y="131" width="134" height="40" rx="7" fill="#F9EDCF"/>
+      <text x="286" y="156.6" text-anchor="middle" font-size="16" font-weight="620" fill="#815619">限定可选分类</text>
+      <path d="M358 83H375V151H358" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M375 117H395" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M390 113.4L395 117L390 120.6" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="400" y="83" width="102" height="68" rx="7" fill="#E3ECF2"/>
+      <text x="451" y="113" text-anchor="middle" font-size="17" font-weight="650" fill="#315570">ChatModel</text>
+      <text x="451" y="135" text-anchor="middle" font-size="15" font-weight="500" fill="#232A2B">调用模型</text>
+    </g>
+    <g id="ai-services-proxy-parse">
+      <path d="M451 156V226Q451 236 441 236H363" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M368 232.4L363 236L368 239.6" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <text x="439" y="190" text-anchor="end" font-size="16" font-weight="600" fill="#216A53">“INVOICE”</text>
+      <path d="M98 181V194Q98 200 104 200H273Q280 200 280 207V212" stroke="#815619" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M276 207l4 5 4 -5" stroke="#815619" stroke-width="1.8" fill="none"/>
+      <rect x="202" y="217" width="156" height="38" rx="7" fill="#DDEFE5"/>
+      <text x="280" y="241.6" text-anchor="middle" font-size="16" font-weight="620" fill="#216A53">按枚举类型解析</text>
+      <path d="M197 236H182" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M187 232.4L182 236L187 239.6" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <text x="18" y="242" text-anchor="start" font-size="18" font-weight="650" fill="#216A53" data-text-role="key">Category.INVOICE</text>
+    </g>
+  </g>
+</svg>

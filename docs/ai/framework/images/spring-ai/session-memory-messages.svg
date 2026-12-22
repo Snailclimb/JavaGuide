@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="269" viewBox="0 0 520 269" role="img" lang="zh-CN" aria-labelledby="session-memory-messages-title session-memory-messages-desc">
+  <title id="session-memory-messages-title">哪份会话记录里还能找到快递公司？</title>
+  <desc id="session-memory-messages-desc">按默认顺序，MessageChatMemoryAdvisor 只记录用户提问和最终回复，SessionMemoryAdvisor 还能记录查单请求和包含快递公司的工具结果。</desc>
+  <rect width="520" height="269" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="session-memory-messages-headers">
+      <text x="18" y="29" text-anchor="start" font-size="17" font-weight="650" fill="#232A2B">本轮消息</text>
+      <text x="288" y="29" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">旧记忆组件</text>
+      <text x="435" y="29" text-anchor="middle" font-size="16" font-weight="620" fill="#216A53">Session Memory</text>
+      <text x="18" y="52" text-anchor="start" font-size="15" font-weight="500" fill="#535E60">默认顺序</text>
+      <text x="288" y="52" text-anchor="middle" font-size="15" font-weight="500" fill="#535E60">循环外记录</text>
+      <text x="435" y="52" text-anchor="middle" font-size="15" font-weight="500" fill="#535E60">循环内记录</text>
+      <path d="M18 65H502" stroke="#D8D9D1" stroke-width="1.3" fill="none"/>
+    </g>
+    <g id="session-memory-messages-question">
+      <circle cx="26" cy="91" r="4" fill="#315570"/>
+      <path d="M26 99v27" stroke="#D8D9D1" stroke-width="1.6" fill="none"/>
+      <text x="40" y="97" text-anchor="start" font-size="16" font-weight="500" fill="#232A2B">订单 A 签收几天？</text>
+      <rect x="227" y="75" width="122" height="32" rx="7" fill="#E3ECF2"/>
+      <text x="288" y="96.6" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">已记录</text>
+      <rect x="372" y="75" width="126" height="32" rx="7" fill="#DDEFE5"/>
+      <text x="435" y="96.6" text-anchor="middle" font-size="16" font-weight="620" fill="#216A53">已记录</text>
+    </g>
+    <g id="session-memory-messages-request">
+      <circle cx="26" cy="134" r="4" fill="#815619"/>
+      <path d="M26 142v27" stroke="#D8D9D1" stroke-width="1.6" fill="none"/>
+      <text x="40" y="140" text-anchor="start" font-size="16" font-weight="500" fill="#232A2B">请求查询订单 A</text>
+      <rect x="227" y="118" width="122" height="32" rx="7" fill="#EFEFEA"/>
+      <text x="288" y="139.6" text-anchor="middle" font-size="16" font-weight="620" fill="#535E60">未记录</text>
+      <rect x="372" y="118" width="126" height="32" rx="7" fill="#DDEFE5"/>
+      <text x="435" y="139.6" text-anchor="middle" font-size="16" font-weight="620" fill="#216A53">已记录</text>
+    </g>
+    <g id="session-memory-messages-result">
+      <circle cx="26" cy="177" r="4" fill="#815619"/>
+      <path d="M26 185v27" stroke="#D8D9D1" stroke-width="1.6" fill="none"/>
+      <text x="40" y="183" text-anchor="start" font-size="17" font-weight="650" fill="#815619" data-text-role="key">签收时间和快递公司</text>
+      <rect x="227" y="161" width="122" height="32" rx="7" fill="#EFEFEA"/>
+      <text x="288" y="182.6" text-anchor="middle" font-size="16" font-weight="620" fill="#535E60">未记录</text>
+      <rect x="372" y="161" width="126" height="32" rx="7" fill="#DDEFE5"/>
+      <text x="435" y="182.6" text-anchor="middle" font-size="16" font-weight="620" fill="#216A53">已记录</text>
+    </g>
+    <g id="session-memory-messages-reply">
+      <circle cx="26" cy="220" r="4" fill="#315570"/>
+      <text x="40" y="226" text-anchor="start" font-size="16" font-weight="500" fill="#232A2B">已经签收两天了</text>
+      <rect x="227" y="204" width="122" height="32" rx="7" fill="#E3ECF2"/>
+      <text x="288" y="225.6" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">已记录</text>
+      <rect x="372" y="204" width="126" height="32" rx="7" fill="#DDEFE5"/>
+      <text x="435" y="225.6" text-anchor="middle" font-size="16" font-weight="620" fill="#216A53">已记录</text>
+    </g>
+  </g>
+</svg>

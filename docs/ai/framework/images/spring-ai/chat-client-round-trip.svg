@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="260" viewBox="0 0 520 260" role="img" lang="zh-CN" aria-labelledby="chat-client-round-trip-title chat-client-round-trip-desc">
+  <title id="chat-client-round-trip-title">一次同步调用的请求与响应</title>
+  <desc id="chat-client-round-trip-desc">ChatClient 通过 Advisor 链把请求交给 ChatModel，模型响应沿相反方向返回，最终由 content() 提取文本。</desc>
+  <rect width="520" height="260" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="chat-client-round-trip-request">
+      <text x="18" y="30" text-anchor="start" font-size="18" font-weight="650" fill="#315570" data-text-role="key">发出请求</text>
+      <text x="502" y="30" text-anchor="end" font-size="15" font-weight="500" fill="#535E60">本例只调用一次模型</text>
+      <rect x="18" y="48" width="124" height="60" rx="7" fill="#E3ECF2"/>
+      <text x="80" y="74" text-anchor="middle" font-size="17" font-weight="650" fill="#315570">ChatClient</text>
+      <text x="80" y="96" text-anchor="middle" font-size="15" font-weight="500" fill="#232A2B">组装消息</text>
+      <path d="M147 78H179" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M174 74.4L179 78L174 81.6" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="184" y="48" width="126" height="60" rx="7" fill="#E3ECF2"/>
+      <text x="247" y="74" text-anchor="middle" font-size="17" font-weight="650" fill="#315570">Advisor 链</text>
+      <text x="247" y="96" text-anchor="middle" font-size="15" font-weight="500" fill="#232A2B">补充历史消息</text>
+      <path d="M315 78H373" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M368 74.4L373 78L368 81.6" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <text x="344" y="65" text-anchor="middle" font-size="15" font-weight="500" fill="#315570">Prompt</text>
+      <rect x="378" y="48" width="124" height="60" rx="7" fill="#E3ECF2"/>
+      <text x="440" y="74" text-anchor="middle" font-size="17" font-weight="650" fill="#315570">ChatModel</text>
+      <text x="440" y="96" text-anchor="middle" font-size="15" font-weight="500" fill="#232A2B">适配厂商接口</text>
+    </g>
+    <g id="chat-client-round-trip-provider">
+      <path d="M440 113V126" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M436 121l4 5 4 -5" stroke="#315570" stroke-width="1.8" fill="none"/>
+      <path d="M440 161V174" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M436 169l4 5 4 -5" stroke="#216A53" stroke-width="1.8" fill="none"/>
+      <rect x="357" y="128" width="152" height="31" rx="7" fill="#F9EDCF"/>
+      <text x="433" y="149" text-anchor="middle" font-size="16" font-weight="610" fill="#815619">模型厂商 API</text>
+    </g>
+    <g id="chat-client-round-trip-response">
+      <text x="18" y="152" text-anchor="start" font-size="18" font-weight="650" fill="#216A53" data-text-role="key">返回响应</text>
+      <rect x="378" y="179" width="124" height="60" rx="7" fill="#DDEFE5"/>
+      <text x="440" y="205" text-anchor="middle" font-size="17" font-weight="650" fill="#216A53">ChatResponse</text>
+      <text x="440" y="227" text-anchor="middle" font-size="15" font-weight="500" fill="#232A2B">结果和元数据</text>
+      <path d="M373 209H315" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M320 205.4L315 209L320 212.6" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <rect x="184" y="179" width="126" height="60" rx="7" fill="#DDEFE5"/>
+      <text x="247" y="205" text-anchor="middle" font-size="17" font-weight="650" fill="#216A53">Advisor 链</text>
+      <text x="247" y="227" text-anchor="middle" font-size="15" font-weight="500" fill="#232A2B">逆序处理响应</text>
+      <path d="M179 209H147" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M152 205.4L147 209L152 212.6" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <rect x="18" y="179" width="124" height="60" rx="7" fill="#DDEFE5"/>
+      <text x="80" y="205" text-anchor="middle" font-size="17" font-weight="650" fill="#216A53">content()</text>
+      <text x="80" y="227" text-anchor="middle" font-size="15" font-weight="500" fill="#232A2B">取出回答文本</text>
+    </g>
+  </g>
+</svg>

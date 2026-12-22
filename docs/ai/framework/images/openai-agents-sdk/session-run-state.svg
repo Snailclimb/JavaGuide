@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="273" viewBox="0 0 480 273" role="img" lang="zh-CN" aria-labelledby="session-run-state-title session-run-state-desc">
+  <title id="session-run-state-title">用户回应后，什么时候需要恢复原运行？</title>
+  <desc id="session-run-state-desc">回复尺寸时读取 Session 历史开始新运行，批准提交时用 RunState 恢复原运行中已确定参数的 submit 调用。</desc>
+  <rect width="480" height="273" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="session-run-state-session">
+      <text x="18" y="31" text-anchor="start" font-size="18" font-weight="650" fill="#315570" data-text-role="key">Session</text>
+      <text x="462" y="31" text-anchor="end" font-size="16" font-weight="550" fill="#535E60">用户回复“小号”</text>
+      <rect x="18" y="49" width="124" height="62" rx="7" fill="#EFEFEA"/>
+      <text x="80" y="76" text-anchor="middle" font-size="17" font-weight="650" fill="#232A2B">上次运行结束</text>
+      <text x="80" y="98" text-anchor="middle" font-size="15" font-weight="500" fill="#232A2B">专员询问尺寸</text>
+      <path d="M147 80H172" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M167 76.4L172 80L167 83.6" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="177" y="49" width="126" height="62" rx="7" fill="#E3ECF2"/>
+      <text x="240" y="76" text-anchor="middle" font-size="17" font-weight="650" fill="#315570">读取历史</text>
+      <text x="240" y="98" text-anchor="middle" font-size="15" font-weight="500" fill="#232A2B">订单 A 和追问</text>
+      <path d="M308 80H333" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M328 76.4L333 80L328 83.6" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="338" y="49" width="124" height="62" rx="7" fill="#E3ECF2"/>
+      <text x="400" y="76" text-anchor="middle" font-size="17" font-weight="650" fill="#315570">新运行</text>
+      <text x="400" y="98" text-anchor="middle" font-size="15" font-weight="500" fill="#232A2B">指定起始 Agent</text>
+      <path d="M18 131H462" stroke="#D8D9D1" stroke-width="1.3" fill="none"/>
+    </g>
+    <g id="session-run-state-state">
+      <text x="18" y="162" text-anchor="start" font-size="18" font-weight="650" fill="#216A53" data-text-role="key">RunState</text>
+      <text x="462" y="162" text-anchor="end" font-size="16" font-weight="550" fill="#535E60">用户批准这次提交</text>
+      <rect x="18" y="180" width="124" height="62" rx="7" fill="#F9EDCF"/>
+      <text x="80" y="207" text-anchor="middle" font-size="17" font-weight="650" fill="#815619">原运行暂停</text>
+      <text x="80" y="229" text-anchor="middle" font-size="15" font-weight="500" fill="#232A2B">submit 待审批</text>
+      <path d="M147 211H172" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M167 207.4L172 211L167 214.6" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <rect x="177" y="180" width="126" height="62" rx="7" fill="#DDEFE5"/>
+      <text x="240" y="207" text-anchor="middle" font-size="17" font-weight="650" fill="#216A53">批准指定调用</text>
+      <text x="240" y="229" text-anchor="middle" font-size="15" font-weight="500" fill="#232A2B">订单 A · 小号</text>
+      <path d="M308 211H333" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M328 207.4L333 211L328 214.6" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <rect x="338" y="180" width="124" height="62" rx="7" fill="#DDEFE5"/>
+      <text x="400" y="207" text-anchor="middle" font-size="17" font-weight="650" fill="#216A53">恢复原运行</text>
+      <text x="400" y="229" text-anchor="middle" font-size="15" font-weight="500" fill="#232A2B">执行这次提交</text>
+    </g>
+  </g>
+</svg>

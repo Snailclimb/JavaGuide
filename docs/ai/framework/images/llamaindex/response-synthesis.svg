@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="296" viewBox="0 0 520 296" role="img" lang="zh-CN" aria-labelledby="response-synthesis-title response-synthesis-desc">
+  <title id="response-synthesis-title">材料一次放不下时，怎样合成答案？</title>
+  <desc id="response-synthesis-desc">refine 逐段更新答案，compact 先把材料合成能放下的组再逐组更新，tree_summarize 先分别生成摘要再汇总。</desc>
+  <rect width="520" height="296" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="response-synthesis-refine">
+      <text x="16" y="26" text-anchor="start" font-size="18" font-weight="650" fill="#315570" data-text-role="key">refine</text>
+      <text x="504" y="26" text-anchor="end" font-size="15" font-weight="550" fill="#535E60">逐段更新答案</text>
+      <rect x="16" y="40" width="108" height="35" rx="7" fill="#E3ECF2"/>
+      <text x="70" y="63.1" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">① 初答</text>
+      <path d="M127 57H139" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M134 53.4L139 57L134 60.6" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="142" y="40" width="108" height="35" rx="7" fill="#E3ECF2"/>
+      <text x="196" y="63.1" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">② 修订</text>
+      <path d="M253 57H265" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M260 53.4L265 57L260 60.6" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="268" y="40" width="108" height="35" rx="7" fill="#E3ECF2"/>
+      <text x="322" y="63.1" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">③ 修订</text>
+      <path d="M379 57H391" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M386 53.4L391 57L386 60.6" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="394" y="40" width="108" height="35" rx="7" fill="#DDEFE5"/>
+      <text x="448" y="63.1" text-anchor="middle" font-size="16" font-weight="620" fill="#216A53">④ 定稿</text>
+      <path d="M16 90H504" stroke="#D8D9D1" stroke-width="1.3" fill="none"/>
+    </g>
+    <g id="response-synthesis-compact">
+      <text x="16" y="115" text-anchor="start" font-size="18" font-weight="650" fill="#315570" data-text-role="key">compact</text>
+      <text x="504" y="115" text-anchor="end" font-size="15" font-weight="550" fill="#535E60">假设每组能放两段</text>
+      <rect x="16" y="129" width="206" height="35" rx="7" fill="#E3ECF2"/>
+      <text x="119" y="152.1" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">合并 ① ② 生成初答</text>
+      <path d="M227 146H291" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M286 142.4L291 146L286 149.6" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="296" y="129" width="208" height="35" rx="7" fill="#DDEFE5"/>
+      <text x="400" y="152.1" text-anchor="middle" font-size="16" font-weight="620" fill="#216A53">结合 ③ ④ 更新答案</text>
+      <path d="M16 179H504" stroke="#D8D9D1" stroke-width="1.3" fill="none"/>
+    </g>
+    <g id="response-synthesis-tree">
+      <text x="16" y="205" text-anchor="start" font-size="18" font-weight="650" fill="#315570" data-text-role="key">tree_summarize</text>
+      <text x="504" y="205" text-anchor="end" font-size="15" font-weight="550" fill="#535E60">假设两份摘要能一起放下</text>
+      <rect x="16" y="215" width="86" height="31" rx="7" fill="#EFEFEA"/>
+      <text x="59" y="236.1" text-anchor="middle" font-size="16" font-weight="620" fill="#232A2B">① ②</text>
+      <path d="M106 231H168" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M163 227.4L168 231L163 234.6" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="173" y="215" width="94" height="31" rx="7" fill="#E3ECF2"/>
+      <text x="220" y="236.1" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">摘要 1</text>
+      <rect x="16" y="253" width="86" height="31" rx="7" fill="#EFEFEA"/>
+      <text x="59" y="274.1" text-anchor="middle" font-size="16" font-weight="620" fill="#232A2B">③ ④</text>
+      <path d="M106 269H168" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M163 265.4L168 269L163 272.6" stroke="#315570" stroke-width="1.9" fill="none"/>
+      <rect x="173" y="253" width="94" height="31" rx="7" fill="#E3ECF2"/>
+      <text x="220" y="274.1" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">摘要 2</text>
+      <path d="M272 231H304V269H272" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M304 250H345" stroke="#216A53" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M340 246.4L345 250L340 253.6" stroke="#216A53" stroke-width="1.9" fill="none"/>
+      <rect x="350" y="231" width="154" height="38" rx="7" fill="#DDEFE5"/>
+      <text x="427" y="255.6" text-anchor="middle" font-size="16" font-weight="620" fill="#216A53">汇总生成回答</text>
+    </g>
+  </g>
+</svg>

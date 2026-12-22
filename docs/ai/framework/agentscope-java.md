@@ -1,0 +1,319 @@
+---
+title: AgentScope Java 核心概念与架构
+description: 介绍 AgentScope Java 如何用 ReActAgent 组织模型调用与工具执行，通过消息、会话状态和运行事件讲清记忆、中断与多 Agent 协作的工作原理。
+category: AI 应用开发
+tag:
+  - AgentScope Java
+  - AI Agent
+  - Java
+head:
+  - - meta
+    - name: keywords
+      content: AgentScope Java,ReActAgent,HarnessAgent,Toolkit,AgentState,RuntimeContext,AgentRun,多智能体协作,Agent 中断
+---
+
+[AI Agent](../agent/agent-basis.md#什么是-ai-agent) 的组成常常被概括成下面这个公式。
+
+**Agent = LLM + Planning + Memory + Tools**
+
+用 Java 开发 Agent，大模型可以通过 API 调用，历史消息可以存到数据库里，已有的 Java 方法也可以封装成工具。那 Planning（规划）这部分代码写在哪儿呢？
+
+拿 [ReAct](../agent/agent-basis.md#react) 来说，模型可以先决定第一步做什么，等程序把执行结果交还给它，再决定第二步。这样一来，规划就分散在多轮模型调用中了。
+
+## 什么是 AgentScope Java？
+
+**[AgentScope Java](https://github.com/agentscope-ai/agentscope-java/tree/v2.0.5) 是一个用 Java 开发智能体应用的开源框架。** 它提供了 `ReActAgent` 来组织这个循环。模型发出了什么请求、工具返回了什么结果，框架都会用消息（`Msg`）记录下来，保存在相应的会话状态（`AgentState`）里。
+
+本文以 [AgentScope Java 2.0.5](https://github.com/agentscope-ai/agentscope-java/releases/tag/v2.0.5) 为例，相关代码于 2026 年 12 月 19 日核对。
+
+### ReActAgent 和 HarnessAgent 有什么关系？
+
+先用 `ReActAgent` 定义一个负责配件补寄的客服 Agent。这里的 `model` 是已经配置好的模型，`partsTools` 是一个封装了商城补寄服务的 Java 对象。
+
+```java
+Toolkit toolkit = new Toolkit();
+toolkit.registration().tool(partsTools).apply();
+
+ReActAgent agent = ReActAgent.builder()
+    .name("parts")
+    .sysPrompt("按确认单提交补寄申请，返回单号。")
+    .model(model)
+    .toolkit(toolkit)
+    .build();
+```
+
+这里的 `Model` 负责和大模型交互，`Toolkit` 负责管理工具。把模型和工具配置好，模型就能直接执行 `partsTools` 里的 Java 方法了吗？
+
+还得由程序来执行。看一下 [ReActAgent 的执行过程](https://github.com/agentscope-ai/agentscope-java/blob/v2.0.5/docs/v2/en/docs/building-blocks/agent.md#main-loop)，推理（Reasoning）时，模型根据收到的消息和工具描述提出调用请求。到了行动（Acting）这一步，框架根据工具名找到对应的 Java 方法并执行，再把结果放进下一轮发给模型的消息里。
+
+![Agent 根据上一步的执行结果决定继续调用工具还是给出回答](https://oss.javaguide.cn/github/javaguide/ai/agent/agent-loop-flow.png)
+
+如果任务还需要独立的工作目录、压缩过长的对话历史，或者临时找另一个 Agent 帮忙处理，可以看看 `HarnessAgent`。它在 `ReActAgent` 的基础上组装了这些能力，底层仍然由 `ReActAgent` 执行推理和行动的循环。
+
+### Agent、模型和会话是一一对应的吗？
+
+假设商城有 100 位用户同时联系客服，需要创建 100 个 `ReActAgent` 吗？
+
+可以让他们共用一个配置好模型和工具的 Agent 实例。每次调用时，程序通过 `RuntimeContext` 指定当前用户和会话。比如，用户 u1 在会话 s1 里申请补寄一对耳塞套，已经核对了尺寸和地址，确认单号是 D17。
+
+```java
+RuntimeContext ctx = RuntimeContext.builder()
+    .userId("u1")
+    .sessionId("s1")
+    .build();
+
+Mono<Msg> replyMono = agent.call("按确认单 D17 提交补寄申请。", ctx);
+```
+
+这里用到了 [Reactor](https://projectreactor.io/docs/core/release/reference/coreFeatures/mono.html) 的 `Mono`。在这个例子里，先拿到一个表示异步执行结果的对象，订阅以后才开始处理这条消息。调用正常结束时，能从中拿到一条 `Msg`。
+
+**只拿到一条回复，模型就只调用了一次吗？** 我们把这次请求拆开看一下。
+
+## 一条消息是怎么触发 Java 方法调用的？
+
+### 模型能看到 Java 方法里的哪些信息？
+
+假设补寄服务有个 `submit` 方法，提交时需要知道用户是谁、提交的是哪张确认单。可以给它包一层工具。
+
+```java
+@Tool(name = "submit", description = "提交已确认的补寄申请")
+public String submit(
+        @ToolParam(name = "draftId", description = "确认单号")
+        String draftId,
+        RuntimeContext ctx) {
+    return partsService.submit(ctx.getUserId(), draftId);
+}
+```
+
+方法有两个参数。我们用本地方法模拟补寄服务，把工具注册进去，打印传给模型的参数定义，里面只有一个必填的字符串字段 `draftId`。那 `ctx` 是从哪来的呢？
+
+`@Tool` 和 `@ToolParam` 提供了生成工具描述需要的信息。模型可以根据描述填入 `"D17"`。另一个参数 `RuntimeContext` 由框架在[执行工具时注入](https://github.com/agentscope-ai/agentscope-java/blob/v2.0.5/docs/v2/en/docs/building-blocks/tool.md#receiving-context)，里面的用户 ID 来自前面调用 Agent 时传入的上下文。
+
+用户 ID 应该由服务端根据登录信息确定。假如用户 u1 在对话里把 D17 改成了别人的确认单号 D18，参数类型仍然是字符串，补寄服务却应该拒绝这次提交。
+
+### 工具调用请求和工具执行结果是怎么对应起来的？
+
+AgentScope Java 用 **Msg 表示一条消息**。消息有角色，还可以包含多个内容块（ContentBlock）。普通文字可以放进 `TextBlock`，调用哪个工具、传什么参数也有专门的内容块。
+
+我们用一个模拟模型，固定让它第一次请求调用 `submit`，第二次返回一段写好的答复。工具换成本地 Java 方法，每执行一次就给计数器加 1，返回“补寄单 B26”。下面是一次正常运行后，从会话里读到的 4 条消息。
+
+| 消息                     | 主要内容                                 |
+| ------------------------ | ---------------------------------------- |
+| 用户的 `TextBlock`       | 按确认单 D17 提交补寄申请                |
+| 助手的 `ToolUseBlock`    | 调用 `submit`，参数为 D17，调用 ID 为 t1 |
+| 工具的 `ToolResultBlock` | 调用 t1 返回了补寄单 B26                 |
+| 助手的 `TextBlock`       | 已提交，补寄单号 B26                     |
+
+第一次调用模型时，模型能看到系统指令、用户消息和可用工具的描述。第二次调用时，多了中间两条消息。到这一步，模型才知道补寄单号是 B26。
+
+为什么中间两条消息都带着 t1？假设模型一次要求查两张确认单，调用的都是同一个查询工具。先返回的结果属于哪一次查询，光看方法名可分不出来。**工具调用 ID 把一次请求和它的结果对应了起来。**
+
+这个例子里还有两个容易混淆的编号。D17 是用户确认过的申请内容对应的编号，B26 是补寄服务创建的单号。假如模型下一轮又要求提交 D17，这次工具调用的 ID 完全可能变成 t2。用 t1 和 t2 去判断是不是同一笔补寄申请，就会出问题。
+
+### maxIters 设为 1，模型最多调用一次吗？
+
+上面的例子里，模型调用了两次，Java 方法执行了一次。假如创建 Agent 时再加一行 `.maxIters(1)`，会发生什么？
+
+用同一个模拟模型再跑一次，把它每次收到的工具列表也打印出来。
+
+| 检查项           | 原来的配置 | `maxIters(1)` |
+| ---------------- | ---------- | ------------- |
+| 第一次可用的工具 | `submit`   | `submit`      |
+| 提交工具执行次数 | 1          | 1             |
+| 第二次可用的工具 | `submit`   | 空            |
+
+两次都调了两遍模型，最终消息的生成原因却从 `MODEL_STOP` 变成了 `MAX_ITERATIONS`。再看设了上限的那次运行，第二次模型输入里多出了一条让模型根据现有情况直接总结的提示。
+
+在这个版本的 [ReActAgent 实现](https://github.com/agentscope-ai/agentscope-java/blob/v2.0.5/agentscope-core/src/main/java/io/agentscope/core/ReActAgent.java#L4185-L4223)里，第一轮模型要求调用工具，工具执行完就用完了这次循环的迭代次数。此时手里只有工具结果，还缺给用户的答复。框架又调用了一次模型做总结，这次没有再给它提供工具。
+
+![maxIters 设为 1 时，提交 D17 得到补寄单 B26 后，框架还会再调用一次模型做总结，这次不再提供工具](https://oss.javaguide.cn/github/javaguide/ai/framework/max-iters-summary.webp)
+
+所以，想限制 Agent 反复查订单的次数，可以设置迭代上限。想算这次请求到底花了多少钱，还得把实际发给模型的请求都算上。
+
+## 怎么知道 Agent 执行到哪一步了？
+
+假设前端想在客服回答之前，先显示一句“正在提交补寄申请”。等 `call` 返回最终消息再更新页面就有点晚了。
+
+可以用 `streamEvents` 订阅执行过程中产生的事件。我们给提交工具的第一行也加上一条日志，还是执行刚才那次正常的补寄申请。省掉部分事件，按收到的顺序看一下。
+
+```text
+ToolCallEndEvent
+ModelCallEndEvent
+ToolResultStartEvent
+进入 Java 方法 submit
+ToolResultTextDeltaEvent
+ToolResultEndEvent
+```
+
+**怎么都收到 `ToolCallEndEvent` 了，程序才刚准备进入 `submit` 方法？**
+
+这里结束的是模型对这次工具调用请求的输出。接下来框架才能拿着完整的工具名和参数去执行。要是收到这个事件就给用户弹出“提交成功”，连补寄服务都还没调到。
+
+那等到 `ToolResultEndEvent` 再提示“申请已创建”，总可以了吧？
+
+![ToolCallEndEvent 表示模型已输出工具请求，随后程序才进入 submit，ToolResultEndEvent 只说明结果已输出完，还要看结果里有没有补寄单号](./images/agentscope-java/tool-event-timeline.svg)
+
+还得看工具返回了什么。补寄服务返回“确认单已过期”，工具照样有结果。刚才那次能提示用户提交成功，是因为补寄服务返回了新建的补寄单号 B26。
+
+如果想给所有请求统计耗时，可以用[中间件（Middleware）](https://github.com/agentscope-ai/agentscope-java/blob/v2.0.5/docs/v2/en/docs/building-blocks/middleware.md#overview)在执行前后记下时间。比如 `onAgent` 可以统计整个回复过程，`onModelCall` 可以观察单次模型调用，`onActing` 可以观察[这一轮工具的执行过程](https://github.com/agentscope-ai/agentscope-java/blob/v2.0.5/agentscope-core/src/main/java/io/agentscope/core/ReActAgent.java#L3129-L3142)，一轮里可能有多个工具调用。
+
+假如一次回复用了 5 秒，其中提交工具就占了 4 秒，这时候换个生成速度更快的模型，能省下的时间也有限。
+
+## 共用一个 Agent，会不会读到其他用户的聊天记录？
+
+### AgentState 里保存了什么？
+
+用户接着问“刚才的单号是多少？”如果第二次只把这句话发给模型，模型连我们问的是订单号还是补寄单号都不知道。
+
+在 AgentScope Java 2.0 里，**`RuntimeContext` 用来传递本次调用需要的信息，`AgentState` 用来保存会话状态。** 前面看到的 4 条消息就保存在 `AgentState` 的上下文里。按需启用相应功能后，会话状态里还可以有历史摘要、待办事项、工具权限等信息。
+
+这次创建 Agent 时，我们用 `.stateStore(new InMemoryAgentStateStore())` 配置了一个内存存储。先让 u1 在 s1 会话里完成一次正常提交，再换几组用户 ID 和会话 ID，都问一句“单号是多少？”
+
+我们看一下每次**实际发给模型的消息**。
+
+| 用户 | 会话 | 这次提问之前能看到什么？                    |
+| ---- | ---- | ------------------------------------------- |
+| u1   | s1   | 系统指令和刚才的 4 条消息，包括补寄单号 B26 |
+| u1   | s2   | 只有系统指令                                |
+| u2   | s1   | 只有系统指令                                |
+
+为什么要看发给模型的消息？因为我们用的模拟模型从第二次调用开始，每次都固定回复“已提交，补寄单号 B26”。如果你只检查最终回答，会以为这三次都读到了上一笔申请。
+
+反过来也一样。大模型答不上来，可能是之前的记录没有读出来，也可能是放进上下文的消息太多，模型忽略了其中的单号。排查[记忆问题](../agent/agent-memory.md#排查记忆问题时先看检索-trace)时，这两种情况要分开看。
+
+### 应用重启以后还能记得吗？
+
+得看状态放在哪儿。读一下 [ReActAgent 加载状态的代码](https://github.com/agentscope-ai/agentscope-java/blob/v2.0.5/agentscope-core/src/main/java/io/agentscope/core/ReActAgent.java#L657-L707)，就能看出差别。
+
+- 没有配置 `AgentStateStore` 时，`ReActAgent` 可以按用户 ID 和会话 ID 复用当前实例缓存的状态。换个新实例，原来那份缓存就用不上了。
+- 配置了 `AgentStateStore`，每次调用开始时会从存储里加载相应的状态，正常结束时再保存。新实例如果能访问同一份存储，也可以读到原来的对话。
+
+![ReActAgent 根据 RuntimeContext 中的用户和会话信息定位 AgentState，配置 AgentStateStore 后可以加载和保存会话状态](https://oss.javaguide.cn/github/javaguide/ai/framework/runtime-context-agent-state.webp)
+
+这里要分清**换一个 Agent 实例**和**重启整个应用**。前面用的 `InMemoryAgentStateStore` 可以在同一进程里供多个实例共用，进程一退出，存进去的会话状态也就丢了。实际项目里可以根据部署方式选择[文件、Redis 或 MySQL 等存储](https://github.com/agentscope-ai/agentscope-java/blob/v2.0.5/docs/v2/en/docs/building-blocks/context.md)。
+
+假如补寄服务已经写入 B26，应用还没来得及保存会话就重启了，重新加载的会话里还能看到这张单吗？
+
+可能看不到。即使会话和补寄单都存在 MySQL 里，框架保存会话和业务服务创建补寄单也不一定在同一个事务里。用户问“刚才提交成功了吗”，根据确认单号去补寄服务查一下，比让模型翻聊天记录更可靠。
+
+## 点了“停止生成”，Agent 是怎么停下来的？
+
+应用正常运行时，用户也可能主动中断一次调用。比如刚让客服按确认单 D17 提交补寄申请，回复还没出来，用户就发现收货地址选错了，赶紧点了一下“停止生成”。
+
+这时候程序能停掉哪一次调用？已经发给补寄服务的请求又会怎么样？
+
+### 怎样找到要停止的那次调用？
+
+假设用户在等回复时又问了一句“发货前能改地址吗？”同一个人、同一个会话，现在有两次调用。只拿着 u1 和 s1，能区分用户要停哪一次吗？
+
+如果需要单独控制一次调用，可以用 `prepareCall` 拿到一个 [AgentRun](https://github.com/agentscope-ai/agentscope-java/blob/v2.0.5/docs/v2/en/docs/building-blocks/agent.md#control-one-execution) 对象。这里的 `text` 就是用户发来的消息。
+
+```java
+AgentRun<Msg> run = agent.prepareCall(
+    List.of(new UserMessage(text)), ctx);
+
+String runId = run.runId();
+CompletableFuture<Msg> replyFuture = run.stream()
+    .single()
+    .toFuture();
+```
+
+执行到 `prepareCall` 时，状态还是 `CREATED`。应用可以先记下 `runId` 和对应的 `run`，再通过 `toFuture()` 订阅，启动这次调用。同一个 `AgentRun` 只能订阅一次。想拿到前面那样的过程事件，可以在一开始就用 `prepareRun`，订阅它返回的事件流。
+
+在同一个 `ReActAgent` 实例上，同一用户同一会话的调用会[排队执行](https://github.com/agentscope-ai/agentscope-java/blob/v2.0.5/agentscope-core/src/main/java/io/agentscope/core/ReActAgent.java#L745-L757)。我们让第一次调用暂时停在等待模型返回的地方，再发起第二次调用，看看两次的状态。
+
+| 操作                       | 第一次调用 | 第二次调用 |
+| -------------------------- | ---------- | ---------- |
+| 两次都已订阅               | 运行中     | 排队中     |
+| 中断第二次调用             | 运行中     | 已取消     |
+| 让第一次调用继续执行到结束 | 已完成     | 已取消     |
+
+第二次调用还在排队时，对它执行 `interrupt()`，状态就从 `QUEUED` 变成了 `CANCELLED`，第一次调用不受影响。
+
+回到表格第一行。如果这时候按会话调用 `agent.interrupt("u1", "s1")`，通知的会是正在执行的那一次。想取消排在后面的那一句，就得找它自己的 `AgentRun`。
+
+这个排队机制只管当前实例。服务部署了多个副本，不能指望把会话历史放进 Redis，所有机器上的执行就自动排好队了。
+
+### 为什么一次调用既是 COMPLETED，又是 INTERRUPTED？
+
+刚才中断的是还在排队的第二次调用。如果用户要停的是第一次调用，也就是已经在执行的提交申请呢？
+
+后端根据 `runId` 找到状态为 `RUNNING` 的那次调用，执行 `run.interrupt()`。等这次调用结束，从 `replyFuture` 拿到回复 `reply`，可能会看到下面这两条记录。
+
+```text
+run.status()              = COMPLETED
+reply.getGenerateReason() = INTERRUPTED
+```
+
+一条说完成了，另一条说中断了。两个状态都没记错。
+
+**这时用的是协作式中断。** 框架先记下中断请求，等执行过程检查到这个信号，再做相应的处理。所以，即使 `interrupt()` 已经返回了 `true`，马上读 `run.status()` 仍然可能是 `RUNNING`。
+
+看看 [ReActAgent 处理用户中断的代码](https://github.com/agentscope-ai/agentscope-java/blob/v2.0.5/agentscope-core/src/main/java/io/agentscope/core/ReActAgent.java#L4642-L4677)。如果历史里有工具调用请求还缺少对应的结果，框架会给它补上一条错误结果。接着，框架会追加一条生成原因为 `INTERRUPTED` 的助手消息，尝试保存会话并返回这条消息。
+
+站在调用方的角度，订阅的流正常给出了一条消息并结束，[AgentRun 就把状态记为 `COMPLETED`](https://github.com/agentscope-ai/agentscope-java/blob/v2.0.5/agentscope-core/src/main/java/io/agentscope/core/agent/AgentRun.java#L65-L92)。至于为什么得到这条消息，还要看它的 `getGenerateReason()`。这两个值可以同时出现，框架的[单元测试](https://github.com/agentscope-ai/agentscope-java/blob/v2.0.5/agentscope-core/src/test/java/io/agentscope/core/agent/AgentRunTest.java#L250-L265)也检查了这种情况。
+
+**刚才那张补寄单到底提交了没有？** 我们用同一条“按确认单 D17 提交补寄申请”做了两次对照。一次让模拟模型晚一点返回工具调用请求，另一次让它晚一点返回最后的答复。两次都在等待期间调用 `run.interrupt()`，再让模拟模型继续返回。
+
+| 发出中断请求的时机 | 会话里有没有工具结果？ | 提交次数 |
+| ------------------ | ---------------------- | -------- |
+| 等第一次模型响应时 | 没有                   | 0        |
+| 等第二次模型响应时 | 有，补寄单 B26         | 1        |
+
+两次拿到的 `run.status()` 都是 `COMPLETED`，从 `replyFuture` 取得的消息也都标记为 `INTERRUPTED`。可第二次只差把单号告诉用户，提交工具早就执行完了。
+
+![第一次等待模型时中断，尚未提交补寄单，第二次等待时中断，提交工具早已返回单号 B26](./images/agentscope-java/interrupt-timing.svg)
+
+还有一种情况更麻烦，补寄服务已经建单，工具却一直没有收到响应。框架为补齐消息而写入的错误结果，也证明不了补寄服务建单失败了。
+
+### 换成 cancel() 能撤回补寄申请吗？
+
+`run.cancel()` 可以直接取消这次响应式执行，调用方收到的是取消异常。它和运行中的 `interrupt()` 有不同的结束方式。即使客户端不再接收任何消息，已经发到补寄服务的请求也可能继续执行。
+
+用户担心的是耳塞套会不会寄到错误的地址。拿着确认单号 D17 去补寄服务查一下，如果已经生成了 B26，就要接着查仓库发货了没有，地址还能不能改。
+
+如果结果暂时查不到，也不能每次点重试都创建一张新单。比如商城规定同一张确认单只能创建一笔补寄申请，可以让补寄服务按确认单号做[幂等处理](../llm-basis/structured-output-function-calling.md#_4-幂等-别让重试变成重复扣款)。
+
+那提交之前等用户确认呢？这种情况可以让权限检查要求用户审批。收到 `PERMISSION_ASKING`，程序能找到等待确认的工具请求，后续再把审批结果交回去。用户中断以后说一句“继续”，和批准某一次具体的工具调用是两回事。
+
+## 多个 Agent 是怎么协作的？
+
+假设用户又问了一句，“我这副耳机已经停产了，新款的小号耳塞套也能装吗？如果不能装，原装的还有没有库存？”
+
+如果查一张型号对照表就能解决问题，补寄 Agent 直接调工具就够了。假如要先查不同批次的说明书，再对照耳机接口尺寸和配件编号，商城恰好已经有个专门处理配件兼容性问题的 Agent，就可以让它帮忙核对。
+
+### 再请同一个专员帮忙，为什么还要重新说一遍型号？
+
+用 `HarnessAgent` 配置好[子 Agent](https://github.com/agentscope-ai/agentscope-java/blob/v2.0.5/docs/v2/en/docs/harness/subagent.md) 后，主 Agent 可以通过 `agent_spawn` 把任务交出去。比如，让兼容性专员核对旧耳机和新款耳塞套是否适配。专员可以使用自己的工具查说明书，把结论和依据交回主 Agent。主 Agent 拿到兼容的配件编号以后，再查库存。
+
+这时候用户补充说，“我买的是去年 6 月那批，再帮我看看”。
+
+假设又调了一次 `agent_spawn`，指定的 `agent_id` 和上次一样。新接到任务的专员还记得刚查过哪款耳机吗？
+
+默认情况下，每次 `agent_spawn` 都会创建新的子 Agent 和会话。**`agent_id` 指定要找哪一类专员，`agent_key` 才能指向刚才那一位。** 想让原来的专员接着查，可以用它返回的 `agent_key` 调用 `agent_send`，把生产批次补充进去。
+
+### 主 Agent 等超时了，专员还在查吗？
+
+有可能。这个版本里，子 Agent 可以同步返回结果，也可以在后台处理。按默认的[同步等待方式](https://github.com/agentscope-ai/agentscope-java/blob/v2.0.5/docs/v2/en/docs/harness/subagent.md#sync-or-background)，等待超时以后，仍在执行的任务可以转到后台，返回 `timeout_promoted` 和 `task_id`。
+
+主 Agent 还没拿到兼容性结论，能不能再调一次 `agent_spawn`，把刚才的问题重新问一遍？
+
+![等待超时后原任务转到后台，按 task_id 可以查看原任务的进度，重新派发可能让两位专员同时核对同一份说明书](https://oss.javaguide.cn/github/javaguide/ai/framework/agent-timeout-background-task.webp)
+
+再派一次，可能就有两位专员在翻同一份说明书了。**想知道刚才那项任务做完了没有，用 `task_id` 查进度。** 如果用户又补充了一个型号，想请原来的专员接着查，就用 `agent_key` 找到这位专员。
+
+## 已经有 Spring 服务和工作流了，还需要 AgentScope Java 吗？
+
+我会先看看现在最难写的是哪段代码。
+
+假设商城已经有了订单、库存、补寄等 Spring 服务。用户在库存页面选好小号耳塞套，点一下“查询”，直接调用库存服务就行。只是想把查询结果整理成一段用户容易看懂的话，可以用 [Spring AI](./spring-ai.md) 调用一次模型。
+
+换成客服对话框，用户可能问“上次申请的那对发货了吗？没发的话，地址还能改吗？”这时要先查发货状态，再决定要不要继续查修改地址的条件。像这样，下一步查什么取决于上一步拿到了什么，可以考虑 `ReActAgent`。想把一次回复拆成模型调用、工具执行等事件展示给用户，或者需要单独中断一次运行，前面介绍的接口就能派上用场。
+
+有些业务流程早就规定好了，比如用户确认、创建补寄单、仓库出库、回填物流单号。仓库明天才出库，也没必要让 Agent 一直等到明天。原来的订单系统或[工作流](../agent/workflow-graph-loop.md)可以继续跟踪这些状态，Agent 在用户询问时去查最新进度。
+
+## 总结
+
+`ReActAgent` 把会话里的消息和可用的工具描述交给模型。模型提出工具调用请求，框架通过 `Toolkit` 执行对应的 Java 方法，执行结果又成了下一轮推理的依据。任务需要其他 Agent 参与时，可以用 `HarnessAgent` 把其中一部分交给子 Agent 处理。
+
+同一个 Agent 可以服务多个用户，一次会话也可以包含多次调用。要接着上次的对话聊，得按用户和会话找到对应的 `AgentState`。要停掉其中一次调用，得找到对应的 `AgentRun`。至于工具执行后业务数据发生了什么变化，还得以业务服务里的记录为准。
