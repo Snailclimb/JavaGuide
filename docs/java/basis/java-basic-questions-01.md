@@ -191,17 +191,16 @@ AOT 把一部分运行时工作和信息搬到了构建阶段，同时增加了�
 最后，简单总结一下 Oracle JDK 和 OpenJDK 的区别：
 
 1. **是否开源**：OpenJDK 是一个参考模型并且是完全开源的，而 Oracle JDK 是基于 OpenJDK 实现的，并不是完全开源的（个人观点：众所周知，JDK 原来是 SUN 公司开发的，后来 SUN 公司又卖给了 Oracle 公司，Oracle 公司以 Oracle 数据库而著名，而 Oracle 数据库又是闭源的，这个时候 Oracle 公司就不想完全开源了，但是原来的 SUN 公司又把 JDK 给开源了，如果这个时候 Oracle 收购回来之后就把他给闭源，必然会引起很多 Java 开发者的不满，导致大家对 Java 失去信心，那 Oracle 公司收购回来不就把 Java 烂在手里了吗！然后，Oracle 公司就想了个骚操作，这样吧，我把一部分核心代码开源出来给你们玩，并且我要和你们自己搞的 JDK 区分下，你们叫 OpenJDK，我叫 Oracle JDK，我发布我的，你们继续玩你们的，要是你们搞出来什么好玩的东西，我后续发布 Oracle JDK 也会拿来用一下，一举两得！）OpenJDK 开源项目：[https://github.com/openjdk/jdk](https://github.com/openjdk/jdk)。
-2. **是否免费**：Oracle JDK 的许可取决于具体版本和更新版本。Oracle JDK 21 及之后的特定更新在 NFTC 有效期内允许包括商业生产在内的免费使用；例如，Oracle 计划对 JDK 21 更新采用 NFTC 至 2026 年 9 月，对 JDK 25 更新采用 NFTC 至 2028 年 9 月。免费期结束后改变的是后续更新的许可，已经下载的版本仍按下载时的许可证使用。Oracle 的 OpenJDK 构建则使用 GPLv2 + Classpath Exception。
+2. **许可与费用**：Oracle 发布的 OpenJDK 构建采用 GPLv2 + Classpath Exception，可免费用于商业生产。使用 Oracle JDK 时，要结合**具体的更新版本和使用场景**判断是否需要付费。
 3. **功能性**：Oracle JDK 在 OpenJDK 的基础上添加了一些特有的功能和工具，比如 Java Flight Recorder（JFR，一种监控工具）、Java Mission Control（JMC，一种监控工具）等工具。不过，在 Java 11 之后，OracleJDK 和 OpenJDK 的功能基本一致，之前 OracleJDK 中的私有组件大多数也已经被捐赠给开源组织。
 4. **长期支持**：OpenJDK 项目本身不承诺商业 LTS 服务；Oracle 以及多家 OpenJDK 发行版厂商会为特定版本提供长期支持。Java 8、11、17、21、25 是 Oracle LTS 版本，Oracle 计划未来每两年发布一个 LTS 版本。
-5. **协议**：Oracle JDK 的许可证随版本和更新版本而异，可能是 NFTC 或 OTN；BCL 仅用于 2019 年 4 月 16 日之前发布的版本。Oracle OpenJDK 使用 GPLv2 + Classpath Exception。
 
 > 既然 Oracle JDK 这么好，那为什么还要有 OpenJDK？
 >
 > 答：
 >
 > 1. OpenJDK 是开源的，开源意味着你可以对它根据你自己的需要进行修改、优化，比如 Alibaba 基于 OpenJDK 开发了 Dragonwell8：[https://github.com/alibaba/dragonwell8](https://github.com/alibaba/dragonwell8)
-> 2. OpenJDK 是商业免费的（这也是为什么通过 yum 包管理器上默认安装的 JDK 是 OpenJDK 而不是 Oracle JDK）。虽然 Oracle JDK 也是商业免费（比如 JDK 8），但并不是所有版本都是免费的。
+> 2. 多家厂商提供可免费用于生产环境的 OpenJDK 发行版，企业也可以按需购买技术支持。
 > 3. OpenJDK 与 Oracle JDK 的特性版本都遵循六个月发布节奏；各发行版的更新与支持周期则可能不同。
 >
 > 基于以上这些原因，OpenJDK 还是有存在的必要的！
@@ -212,10 +211,24 @@ AOT 把一部分运行时工作和信息搬到了构建阶段，同时增加了�
 
 建议选择 OpenJDK 或者基于 OpenJDK 的发行版，比如 AWS 的 Amazon Corretto，阿里巴巴的 Alibaba Dragonwell。
 
-🌈 拓展一下：
+**同样是 Oracle JDK 21，升级补丁后还能免费用于生产吗？**
 
-- BCL 协议（Oracle Binary Code License Agreement）：可以使用 JDK（支持商用），但是不能进行修改。
-- OTN 协议（Oracle Technology Network License Agreement）：11 及之后新发布的 JDK 用的都是这个协议，可以自己私下用，但是商用需要付费。
+以 Oracle 官网公开下载的版本为例，21.0.12 采用 NFTC，21.0.13 起改用 OTN。**后续更新的许可发生变化，不会改变已取得版本的许可条款。** 如果准备把生产环境从 21.0.12 升级到 21.0.13，就要重新核对授权。
+
+- [NFTC（Oracle No-Fee Terms and Conditions）](https://www.oracle.com/downloads/licenses/no-fee-license.html) 允许在遵守条款的前提下免费用于企业内部生产环境。
+- [OTN（Oracle Technology Network License Agreement for Java SE）](https://www.oracle.com/downloads/licenses/javase-license1.html) 允许个人在规定范围内免费使用，也允许企业免费用于开发、测试等场景。企业用它运行一般生产业务，通常需要另行取得商业授权。
+
+下表列出了 Oracle JDK 常见长期支持版本的公开下载许可。
+
+| Oracle JDK | 许可条款                                                                                                                                     |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| 8          | [8u152 等早期版本](https://www.oracle.com/java/technologies/javase/javase8-archive-downloads.html)采用 BCL，从 8u211 起采用 OTN              |
+| 11         | OTN                                                                                                                                          |
+| 17         | 17.0.12 及之前采用 NFTC，从 17.0.13 起采用 OTN                                                                                               |
+| 21         | 21.0.13 之前采用 NFTC（含 [21.0.12.1](https://www.oracle.com/java/technologies/javase/jdk21-archive-downloads.html)），从 21.0.13 起采用 OTN |
+| 25         | Oracle 计划对截至 2028 年 9 月发布的更新采用 NFTC                                                                                            |
+
+选型或升级时，可以先查 [Oracle JDK 许可对照表](https://www.oracle.com/java/technologies/javase/jdk-faqs.html)，再核对安装包随附的许可和企业已有的授权。
 
 ### Java 和 C++ 的区别？
 
