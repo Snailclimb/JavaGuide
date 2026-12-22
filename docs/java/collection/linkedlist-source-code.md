@@ -306,7 +306,7 @@ E unlink(Node<E> x) {
     } else { // 如果前一个节点不为空
         // 将前一个节点的 next 指针指向当前节点的下一个节点
         prev.next = next;
-        // 将当前节点的 prev 指针置为 null，，方便 GC 回收
+        // 将当前节点的 prev 指针置为 null，方便 GC 回收
         x.prev = null;
     }
 

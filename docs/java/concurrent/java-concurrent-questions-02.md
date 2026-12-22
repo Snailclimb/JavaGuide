@@ -601,7 +601,7 @@ synchronized(this) {
 
 **总结：**
 
-- `synchronized` 关键字加到 `static` 静态方法和 `synchronized(class)` 代码块上都是是给 Class 类上锁；
+- `synchronized` 关键字加到 `static` 静态方法和 `synchronized(class)` 代码块上都是给 Class 类上锁；
 - `synchronized` 关键字加到实例方法上是给对象实例上锁；
 - 尽量不要使用 `synchronized(String a)` 因为 JVM 中，字符串常量池具有缓存功能。
 
