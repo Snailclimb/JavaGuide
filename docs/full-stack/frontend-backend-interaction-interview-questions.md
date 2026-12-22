@@ -1,6 +1,6 @@
 ---
 title: 后端开发者必知的前后端交互常见面试题
-description: 整理后端开发者需要了解的前后端交互面试题，涵盖 Fetch 和 Axios、Spring MVC 参数绑定、Long 精度丢失、跨域、Cookie、请求乱序、接口幂等性，以及如何检查 AI 生成的前端代码和 Mock 数据。
+description: 整理后端开发者需要了解的前后端交互面试题，涵盖 Fetch 和 Axios、请求参数的传递、长整型 ID 精度丢失、跨域、Cookie、请求乱序、接口幂等性，以及如何检查 AI 生成的前端代码和 Mock 数据。
 permalink: /interview-preparation/frontend-backend-interaction-interview-questions.html
 redirectFrom:
   - /full-stack/frontend-backend-interaction-interview-questions.html
@@ -84,14 +84,18 @@ async function requestJSON(url, options) {
 
 项目里如果已经在 Axios 响应拦截器中统一判断了 `code`，直接复用对应的 Axios 实例就好。[引入的请求方法不同](./javascript-typescript-for-backend.md#只改了一行-import-为什么列表就空了)，原来写好的异常处理逻辑可能就用不上了。
 
-### 前端明明传了参数，为什么 Spring Boot 接收不到？
+### 前端明明传了参数，为什么后端接收不到？
 
 除了参数名，还得看**参数放在哪儿**。点开 Network 里的请求，切换到 Payload，下面两次 POST 请求传的都是 `name`，值也都是 `Guide`。
 
 ![对比 URL 查询参数和 JSON 请求体中的 name](https://oss.javaguide.cn/github/javaguide/interview-preparation/network-name-payload.webp)
 
-- 上面是 `POST /users?name=Guide`。`name` 在 Query string parameters（查询参数）里，用 `@RequestParam("name")` 就能拿到。
-- 下面的 `name` 在 Request payload（请求体）的 JSON 里。点开 Headers，`Content-Type` 是 `application/json`。`@RequestParam("name")` 不会去 JSON 里找这个字段，通常用 [`@RequestBody` 接收请求体](../system-design/framework/spring/spring-common-annotations.md#参数绑定)。
+- 上面是 `POST /users?name=Guide`，`name` 在 URL 的查询参数（Query String Parameters）里。
+- 下面的 `name` 在请求体（Request Payload）里。切换到 Headers，可以看到 `Content-Type` 是 `application/json`。
+
+如果后端只从 URL 里取 `name`，第二个请求自然就取不到。联调时，我建议大家把浏览器里实际发出去的请求和后端接收参数的代码对照着看。
+
+以 Spring MVC 为例，第一种写法用 `@RequestParam("name")` 就能拿到参数。第二种通常用 [`@RequestBody` 接收请求体](../system-design/framework/spring/spring-common-annotations.md#参数绑定)，`@RequestParam` 不会去 JSON 里找这个字段。
 
 ### Java 的 Long 传给前端为什么可能丢失精度？
 
@@ -255,9 +259,9 @@ GET /api/users?page=1&pageSize=10 HTTP/1.1
 GET /api/users?page=1&pageSize=10&status= HTTP/1.1
 ```
 
-后端用 `@RequestParam(name = "status", required = false) String status` 接收参数，没有额外配置把空字符串转成 `null` 的逻辑。第一条请求拿到的是 `null`，第二条拿到的是空字符串。
+第一条请求没传 `status`，第二条传了 `status`，值是空字符串。后端如果只在没传参数时才取消筛选，第二条请求就会去查状态为空字符串的用户。
 
-如果后端只在 `status == null` 时才取消筛选，第二条请求就会去查状态为空字符串的用户。
+在 Spring MVC 中，用 `@RequestParam(name = "status", required = false) String status` 接收参数，没额外配置空字符串转 `null` 的话，第一条请求拿到的是 `null`，第二条拿到的是 `""`。
 
 前端的下拉框经常用空字符串表示“全部”。接口约定查询全部时不传 `status`，就需要显式去掉这个参数。
 
@@ -411,7 +415,7 @@ Access-Control-Expose-Headers: Content-Disposition
 
 ### 让 AI 根据后端接口生成前端页面，需要提供哪些信息？
 
-我会找一个类似的页面，让 AI 沿用它调用接口和处理异常的方式。再给它一份接口文档和脱敏后的请求、响应示例。有后端代码的话，还可以让它对照一下 Controller、DTO 和接口测试。
+我会找一个类似的页面，让 AI 沿用它调用接口和处理异常的方式。再给它一份接口文档和脱敏后的请求、响应示例。能看到后端代码的话，还可以让它对照接口实现和测试用例，核对请求参数和返回字段。
 
 页面的交互得单独说清楚。分页接口的页码从 0 还是从 1 开始，翻一下后端代码就知道了。切换筛选条件时是立即查询，还是等用户点击“查询”按钮再查，接口文档里一般不会写这些。
 

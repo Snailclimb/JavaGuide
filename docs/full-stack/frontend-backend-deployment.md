@@ -1,32 +1,34 @@
 ---
 title: 前后端分离项目部署常见问题总结
-description: 从后端开发者的角度介绍前后端分离项目的打包和部署，结合 Vite、Nginx 和 Spring Boot 讲解环境变量、开发代理、跨域、单页应用刷新 404、反向代理、静态资源缓存、滚动发布和回滚等常见问题。
+description: 结合 Vite 和 Nginx 介绍前后端分离项目的打包和部署，讲解环境变量、开发代理、跨域、单页应用刷新 404、反向代理、静态资源缓存、滚动发布和回滚等常见问题。
 category: 全栈开发实战
 tag:
   - Nginx
   - Vite
   - 前后端分离
-  - Spring Boot
+  - Docker
   - AI 编程
 head:
   - - meta
     - name: keywords
-      content: 前后端分离部署,Nginx配置,Vite打包,前端环境变量,Vue刷新404,跨域,try_files,proxy_pass,Spring Boot,静态资源缓存,滚动发布,前端回滚
+      content: 前后端分离部署,Nginx配置,Vite打包,前端环境变量,Vue刷新404,跨域,try_files,proxy_pass,Docker Compose,静态资源缓存,滚动发布,前端回滚
 ---
 
-这篇文章总结了**前后端分离项目在打包、部署、发布和回滚时常见的问题**。前端用 Vite 打包，Nginx 提供静态文件并转发接口请求，后端用的是 Spring Boot。
+这篇文章总结了**前后端分离项目在打包、部署、发布和回滚时常见的问题**。文中的前端项目用 Vite 打包，Nginx 负责提供静态文件，把接口请求转发给后端服务。
 
 排查部署问题时，我建议大家先弄清楚一件事，**浏览器发出的请求应该由谁来处理？**
 
-比如，刷新订单详情页时，浏览器请求 `/orders/21`，Nginx 应该返回 `index.html`。页面加载后再请求 `/api/orders/21` 查询订单，Nginx 就得把这次请求转发给 Spring Boot。
+比如，刷新订单详情页时，浏览器请求 `/orders/21`，Nginx 应该返回 `index.html`。页面加载后，浏览器再请求 `/api/orders/21`，这次就得由后端查询订单，返回 JSON 数据。
 
 ## 前端项目的打包和部署
 
 ### 前后端分离一定要分开部署吗？
 
-不一定。简单的管理后台，可以把前端打包后的文件放到 Spring Boot 项目的 `src/main/resources/static/` 目录下，和后端代码一起打成一个 JAR 包。
+不一定。后端服务能提供静态文件的话，可以把前端打包生成的 HTML、JS 和 CSS 等文件跟后端一起发布。
 
-这样部署比较方便，不过只改了一行前端代码，也得重新打包、部署这个 JAR 包。想单独发布前端的话，可以把静态文件交给 Nginx 处理。
+用 Spring Boot 的朋友，可以把这些文件放到 `src/main/resources/static/` 目录下，和后端代码一起打成一个 JAR 包。这样部署比较方便，不过只改了一行前端代码，也得重新打包、部署这个 JAR 包。
+
+如果前端更新得比较频繁，想单独发版，可以把静态文件交给 Nginx 处理。
 
 ### Vue、React 项目部署时需要安装 Node.js 吗？
 
@@ -96,13 +98,13 @@ export default {
 };
 ```
 
-本地开发时，页面地址为 `http://localhost:5173/`。执行 `fetch("/api/users")`，浏览器请求的是 `http://localhost:5173/api/users`，再由 Vite 转发给 18081 端口上的 Spring Boot 应用。
+本地开发时，页面地址为 `http://localhost:5173/`。执行 `fetch("/api/users")`，浏览器请求的是 `http://localhost:5173/api/users`，再由 Vite 转发给监听 18081 端口的后端服务。
 
 ![浏览器请求 5173，Vite 保留 /api/users 转发到 18081](./images/frontend-backend-deployment/vite-proxy.svg)
 
 浏览器的 Network 面板里只能看到第一条请求。第二条请求由 Vite 发出，部署到 Nginx 上的 `dist` 目录里可没有这个开发服务器。
 
-要让 Nginx 继续转发请求，可以在 `server` 中加上下面这段配置。这里 Nginx 和 Spring Boot 运行在同一台机器上，Spring Boot 监听 `127.0.0.1:18081`。
+部署时，如果 Nginx 和后端服务运行在同一台机器上，后端监听 `127.0.0.1:18081`，可以在 Nginx 的 `server` 中加上下面这段配置。
 
 ```nginx
 location /api/ {
@@ -143,15 +145,15 @@ proxy_pass http://127.0.0.1:18081/v1/;
 
 第一种写法只指定上游服务器地址，原请求路径会传给后端。后两种写法给 [`proxy_pass`](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass) 指定了 URI，Nginx 会把请求路径中匹配 `location` 的前缀替换掉。**第二种写法多出来的那个 `/` 本身就是一个 URI。**
 
-本地测试用的 Spring Boot 项目中，Controller 上有 `@RequestMapping("/api")`，方法上有 `@GetMapping("/orders/{id}")`。第一种写法能查到数据，换成第二种，后端就返回了 404。
+我在本地测试时，后端注册的路由是 `GET /api/orders/{id}`。第一种写法能查到数据，换成第二种，后端收到的是 `GET /orders/21`，匹配不到对应的路由，返回了 404。
 
-### Nginx 和 Spring Boot 分别部署在两个 Docker 容器中，为什么会报 502？
+### Nginx 和后端服务分别部署在两个 Docker 容器中，为什么会报 502？
 
 遇到 `Connection refused`，先看 Nginx 错误日志里连接的地址。两个容器有各自独立的网络命名空间时，Nginx 容器里的 `127.0.0.1` 指向它自己。
 
-同一个 Docker Compose 默认网络里的容器，可以通过服务名和容器端口互相访问。后端服务名为 `backend`，Spring Boot 在容器内监听 `0.0.0.0:8080`，即使端口映射为 `18081:8080`，Nginx 也应该写 `proxy_pass http://backend:8080;`。18081 是映射到宿主机上的端口。
+同一个 Docker Compose 默认网络里的容器，可以通过**服务名和容器端口**互相访问。后端服务名为 `backend`，在容器内监听 `0.0.0.0:8080`，即使端口映射为 `18081:8080`，Nginx 也应该写 `proxy_pass http://backend:8080;`。18081 是映射到宿主机上的端口。
 
-![同一 Compose 网络里的 Nginx 通过 backend:8080 访问 Spring Boot](https://oss.javaguide.cn/github/javaguide/full-stack/compose-backend-address.webp)
+![同一 Compose 网络里的 Nginx 通过 backend:8080 访问后端服务](https://oss.javaguide.cn/github/javaguide/full-stack/compose-backend-address.webp)
 
 不确定两个容器是不是在同一个网络里，可以用 [`docker inspect`](../tools/docker/docker-in-action.md#常见排查命令) 看一下。
 

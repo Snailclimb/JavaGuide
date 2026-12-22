@@ -32,7 +32,6 @@ category: 全栈开发实战
 
 想动手试试的朋友，可以把这几篇文章连起来看。订单列表筛选出了 23 条订单，每页显示 10 条。翻到第 2 页，点“导出全部”，文件里却只有 10 条。
 
-1. 先弄清楚[导出选中、导出本页和导出全部](./frontend-stack-selection.md#表格支持多选就够了吗)分别应该拿到哪些订单。
-2. 在 [Network 里对比列表和导出请求](./frontend-backend-interaction-interview-questions.md#点击导出全部-为什么只导出了第-2-页)，检查导出请求里有没有带上 `page=2&pageSize=10`。
-3. 看看 TypeScript 中用 `Omit` 去掉了分页字段，[为什么请求里还有 `page` 和 `pageSize`](./javascript-typescript-for-backend.md#pick-和-omit-可以删除对象中的属性吗)。
-4. 从文件里读出订单号，试试[核对订单号的代码](./frontend-backend-interaction-interview-questions.md#点击导出全部-为什么只导出了第-2-页)。把最后一条换成其他部门的订单，一共还是 23 条，看看测试能不能发现问题。
+1. 在 [Network 里对比列表和导出请求](./frontend-backend-interaction-interview-questions.md#点击导出全部-为什么只导出了第-2-页)，检查导出请求里有没有带上 `page=2&pageSize=10`。
+2. 看看 TypeScript 中用 `Omit` 去掉了分页字段，[为什么请求里还有 `page` 和 `pageSize`](./javascript-typescript-for-backend.md#pick-和-omit-可以删除对象中的属性吗)。
+3. 从文件里读出订单号，试试[核对订单号的代码](./frontend-backend-interaction-interview-questions.md#点击导出全部-为什么只导出了第-2-页)。把最后一条换成其他部门的订单，一共还是 23 条，看看测试能不能发现问题。

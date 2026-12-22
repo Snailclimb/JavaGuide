@@ -22,7 +22,7 @@
     </g>
     <g id="vite-proxy-backend">
       <rect id="vite-proxy-outgoing" data-node="true" x="24" y="178" width="472" height="76" rx="9" fill="#DCEEE5"/>
-      <text x="45" y="205" font-size="18" font-weight="630" fill="#226651">Vite 转发给 Spring Boot</text>
+      <text x="45" y="205" font-size="18" font-weight="630" fill="#226651">Vite 转发给后端服务</text>
       <text x="260" y="236" font-family="Menlo, Consolas, monospace" text-anchor="middle" font-size="20" data-text-role="key"><tspan fill="#226651" font-weight="650">GET</tspan> http://127.0.0.1:<tspan fill="#226651" font-weight="700">18081</tspan>/api/users</text>
     </g>
   </g>
