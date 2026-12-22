@@ -60,7 +60,7 @@ var agent = ReactAgent.builder()
 
 `ReactAgent` 名字里的 ReAct，指的是 [Reasoning 和 Acting](../agent/agent-basis.md)。模型根据当前信息决定下一步做什么，程序执行后把结果交还给模型。拿到新的信息，模型再决定是否需要继续调用工具。
 
-假设售后 Agent 收到用户的提问“订单 A 的耳机左边没声音，能换货吗？”从收到这句话到给出答复，模型和查单工具是怎么配合的呢？
+用户问“订单 A 的耳机左边没声音，能换货吗？”我们顺着图看一遍模型和查单工具是怎么配合的。
 
 ### 一个 Agent 里有哪些节点？
 
@@ -76,7 +76,7 @@ var agent = ReactAgent.builder()
 
 第一行和第三行经过的是同一个模型节点。第一次执行时，模型知道商城的换货规定，用户也说了耳机出了什么问题，可模型还不知道订单的签收时间。第二次执行时，消息列表里已经多了一条带有查单请求的 `AssistantMessage`，还有一条保存了查询结果的 `ToolResponseMessage`。
 
-图怎么知道下一步该去哪儿呢？在常见的工具调用流程里，模型回复里有工具调用请求，就转到工具节点。工具结果需要交给模型处理，就再回到模型节点。模型直接给出最终答复，这次循环就可以结束了。如果工具配置了直接返回结果，还可以省掉后面那次模型调用。
+在常见的工具调用流程里，模型回复里有工具调用请求，就转到工具节点。工具结果需要交给模型处理，就再回到模型节点。模型直接给出最终答复，这次循环就可以结束了。如果工具配置了直接返回结果，还可以省掉后面那次模型调用。
 
 ![模型节点提出工具请求，图调度工具节点执行，查单结果写入消息后交回同一个模型节点，得到最终答复后结束](./images/spring-ai-alibaba/react-agent-graph.svg)
 
@@ -84,11 +84,9 @@ var agent = ReactAgent.builder()
 
 ### ChatClient 已经会调工具了，怎么又多了一个工具节点？
 
-单独用 Spring AI 2.x 的 `ChatClient` 时，默认注册的 [ToolCallingAdvisor](./spring-ai.md#工具调用是怎么实现的) 就能执行工具，再把结果交回模型。既然如此，能不能让模型节点里的 `ChatClient` 顺便把工具也执行了？
+单独用 Spring AI 2.x 的 `ChatClient` 时，默认注册的 [ToolCallingAdvisor](./spring-ai.md#工具调用是怎么实现的) 就能执行工具，再把结果交回模型。
 
-给售后 Agent 再加一个提交换货申请的工具。按商城的要求，用户得先确认申请内容，程序才能提交。
-
-如果模型节点里的 `ChatClient` 已经替我们把提交申请的工具执行完了，等它返回“换货单创建成功”，再让图里的下一个节点问用户“确认提交吗”，是不是就晚了？
+查订单可以直接执行，提交换货申请却要先让用户确认。要是模型节点里的 `ChatClient` 已经返回了“换货单创建成功”，下一个节点才问用户“确认提交吗”，就晚了。
 
 看一下 [AgentLlmNode 构造请求的代码](https://github.com/alibaba/spring-ai-alibaba/blob/v2.1.0.1/spring-ai-alibaba-agent-framework/src/main/java/com/alibaba/cloud/ai/graph/agent/node/AgentLlmNode.java#L562-L582)，你会发现它关闭了工具调用 Advisor 的自动注册，在默认的请求实现里还会移除 `ToolAdvisor`。模型可以照常收到工具描述，提出调用请求。**拿到请求之后，什么时候执行工具，交给图来控制。**
 
@@ -106,9 +104,7 @@ var agent = ReactAgent.builder()
 
 ## 图里的节点怎么共享数据？
 
-前面说模型第二次调用时看到了查单结果。如果把查订单单独做成一个节点，它怎么把结果交给下一个节点？是不是把它的返回值作为下一个方法的参数就行了？
-
-假设除了查订单，前面还有一个节点查了换货规定。下一个节点要同时用到这两份数据，只接收上一个方法的返回值就不够了。
+查订单的节点返回签收时间，查换货规定的节点返回政策原文。下一个节点要用这两份资料判断能不能换货，光拿到上一个节点的返回值就不够了。
 
 ### StateGraph 和 OverAllState 有什么区别？
 
@@ -130,7 +126,7 @@ return Map.of("policy", policy);
 
 ### 两个节点都返回 answer 怎么办？
 
-除了换货，商城客服还要处理发票问题。假设图里有两个节点，分别生成换货和发票问题的答复。如果两个节点都返回 `Map.of("answer", ...)`，等到汇总时对着一个 `answer` 字段，怎么知道哪条回答属于哪件事？
+换货和发票两个节点都返回 `Map.of("answer", ...)`，汇总节点要从同一个 `answer` 字段里取两份答复。最后能读到什么？
 
 Spring AI Alibaba 可以通过 [KeyStrategy](https://java2ai.com/docs/frameworks/graph-core/core/core-library/) 给不同的状态字段指定不同的合并规则。
 
@@ -140,11 +136,13 @@ Spring AI Alibaba 可以通过 [KeyStrategy](https://java2ai.com/docs/frameworks
 
 拿 `ReactAgent` 来说，它的 [`messages` 字段](https://github.com/alibaba/spring-ai-alibaba/blob/v2.1.0.1/spring-ai-alibaba-agent-framework/src/main/java/com/alibaba/cloud/ai/graph/agent/ReactAgent.java#L816-L828)用的是 `MessageIdStrategy`。没有消息 ID 的消息可以追加，有相同消息 ID 的消息可以在原位置更新。我们自己指定的 `outputKey` 对应的字段，默认用的是替换策略。
 
-假设这次先写入换货答复，再写入发票答复。两个节点都执行完了，汇总节点从状态里能读到什么？
+假设先写入换货答复，再写入发票答复。下面三种写法，汇总节点读到的内容各不相同。
 
 ![先写换货再写发票时，替换 answer 只留下发票答复，追加到列表能保留两份答复，分开写入则能按字段取出各自的答复](https://oss.javaguide.cn/github/javaguide/ai/framework/state-answer-write-strategies.webp)
 
 左边用的是替换策略，后写入的发票答复把换货答复覆盖了。要是写入顺序反过来，留下的就是换货答复。中间的列表保留了两份答复，汇总时还得分清各自的来源。这里最简单的办法是像右边这样，给两个 Agent 分别设置 `outputKey`，汇总时按 `returnAnswer` 和 `invoiceAnswer` 取就行了。
+
+如果你用过 Python 的 LangGraph，可能会想到 [Reducer](./langgraph.md#reducer-是怎么合并状态的)。两者都能指定某个字段收到更新以后怎么合并。不过，上面说的覆盖有个前提，两个更新是先后写入的。在 LangGraph 的同一个执行步里，两个节点同时更新一个没有指定合并规则的普通字段，框架会直接报错。
 
 ### 写进状态的数据，模型都能看到吗？
 
@@ -160,9 +158,7 @@ Spring AI Alibaba 可以通过 [KeyStrategy](https://java2ai.com/docs/frameworks
 
 > 耳机左边没声音，能换货吗？另外，发票抬头也写错了，怎么改？
 
-如果每条留言只分给一个 Agent，选了售后，发票问题就没人管了。可要是每条留言都让两个 Agent 处理，用户只问发票的时候，售后 Agent 又白跑了一趟。
-
-**能不能根据用户的这条留言，决定这一次需要哪些 Agent 参与？**
+只选一个 Agent，用户的两个问题就会漏掉一个。可用户下次只问发票时，也没必要再让售后 Agent 跑一趟。我们可以根据这次留言的内容决定把任务分给谁。
 
 ![固定流程与运行时动态分派任务的区别](https://oss.javaguide.cn/github/javaguide/ai/agent/multi-agent-static-vs-dynamic-orchestration.webp)
 
@@ -213,7 +209,7 @@ var invoice = ReactAgent.builder()
 
 ### 两个 Agent 都执行了，为什么少了一份答复？
 
-假如用户只收到了换货的答复，你可能会怀疑路由模型漏选了发票 Agent。可翻了一下调用记录，发现两边都执行了。售后 Agent 建议用户提交换货凭证，发票 Agent 也给出了修改抬头的入口。发票这份回答是在哪一步丢的呢？
+用户只收到了换货答复。翻开调用记录，发票 Agent 明明也给出了修改抬头的入口。这份答复是在哪一步丢的呢？
 
 我们用模拟的 `ChatModel` 固定路由结果和两个子 Agent 的回答。为了把调用次数算清楚，两个子 Agent 都只调用一次模型就给出答复，整个过程不调工具，也没有重试。
 
@@ -235,17 +231,13 @@ var invoice = ReactAgent.builder()
 
 ![售后和发票都执行后，汇总节点按 outputKey 读取回答，缺少发票输出键时只能取到换货答复](./images/spring-ai-alibaba/routing-output-keys.svg)
 
-所以，用户只收到换货的答复时，可以先翻一下这次执行的 `OverAllState`。`invoice_input` 里有分给发票 Agent 的问题吗？`invoiceAnswer` 里有它生成的答复吗？最后的 `merged_result` 里还找得到这份答复吗？
+所以，碰到少了一份答复的情况，可以顺着 `OverAllState` 里的三个字段往下查。先看 `invoice_input` 里有没有分给发票 Agent 的问题，再看 `invoiceAnswer` 里有没有它生成的答复，最后看 `merged_result` 有没有把这份答复合进去。
 
 如果前两项都有，发给汇总模型的消息也确实带上了两份材料，最后仍然少了一项，这时才需要检查汇总模型有没有漏掉内容。
 
 ### LlmRoutingAgent 和 ParallelAgent 有什么区别？
 
-刚才两个子 Agent 也能并行执行，为什么还需要一个 `ParallelAgent` 呢？
-
-区别在于**这一次有哪些任务要执行，是谁决定的**。
-
-用户只问发票，就不用麻烦售后 Agent 了。用户既问发票又问换货，两边都要参与。`LlmRoutingAgent` 可以根据这一次的问题选择一个或多个子 Agent。
+两种写法都能并行执行，区别在于**由谁决定哪些任务要执行**。`LlmRoutingAgent` 让模型根据用户的问题选出一个或多个子 Agent。
 
 假设商城规定每一张换货申请都要同时检查两项内容，商品是否符合换货条件，收货地址是否在配送范围内。两项检查都得做，就没必要先调用一次模型来选。可以用 `ParallelAgent` 组织固定的并行任务。如果两个检查都是现成的 Java 方法，直接在业务代码里并行查询也可以。
 
@@ -267,7 +259,7 @@ var invoice = ReactAgent.builder()
 
 用户看完客服的答复，接着说：“那就帮我提交换货申请吧，顺便查一下发票现在是什么状态。”
 
-我们先把这个问题交给一个同时有两种工具的 `ReactAgent`。假设模型在同一条回复里提出了两个工具调用，查发票状态、提交换货申请。我们只给提交申请的工具配置了人工审批。
+这次用一个 `ReactAgent` 处理。模型在同一条回复里要求查发票、提交换货申请，只有提交申请需要审批。
 
 ### 只拦了提交申请，为什么连发票都没查？
 
@@ -282,11 +274,13 @@ var invoice = ReactAgent.builder()
 
 这里的“一批”指同一个 Agent 在同一轮模型回复里收到的工具请求。如果像前面那样，把换货和发票问题分别交给两个子 Agent，两个 Agent 各有自己的执行过程，不能根据这张表推断其中一个暂停了，另一个也一定没开始执行。
 
-如果希望用户在点确认前就能看到发票状态，把查发票排在这批请求的第一位，和先单独查完发票再发起换货申请，有什么区别？
+同样是模型一次提出两个请求，换个框架，执行结果也可能不同。[OpenAI Agents SDK 的例子](./openai-agents-sdk.md#同一轮还有一个工具不用审批-它执行了吗)里，提交申请还在等审批，查单函数却已经执行完了。
+
+想让用户在点确认前就看到发票状态，光把查发票排在这批请求的第一位，够吗？
 
 ![确认换货前，同一批里的查发票和提交换货都没执行，提前单独查询则已经拿到了发票状态](https://oss.javaguide.cn/github/javaguide/ai/framework/approval-tool-batch.webp)
 
-前一种写法只调整了同一批请求的顺序。审批时，工具节点还没开始执行。后一种写法把查询放到了前一步，等用户确认换货时，发票状态已经查回来了。
+左边只调整了同一批请求的顺序，审批时工具节点还没开始执行。右边把查询单独放到前一步，等用户确认换货时，发票状态已经查回来了。
 
 ### 用户明天才点同意，怎么继续执行？
 
@@ -300,16 +294,22 @@ var invoice = ReactAgent.builder()
 
 不用。比如我们让图在生成换货单之前暂停，等用户补充收件地址。用 Graph Core 的 `updateState` 写入新地址以后，可以在它返回的配置上调用 `withResume()`，让图从中断处继续。只沿用同一个 `threadId`、直接传入新消息，则是从入口开始新一轮执行。
 
-换成前面的工具审批，如果用户还没作出决定，单独调用 `withResume()` 拿到的仍是原来的待审批次。此时直接发起新一轮对话也会被拒绝。
+同样用 `threadId` 找到了检查点，接下来给框架传什么，取决于上次停在了哪里。
+
+| 上次停在了哪里？                     | 这次要做什么？                                               |
+| ------------------------------------ | ------------------------------------------------------------ |
+| `HumanInTheLoopHook` 拦下了工具请求  | 通过 `addHumanFeedback` 提交对应的审批决定，用空输入恢复     |
+| 图在生成换货单前暂停，等用户补充地址 | 用 `updateState` 写入地址，在返回的配置上调用 `withResume()` |
+| 上次问答已经结束，用户又问了一个问题 | 传入新消息，从入口开始新一轮执行                             |
+
+这三种写法不能随意互换。工具还在等审批时，单独调用 `withResume()` 拿到的仍是原来的待审批次，直接发起新一轮对话也会被拒绝。
 
 **用户点了同意，换货申请就一定创建成功了吗？** 还得看换货服务有没有返回申请编号。万一申请已经创建成功，程序还没保存结果就退出了，恢复时有可能再次调用换货接口。可以在第一次提交前确定业务申请编号，让换货服务按这个编号识别重复提交。
 
-Java 和 Python 里都能用图保存进度、等待人工输入。具体到恢复时给框架传什么，可以对照 [Spring AI Alibaba Graph 和 LangGraph 的 API](../agent/workflow-graph-loop.md#框架概念对照)以及 [LangGraph 的中断恢复过程](./langgraph.md)。
+Java 和 Python 里都能用图保存进度、等待人工输入。具体到恢复时给框架传什么，可以对照 [Spring AI Alibaba Graph 和 LangGraph 的 API](../agent/workflow-graph-loop.md#框架概念对照)以及 [LangGraph 的中断恢复过程](./langgraph.md#同一个-thread-id-怎么知道从哪儿接着执行)。
 
 ## 总结
 
-在已有的 Spring AI 项目里引入 Spring AI Alibaba，原来配置好的 `ChatModel` 和工具都可以复用。拿工具调用来说，两种写法的一个区别是**模型提出工具调用请求以后，谁来安排下一步的执行**。
+在 Spring AI 项目里引入 Spring AI Alibaba，原来的 `ChatModel` 和工具都能复用。变化在于**模型提出工具请求后，谁来安排下一步**。`ChatClient` 可以让 `ToolCallingAdvisor` 接着执行工具，`ReactAgent` 把这一步交给图来控制，因而能在进入工具节点前暂停，等用户确认。
 
-使用 Spring AI 的 `ChatClient`，常见的工具调用循环可以交给 `ToolCallingAdvisor`。使用 Spring AI Alibaba 的 `ReactAgent`，模型节点和工具节点之间的执行顺序由图控制。需要用户批准某个操作时，就可以在工具执行前暂停，保存进度，收到审批结果以后再继续。
-
-如果一个 Agent 加上几个工具就能解决问题，直接用 `ReactAgent` 就够了。需要多个 Agent 分工时，Agent Framework 提供了路由、并行和顺序执行等组合方式。要是执行顺序、状态合并或暂停的位置有自己的业务要求，也可以用 Graph Core 定义流程，把 Agent 作为图里的一个节点。
+多个 Agent 协作时，我会先看任务由谁分配，再看结果写到了哪里。前面的发票问题，路由选对了人，发票 Agent 也回答了，可要是汇总节点取不到它的答复，用户最后看到的仍然只有换货说明。

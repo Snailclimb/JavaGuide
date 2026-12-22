@@ -4,13 +4,13 @@ description: Java 和 Python 开发者如何选择 AI 应用框架？从模型�
 category: AI
 ---
 
-Java 和 Python 生态里有不少 AI 应用框架。Spring AI、LangChain4j 和 LangChain 都支持模型调用、会话记忆和工具调用，写起代码来却有不少差别。
+Spring AI、LangChain4j 和 LangChain 都支持工具调用。同样给模型提供一个查单工具，为什么有的接口只返回一条工具调用请求，有的却已经查完订单，连回答都生成了？
 
-这个专题主要介绍这些框架的核心概念和工作原理。除了比较同一类功能在 Java 和 Python 里怎么实现，还会讲到哪些场景适合直接用模型 SDK，什么时候值得引入 Agent 和工作流。
+这个专题从 Java 和 Python 开发者常用的接口讲起，顺着一次请求，看看框架怎样组织消息、检索资料、执行工具，以及任务中断后如何继续。
 
 ## 阅读顺序
 
-刚接触 AI 应用开发，可以先读 [AI 应用框架核心概念与选型](./ai-framework-selection.md)，了解模型 SDK、应用框架、Agent 和工作流分别解决什么问题。每篇文章都可以独立阅读，也可以按开发语言和手头要解决的问题选读。
+刚接触 AI 应用开发，建议先读 [AI 应用框架核心概念与选型](./ai-framework-selection.md)，弄清楚模型 SDK、应用框架、Agent 和工作流各自解决什么问题。已经在用其中一个框架，也可以直接选读相应的文章。
 
 ### Java 开发者从哪篇开始？
 
@@ -28,8 +28,16 @@ Java 和 Python 生态里有不少 AI 应用框架。Spring AI、LangChain4j 和
 
 ## 常见问题
 
+有几个问题，把不同框架的执行过程放在一起看更容易理解。
+
+- **查一次订单，模型调用两次，知识库要查几次？** 对照 [Spring AI 的 Advisor 顺序](./spring-ai.md#为什么用户只问了一次-向量库却查了两次)和 [LangChain4j 的检索增强](./langchain4j.md#工具执行完-还要再检索一次吗)，看看检索发生在工具循环的哪一步。
+- **同样返回一个字典，为什么有时多了一条消息，有时更新了状态字段？** 对照 [LangChain 的工具返回值](./langchain.md#工具返回的字典会自动写入-agent-的状态吗)和 [LangGraph 的节点返回值](./langgraph.md#node-要把整个-state-返回吗)。
+- **同一批工具里只有一个要审批，其他工具执行了吗？** 对照 [Spring AI Alibaba 的工具节点](./spring-ai-alibaba.md#只拦了提交申请-为什么连发票都没查)和 [OpenAI Agents SDK 的函数工具](./openai-agents-sdk.md#同一轮还有一个工具不用审批-它执行了吗)。
+
+### 按问题查找文章
+
 - [模型 SDK 和 AI 应用框架有什么区别？](./ai-framework-selection.md#模型-sdk-和-ai-应用框架有什么区别)
-- [Spring AI 的 Advisor 顺序为什么会影响检索结果？](./spring-ai.md#advisor-顺序为什么会影响结果)
+- [Spring AI 把检索移到工具循环外，为什么会影响会话记忆？](./spring-ai.md#把检索移到工具循环外-旧规定怎么也跟着回来了)
 - [LangChain4j 的接口没有实现类，方法由谁执行？](./langchain4j.md#没有写实现类-接口的方法是谁执行的)
 - [Spring AI Alibaba 的两个 Agent 都执行了，为什么少了一份答复？](./spring-ai-alibaba.md#两个-agent-都执行了-为什么少了一份答复)
 - [AgentScope Java 怎么中断指定的那次调用？](./agentscope-java.md#怎样找到要停止的那次调用)

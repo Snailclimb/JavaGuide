@@ -34,7 +34,9 @@ chain = prompt | model | parser
 
 ### Chain 是怎么把几个组件串起来的？
 
-以 Python 版 LangChain 1.x 为例。假设商城的订单服务已经查出了用户的订单信息，保存在 `order_info` 里。要让大模型把查询结果整理成一段用户能看懂的话，可以把订单信息交给刚才那条链。
+下面以 Python 版 LangChain 1.7.0 为例，配套使用 `langchain-core` 1.9.5 和 LangGraph 1.3.5。
+
+假设商城的订单服务已经查出了用户的订单信息，保存在 `order_info` 里。要让大模型把查询结果整理成一段用户能看懂的话，可以把订单信息交给刚才那条链。
 
 ```python
 data = {"orders": order_info}
@@ -69,15 +71,13 @@ Runnable 提供了 `invoke`、`batch`、`stream` 等方法，分别用于单次�
 
 左边画的是一条顺序链。即使给它加上条件分支，程序也可以事先规定好在什么条件下走哪条路。右边的 Agent 每次拿到工具结果后，模型都可以据此决定接着调工具还是直接回答。
 
-前面那条 `prompt | model | parser` 有个前提，**订单已经查好了**。至于要查哪几单、调用哪个接口，都由程序提前决定。
+前面那条 `prompt | model | parser` 有个前提，**订单已经查好了**。通用客服却得先弄清楚用户问的是什么。“通常几天发货”查规定就行，“我的耳机怎么还没发货”可能得查订单。查完发现已经发货了，接下来还可以查物流。
 
-换成一个通用客服窗口，用户可能问“你们通常几天发货”，也可能问“我的耳机怎么还没发货”。前一个问题查发货规定就行，后一个可能得先查订单。查完发现已经发货了，接下来还可以查物流。
-
-如果由模型根据用户的问题和每次查询的结果决定下一步用哪个工具，就可以用 LangChain 的 `create_agent`。它已经把“调用模型 → 执行工具 → 把结果交还给模型”这个循环组织好了。
+用 `create_agent` 创建 Agent，LangChain 就能把“调用模型 → 执行工具 → 把结果交还给模型”这个循环组织起来。
 
 ## LangChain 是怎么调用工具的？
 
-模型怎么知道我们写了哪些 Python 函数？它选好函数以后，又由谁来执行？
+拿查询订单的函数来说，得先让模型知道怎么调用它，再由程序接收调用请求、执行查询。
 
 ### 大模型怎么知道有哪些工具可以用？
 
@@ -179,6 +179,18 @@ result = agent.invoke(
 
 所以，自己管理对话历史时，如果只保留最近几条消息，刚好把发起工具调用的那条消息删了，剩下的工具结果就找不到对应的请求了。有些模型接口会直接拒绝这样的请求。裁剪历史时要把[工具请求和对应结果一起考虑](https://docs.langchain.com/oss/python/langchain/short-term-memory#delete-messages)。
 
+### 工具返回的字典会自动写入 Agent 的状态吗？
+
+`get_order` 返回的是个字典，里面有 `status`。查完订单以后，能直接读 `result["status"]` 吗？
+
+默认不行。翻一下前面的消息记录就知道了。查 A、查 B 各得到一条 `ToolMessage`，两个订单的状态分别在这两条消息的 `content` 里。Agent 的状态里更新了 `messages`，不会因为[工具返回的字典](https://docs.langchain.com/oss/python/langchain/tools#return-an-object)里有个 `status`，就多出一个同名字段。
+
+如果用户选中了订单 B，后面的节点都要用到这个订单号，可以在 Agent 的状态里定义一个 `selected_order_id` 字段，让工具返回 [`Command(update=...)`](https://docs.langchain.com/oss/python/langchain/tools#return-a-command) 来更新它。更新当前图时，还要在 `messages` 里带上与这次调用对应的 `ToolMessage`。
+
+同样是 `return {"selected_order_id": "B"}`，如果这行代码写在 [LangGraph 的普通节点](./langgraph.md#node-要把整个-state-返回吗)里，节点就直接提交了对这个状态字段的更新。
+
+还有些信息，程序要用，模型却用不上。比如查询商城规定时，模型要读条款，页面要根据文档编号和页码打开原文。可以把条款放在 `ToolMessage.content` 里，把文档编号、页码放在 [`artifact`](https://docs.langchain.com/oss/python/langchain/messages#artifact) 里。应用能从工具消息里读到这两部分，`artifact` 不会随消息正文一起发给模型。具体写法可以看 [LlamaIndex 里怎样把引用交给页面](./llamaindex.md#用-langchain-调用查询引擎-引用怎么交给页面)。
+
 ### 一次提问到底会调用几次模型？
 
 查 A 和 B 的时候，模型在第一轮就提出了两个查询请求。两个工具结果都返回后，第二次调用模型给出回答。整个过程中，**用户提问 1 次，模型调用 2 次，工具执行 2 次**。
@@ -195,11 +207,11 @@ result = agent.invoke(
 
 ## 中间件是怎么工作的？
 
-如果想统计每次问答花了多少时间，你会把计时的代码放在哪里？放在调用模型的前后，查订单花的时间就漏掉了。放在 `agent.invoke` 前后，又看不出到底是查订单慢，还是模型回复慢。
+只在调用模型的前后计时，会漏掉查订单的时间。只在 `agent.invoke` 前后计时，又分不清是查订单慢，还是模型回复慢。
 
 LangChain 提供了 [Middleware（中间件）](https://docs.langchain.com/oss/python/langchain/middleware/custom)，可以在 Agent 运行、调用模型、执行工具这些环节插入自己的处理逻辑。
 
-还是拿上面并行查 A 和 B 的过程来说。假设没有重试和中断，每次都正常调用模型和工具，把下面这些方法都加上计数，结果会是这样。
+回到并行查 A、B 两笔订单的例子。假设没有重试和中断，给下面几个方法加上计数器，就能看到它们各执行了几次。
 
 | 中间件方法                    | 这次查单时做了什么？                |
 | ----------------------------- | ----------------------------------- |
@@ -228,15 +240,9 @@ LangChain 提供了 [Middleware（中间件）](https://docs.langchain.com/oss/p
 
 `create_agent` 创建的 Agent 用 **State（状态）** 保存运行过程中产生的数据。前面我们翻看的 `messages` 就是状态里的一个字段。第一次调用模型得到的工具请求和随后查到的发货状态，都可以在同一次 Agent 运行中交给模型继续使用。
 
-**等到用户发来下一条消息，又调用了一次 `agent.invoke` 呢？**
-
-前面的代码没有配置记忆。如果这次只传“那这一单还能改收货地址吗”，Agent 就拿不到刚才那段对话了。应用可以自己把历史消息一起传进来，也可以给 Agent 配置 `checkpointer`，用同一个 `thread_id` 继续对话。框架就能从保存的状态里找回前面的消息。这是 LangChain 实现[短期记忆](https://docs.langchain.com/oss/python/langchain/short-term-memory)的一种方式。
+用户再发来一条消息，程序又会调用一次 `agent.invoke`。前面的代码没有配置记忆。如果这次只传“那这一单还能改收货地址吗”，Agent 就拿不到刚才那段对话了。应用可以自己把历史消息一起传进来，也可以给 Agent 配置[检查点保存器 `checkpointer`](./langgraph.md#检查点里保存了什么)，用同一个 `thread_id` 继续对话。框架就能从保存的状态里找回前面的消息。这是 LangChain 实现[短期记忆](https://docs.langchain.com/oss/python/langchain/short-term-memory)的一种方式。
 
 如果用户新开了一个会话，仍希望客服记得“请用中文回复”，可以用 [Store](https://docs.langchain.com/oss/python/langchain/long-term-memory#memory-storage) 按用户保存这个偏好，再由程序在需要的时候读出来。两个会话可以共用语言偏好，各自讨论的订单却互不干扰。这就是[长期记忆](../agent/agent-memory.md)的一种用法。
-
-再回头看 `get_order`。它返回的是个字典，里面有 `status`，执行完能直接读 `result["status"]` 吗？
-
-默认不行。普通工具返回的字典会作为[工具消息的内容](https://docs.langchain.com/oss/python/langchain/tools#tool-return-values)交还给模型。如果要把用户选中的订单号单独存成一个状态字段，可以扩展 Agent 的状态定义，再通过 `Command(update=...)` 更新。工具更新当前图的状态时，还要把和本次请求匹配的 `ToolMessage` 一起写入消息列表。
 
 ### 有了会话记忆，为什么还要检索？
 
@@ -248,9 +254,7 @@ LangChain 提供了 [Middleware（中间件）](https://docs.langchain.com/oss/p
 
 检索也可以安排在不同的地方。专门回答商城规定的助手，每次都先检索再回答就行。通用客服可以把检索封装成工具，问发货状态时只查订单，问改地址的条件时再查规定。后一种做法有可能漏查，业务上要求必须核对的条款，建议由程序安排检索。
 
-现在我们知道了订单号，也查到了规定，**还缺什么？**
-
-还缺 B 的拣货状态。哪怕刚才那条“待发货”的消息一字不差地保留着，里面也没有这项信息。等用户真的点击“修改地址”时，仓库又可能刚刚开始拣货。最终能不能改，要由订单服务在处理这次修改时判断。
+现在订单号和规定都有了，**还缺 B 的拣货状态**。即使刚查过，等用户点“修改地址”时，仓库也可能已经开始拣货。最终能不能改，要由订单服务在处理这次修改时判断。
 
 ## 结构化输出能保证模型答对吗？
 
@@ -277,6 +281,8 @@ class OrderReport(BaseModel):
 
 这也解释了为什么有时在调用记录里能看到一个名叫 `OrderReport` 的工具请求，自己却从来没写过这个函数。这里用工具调用收集最终答案，并没有再查一次订单。
 
+如果同时给这个 Agent 配置了查单工具，还得留意[换模型时容易忽略的一个问题](./ai-framework-selection.md#有了统一的模型接口-换模型就方便了吗)。工具调用和结构化输出分别测试都能通过，放到一起却可能失败。采用原生结构化输出时，得确认[模型和接口支持在同一个请求里同时使用工具和结构化输出](https://docs.langchain.com/oss/python/langchain/structured-output#provider-strategy)。
+
 我们把 A 和 B 的发货状态对调一下。
 
 ```json
@@ -300,14 +306,12 @@ class OrderReport(BaseModel):
 
 如果只想多加一个查物流的工具，或者给工具调用加上计时，注册工具、配置中间件就够了。
 
-假设商城要求改地址前并行核对仓库拣货状态和新地址的配送范围。两项检查都通过后，把修改前后的地址展示给用户，等用户确认。新地址不在配送范围内，就只让用户重新填写地址。哪些检查必须完成，哪些步骤需要重做，都有明确的业务要求。这时可以直接用 [LangGraph](./langgraph.md) 来安排这些步骤，也可以把已有的客服 Agent 放在其中一个节点里。
+改地址之前，商城要求并行核对拣货状态和新地址的配送范围，两项都通过再请用户确认。地址超出范围，只需让用户重新填写地址。要把这些依赖关系写清楚，可以用 [LangGraph 的节点和边](./langgraph.md#state、node-和-edge-分别是什么)安排检查顺序，也可以把已有的客服 Agent 放进其中一个节点。
 
 如果商城原本就有这套修改流程，让客服引导用户进入修改页面即可。更多框架之间的比较，可以看[《AI 应用框架核心概念与选型》](./ai-framework-selection.md)。
 
 ## 总结
 
-开头那条 `prompt | model | parser` 把执行顺序写在了代码里。模型给出回复，接下来就由 `parser` 提取文本。换成查订单的 Agent，模型拿到订单信息以后，可能直接回答用户，也可能拿着运单号接着查物流。
+开头那条 `prompt | model | parser` 把下一步写在了代码里，模型回复以后就由 `parser` 提取文本。换成 Agent，模型拿到订单信息后，既可以直接回答，也可以拿着运单号接着查物流。
 
-同样是调用一次 `invoke`，`model.invoke` 返回一条模型消息，前面的 `chain.invoke` 返回一个字符串，`agent.invoke` 则可能已经跑完了好几轮模型调用和工具执行。想知道订单查了几次、哪一次拿到了运单号，可以翻一翻 Agent 返回状态里的 `messages`。
-
-选哪种写法，可以先看下一步由谁决定。只需要给一条留言分类，直接调一次模型就够了。几个步骤总是按同样的顺序执行，可以把它们组合成 Chain。需要模型根据工具结果决定接下来查什么，再考虑用 Agent。至于修改地址前必须做的检查和确认，仍然要由程序来保证。
+**同样叫 `invoke`，调用的对象不同，拿到的结果也不同。** 前面的 `model.invoke` 返回一条模型消息，`chain.invoke` 返回一个字符串，`agent.invoke` 返回这次运行的状态。想知道查了哪几笔订单，可以在 `messages` 里按 `tool_call_id` 把每次请求和结果对应起来。

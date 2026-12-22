@@ -64,8 +64,6 @@ String reply = assistant.chat(message);
 
 `build()` 返回的就是一个实现了 `Assistant` 接口的代理对象。等你调用 `assistant.chat(message)`，代理的 `InvocationHandler` 就能拿到这次调用对应的 `Method` 和实参数组 `args`。
 
-光有这两样东西，能知道多少信息？
-
 - 通过 `Method` 可以拿到方法和参数上的注解，知道提示词里哪些地方要填数据。
 - 通过 `args` 可以拿到用户传进来的消息。
 - 通过 `Method.getGenericReturnType()` 可以拿到返回类型。即使方法返回的是 `List<String>`，也可以读到列表里的元素类型。
@@ -74,9 +72,7 @@ String reply = assistant.chat(message);
 
 ## Java 方法的参数怎么变成消息？
 
-`Assistant.chat` 只有一个字符串参数，直接拿来当用户消息就行。如果希望每次调用都带上同一条指令，业务代码里又不想反复拼接字符串，该怎么做呢？
-
-比如，商城要根据用户的留言分派工单。“耳机左边没声音了”交给售后，“发票抬头写错了，能重开吗”交给负责发票的同事。我们可以把判断用户诉求的要求写在接口上。
+`Assistant.chat` 只有一个字符串参数，直接拿来当用户消息就行。给工单分类时，每次都要告诉模型按什么规则分。我们可以把这条固定指令写在接口上，调用时只传用户的留言。
 
 ```java
 interface TicketRouter {
@@ -126,7 +122,7 @@ Category category = router.classify("发票抬头写错了，能重开吗？");
 
 方法上的注解没改，传进去的用户留言也没改。大模型又看不到 Java 接口，光改个返回类型，它怎么知道只能从这三个分类里选呢？
 
-还记得代理拿到的 `Method` 吗？它在发送请求前就能读到 `Category`，告诉模型有哪些分类可选。等回复回来，代理还得用这个类型把结果转成枚举值。
+代理拿到 `Method` 时就能读到返回类型 `Category`。发送请求前，它可以告诉模型有哪些分类可选。等回复回来，还得用这个类型把结果转成枚举值。
 
 ![代理用注解和实参构造消息，用 Category 指定回答格式，再把模型返回的文本解析为枚举值](./images/langchain4j/ai-services-proxy.svg)
 
@@ -155,7 +151,7 @@ OTHER
 
 不一定。假设我们把模型的 JSON Schema 能力打开，还是调用同一个返回 `Category` 的方法。这次再检查 `UserMessage`，刚才那几个枚举值不见了。
 
-是不是没有限制返回格式了？翻一下 `ChatRequest` 的 `responseFormat` 就知道了。在这个例子里，LangChain4j 生成了一个 JSON 对象的 Schema，其中有个必填字段 `value`，可选值就是上面的三个枚举常量。符合这个要求的一份回答如下。
+这次格式要求放在了 `ChatRequest` 的 `responseFormat` 里。在这个例子里，LangChain4j 生成了一个 JSON 对象的 Schema，其中有个必填字段 `value`，可选值就是上面的三个枚举常量。符合这个要求的一份回答如下。
 
 ```json
 { "value": "INVOICE" }
@@ -192,9 +188,9 @@ LangChain4j 的枚举解析器按枚举常量名匹配，比较时忽略大小�
 
 ## AI Services 怎么记住前面的对话？
 
-假设用户已经进入发票客服窗口，问了一句“订单 A 的发票抬头写错了，怎么改？”客服告诉了他修改办法。过了一会儿，用户又问“那另一单呢？”
+用户问完订单 A 的发票怎么改，接着问“那另一单呢？”
 
-这里得区分一下。假如上一轮只提到了订单 A，哪怕把前面的聊天记录全发给模型，它也不知道“另一单”是哪一单。要是用户一开始就说了“我买了两副耳机，订单号分别是 A 和 B”，我们才有可能根据历史消息判断他说的是 B。
+如果前面只提过 A，把全部聊天记录发给模型，它也不知道“另一单”是哪一单。用户先前说过“我有两笔订单 A 和 B”，这段历史才帮得上忙。
 
 ### 每个会话都要创建一个 AI Service 吗？
 
@@ -245,11 +241,7 @@ Support support = AiServices.builder(Support.class)
 
 ## RAG 和工具调用是怎么配合的？
 
-用户问：“订单 A 的发票抬头写错了，你帮我看看这张还能在线改吗？”
-
-假设商城规定，电子发票和纸质发票的更正流程不同。发票服务能查到订单 A 开的是哪种发票，客服知识库里有各种发票的更正规定。
-
-这两份信息，分别在什么时候交给模型呢？
+还是订单 A 的发票。电子发票和纸质发票的更正流程不同，客服得从知识库查更正规定，再从发票服务查出 A 开的是哪种发票。我们看看这两份信息分别在什么时候交给模型。
 
 ### 检索到的文档放在哪里？
 
@@ -267,7 +259,7 @@ Support support = AiServices.builder(Support.class)
 
 第一次提问后，图里蓝色的 V1 就有了两份。知识库里的那份换成了 V2，会话记忆里的那份还在。排查时可以翻一翻上一轮的 `UserMessage`，看看旧规定是不是跟着历史消息一起发给了模型。
 
-把 [`storeRetrievedContentInChatMemory`](https://github.com/langchain4j/langchain4j/blob/1.25.0/langchain4j/src/main/java/dev/langchain4j/service/AiServices.java#L1699-L1718) 设成 `false`，当前请求仍然能用上检索结果，写入记忆的则是原来的用户消息。注意，模型上次的回答里也可能引用了老规定，这个配置不会把它一并改掉。
+把 [`storeRetrievedContentInChatMemory`](https://github.com/langchain4j/langchain4j/blob/1.25.0/langchain4j/src/main/java/dev/langchain4j/service/AiServices.java#L1699-L1718) 设成 `false`，当前请求仍然能用上检索结果，写入记忆的则是原来的用户消息。这个开关只影响之后写进去的消息。已经存下来的 V1 还可能出现在旧的用户消息或模型回答里。用 Spring AI 的同学可以对照一下[检索和会话记忆的执行顺序](./spring-ai.md#把检索移到工具循环外-旧规定怎么也跟着回来了)。
 
 ### 工具执行完，还要再检索一次吗？
 
@@ -284,13 +276,15 @@ Support support = AiServices.builder(Support.class)
 
 这次我们只调用了 1 次 `support.reply`，**检索增强执行了 1 次，模型调用了 2 次**。
 
-为什么第二次调用模型前没有再做一次检索增强？在这个同步调用流程里，代理先对用户消息做[检索增强](https://github.com/langchain4j/langchain4j/blob/1.25.0/langchain4j/src/main/java/dev/langchain4j/service/DefaultAiServices.java#L812-L863)，再进入[工具调用循环](https://docs.langchain4j.dev/tutorials/tools/)。
+看一下同步调用的顺序就明白了。代理先对用户消息做[检索增强](https://github.com/langchain4j/langchain4j/blob/1.25.0/langchain4j/src/main/java/dev/langchain4j/service/DefaultAiServices.java#L812-L863)，再进入[工具调用循环](https://docs.langchain4j.dev/tutorials/tools/)。
 
 模型返回的 `AiMessage` 里包含一个 `ToolExecutionRequest`，说明要调哪个工具、查哪笔订单。程序查到结果以后，把它包装成 `ToolExecutionResultMessage`。把这两条消息追加到原来的消息列表里，就可以继续调用模型了。第一轮检索到的材料还在。
 
 假设第一次检索只找到了纸质发票的规定，等查完订单才知道用户开的是电子发票，怎么办？可以把按发票类型查询规定也做成工具，让模型接着查。如果每次都必须根据票种查对应的规定，直接由程序先查票种，再按票种检索就行了。
 
 这里说的一次检索增强，内部完全可能查询多个知识库。排查耗时时，`RetrievalAugmentor` 执行了几次和检索接口收到了几次请求，要分开统计。
+
+再看 [Spring AI 里两次检索的例子](./spring-ai.md#为什么用户只问了一次-向量库却查了两次)。同样是调两次模型、执行一次工具，那里的检索 Advisor 默认在工具循环里，每次调用模型前都要经过它。这里的检索增强在进入循环前就做完了。
 
 ## 接口调用抛异常，工具执行成功了吗？
 
@@ -301,7 +295,7 @@ Support support = AiServices.builder(Support.class)
 - `toolExecutions()` 可以查看工具调用及执行结果。
 - `tokenUsage()` 可以查看模型返回的 Token 用量统计。
 
-检索到了某份规定，和模型的结论确实有这份规定支持，还是有区别的。比如检索结果里电子发票、纸质发票的规定都有，模型套错了其中一条，光看 `sources()` 里有没有文档就发现不了。
+`sources()` 里同时有电子发票和纸质发票的规定，模型仍然可能套错条款。要判断回答有没有依据，还得把结论和原文逐条核对。这一点和 [LlamaIndex 的 `source_nodes`](./llamaindex.md#拿到-source-nodes-就能证明回答有依据吗) 很像。
 
 **如果把分类方法改成返回 `Result<Category>`，模型回答“发票”，能不能先拿到 Result，再看看哪里出错了？**
 
@@ -327,6 +321,6 @@ LangChain4j 也能在 Spring Boot 里用，Spring AI 的 `ChatClient` 同样可�
 
 ## 总结
 
-LangChain4j 的 `ChatModel` 提供了统一的模型调用接口。在它的基础上，AI Services 让我们可以用一个 Java 接口声明要交给模型的任务。调用接口方法时，代理根据注解和参数组装消息，根据返回类型确定输出格式，最后再把回复解析成 Java 对象。
+同一个 `classify` 方法，返回类型从 `String` 换成 `Category`，模型收到的请求也跟着变了。原因在于 **AI Services 的代理在调用模型之前就能读到方法声明**。它根据注解和实参组装消息，用返回类型约束输出，最后再把回复解析成 Java 对象。
 
-如果给这个接口配上会话记忆、检索器和工具，一次方法调用里就可能读写多条消息、查询知识库、反复调用模型。排查问题时，除了看传给方法的参数和拿到的返回值，我还会看代理实际发出了哪些消息、执行过哪些工具。尤其是最后一步解析失败时，前面的业务操作可能已经完成了。
+一次接口调用里还可能发生检索和工具调用。遇到 `OutputParsingException`，能确定的是最后的回复没能按要求解析。要不要重试整个方法，得先弄清楚前面的工具执行到了哪一步。

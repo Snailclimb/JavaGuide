@@ -22,7 +22,7 @@ head:
 
 除了模型调用，Spring AI 还提供了工具调用、向量存储、检索增强和会话记忆等组件。
 
-接入 Spring AI 之后，项目里有时还能看到模型厂商的 SDK。那 Spring Boot、厂商 SDK 和 Spring AI 各自负责什么呢？
+同一个项目里经常能看到 Spring Boot、模型厂商的 SDK 和 Spring AI。拿一次聊天请求来说，三者各有分工。
 
 - **Spring Boot** 负责应用的自动配置。以聊天模型为例，引入相应的 Starter 并提供必要配置后，可以在业务代码中注入 [`ChatClient.Builder`](https://docs.spring.io/spring-ai/reference/chatclient/basics.html)。
 - **模型厂商的 SDK** 封装了调用自家模型 API 的细节。部分 Spring AI 模型适配器底层就使用了厂商的 SDK。
@@ -98,9 +98,11 @@ var result = chatClient
 
 默认情况下，Spring AI 根据目标类型生成格式说明，连同问题一起发给模型，再把模型返回的文本转换成 Java 对象。模型可能漏字段，也可能多说几句，导致转换失败。模型和适配器支持时，可以用 `useProviderStructuredOutput()` 让供应商按 Schema 约束输出。还可以启用 `validateSchema()`，校验失败时带上错误信息重新请求模型。两种方式可以组合使用，详见 [Spring AI 结构化输出](https://docs.spring.io/spring-ai/reference/structured-output/index.html)。
 
-用 Python 的同学可以对照 [LangChain 的结构化输出](https://docs.langchain.com/oss/python/langchain/structured-output)。比如给 Agent 的 `response_format` 传入 Pydantic 模型，框架可以根据模型能力选择供应商原生的结构化输出，或者借助工具调用机制返回指定字段。
+如果启用了校验重试，一次 `entity()` 就可能对应多次模型请求。校验通过，能说明这次分类分对了吗？
 
-假如模型把“我上周买的耳机还能退吗”分成了 `APPLY_RETURN`，Java 枚举里有这个值，Python 端做同样的字段校验也能通过。但用户只问了“还能退吗”，怎么就给人家提交了退货申请呢？**字段类型正确、意图识别正确和用户确认操作，是三件不同的事。**
+假如模型把“我上周买的耳机还能退吗”分成了 `APPLY_RETURN`，这个值完全符合 `Intent` 的定义，校验照样能通过。但用户只问了“还能退吗”，怎么就给人家提交了退货申请呢？**字段类型正确、意图识别正确和用户确认操作，是三件不同的事。**
+
+用 [LangChain4j 把回答解析成枚举](./langchain4j.md#模型回答-发票-能转换成-invoice-吗)，或者在 [LangChain 里用 Pydantic 校验结果](./langchain.md#结构化输出能保证模型答对吗)，同样会碰到这个问题。
 
 ## Advisor 是什么？
 
@@ -138,7 +140,7 @@ A 处理请求
 
 ![建索引时将原文分块并向量化，回答问题时检索相关片段交给模型](https://oss.javaguide.cn/github/javaguide/ai/rag/rag-index-and-retrieval-explainer.webp)
 
-已经有了这些文档，如何把查到的政策交给大模型呢？Spring AI 提供了两种常用的检索 Advisor。
+把检索到的退货规定补充到模型请求里，常用的 Advisor 有两个。
 
 - **`QuestionAnswerAdvisor`** 根据用户问题从 `VectorStore` 检索相关文档，把查到的内容补充到发给模型的消息里。
 - **`RetrievalAugmentationAdvisor`** 可以分别配置查询转换、文档检索和上下文补充等步骤。比如上面那个问题，需要结合前文改写检索词，就可以在检索前加上查询转换的步骤。
@@ -147,9 +149,7 @@ A 处理请求
 
 ## 工具调用是怎么实现的？
 
-用户问“上周买的耳机还能退吗”，就算模型读到了适用的退货规定，能判断这笔订单是否在退货期限内吗？
-
-如果规定从签收时开始计算，还得知道用户哪天签收的。下单和签收可不一定在同一天。商城里已经有一个 `OrderService` 负责查订单，我们可以把它的查询方法封装成工具。
+用户只说了“上周买的”。如果退货期限从签收时算起，模型读完规定，还得知道这笔订单是哪天签收的。我们可以把 `OrderService` 里的查单方法封装成工具。
 
 假设 `orderTools` 对象有一个用 `@Tool` 标注的 `getOrder` 方法。可以通过 `.tools(orderTools)` 把它提供给当前请求。这里单独看工具调用，先不加检索。
 
@@ -176,9 +176,7 @@ Spring AI 提供了 [ToolContext](https://docs.spring.io/spring-ai/reference/too
 
 在 Spring AI 2.x 中，直接调用 [ChatModel](https://docs.spring.io/spring-ai/reference/tools/chatmodel.html) 拿到工具调用请求后，需要由调用方继续处理。维护 1.x 项目时要注意，原来放在各个 `ChatModel` 实现里的工具调用循环，在 2.x 中交给了 `ChatClient` 的 Advisor。
 
-**已经有了 `OrderService`，什么情况下直接调它更方便呢？**
-
-比如在订单详情页，用户已经选好了订单。如果每次咨询退货条件都要查这笔订单，后端直接调用 `orderService` 就行。让模型先决定要不要查，反倒多了一次模型调用。换成商城首页的通用客服窗口，用户可能只想问一下退货政策，提供工具让模型按需选择就有用处了。
+订单详情页已经选定了订单，每次判断退货资格都得查签收时间，后端直接调用 `orderService` 就能省掉一次模型调用。换成首页的通用客服，用户可能只想了解退货政策，这时候再让模型按需选择工具。
 
 ## 为什么用户只问了一次，向量库却查了两次？
 
@@ -193,9 +191,7 @@ Spring AI 提供了 [ToolContext](https://docs.spring.io/spring-ai/reference/too
 | 订单查询接口       | 1 次     |
 | 向量数据库检索接口 | 2 次     |
 
-第一次调用模型，模型要求查订单。拿到订单数据后，再调一次模型生成回答。模型调用两次很好理解，**为什么连退货规定也要跟着查两次呢？**
-
-看一下这两个 Advisor 的执行顺序就知道了。
+第一次调用模型，模型要求查订单。拿到订单数据后，再调一次模型生成回答。**退货规定为什么也查了两次？** 我们把两个 Advisor 的执行顺序展开看看。
 
 ```text
 ChatClient
@@ -224,13 +220,15 @@ ChatClient
 - 用户已经选好商品，店铺和政策版本都已确定，两轮需要的条款一样，可以考虑把检索放到循环外。
 - 第一次只知道用户买了耳机，查完订单才知道是哪家店。此时更合适的做法可能是先查订单，再按店铺检索。即使保留两次检索，也得让第二次检索用上新查到的店铺信息。
 
-工具结果出现在模型的对话里，检索器就会自动多一个店铺过滤条件吗？这个条件仍需应用根据订单信息生成。单看向量库查了两次，可判断不出第二次有没有查对。
+模型能看到工具返回的店铺信息，检索器用的店铺过滤条件却还得由应用生成。排查时要看第二次检索到底用了哪些条件。
+
+对照一下 [LangChain4j 的同步 AI Services 调用](./langchain4j.md#工具执行完-还要再检索一次吗)。同样是查一次订单、调两次模型，代理在进入工具循环前就把资料补到了用户消息里，所以只做了一次检索增强。
 
 ## ChatMemory 能当完整聊天记录吗？
 
-不能。假设会话窗口只保留最近的 10 条消息，用户往上翻的时候，还想看第 1 条消息，怎么办？
+不能。比如会话窗口只保留最近 10 条消息，更早的消息已经被淘汰了，用户往上翻时还想看到它们。
 
-原来的 `ChatMemory` 负责选择后续模型调用需要保留的消息，`ChatMemoryRepository` 负责存取这些消息。窗口淘汰掉的消息，聊天记录里可能还得保留。
+原来的 `ChatMemory` 负责选择后续模型调用需要保留的消息，`ChatMemoryRepository` 负责存取这些消息。要让用户翻看完整的聊天记录，应用还得另外保存。
 
 从 Spring AI 2.1.0 开始，[`ChatMemory` 和 `MessageChatMemoryAdvisor` 等已标记为弃用](https://docs.spring.io/spring-ai/reference/memory/chat-memory.html)，计划在 3.0.0 移除。新项目可以了解一下 Session Memory。它用事件日志保存会话，再从中选出本轮要发给模型的内容。使用 JDBC 存储的老项目迁移时要注意，新组件不会自动读取旧表里的聊天记录，详见[迁移说明](https://docs.spring.io/spring-ai/reference/upgrading/session-memory.html)。
 
@@ -250,6 +248,21 @@ ChatClient
 如果连“已经签收两天了”这句回答也找不到，先检查两次请求用的是不是同一个会话 ID。会话 ID 用来定位对话，服务端仍要校验当前用户能否访问这段对话。
 
 即使上次的工具结果还在，用户问“我的退货申请现在通过了吗”，也应该重新查售后系统。昨天保存的“审核中”回答不了今天的进度。
+
+### 把检索移到工具循环外，旧规定怎么也跟着回来了？
+
+假设昨天的退货规定是签收后 7 天内可以申请，今天商城把期限延长到了 15 天。知识库里只剩下新版，为什么这次发给模型的消息里，两版规定都有？
+
+我们把 `QuestionAnswerAdvisor` 和前面介绍的 `SessionAdvisors` 放在一起，只看第一轮调用模型时，`SessionMemoryAdvisor` 读到的是哪条用户消息。
+
+| 检索 Advisor 的顺序                     | 先执行哪一个？     | 记忆组件读到的用户消息 |
+| --------------------------------------- | ------------------ | ---------------------- |
+| 默认值 0                                | 先读取会话，再检索 | 用户原来的问题         |
+| `ToolCallingAdvisor.DEFAULT_ORDER - 50` | 先检索，再读取会话 | 补充了退货规定的问题   |
+
+`SessionMemoryAdvisor` 的默认顺序是 `Ordered.HIGHEST_PRECEDENCE + 1000`。把[检索提前到工具循环外](https://docs.spring.io/spring-ai/reference/rag/index.html)，检索 Advisor 也就排到了记忆组件前面。只要记忆组件照常保存这条用户消息，昨天查到的规定就可能随历史消息一起回来。今天替换知识库里的原文，改不了昨天存下来的消息。
+
+[LangChain4j 里也有类似的情况](./langchain4j.md#检索到的文档放在哪里)。排查时除了看今天检索到了什么，还可以翻翻昨天存下来的用户消息和模型回复，看看旧规定是从哪儿带进来的。
 
 ## 流式回答和任务完成有什么区别？
 
@@ -273,10 +286,12 @@ ChatClient
 
 只给工单做一次分类，用模型 SDK 就能满足要求，我会先用 SDK。已有 Spring Boot 项目里，问答、摘要、客服等多个入口都要复用消息处理、检索和工具管理，可以考虑 Spring AI。如果希望用 Java 接口声明输入和返回值，让框架生成代理对象，也可以看看 [LangChain4j 的 AI Services](https://docs.langchain4j.dev/tutorials/ai-services/)。
 
-两种框架都能复用现有的 Java 服务，调用方看到的接口差别比较大。具体可以对照 [LangChain4j 如何生成接口代理](./langchain4j.md)和 [Java、Python 项目的框架选型](./ai-framework-selection.md#java-和-python-项目怎么选框架)。
+两种框架都能复用现有的 Java 服务，调用方看到的接口差别比较大。具体可以对照 [LangChain4j 如何生成接口代理](./langchain4j.md#没有写实现类-接口的方法是谁执行的)和 [Java、Python 项目的框架选型](./ai-framework-selection.md#java-和-python-项目怎么选框架)。
 
 ## 总结
 
-Spring AI 用 `ChatModel` 统一了聊天模型的调用方式。只想发出一个 `Prompt`，拿到 `ChatResponse`，用这个接口就够了。多个业务都要补充历史消息、检索资料、执行工具时，`ChatClient` 和 Advisor 可以把这些处理组织起来。
+Spring AI 用 `ChatModel` 统一了不同厂商的聊天模型接口。在此基础上，`ChatClient` 通过 Advisor 把历史消息、知识库检索和工具调用组织到一次问答里。
 
-排查 `ChatClient` 的调用过程时，我会特别留意 **Advisor 在工具调用循环的里面还是外面**。同一个检索 Advisor，放在外面可以让几轮模型调用复用同一份资料，放在里面就有机会根据工具结果重新检索。到底该放在哪儿，得看下一轮要用的信息有没有变。
+用户只问了一次，向量库却查了两次，原因就藏在 **Advisor 的执行顺序**里。检索 Advisor 放在工具循环里，每轮调用模型前都会经过它。移到循环外，几轮调用就可以复用同一份资料。
+
+调整顺序前，我会先看两件事。查完订单以后，检索条件会不会变？这次查到的条款，会不会跟着用户消息一起存进会话？

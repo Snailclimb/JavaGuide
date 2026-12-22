@@ -24,7 +24,7 @@ head:
 
 ![RAG 建立索引和检索生成回答的过程](https://oss.javaguide.cn/github/javaguide/ai/rag/rag-index-and-retrieval-explainer.webp)
 
-看一下图中检索前后的步骤。建索引时，文档要怎么切，才能既搜得到关键句，又保留理解这句话需要的上下文？拿到检索结果后，哪些内容值得交给模型？如果用户想核对回答里的某句话，又怎么找到原文？
+看一下图中检索前后的步骤。建索引时要把文档切成合适的片段，尽量保留理解关键句所需的上下文。检索以后还要挑出交给模型的材料，用户想核对某句话时，得能从回答追溯到原文。
 
 LlamaIndex 把这些步骤拆开，允许我们单独替换其中一个环节。比如保留原来的向量库和检索器，只调整交给模型的材料和生成回答的方式。
 
@@ -34,11 +34,9 @@ LlamaIndex 把这些步骤拆开，允许我们单独替换其中一个环节。
 
 ### Document 和 Node 有什么区别？
 
-假设要把商城的《售后手册》放进知识库。客服回答问题时，用户可以点开引用，直接跳到手册里相应的那一页。
+商城的《售后手册》是一份 12 页的 PDF。用读取器（Reader）加载以后，内存里会有几个 `Document`？
 
-手册是个 PDF 文件，一共 12 页。用读取器（Reader）加载完，内存里会有几个 `Document` 对象？
-
-得看读取器怎么读。如果把整份手册的文字放在一起，可以得到一个 `Document`。如果按页读取，一页一个 `Document`，就有 12 个。同一个文件，对应的 `Document` 数量可以不同。
+得看读取器怎么读。把整份手册的文字放在一起，可以得到一个 `Document`。按页读取，一页一个 `Document`，就有 12 个。希望用户点开引用直接跳到相应的页面，读取时就得留意页码。
 
 **Document 用来表示加载进来的一份数据，除了正文，还可以带上来源、页码、版本等元数据。** 比如我们可以把第 6 页表示成下面这样，`page_text` 是这一页提取出来的文字。
 
@@ -79,7 +77,7 @@ node.excluded_embed_metadata_keys = ["page"]
 
 类似地，`excluded_llm_metadata_keys` 可以控制按 `MetadataMode.LLM` 取内容时，哪些元数据不拼进文本。两个设置各管一处。给用户展示原文时，还可以从元数据里取出文件名和页码，生成跳转链接。
 
-再想一下，如果 `revision` 字段的值是 `v2`，检索时就一定只会查第 2 版手册吗？也不会。假如两版手册放在同一个库里，需要由应用确定该用哪一版，并在检索时加上相应的过滤条件。
+同样，给节点标上 `revision: v2` 只是记录了版本。两版手册放在同一个库里，应用还得确定该用哪一版，检索时加上相应的过滤条件。
 
 ### IngestionPipeline 有什么用？
 
@@ -117,9 +115,7 @@ index = VectorStoreIndex(
 
 [VectorStoreIndex](https://developers.llamaindex.ai/python/framework/module_guides/indexing/vector_store_index/) 会为还没有向量的节点计算向量，交给底层的 **Vector Store（向量存储）** 保存。等用户提问时，再由和这个索引配套的检索器去查。
 
-如果向量数据库返回了两个 ID 和两个相似度分数，大模型能直接回答“运费谁出”吗？
-
-还得拿到这两个 ID 对应的原文。LlamaIndex 里有几个名字都带 Store 的组件，在这一步就能看出它们的区别。
+向量库返回了两个 ID 和两个相似度分数，模型还得读到对应的原文，才能回答“运费谁出”。顺着 ID 找原文，就能看出下面几个 Store 的分工。
 
 | 组件           | 保存什么？                                           |
 | -------------- | ---------------------------------------------------- |
@@ -131,7 +127,7 @@ index = VectorStoreIndex(
 
 看一下 [VectorStoreIndex 写入节点的代码](https://github.com/run-llama/llama_index/blob/v0.14.26/llama-index-core/llama_index/core/indices/vector_store/base.py#L215-L253)。底层向量存储不保存文本时，框架会把去掉向量的节点副本写入文档存储，保留查回原文需要的对应关系。假如底层已经能保存文本，普通文本节点默认就可以省下这份额外的存储。
 
-假设向量存储只返回了 ID 和分数。顺着其中一个 ID 往下找，应用是怎么拿到那条运费规定的呢？
+只返回 ID 和分数的情况下，应用可以沿着图里的对应关系找回运费条款。
 
 ![向量检索返回向量 ID 和分数，VectorStoreIndex 根据索引结构找到节点 ID，再从 Document Store 取回原文](./images/llamaindex/vector-store-lookup.svg)
 
@@ -165,7 +161,9 @@ hits = retriever.retrieve(question)
 | 第 6 页的节点 A | 耳塞套属于随箱配件。随箱配件缺失，可在签收后 7 天内申请补寄。 | 1.0    |
 | 第 9 页的节点 B | 经核实确为发货时漏装的配件，补寄运费由商城承担。              | 0.8    |
 
-这里的分数只用来演示后续处理过程。节点 A 的相似度更高，可你只读 A，能回答运费谁出吗？显然不能。**和整个问题最相似的一段话，未必包含回答每个子问题需要的依据。**
+节点 A 的相似度最高，运费条款却只在 B 里。**和整个问题最相似的一段话，未必包含回答每个子问题需要的依据。**
+
+这里的 0.8 是模拟向量算出来的相似度，不能理解成“有八成把握回答正确”。换一个 Embedding 模型，分数分布就可能变了。有的向量库返回的是距离，反倒是数值越小越接近。选过滤阈值之前，先弄清楚检索器返回的分数是怎么算的，再拿几组知道答案的问题试试。
 
 ### Query Engine 比 Retriever 多做了什么？
 
@@ -195,13 +193,11 @@ response = engine.query(question)
 
 ## 只检索了两个节点，怎么会有三条引用？
 
-去掉刚才的分数过滤，让 A 和 B 都保留下来。假设还要求客服给每个结论标明出处，方便用户点开引用核对原文。下面这段答复就带了三个引用编号。
+先去掉分数过滤，让 A 和 B 都保留下来，再要求客服给每个结论标明出处。
 
 > 可以申请补寄 `[1][2]`。核实为发货时漏装后，补寄运费由商城承担 `[3]`。
 
-这里有个问题。检索器只给了我们 A 和 B 两个节点，运费条款怎么会排到第 3 条呢？
-
-我们把普通的查询引擎换成 **CitationQueryEngine（引用查询引擎）**，看看原文交给模型之前，查询引擎还做了哪些处理。
+在检索结果里，运费条款排第 2，到了回答里却标成了 `[3]`。我们把普通的查询引擎换成 **CitationQueryEngine（引用查询引擎）**，看看它在把原文交给模型之前做了什么。
 
 ### 引用编号是在哪一步生成的？
 
@@ -298,14 +294,36 @@ LlamaIndex 提供了多种[答案合成方式](https://developers.llamaindex.ai/
 
 如果最费工夫的是从各种文档中提取内容、保留原文位置、组合不同的检索方法，还要比较不同的答案合成方式，可以重点看看 LlamaIndex 提供的这些组件。
 
-如果项目已经用 [LangChain](./langchain.md#有了会话记忆-为什么还要检索) 管理工具、消息和 Agent 循环，也可以继续用它，让其中一个工具调用 LlamaIndex 的查询引擎。这里我建议多看一眼工具的返回值。假如只返回 `str(response)`，外层 Agent 能读到回答里的 `[3]`，前端到哪儿去找它对应的手册第 9 页呢？
+如果项目已经用 [LangChain](./langchain.md#有了会话记忆-为什么还要检索) 管理工具、消息和 Agent 循环，也可以继续用它，让其中一个工具调用 LlamaIndex 的查询引擎。
 
-用 LlamaIndex 自带的 [QueryEngineTool](https://github.com/run-llama/llama_index/blob/v0.14.26/llama-index-core/llama_index/core/tools/query_engine.py#L68-L86) 调用前面的查询引擎，`tool_output.content` 里是回答文本，`tool_output.raw_output` 里还保留着完整的响应对象。应用可以从 `tool_output.raw_output.source_nodes` 取出原文和页码，连同回答一起交给前端。
+### 用 LangChain 调用查询引擎，引用怎么交给页面？
+
+假如只返回 `str(response)`，外层 Agent 能读到回答里的 `[3]`，前端到哪儿去找它对应的手册第 9 页呢？
+
+用 LlamaIndex 自带的 [QueryEngineTool](https://github.com/run-llama/llama_index/blob/v0.14.26/llama-index-core/llama_index/core/tools/query_engine.py#L68-L86) 调用前面的查询引擎，`tool_output.content` 里是回答文本，`tool_output.raw_output` 里还保留着完整的响应对象。应用可以从 `tool_output.raw_output.source_nodes` 取出原文和页码。
+
+外层的 LangChain 工具要把这两部分都留下来，可以用 [`@tool(response_format="content_and_artifact")`](https://reference.langchain.com/python/langchain-core/tools/convert/tool)。假设 `manual` 是封装了前面那个引用查询引擎的 `QueryEngineTool`，工具可以这样写。
+
+```python
+from langchain.tools import tool
+
+@tool(response_format="content_and_artifact")
+def search_manual(question: str) -> tuple:
+    """查询售后手册，保留每条引用的出处。"""
+    result = manual.call(question)
+    sources = [
+        {"text": item.node.get_content(), "metadata": item.node.metadata}
+        for item in result.raw_output.source_nodes
+    ]
+    return result.content, sources
+```
+
+Agent 调用这个工具后，元组里的两项分别放进 [LangChain 工具消息](./langchain.md#工具返回的字典会自动写入-agent-的状态吗)的 `content` 和 `artifact`。模型读到的是带编号的回答。沿用前面没有过滤掉节点 B 的例子，应用从这条消息的 `artifact[2]` 就能找到运费规定和它的页码。
+
+假如 Agent 查了两次手册，两次回答里都出现了 `[3]`，页面该打开哪一页？每次查询都会重新编号。应用得把引用和对应的工具调用关联起来。如果外层模型又把两份答复合成了一段话，展示之前还得核对最终的编号和原文能不能对上。
 
 ## 总结
 
-向量检索解决的是“哪些内容和问题相似”。用 LlamaIndex 做知识库问答，还要考虑一段原文是怎么进到索引里的，又是怎么被用来生成回答的。
+回到开头的问题。向量库能找出和用户问题相似的节点，LlamaIndex 还把文档切分、检索、后处理和答案合成串了起来。建索引时按段落切分，回答时可以把同一段里的两句话分开编号，所以两个检索节点也能得到三条引用。
 
-建立索引时，读取器把资料加载成 `Document`，节点解析器把文档切成 `Node`。需要追溯原文，就得在这个过程中保留来源和位置信息。查询时，检索器找出候选节点，后处理器筛选或调整这些节点，答案合成器再组织材料，让模型作答。
-
-回答有问题时，我会把**检索到的节点、实际发给模型的材料和最后的答复**放在一起看。同一条规定，可能压根没检索到，可能在后处理时被过滤掉，也可能原文已经交给模型，回答却漏了适用条件。这三种情况要改的地方就不一样。
+排查回答时，我会把**检索到的节点、实际发给模型的材料和最后的答复**放在一起看。拿运费条款来说，压根没检索到、检索到了又被过滤掉、模型读到了却漏掉适用条件，这三种情况要改的地方就不一样。
