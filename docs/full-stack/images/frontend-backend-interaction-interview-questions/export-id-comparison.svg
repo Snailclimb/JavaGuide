@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 480 240" role="img" aria-labelledby="export-id-comparison-title export-id-comparison-desc" lang="zh-CN">
+  <title id="export-id-comparison-title">都是 23 条，哪笔订单漏了？</title>
+  <desc id="export-id-comparison-desc">订单号排序后，前 22 个一致。最后一项应为 23，导出文件里却又出现了 22。总条数相同，订单号不同。</desc>
+  <rect x="0" y="0" width="480" height="240" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="export-id-comparison-heading">
+      <g transform="translate(20 13)">
+        <path d="M4 1h14l7 7v20H4z" stroke="#315570" stroke-width="2" fill="#FFFEFA"/>
+        <path d="M18 1v8h7M9 14h11M9 19h11M9 24h6" stroke="#315570" stroke-width="2" fill="none"/>
+      </g>
+      <text x="60" y="35" font-size="21" fill="#232A2B" font-weight="650" text-anchor="start">都是 23 条，哪笔订单漏了？</text>
+    </g>
+    <g id="export-id-columns">
+      <text x="57" y="75" font-size="16" fill="#545F60" font-weight="550" text-anchor="middle">排序后</text>
+      <text x="151" y="75" font-size="16" fill="#545F60" font-weight="550" text-anchor="middle">前 20 条</text>
+      <text x="247" y="75" font-size="16" fill="#545F60" font-weight="550" text-anchor="middle">第 21 条</text>
+      <text x="334" y="75" font-size="16" fill="#545F60" font-weight="550" text-anchor="middle">第 22 条</text>
+      <text x="421" y="75" font-size="16" fill="#545F60" font-weight="550" text-anchor="middle">第 23 条</text>
+    </g>
+    <g id="export-id-expected">
+      <text x="57" y="114" font-size="18" fill="#232A2B" font-weight="600" text-anchor="middle">预期</text>
+      <g id="export-0-0">
+        <rect x="100.5" y="87" width="101" height="40" rx="7" fill="#E4EEF5"/>
+        <text x="151" y="114" font-size="20" fill="#315570" font-weight="650" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">01–20</text>
+      </g>
+      <g id="export-0-1">
+        <rect x="209" y="87" width="76" height="40" rx="7" fill="#E4EEF5"/>
+        <text x="247" y="114" font-size="20" fill="#315570" font-weight="650" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">21</text>
+      </g>
+      <g id="export-0-2">
+        <rect x="296" y="87" width="76" height="40" rx="7" fill="#E4EEF5"/>
+        <text x="334" y="114" font-size="20" fill="#315570" font-weight="650" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">22</text>
+      </g>
+      <g id="export-0-3">
+        <rect x="383" y="87" width="76" height="40" rx="7" fill="#DCEEE5"/>
+        <text x="421" y="114" font-size="20" fill="#226651" font-weight="650" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">23</text>
+      </g>
+    </g>
+    <g id="export-id-actual">
+      <text x="57" y="165" font-size="18" fill="#232A2B" font-weight="600" text-anchor="middle">文件</text>
+      <g id="export-1-0">
+        <rect x="100.5" y="138" width="101" height="40" rx="7" fill="#E4EEF5"/>
+        <text x="151" y="165" font-size="20" fill="#315570" font-weight="650" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">01–20</text>
+      </g>
+      <g id="export-1-1">
+        <rect x="209" y="138" width="76" height="40" rx="7" fill="#E4EEF5"/>
+        <text x="247" y="165" font-size="20" fill="#315570" font-weight="650" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">21</text>
+      </g>
+      <g id="export-1-2">
+        <rect x="296" y="138" width="76" height="40" rx="7" fill="#F8E5DE"/>
+        <text x="334" y="165" font-size="20" fill="#A34231" font-weight="650" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">22</text>
+      </g>
+      <g id="export-1-3">
+        <rect x="383" y="138" width="76" height="40" rx="7" fill="#F8E5DE"/>
+        <text x="421" y="165" font-size="20" fill="#A34231" font-weight="650" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">22</text>
+      </g>
+    </g>
+    <g id="export-id-repeat">
+      <path d="M334 182v9h87v-9" stroke="#A34231" stroke-width="2" fill="none"/>
+      <text x="377" y="218" font-size="18" fill="#A34231" font-weight="650" text-anchor="middle">22 重复，23 缺失</text>
+      <g transform="translate(37 211)">
+        <circle r="12" fill="#226651"/>
+        <path d="M-6 0l4 4 8-9" stroke="#FFFEFA" stroke-width="2.6" fill="none"/>
+      </g>
+      <text x="60" y="217" font-size="17" fill="#226651" font-weight="600" text-anchor="start">条数相同</text>
+    </g>
+  </g>
+</svg>

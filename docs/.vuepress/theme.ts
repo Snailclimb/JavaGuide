@@ -48,6 +48,8 @@ const legacyRedirects = {
     "/distributed-system/protocol/raft-algorithm.html",
   "/distributed-system/理论&算法/paxos&raft算法/":
     "/distributed-system/protocol/",
+  "/full-stack/ai-generated-tests.html":
+    "/roadmap/full-stack-roadmap.html#给-ai-写的代码补几条测试",
   "/high-performance/读写分离&分库分表/":
     "/high-performance/read-and-write-separation-and-library-subtable.html",
   "/interview-preparation/java-interview-plan.html":

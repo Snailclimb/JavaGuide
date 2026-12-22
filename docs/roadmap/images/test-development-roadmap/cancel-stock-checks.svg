@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="387" viewBox="0 0 480 258" role="img" aria-labelledby="cancel-stock-checks-title cancel-stock-checks-desc" lang="zh-CN">
+  <title id="cancel-stock-checks-title">同一笔订单，取消两次后库存是多少？</title>
+  <desc id="cancel-stock-checks-desc">下单后库存为 8 件。正确处理时，首次取消退回 2 件，第二次不再退。若第一次没退，第二次才退，最终也有 10 件。两次都退则变成 12 件。</desc>
+  <rect x="0" y="0" width="480" height="258" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="cancel-stock-checks-heading">
+      <g transform="translate(20 13)">
+        <path d="M1 8l13-7 13 7v14l-13 7-13-7z" stroke="#315570" stroke-width="2" fill="#E4EEF5"/>
+        <path d="M1 8l13 7 13-7M14 15v14M8 5l12 7v5" stroke="#315570" stroke-width="2" fill="none"/>
+      </g>
+      <text x="60" y="35" font-size="21" fill="#232A2B" font-weight="650" text-anchor="start">同一笔订单，取消两次后库存是多少？</text>
+    </g>
+    <g id="cancel-stock-columns">
+      <text x="20" y="75" font-size="17" fill="#545F60" font-weight="550" text-anchor="start">库存（件）</text>
+      <text x="164" y="75" font-size="17" fill="#545F60" font-weight="550" text-anchor="middle">下单后</text>
+      <text x="287" y="75" font-size="17" fill="#545F60" font-weight="550" text-anchor="middle">首次取消后</text>
+      <text x="410" y="75" font-size="17" fill="#545F60" font-weight="550" text-anchor="middle">再次取消后</text>
+      <path d="M20 88H460" stroke="#CFD5D0" stroke-width="1.5" fill="none"/>
+    </g>
+    <g id="stock-case-0">
+      <text x="20" y="125" font-size="17" fill="#232A2B" font-weight="550" text-anchor="start">正常退回</text>
+      <g id="stock-value-0-0">
+        <rect x="132" y="100" width="64" height="38" rx="8" fill="#E4EEF5"/>
+        <text x="164" y="126" font-size="21" fill="#315570" font-weight="650" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">8</text>
+      </g>
+      <g id="stock-value-0-1">
+        <rect x="255" y="100" width="64" height="38" rx="8" fill="#DCEEE5"/>
+        <text x="287" y="126" font-size="21" fill="#226651" font-weight="650" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">10</text>
+      </g>
+      <g id="stock-value-0-2">
+        <rect x="378" y="100" width="64" height="38" rx="8" fill="#DCEEE5"/>
+        <text x="410" y="126" font-size="21" fill="#226651" font-weight="650" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">10</text>
+      </g>
+      <path d="M203 119h45m-6-5 6 5-6 5" stroke="#7A8B8C" stroke-width="2" fill="none"/>
+      <path d="M326 119h45m-6-5 6 5-6 5" stroke="#7A8B8C" stroke-width="2" fill="none"/>
+    </g>
+    <g id="stock-case-1">
+      <text x="20" y="178" font-size="17" fill="#232A2B" font-weight="550" text-anchor="start">第二次才退</text>
+      <g id="stock-value-1-0">
+        <rect x="132" y="153" width="64" height="38" rx="8" fill="#E4EEF5"/>
+        <text x="164" y="179" font-size="21" fill="#315570" font-weight="650" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">8</text>
+      </g>
+      <g id="stock-value-1-1">
+        <rect x="255" y="153" width="64" height="38" rx="8" fill="#A34231"/>
+        <text x="287" y="179" font-size="21" fill="#FFFEFA" font-weight="650" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">8</text>
+      </g>
+      <g id="stock-value-1-2">
+        <rect x="378" y="153" width="64" height="38" rx="8" fill="#DCEEE5"/>
+        <text x="410" y="179" font-size="21" fill="#226651" font-weight="650" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">10</text>
+      </g>
+      <path d="M203 172h45m-6-5 6 5-6 5" stroke="#7A8B8C" stroke-width="2" fill="none"/>
+      <path d="M326 172h45m-6-5 6 5-6 5" stroke="#7A8B8C" stroke-width="2" fill="none"/>
+    </g>
+    <g id="stock-case-2">
+      <text x="20" y="231" font-size="17" fill="#232A2B" font-weight="550" text-anchor="start">重复退回</text>
+      <g id="stock-value-2-0">
+        <rect x="132" y="206" width="64" height="38" rx="8" fill="#E4EEF5"/>
+        <text x="164" y="232" font-size="21" fill="#315570" font-weight="650" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">8</text>
+      </g>
+      <g id="stock-value-2-1">
+        <rect x="255" y="206" width="64" height="38" rx="8" fill="#DCEEE5"/>
+        <text x="287" y="232" font-size="21" fill="#226651" font-weight="650" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">10</text>
+      </g>
+      <g id="stock-value-2-2">
+        <rect x="378" y="206" width="64" height="38" rx="8" fill="#A34231"/>
+        <text x="410" y="232" font-size="21" fill="#FFFEFA" font-weight="650" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">12</text>
+      </g>
+      <path d="M203 225h45m-6-5 6 5-6 5" stroke="#7A8B8C" stroke-width="2" fill="none"/>
+      <path d="M326 225h45m-6-5 6 5-6 5" stroke="#7A8B8C" stroke-width="2" fill="none"/>
+    </g>
+  </g>
+</svg>

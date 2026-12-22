@@ -254,7 +254,6 @@ JVM 这部分内容主要参考 [JVM 虚拟机规范-Java8](https://docs.oracle.
 - [后端开发者如何看懂 Vue 和 React 项目？](./full-stack/vue-react-for-backend.md)
 - [后端开发者必知的前后端交互常见面试题](./full-stack/frontend-backend-interaction-interview-questions.md)
 - [接口如何保证向后兼容？](./full-stack/spring-dto-compatibility.md)
-- [如何判断 AI 生成的测试是否有效？](./full-stack/ai-generated-tests.md)
 - [前后端分离项目部署常见问题总结](./full-stack/frontend-backend-deployment.md)
 - [接口响应很快，为什么页面打开还是很慢？](./full-stack/frontend-backend-performance.md)
 

@@ -14,19 +14,15 @@ head:
       content: 后端学前端,Vue和React怎么选,前端技术栈,管理后台,Element Plus,Ant Design,Next.js,Nuxt,TypeScript,AI编程
 ---
 
-想自己给 Spring Boot 项目加个管理后台，Vue 和 React 都没学过，选哪个比较好？
+这篇文章和大家聊聊**后端开发者怎么选前端技术栈**。除了 Vue 和 React 怎么选，我还会结合管理后台的实际需求，讲讲怎么挑组件库、怎么判断 AI 推荐的依赖有没有必要加。
 
-我个人比较推荐 **Vue 3 + TypeScript + Vite + Element Plus**。
+如果你想自己给 Spring Boot 项目加个管理后台，Vue 和 React 都没用过，我推荐 **Vue 3 + TypeScript + Vite + Element Plus**。
 
-如果已经会 React 了，直接用 **React + TypeScript + Vite + Ant Design** 就挺好，没必要为了写个管理后台再专门学一遍 Vue。
-
-**现在大部分代码都可以让 AI 帮忙写了，自己熟不熟悉这项技术还重要吗？**
-
-我觉得依然很重要。以前选一项自己不熟悉的技术，可能写第一个页面就得花不少时间。现在页面很快就能跑起来了，但你要看懂 AI 改了哪些代码、判断改得对不对，出了问题还得知道从哪里查起。
+已经熟悉 React 的话，直接用 **React + TypeScript + Vite + Ant Design** 就挺好。
 
 ## 后端开发者选 Vue 还是 React？
 
-我更推荐 Vue，主要是觉得有一定 HTML 基础的话，Vue 的模板语法比较好上手。想知道一个按钮什么时候能点、点了会调用哪个方法，顺着模板里的 `:disabled` 和 `@click`，在同一个 `.vue` 文件里一般就能找到相关代码。
+有一定 HTML 基础的话，Vue 的模板语法比较好上手。想知道一个按钮什么时候能点、点了会调用哪个方法，顺着模板里的 `:disabled` 和 `@click`，在同一个 `.vue` 文件里一般就能找到相关代码。
 
 React 项目一般用 JSX 写页面，条件判断、列表渲染直接用 JavaScript 来写。平时 JavaScript 写得比较多的朋友，可能反倒更喜欢这种写法。
 
@@ -73,7 +69,7 @@ Vue 3 项目可以先看看 Element Plus，React 项目可以先看看 Ant Desig
 - Element Plus 可以给表格指定 `row-key="id"`，给多选列设置 `reserve-selection`。
 - Ant Design 可以给表格指定 `rowKey="id"`，通过 `rowSelection.preserveSelectedRowKeys` 保留选中项的 Key。
 
-这里的 `id` 是订单 ID。两套组件库都支持跨页勾选。导出选中的订单时，把勾选的订单 ID 传给后端就可以了。至于有没有漏掉上一页的订单，可以直接[核对导出文件里的订单号](./ai-generated-tests.md#下载了文件-怎么判断文件里的数据是对的)。
+这里的 `id` 是订单 ID。两套组件库都支持跨页勾选。导出选中的订单时，把勾选的订单 ID 传给后端就可以了。至于有没有漏掉上一页的订单，可以直接[核对导出文件里的订单号](./frontend-backend-interaction-interview-questions.md#点击导出全部-为什么只导出了第-2-页)。
 
 那“导出全部”呢？用户可能压根就没翻到过第 3 页，前端连最后 3 条订单的数据都没拿到。通常的做法是把[筛选条件传给后端，去掉分页参数](./frontend-backend-interaction-interview-questions.md#点击导出全部-为什么只导出了第-2-页)，由后端根据当前用户的数据权限查询并导出。
 

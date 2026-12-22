@@ -73,7 +73,7 @@ AI 生成的代码，一定要过测试、审查和可回滚的提交管理。�
 - [AI 编程开放性面试题](./practices/ai-ide.md)：把 Cursor、Claude Code 等工具怎么用、AI 对后端开发有什么影响这些问题放在一起讲。
 - [后端开发者必知的前后端交互常见面试题](../full-stack/frontend-backend-interaction-interview-questions.md)整理了跨域、登录、分页、重复提交等常见问题。前端页面和 Mock 数据都是 AI 写的，怎么知道和真实接口是否一致？
 - [后端开发者如何看懂 Vue 和 React 项目？](../full-stack/vue-react-for-backend.md)里有一道筛选时重复查询的题。可以选 Vue 3 或 React 的代码，看看两次请求都是谁发的，再判断 AI 建议的防抖能不能解决问题。
-- [如何判断 AI 生成的测试是否有效？](../full-stack/ai-generated-tests.md)把 `>=` 写成了 `>`，分支覆盖率依然是 100%。加上哪条测试才能发现这个 Bug？
+- [怎么检查 AI 写的回归测试？](../roadmap/full-stack-roadmap.md#给-ai-写的代码补几条测试)把测试放到修复前的代码上跑一遍，看看它能不能发现原来的 Bug。
 - [AI 编程选 CLI 还是 IDE？](./practices/cli-vs-ide.md)：对比 Claude Code、Cursor、Kiro、Trae 等工具，重点看 CLI 和 IDE 到底适合什么活。
 - [Ghostty 安装、配置和常见技巧](./practices/ghostty.md)：从安装、字体主题、分屏快捷键到 Shell Integration，搭好 Claude Code 和 Codex CLI 的终端工作台。
 - [Spec Coding 规范驱动编程](./practices/spec-coding.md)：系统梳理 Vibe Coding 和 Spec Coding 的区别，从四步落地到多代理协作的完整实战指南。

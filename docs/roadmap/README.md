@@ -25,6 +25,6 @@ head:
 可以直接拿项目里遇到的问题自测，看看自己卡在哪一步。
 
 - **后端面试问到了前端。** 接口返回 200，用户列表却是空的，[怎么从浏览器里找到原因？](./full-stack-roadmap.md#先学会用浏览器开发者工具)
-- **想用 AI 帮忙写代码。** [AI 编程实战指南](../ai-coding/)讲的是怎么让 AI 参与日常开发。拿到它写的测试，还可以试试[改错一行代码，看看测试能不能发现](../full-stack/ai-generated-tests.md)。
+- **想用 AI 帮忙写代码。** [AI 编程实战指南](../ai-coding/)讲的是怎么让 AI 参与日常开发。拿到它写的测试，还可以试试[改错一行代码，看看测试能不能发现](./full-stack-roadmap.md#给-ai-写的代码补几条测试)。
 - **已经做过知识库问答。** 换了分块方式，怎么知道回答有没有变好？先挑一批问题，做一次 [RAG 评测](../ai/rag/rag-evaluation.md)。
 - **准备拿 Agent 项目去面试。** 工具调用超时，重试会不会重复创建工单？可以对照 [Agent 项目面试指南](../ai/interview-questions/agent-project-interview-guide.md)复盘一次失败的请求。

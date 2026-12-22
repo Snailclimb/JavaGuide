@@ -20,7 +20,6 @@ export const fullStack = arraySidebar([
       { text: "如何看懂 Vue 和 React 项目？", link: "vue-react-for-backend" },
       { text: "⭐前后端交互常见面试题", link: interactionArticle },
       { text: "接口如何保证向后兼容？", link: "spring-dto-compatibility" },
-      { text: "⭐AI 生成的测试有效吗？", link: "ai-generated-tests" },
       {
         text: "前后端分离项目部署常见问题",
         link: "frontend-backend-deployment",

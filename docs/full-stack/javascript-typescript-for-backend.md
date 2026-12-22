@@ -13,20 +13,20 @@ head:
       content: 后端学前端,JavaScript,TypeScript,异步请求,闭包,浅拷贝,Promise,async await,forEach异步,类型断言,Omit,AI编程
 ---
 
-先来看两行代码，大家觉得输出结果分别是什么？
+我把后端开发者读前端代码时经常碰到的 **14 个 JavaScript 和 TypeScript 问题**整理到了一起。咱们结合批量请求、表单编辑和订单导出这几个例子，看看异步调用、对象拷贝和类型检查有哪些容易出错的地方。
+
+用过 Java Stream 的朋友对 `filter` 应该很熟悉。换成 JavaScript，下面两行代码只差一个 `async`，结果一样吗？
 
 ```js
 console.log([1, 2, 3].filter((n) => n > 1));
 console.log([1, 2, 3].filter(async (n) => n > 1));
 ```
 
-在浏览器的 Console（控制台）里可以直接运行。下面是去掉 `console.log` 之后的结果。
+在浏览器的 Console（控制台）里跑一下，第一行输出 `[2, 3]`，第二行却把 1 也留下来了。
 
 ![filter 的回调加上 async 后，1 也保留了下来](https://oss.javaguide.cn/github/javaguide/full-stack/console-async-filter.webp)
 
-第一行返回 `[2, 3]`，第二行只多了一个 `async`，结果却是 `[1, 2, 3]`。把这两行代码放到 [TypeScript Playground](https://www.typescriptlang.org/play) 里，开启严格模式，照样能通过类型检查。
-
-用过 Java Stream 的朋友，看到 `filter`、`map` 应该都很熟悉。看 AI 写的前端代码时，我建议大家多留意一下这些看着眼熟的方法，尤其是它们接收的参数和返回值。
+把这两行代码放到 [TypeScript Playground](https://www.typescriptlang.org/play) 里，开启严格模式，照样能通过类型检查。
 
 ## 异步回调和批量请求
 

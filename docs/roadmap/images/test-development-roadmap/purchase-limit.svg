@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="363" viewBox="0 0 480 242" role="img" aria-labelledby="purchase-limit-title purchase-limit-desc" lang="zh-CN">
+  <title id="purchase-limit-title">哪组数据能测出限购条件写错了？</title>
+  <desc id="purchase-limit-desc">上限为 5 件。买 4 件和 6 件，两种判断结果相同。买 5 件时，小于等于允许下单，小于会错误地拒绝下单。</desc>
+  <rect x="0" y="0" width="480" height="242" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="purchase-limit-heading">
+      <g transform="translate(20 13)">
+        <path d="M3 4h4l4 15h13l3-11H9" stroke="#315570" stroke-width="2.2" fill="#E4EEF5"/>
+        <circle cx="13" cy="25" r="2.6" fill="#315570"/><circle cx="23" cy="25" r="2.6" fill="#315570"/>
+      </g>
+      <text x="60" y="35" font-size="21" fill="#232A2B" font-weight="650" text-anchor="start">哪组数据能测出限购条件写错了？</text>
+    </g>
+    <rect x="254" y="52" width="100" height="171" rx="10" fill="#F8EBCB"/>
+    <g id="purchase-inputs">
+      <text x="20" y="82" font-size="17" fill="#545F60" font-weight="550" text-anchor="start">购买数量</text>
+      <text x="196" y="82" font-size="20" fill="#232A2B" font-weight="650" text-anchor="middle">4 件</text>
+      <text x="304" y="82" font-size="20" fill="#865118" font-weight="650" text-anchor="middle">5 件</text>
+      <text x="412" y="82" font-size="20" fill="#232A2B" font-weight="650" text-anchor="middle">6 件</text>
+      <path d="M20 97H460" stroke="#CFD5D0" stroke-width="1.5" fill="none"/>
+    </g>
+    <g id="purchase-correct">
+      <text x="20" y="135" font-size="19" fill="#226651" font-weight="650" text-anchor="start" font-family="Menlo, Consolas, monospace" data-text-role="key">count &lt;= 5</text>
+      <g id="purchase-0-0">
+        <rect x="155" y="108" width="82" height="41" rx="8" fill="#FFFEFA" stroke="#CFD5D0" stroke-width="1.5"/>
+        <text x="196" y="135" font-size="19" fill="#545F60" font-weight="600" text-anchor="middle" data-text-role="key">允许</text>
+      </g>
+      <g id="purchase-0-1">
+        <rect x="263" y="108" width="82" height="41" rx="8" fill="#226651"/>
+        <text x="304" y="135" font-size="19" fill="#FFFEFA" font-weight="600" text-anchor="middle" data-text-role="key">允许</text>
+      </g>
+      <g id="purchase-0-2">
+        <rect x="371" y="108" width="82" height="41" rx="8" fill="#FFFEFA" stroke="#CFD5D0" stroke-width="1.5"/>
+        <text x="412" y="135" font-size="19" fill="#545F60" font-weight="600" text-anchor="middle" data-text-role="key">拒绝</text>
+      </g>
+    </g>
+    <g id="purchase-incorrect">
+      <text x="20" y="193" font-size="19" fill="#A34231" font-weight="650" text-anchor="start" font-family="Menlo, Consolas, monospace" data-text-role="key">count &lt; 5</text>
+      <g id="purchase-1-0">
+        <rect x="155" y="166" width="82" height="41" rx="8" fill="#FFFEFA" stroke="#CFD5D0" stroke-width="1.5"/>
+        <text x="196" y="193" font-size="19" fill="#545F60" font-weight="600" text-anchor="middle" data-text-role="key">允许</text>
+      </g>
+      <g id="purchase-1-1">
+        <rect x="263" y="166" width="82" height="41" rx="8" fill="#A34231"/>
+        <text x="304" y="193" font-size="19" fill="#FFFEFA" font-weight="600" text-anchor="middle" data-text-role="key">拒绝</text>
+      </g>
+      <g id="purchase-1-2">
+        <rect x="371" y="166" width="82" height="41" rx="8" fill="#FFFEFA" stroke="#CFD5D0" stroke-width="1.5"/>
+        <text x="412" y="193" font-size="19" fill="#545F60" font-weight="600" text-anchor="middle" data-text-role="key">拒绝</text>
+      </g>
+    </g>
+  </g>
+</svg>

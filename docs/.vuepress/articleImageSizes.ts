@@ -226,13 +226,6 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "network-vue-initiator.webp": [480, 219],
     "duplicate-load.svg": [480, 300],
     "ignore-per-request.svg": [480, 300],
-  },
-  "full-stack/ai-generated-tests.md": {
-    "score-boundary.svg": [480, 276],
-    "discount-assertion.svg": [420, 242],
-    "export-order-ids.svg": [450, 270],
-    "mock-service-boundary.webp": [540, 360],
-    "network-async-pending.webp": [360, 96],
     "early-assertion.svg": [480, 252],
   },
   "full-stack/frontend-backend-deployment.md": {
@@ -251,6 +244,7 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "debounce-throttle.svg": [480, 312],
     "latest-search.svg": [520, 312],
     "retry-request-id.svg": [480, 300],
+    "export-id-comparison.svg": [480, 240],
   },
   "full-stack/spring-dto-compatibility.md": {
     "remark-update.svg": [450, 270],
@@ -274,6 +268,13 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "learning-paths.svg": [520, 351],
     "network-filter-users.webp": [420, 319],
     "network-users-page.webp": [360, 159],
+    "regression-before-after.svg": [480, 272],
+  },
+  "roadmap/test-development-roadmap.md": {
+    "ai-assist-vs-ai-evaluation.webp": [480, 320],
+    "api-vs-ui-order-checks.webp": [480, 320],
+    "purchase-limit.svg": [480, 242],
+    "cancel-stock-checks.svg": [480, 258],
   },
   "go/go-basic-questions.md": {
     "slice-retention.webp": [540, 360],
