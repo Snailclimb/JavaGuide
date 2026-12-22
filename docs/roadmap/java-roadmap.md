@@ -337,7 +337,7 @@ MongoDB 作为 Java 后端开发来说，是可选择性学习的，用的不多
 
 另外，你可以看看这篇 [Git 极简入门](https://javaguide.cn/tools/git/git-intro.html) ，像版本控制和 Git 的相关概念、Git 常见操作这篇文章都有介绍到。
 
-如果想要详细了解 Git 的话，可以看看[《Pro Git》](https://www.progit.cn/ "《Pro Git》")这本书，介绍的非常全面，免费，支持阅读，并且有中文版！
+如果想要详细了解 Git 的话，可以看看[《Pro Git》](https://git-scm.com/book/zh/v2 "《Pro Git》")这本书，介绍的非常全面，免费，支持阅读，并且有中文版！
 
 ![](https://oss.javaguide.cn/github/javaguide/interview-preparation/java-learning-route/20210423183640734.png)
 

@@ -25,7 +25,7 @@ Redis 3.2 之前，List 底层实现是 LinkedList 或者 ZipList。 Redis 3.2 �
 你可以在 Redis 官网上找到 Redis 数据类型/结构非常详细的介绍：
 
 - [Redis Data Structures](https://redis.com/redis-enterprise/data-structures/)
-- [Redis Data types tutorial](https://redis.io/docs/manual/data-types/data-types-tutorial/)
+- [Redis Data types tutorial](https://redis.io/docs/latest/develop/data-types/)
 
 未来随着 Redis 新版本的发布，可能会有新的数据结构出现，通过查阅 Redis 官网对应的介绍，你总能获取到最靠谱的信息。
 
@@ -503,7 +503,7 @@ Redis 数据类型背后大量使用了基础数据结构。想从面试角度�
 
 - Redis Data Structures：<https://redis.com/redis-enterprise/data-structures/> 。
 - Redis Commands：<https://redis.io/commands/> 。
-- Redis Data types tutorial：<https://redis.io/docs/manual/data-types/data-types-tutorial/> 。
+- Redis Data types tutorial：<https://redis.io/docs/latest/develop/data-types/> 。
 - Redis 存储对象信息是用 Hash 还是 String : <https://segmentfault.com/a/1190000040032006>
 
 <!-- @include: @article-footer.snippet.md -->

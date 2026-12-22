@@ -19,7 +19,7 @@ icon: "mdi:palette-swatch-outline"
 
 ### 微服务/云原生
 
-- [Armeria](https://github.com/line/armeria)：适合构建微服务，支持 [gRPC](https://grpc.io/)、[Thrift](https://thrift.apache.org/)、[Kotlin](https://kotlinlang.org/)、[Retrofit](https://square.github.io/retrofit/)、[Spring Boot](https://spring.io/projects/spring-boot) 和 [Dropwizard](https://www.dropwizard.io/) 等技术。
+- [Armeria](https://github.com/line/armeria)：适合构建微服务，支持 [gRPC](https://grpc.io/)、[Thrift](https://thrift.apache.org/)、[Kotlin](https://kotlinlang.org/)、[Retrofit](https://lysine.dev/retrofit/)、[Spring Boot](https://spring.io/projects/spring-boot) 和 [Dropwizard](https://www.dropwizard.io/) 等技术。
 - [Quarkus](https://github.com/quarkusio/quarkus)：面向云原生和容器环境的 Java 框架，支持快速启动、较低内存占用和原生镜像。
 - [Helidon](https://github.com/helidon-io/helidon)：一组用于编写微服务的 Java 库，支持 Helidon MP 和 Helidon SE 两种编程模型。
 
@@ -60,7 +60,7 @@ icon: "mdi:palette-swatch-outline"
 ## 网络通讯
 
 - [Netty](https://github.com/netty/netty)：基于 NIO 的异步事件驱动网络框架，用于开发 TCP、UDP 和 HTTP 等网络应用。
-- [Retrofit](https://github.com/square/retrofit)：适用于 Android 和 Java 的类型安全的 HTTP 客户端。Retrofit 的 HTTP 请求使用的是 [OkHttp](https://square.github.io/okhttp/) 库（一款被广泛使用网络框架）。
+- [Retrofit](https://github.com/square/retrofit)：适用于 Android 和 Java 的类型安全的 HTTP 客户端。Retrofit 的 HTTP 请求使用的是 [OkHttp](https://lysine.dev/okhttp/) 库（一款被广泛使用网络框架）。
 - [Forest](https://gitee.com/dromara/forest)：声明式 Java HTTP 客户端框架，通过接口和注解调用第三方 REST API，可作为 Retrofit 和 OpenFeign 之外的选择。
 - [OpenFeign](https://github.com/OpenFeign/feign)：声明式 Java HTTP 客户端，通过接口和注解描述远程调用，适合服务间 HTTP API 调用。
 - [gRPC-Java](https://github.com/grpc/grpc-java)：gRPC 的 Java 实现，基于 HTTP/2 和 Protocol Buffers，适合需要强类型接口和流式通信的 RPC 场景。
