@@ -10,6 +10,7 @@ node_modules/
 **/.vuepress/.temp/
 # VuePress Output
 dist/
+/error.log
 traversal-folder-replace-string.py
 format-markdown.py
 
