@@ -20,7 +20,7 @@ HashMap 主要用来存放键值对，它基于哈希表的 Map 接口实现，�
 
 `HashMap` 可以存储 null 的 key 和 value，但 null 作为键只能有一个，null 作为值可以有多个
 
-JDK1.8 之前 HashMap 由 数组+链表 组成的，数组是 HashMap 的主体，链表则是主要为了解决哈希冲突而存在的（“拉链法”解决冲突）。 JDK1.8 以后的 `HashMap` 在解决哈希冲突时有了较大的变化，当链表长度大于等于阈值（默认为 8）（将链表转换成红黑树前会判断，如果当前数组的长度小于 64，那么会选择先进行数组扩容，而不是转换为红黑树）时，将链表转化为红黑树，以减少搜索时间。
+JDK 1.8 之前，`HashMap` 主要用数组和链表存储键值对。JDK 1.8 引入了红黑树。以 `put` 为例，向已有 8 个节点的链表追加第 9 个节点后，`HashMap` 会检查数组长度。数组长度至少为 64 时才转成红黑树，否则先扩容。
 
 `HashMap` 默认的初始化大小为 16。之后每次扩充，容量变为原来的 2 倍。并且， `HashMap` 总是使用 2 的幂作为哈希表的大小。
 
@@ -69,9 +69,7 @@ static int hash(int h) {
 
 ### JDK1.8 之后
 
-相比于之前的版本，JDK1.8 以后在解决哈希冲突时有了较大的变化。
-
-当链表长度大于阈值（默认为 8）时，会首先调用 `treeifyBin()` 方法。这个方法会根据 HashMap 数组来决定是否转换为红黑树。只有当数组长度大于或者等于 64 的情况下，才会执行转换红黑树操作，以减少搜索时间。否则，就是只是执行 `resize()` 方法对数组扩容。相关源码这里就不贴了，重点关注 `treeifyBin()` 方法即可！
+同一个桶里的节点可以组成链表，也可以组成红黑树。下面的图展示了这两种结构，具体的转换时机见 [put 方法](#put-方法)。
 
 ![jdk1.8之后的内部结构-HashMap](https://oss.javaguide.cn/github/javaguide/java/collection/jdk1.8_hashmap.png)
 
@@ -87,7 +85,7 @@ public class HashMap<K,V> extends AbstractMap<K,V> implements Map<K,V>, Cloneabl
     static final int MAXIMUM_CAPACITY = 1 << 30;
     // 默认的负载因子
     static final float DEFAULT_LOAD_FACTOR = 0.75f;
-    // 当桶(bucket)上的结点数大于等于这个值时会转成红黑树
+    // put 向已有至少 8 个节点的链表尾插新节点后，调用 treeifyBin
     static final int TREEIFY_THRESHOLD = 8;
     // 当桶(bucket)上的结点数小于等于这个值时树转链表
     static final int UNTREEIFY_THRESHOLD = 6;
@@ -264,14 +262,16 @@ final void putMapEntries(Map<? extends K, ? extends V> m, boolean evict) {
 
 ### put 方法
 
-HashMap 只提供了 put 用于添加元素，putVal 方法只是给 put 方法调用的一个方法，并没有提供给用户使用。
+JDK 8 的 `put(key, value)` 会调用 `putVal`。如果数组还没有初始化，就先调用 `resize()` 分配数组，再用 `(n - 1) & hash` 定位桶。读图时，先看这次操作有没有新增键。
 
-**对 putVal 方法添加元素的分析如下：**
+![HashMap.put 更新已有键后返回旧值，新增键时先插入，再更新计数并检查扩容条件](./images/hashmap-source-code/hashmap-put-flow.svg)
 
-1. 如果定位到的数组位置没有元素 就直接插入。
-2. 如果定位到的数组位置有元素就和要插入的 key 比较，如果 key 相同就直接覆盖，如果 key 不相同，就判断 p 是否是一个树节点，如果是就调用 `e = ((TreeNode<K,V>)p).putTreeVal(this, tab, hash, key, value)` 将元素添加进入。如果不是就遍历链表插入（插入的是链表尾部）。
+- **已有键**。先检查桶的首节点。如果首节点不匹配，再通过 `putTreeVal` 查找树节点或遍历链表。找到相同的键后，`put` 更新值并返回旧值，`size` 和 `modCount` 都不变。
+- **新增键**。空桶直接放入新节点，树桶由 `putTreeVal` 插入新节点，链表则在末尾追加。图中把查找和插入分开画，实际操作时只需遍历一次链表。
 
-![ ](https://oss.javaguide.cn/github/javaguide/database/sql/put.png)
+**为什么是追加第 9 个节点后才检查树化？** `binCount` 从 0 开始，遍历到第 8 个节点时它等于 7。此时先执行 `p.next = newNode(...)`，再判断 `binCount >= TREEIFY_THRESHOLD - 1`。条件成立就调用 `treeifyBin`，数组长度小于 64 时调用 `resize()`，否则把包含新节点的链表转成红黑树。新节点已经在链表里了，不会再插入一次。
+
+三条新增路径最后都会执行 `++modCount` 和 `++size`。如果新的 `size` 超过当前的 `threshold`，再调用 `resize()`。这里比较的是整个 Map 的键值对数量，前面的树化检查关注的是单个桶的链表长度和数组长度。
 
 ```java
 public V put(K key, V value) {
@@ -290,13 +290,13 @@ final V putVal(int hash, K key, V value, boolean onlyIfAbsent,
     // 桶中已经存在元素（处理hash冲突）
     else {
         Node<K,V> e; K k;
-        //快速判断第一个节点table[i]的key是否与插入的key一样，若相同就直接使用插入的值p替换掉旧的值e。
+        // 先检查桶的首节点，命中时记录已有节点，稍后统一更新值
         if (p.hash == hash &&
             ((k = p.key) == key || (key != null && key.equals(k))))
                 e = p;
-        // 判断插入的是否是红黑树节点
+        // 检查当前桶是否为树桶
         else if (p instanceof TreeNode)
-            // 放入树中
+            // 找到相同的键则返回已有节点，否则插入新节点并返回 null
             e = ((TreeNode<K,V>)p).putTreeVal(this, tab, hash, key, value);
         // 不是红黑树节点则说明为链表结点
         else {
@@ -306,9 +306,8 @@ final V putVal(int hash, K key, V value, boolean onlyIfAbsent,
                 if ((e = p.next) == null) {
                     // 在尾部插入新结点
                     p.next = newNode(hash, key, value, null);
-                    // 结点数量达到阈值(默认为 8 )，执行 treeifyBin 方法
-                    // 这个方法会根据 HashMap 数组来决定是否转换为红黑树。
-                    // 只有当数组长度大于或者等于 64 的情况下，才会执行转换红黑树操作，以减少搜索时间。否则，就是只是对数组扩容。
+                    // binCount 从 0 开始，等于 7 时刚追加了第 9 个节点
+                    // treeifyBin 在数组长度小于 64 时扩容，否则将链表转为红黑树
                     if (binCount >= TREEIFY_THRESHOLD - 1) // -1 for 1st
                         treeifyBin(tab, hash);
                     // 跳出循环

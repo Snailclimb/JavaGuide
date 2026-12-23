@@ -194,6 +194,9 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "object-oriented-features.svg": [536, 306],
     "person-copy.svg": [594, 290],
   },
+  "java/collection/hashmap-source-code.md": {
+    "hashmap-put-flow.svg": [680, 452],
+  },
   "java/jvm/memory-area.md": {
     "thread-program-counter.svg": [528, 294],
     "java-stack-frames.svg": [528, 322],

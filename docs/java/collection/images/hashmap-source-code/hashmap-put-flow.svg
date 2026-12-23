@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="452" viewBox="0 0 680 452" role="img" lang="zh-CN" aria-labelledby="hashmap-put-flow-title hashmap-put-flow-desc">
+  <title id="hashmap-put-flow-title">JDK 8 的 HashMap.put 怎样处理新旧键？</title>
+  <desc id="hashmap-put-flow-desc">按哈希定位桶。旧键更新后返回旧值。新键插入空桶、红黑树或链表。只有链表尾插后长度达到 9 才调用 treeifyBin，数组长度小于 64 时改为扩容。所有新增路径都更新计数并检查容量阈值。</desc>
+  <defs>
+    <marker id="hashmap-put-flow-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="#315570"/>
+    </marker>
+  </defs>
+  <rect width="680" height="452" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#232A2B" stroke-linejoin="round">
+    <g id="hashmap-put-flow-lookup">
+      <rect id="hashmap-put-flow-locate" data-node="true" x="18" y="15" width="416" height="48" rx="8" fill="#E7EFF4" stroke="#B8C9D0"/>
+      <text x="226" y="45" fill="#315570" font-size="17" font-weight="600">put(key, value)　初始化或复用数组，定位桶</text>
+      <path d="M226 63V87" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#hashmap-put-flow-arrow)"/>
+      <rect id="hashmap-put-flow-key" data-node="true" x="103" y="87" width="246" height="43" rx="8" fill="#FFFEFA" stroke="#B8C9D0"/>
+      <text x="226" y="114" font-size="17" font-weight="600">桶中已有相同的 key？</text>
+      <path d="M349 108H466" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#hashmap-put-flow-arrow)"/>
+      <text x="405" y="99" fill="#315570">是</text>
+      <rect id="hashmap-put-flow-replace" data-node="true" x="466" y="77" width="195" height="60" rx="8" fill="#FFF1DA" stroke="#DBBB83"/>
+      <text x="563" y="102" fill="#935207" font-size="17" font-weight="600">更新 value</text>
+      <text x="563" y="125" fill="#935207">返回旧值</text>
+    </g>
+    <g id="hashmap-put-flow-insert">
+      <path d="M226 130V162M77 162H461" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <text x="242" y="154" fill="#315570">否</text>
+      <path d="M77 162V182" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#hashmap-put-flow-arrow)"/>
+      <path d="M226 162V182" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#hashmap-put-flow-arrow)"/>
+      <path d="M461 162V182" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#hashmap-put-flow-arrow)"/>
+      <rect id="hashmap-put-flow-empty" data-node="true" x="18" y="182" width="118" height="60" rx="8" fill="#FFFEFA" stroke="#B8C9D0"/>
+      <rect id="hashmap-put-flow-tree" data-node="true" x="149" y="182" width="154" height="60" rx="8" fill="#FFFEFA" stroke="#B8C9D0"/>
+      <rect id="hashmap-put-flow-list" data-node="true" x="348" y="182" width="226" height="60" rx="8" fill="#DCF1E7" stroke="#80B7A2"/>
+      <text x="77" y="204" fill="#536360" font-size="15">空桶</text>
+      <text x="77" y="228" font-size="18" font-weight="600">放入新节点</text>
+      <text x="226" y="204" fill="#536360" font-size="15">红黑树</text>
+      <text x="226" y="228" font-size="18" font-weight="600">插入新树节点</text>
+      <text x="461" y="204" fill="#536360" font-size="15">链表</text>
+      <text x="461" y="228" fill="#176653" font-size="18" font-weight="600" data-text-role="key">先在末尾插入</text>
+      <path d="M77 242V382" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#hashmap-put-flow-arrow)"/>
+      <path d="M226 242V382" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#hashmap-put-flow-arrow)"/>
+      <path d="M461 242V259" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#hashmap-put-flow-arrow)"/>
+    </g>
+    <g id="hashmap-put-flow-treeify">
+      <rect id="hashmap-put-flow-length" data-node="true" x="348" y="259" width="226" height="38" rx="8" fill="#FFFEFA" stroke="#B8C9D0"/>
+      <text x="461" y="284" fill="#315570" font-size="18" font-weight="600" data-text-role="key">尾插后长度 ≥ 9？</text>
+      <path d="M574 278H646V382" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#hashmap-put-flow-arrow)"/>
+      <text x="602" y="269" fill="#315570">否</text>
+      <path d="M461 297V320" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#hashmap-put-flow-arrow)"/>
+      <text x="432" y="314" fill="#315570" font-size="15">是</text>
+      <rect id="hashmap-put-flow-treeify-bin" data-node="true" x="299" y="320" width="324" height="46" rx="8" fill="#E7EFF4" stroke="#B8C9D0"/>
+      <text x="461" y="338" fill="#315570" font-size="15" font-weight="600" font-family="Menlo, Consolas, monospace">treeifyBin</text>
+      <text x="461" y="358" font-size="15">数组长度 &lt; 64 则扩容，否则转红黑树</text>
+      <path d="M461 366V382" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#hashmap-put-flow-arrow)"/>
+    </g>
+    <g id="hashmap-put-flow-new-entry">
+      <rect id="hashmap-put-flow-count" data-node="true" x="18" y="382" width="643" height="54" rx="8" fill="#D9EFE6" stroke="#80B7A2"/>
+      <text x="339" y="404" fill="#176653" font-size="17" font-weight="600">所有新增节点　++modCount，++size</text>
+      <text x="339" y="426">若 size &gt; threshold 则扩容，最后返回 null</text>
+    </g>
+  </g>
+</svg>
