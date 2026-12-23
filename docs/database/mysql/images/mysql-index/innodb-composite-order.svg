@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="232" viewBox="0 0 640 232" role="img" lang="zh-CN" aria-labelledby="innodb-composite-order-title innodb-composite-order-desc">
+  <title id="innodb-composite-order-title">联合索引 (score, name) 的叶子页如何排序？</title>
+  <desc id="innodb-composite-order-desc">非唯一联合索引先按分数再按名字排序，记录还含主键 id。分数同为 90 时，Ada 排在 Cy 前，即使 Ada 的主键值更大。相邻叶子页双向连接。</desc>
+  <defs>
+    <marker id="innodb-composite-order-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="#315570"/>
+    </marker>
+  </defs>
+  <rect width="640" height="232" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#232A2B" stroke-linejoin="round">
+    <g id="innodb-composite-order-ordering">
+      <text x="16" y="31" fill="#315570" font-size="18" font-weight="600" text-anchor="start">联合索引 (score, name)</text>
+      <text x="624" y="31" fill="#536360" text-anchor="end">先按 score，再按 name</text>
+    </g>
+    <g id="innodb-composite-order-composite1">
+      <rect id="innodb-composite-order-composite1-page" data-node="true" x="16" y="51" width="174" height="98" rx="8" fill="#FFFEFA" stroke="#B8C9D0"/>
+      <rect x="17" y="52" width="172" height="31" rx="7" fill="#E7EFF4" stroke="none"/>
+      <rect x="17" y="76" width="172" height="7" rx="0" fill="#E7EFF4" stroke="none"/>
+      <path d="M16 83h174M16 116h174" fill="none" stroke="#CDD8D5" stroke-width="1"/>
+      <text x="53" y="73" fill="#315570" font-size="15" font-weight="600" font-family="Menlo, Consolas, monospace">score</text>
+      <text x="53" y="106" font-size="17" font-family="Menlo, Consolas, monospace">70</text>
+      <text x="53" y="138" font-size="17" font-family="Menlo, Consolas, monospace">75</text>
+      <text x="114" y="73" fill="#315570" font-size="15" font-weight="600" font-family="Menlo, Consolas, monospace">name</text>
+      <text x="114" y="106" font-size="17" font-family="Menlo, Consolas, monospace">Dan</text>
+      <text x="114" y="138" font-size="17" font-family="Menlo, Consolas, monospace">Eva</text>
+      <text x="167" y="73" fill="#315570" font-size="15" font-weight="600" font-family="Menlo, Consolas, monospace">id</text>
+      <text x="167" y="106" font-size="17" font-family="Menlo, Consolas, monospace">14</text>
+      <text x="167" y="138" font-size="17" font-family="Menlo, Consolas, monospace">15</text>
+    </g>
+    <g id="innodb-composite-order-composite2">
+      <rect id="innodb-composite-order-composite2-page" data-node="true" x="233" y="51" width="174" height="98" rx="8" fill="#FFFEFA" stroke="#B8C9D0"/>
+      <rect x="234" y="52" width="172" height="31" rx="7" fill="#E7EFF4" stroke="none"/>
+      <rect x="234" y="76" width="172" height="7" rx="0" fill="#E7EFF4" stroke="none"/>
+      <path d="M233 83h174M233 116h174" fill="none" stroke="#CDD8D5" stroke-width="1"/>
+      <text x="270" y="73" fill="#315570" font-size="15" font-weight="600" font-family="Menlo, Consolas, monospace">score</text>
+      <text x="270" y="106" font-size="17" font-family="Menlo, Consolas, monospace">80</text>
+      <text x="270" y="138" font-size="17" font-family="Menlo, Consolas, monospace">85</text>
+      <text x="331" y="73" fill="#315570" font-size="15" font-weight="600" font-family="Menlo, Consolas, monospace">name</text>
+      <text x="331" y="106" font-size="17" font-family="Menlo, Consolas, monospace">Bo</text>
+      <text x="331" y="138" font-size="17" font-family="Menlo, Consolas, monospace">Fay</text>
+      <text x="384" y="73" fill="#315570" font-size="15" font-weight="600" font-family="Menlo, Consolas, monospace">id</text>
+      <text x="384" y="106" font-size="17" font-family="Menlo, Consolas, monospace">12</text>
+      <text x="384" y="138" font-size="17" font-family="Menlo, Consolas, monospace">16</text>
+    </g>
+    <g id="innodb-composite-order-composite3">
+      <rect id="innodb-composite-order-composite3-page" data-node="true" x="450" y="51" width="174" height="98" rx="8" fill="#FFFEFA" stroke="#B8C9D0"/>
+      <rect x="451" y="52" width="172" height="31" rx="7" fill="#E7EFF4" stroke="none"/>
+      <rect x="451" y="76" width="172" height="7" rx="0" fill="#E7EFF4" stroke="none"/>
+      <rect x="452" y="84" width="170" height="31" rx="5" fill="#D6F0E5" stroke="none"/>
+      <rect x="452" y="117" width="170" height="30" rx="5" fill="#D6F0E5" stroke="none"/>
+      <path d="M450 83h174M450 116h174" fill="none" stroke="#CDD8D5" stroke-width="1"/>
+      <text x="487" y="73" fill="#315570" font-size="15" font-weight="600" font-family="Menlo, Consolas, monospace">score</text>
+      <text x="487" y="106" fill="#176653" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">90</text>
+      <text x="487" y="138" fill="#176653" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">90</text>
+      <text x="548" y="73" fill="#315570" font-size="15" font-weight="600" font-family="Menlo, Consolas, monospace">name</text>
+      <text x="548" y="106" fill="#176653" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">Ada</text>
+      <text x="548" y="138" fill="#176653" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">Cy</text>
+      <text x="601" y="73" fill="#315570" font-size="15" font-weight="600" font-family="Menlo, Consolas, monospace">id</text>
+      <text x="601" y="106" fill="#176653" font-size="17" font-weight="600" data-text-role="key" font-family="Menlo, Consolas, monospace">13</text>
+      <text x="601" y="138" fill="#176653" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">11</text>
+    </g>
+    <g id="innodb-composite-order-composite-links">
+      <path d="M191 94h41" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#innodb-composite-order-arrow)"/>
+      <path d="M232 106h-41" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#innodb-composite-order-arrow)"/>
+      <path d="M408 94h41" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#innodb-composite-order-arrow)"/>
+      <path d="M449 106h-41" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#innodb-composite-order-arrow)"/>
+    </g>
+    <g id="innodb-composite-order-ties">
+      <path d="M459 156v9h142v-9" fill="none" stroke="#176653" stroke-width="1.8"/>
+      <text x="320" y="201" fill="#176653" font-size="17" font-weight="600">同为 90 分，先比较名字，Ada (13) 排在 Cy (11) 前。</text>
+    </g>
+  </g>
+</svg>

@@ -136,6 +136,11 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "rr-t6.svg": [544, 271],
     "rr-t9.svg": [544, 271],
   },
+  "database/mysql/mysql-index.md": {
+    "innodb-leaf-pages.svg": [640, 344],
+    "innodb-covering-index.svg": [600, 264],
+    "innodb-composite-order.svg": [640, 232],
+  },
   "database/mysql/mysql-index-invalidation.md": {
     "skip-scan-boundary.svg": [520, 322],
   },

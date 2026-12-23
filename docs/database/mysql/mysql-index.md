@@ -134,7 +134,7 @@ B 树也称 B- 树，全称为 **多路平衡查找树**，B+ 树是 B 树的一
 **B 树& B+ 树两者有何异同呢？**
 
 - B 树的所有节点既存放键(key)也存放数据(data)，而 B+ 树只有叶子节点存放 key 和 data，其他内节点只存放 key。
-- B 树的叶子节点都是独立的；B+ 树的叶子节点有一条引用链指向与它相邻的叶子节点。
+- B 树的叶子节点都是独立的；B+ 树的叶子节点按键值顺序相连。InnoDB 用前页和后页两个指针把同一层的索引页串成双向链表。
 - B 树的检索的过程相当于对范围内的每个节点的关键字做二分查找，可能还没有到达叶子节点，检索就结束了。而 B+ 树的检索效率就很稳定了，任何查找都是从根节点到叶子节点的过程，叶子节点的顺序检索很明显。
 - 在 B 树中进行范围查询时，首先找到要查找的下限，然后对 B 树进行中序遍历，直到找到查找的上限；而 B+ 树的范围查询，只需要对链表进行遍历即可。
 
@@ -180,30 +180,24 @@ MySQL 8.x 中实现的索引新特性：
 
 ## 主键索引（Primary Key）
 
-数据表的主键列使用的就是主键索引。
+一张表只能有一个主键，主键值不能重复，主键列不能为 `NULL`。InnoDB 使用主键作为聚簇索引的键，叶子页存放行记录。
 
-一张数据表有只能有一个主键，并且主键不能为 null，不能重复。
-
-在 MySQL 的 InnoDB 的表中，当没有显示的指定表的主键时，InnoDB 会自动先检查表中是否有唯一索引且不允许存在 null 值的字段，如果有，则选择该字段为默认的主键，否则 InnoDB 将会自动创建一个 6Byte 的自增主键。
-
-![主键索引](https://oss.javaguide.cn/github/javaguide/open-source-project/cluster-index.png)
+如果没有显式定义主键，InnoDB 会选择第一个所有列都为 `NOT NULL` 的唯一索引作为聚簇索引。如果也没有这样的索引，InnoDB 会生成一个隐藏的 6 字节行 ID 来构建聚簇索引。
 
 ## 二级索引
 
-二级索引（Secondary Index）的叶子节点存储的数据是主键的值，也就是说，通过二级索引可以定位主键的位置，二级索引又称为辅助索引/非主键索引。
+在有显式主键的 InnoDB 表中，普通二级索引（Secondary Index，也叫辅助索引）的叶子记录包含**索引列和主键值**。例如，假设 `cus_order` 表中有 `id`、`score`、`name` 三列，`id` 是主键，`score` 上建有普通索引。下图用同一组数据展示两棵索引树的叶子页，每页只画两条记录。
 
-唯一索引、普通索引、前缀索引等索引都属于二级索引。
+![InnoDB 聚簇索引按 id 存放行记录，二级索引保存 score 和 id，各自的相邻叶子页双向连接](./images/mysql-index/innodb-leaf-pages.svg)
 
-PS：不懂的同学可以暂存疑，慢慢往下看，后面会有答案的，也可以自行搜索。
+看图中标绿的记录。沿着下排的 `score` 索引找到 80 分，可以读出主键 `12`。如果还要查姓名，就用 `12` 去上排的聚簇索引中查到 `Bo`，这个过程叫**回表**。两排的横向箭头都连接同一棵树的相邻页。
+
+常见的索引类型有以下几种。
 
 1. **唯一索引（Unique Key）**：唯一索引也是一种约束。唯一索引的属性列不能出现重复的数据，但是允许数据为 NULL，一张表允许创建多个唯一索引。 建立唯一索引的目的大部分时候都是为了该属性列的数据的唯一性，而不是为了查询效率。
 2. **普通索引（Index）**：普通索引的唯一作用就是为了快速查询数据。一张表允许创建多个普通索引，并允许数据重复和 NULL。
 3. **前缀索引（Prefix）**：前缀索引只适用于字符串类型的数据。前缀索引是对文本的前几个字符创建索引，相比普通索引建立的数据更小，因为只取前几个字符。
 4. **全文索引（Full Text）**：全文索引主要是为了检索大文本数据中的关键字的信息，是目前搜索引擎数据库使用的一种技术。Mysql5.6 之前只有 MyISAM 引擎支持全文索引，5.6 之后 InnoDB 也支持了全文索引。
-
-二级索引：
-
-![二级索引](https://oss.javaguide.cn/github/javaguide/open-source-project/no-cluster-index.png)
 
 ## 聚簇索引与非聚簇索引
 
@@ -233,13 +227,13 @@ PS：不懂的同学可以暂存疑，慢慢往下看，后面会有答案的，
 
 非聚簇索引（Non-Clustered Index）即索引结构和数据分开存放的索引，并不是一种单独的索引类型。二级索引（辅助索引）就属于非聚簇索引。MySQL 的 MyISAM 引擎，不管主键还是非主键，使用的都是非聚簇索引。
 
-非聚簇索引的叶子节点并不一定存放数据的指针，因为二级索引的叶子节点就存放的是主键，根据主键再回表查数据。
+MyISAM 的索引记录通过数据地址定位行。在上面的 InnoDB 示例中，二级索引记录保存的是主键值，行数据所在的页发生变化时，仍可以通过主键找到这条记录。
 
 #### 非聚簇索引的优缺点
 
 **优点**：
 
-更新代价比聚簇索引要小。非聚簇索引的更新代价就没有聚簇索引那么大了，非聚簇索引的叶子节点是不存放数据的。
+二级索引通常比完整的行记录更窄，同样大小的页可以容纳更多条记录。例如，只修改 `name` 时，`score` 索引中的分数和主键都不需要改动。
 
 **缺点**：
 
@@ -250,46 +244,26 @@ PS：不懂的同学可以暂存疑，慢慢往下看，后面会有答案的，
 
 ![MySQL 表的文件](https://oss.javaguide.cn/github/javaguide/database/mysql20210420165311654.png)
 
-聚簇索引和非聚簇索引：
-
-![聚簇索引和非聚簇索引](https://oss.javaguide.cn/github/javaguide/database/mysql20210420165326946.png)
-
 #### 非聚簇索引一定回表查询吗（覆盖索引）？
 
-**非聚簇索引不一定回表查询。**
-
-试想一种情况，用户准备使用 SQL 查询用户名，而用户名字段正好建立了索引。
+**不一定。** 沿用上面的例子，假设两条查询都使用 `score` 二级索引，区别只在于要返回的列。
 
 ```sql
- SELECT name FROM table WHERE name='guang19';
+SELECT id FROM cus_order WHERE score = 80;
+SELECT name FROM cus_order WHERE score = 80;
 ```
 
-那么这个索引的 key 本身就是 name，查到对应的 name 直接返回就行了，无需回表查询。
+![同一个 score 二级索引能直接返回 id，查询 name 时还需用 id 到聚簇索引回表](./images/mysql-index/innodb-covering-index.svg)
 
-即使是 MyISAM 也是这样，虽然 MyISAM 的主键索引确实需要回表，因为它的主键索引的叶子节点存放的是指针。但是！**如果 SQL 查的就是主键呢?**
-
-```sql
-SELECT id FROM table WHERE id=1;
-```
-
-主键索引本身的 key 就是主键，查到返回就行了。这种情况就称之为覆盖索引了。
+第一条查询可以直接从二级索引读出 `id`。第二条需要的 `name` 没有存放在这个索引里，得用主键回表。
 
 ## 覆盖索引和联合索引
 
 ### 覆盖索引
 
-如果一个索引包含（或者说覆盖）所有需要查询的字段的值，我们就称之为 **覆盖索引（Covering Index）**。
+当一个索引包含某条查询所需的全部列时，就称它为这条查询的**覆盖索引（Covering Index）**。能否覆盖取决于查询要用哪些列。上例中，`score` 索引只覆盖了第一条查询。
 
-在 InnoDB 存储引擎中，非主键索引的叶子节点包含的是主键的值。这意味着，当使用非主键索引进行查询时，数据库会先找到对应的主键值，然后再通过主键索引来定位和检索完整的行数据。这个过程被称为“回表”。
-
-**覆盖索引即需要查询的字段正好是索引的字段，那么直接根据该索引，就可以查到数据了，而无需回表查询。**
-
-> 如主键索引，如果一条 SQL 需要查询主键，那么正好根据主键索引就可以查到主键。再如普通索引，如果一条 SQL 需要查询 name，name 字段正好有索引，
-> 那么直接根据这个索引就可以查到数据，也无需回表。
-
-![覆盖索引](https://oss.javaguide.cn/github/javaguide/database/mysql20210420165341868.png)
-
-我们这里简单演示一下覆盖索引的效果。
+如果想让第二条查询也能直接从索引读取姓名，可以把 `name` 加到索引里。下面用 `cus_order` 表演示联合索引 `(score, name)` 如何覆盖一次排序查询。
 
 1、创建一个名为 `cus_order` 的表，来实际测试一下这种排序方式。为了测试方便，`cus_order` 这张表只有 `id`、`score`、`name` 这 3 个字段。
 
@@ -335,11 +309,9 @@ CALL BatchinsertDataToCusOder(1, 1000000); # 插入100w+的随机数据
 SELECT `score`,`name` FROM `cus_order` ORDER BY `score` DESC;
 ```
 
-使用 `EXPLAIN` 命令分析这条 SQL 语句，通过 `Extra` 这一列的 `Using filesort`，我们发现是没有用到覆盖索引的。
+此时表上只有主键索引。执行 `EXPLAIN` 可以看到 `Extra` 列中的 `Using filesort`，表示需要额外排序。
 
 ![](https://oss.javaguide.cn/github/javaguide/mysql/not-using-covering-index-demo.png)
-
-不过这也是理所应当，毕竟我们现在还没有创建索引呢！
 
 我们这里以 `score` 和 `name` 两个字段建立联合索引：
 
@@ -347,7 +319,7 @@ SELECT `score`,`name` FROM `cus_order` ORDER BY `score` DESC;
 ALTER TABLE `cus_order` ADD INDEX id_score_name(score, name);
 ```
 
-创建完成之后，再用 `EXPLAIN` 命令分析再次分析这条 SQL 语句。
+创建完成后，再用 `EXPLAIN` 查看同一条查询的执行计划。
 
 ![](https://oss.javaguide.cn/github/javaguide/mysql/using-covering-index-demo.png)
 
@@ -359,11 +331,11 @@ ALTER TABLE `cus_order` ADD INDEX id_score_name(score, name);
 
 使用表中的多个字段创建索引，就是 **联合索引**，也叫 **组合索引** 或 **复合索引**。
 
-以 `score` 和 `name` 两个字段建立联合索引：
+上面创建的 `(score, name)` 就是联合索引。回到前面六条记录的例子，沿这个索引从小到大扫描时，同为 90 分的两条记录会怎样排列？
 
-```sql
-ALTER TABLE `cus_order` ADD INDEX id_score_name(score, name);
-```
+![联合索引的相邻叶子页双向连接，分数相同时先按 name 排序，Ada 的主键值更大却排在 Cy 前面](./images/mysql-index/innodb-composite-order.svg)
+
+对照前面的单列索引，原先同分时按主键排列，`11` 在 `13` 前。现在先按 `score` 排，再按 `name` 排，所以 `Ada` 排在 `Cy` 前。这个非唯一二级索引仍然包含主键 `id`，只有分数和姓名都相同时，才按 `id` 区分先后。
 
 ### 最左前缀匹配原则
 

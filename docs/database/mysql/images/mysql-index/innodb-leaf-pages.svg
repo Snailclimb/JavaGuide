@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="344" viewBox="0 0 640 344" role="img" lang="zh-CN" aria-labelledby="innodb-leaf-pages-title innodb-leaf-pages-desc">
+  <title id="innodb-leaf-pages-title">同一行在 InnoDB 的两棵索引树里各存了什么？</title>
+  <desc id="innodb-leaf-pages-desc">上排按主键 id 排列行记录，下排按 score 和主键排列二级索引记录。每排的三个叶子页都通过前页、后页指针双向连接。分数 80 对应主键 12。</desc>
+  <defs>
+    <marker id="innodb-leaf-pages-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="#315570"/>
+    </marker>
+  </defs>
+  <rect width="640" height="344" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#232A2B" stroke-linejoin="round">
+    <g id="innodb-leaf-pages-clustered">
+      <text x="16" y="31" fill="#315570" font-size="18" font-weight="600" text-anchor="start">聚簇索引</text>
+      <text x="624" y="31" fill="#536360" font-size="15" text-anchor="end">按 id 排序，叶子页存放行记录</text>
+    </g>
+    <g id="innodb-leaf-pages-primary1">
+      <rect id="innodb-leaf-pages-primary1-page" data-node="true" x="16" y="44" width="174" height="98" rx="8" fill="#FFFEFA" stroke="#B8C9D0"/>
+      <rect x="17" y="45" width="172" height="31" rx="7" fill="#E7EFF4" stroke="none"/>
+      <rect x="17" y="69" width="172" height="7" rx="0" fill="#E7EFF4" stroke="none"/>
+      <rect x="18" y="109" width="170" height="31" rx="5" fill="#D6F0E5" stroke="none"/>
+      <path d="M16 76h174M16 109h174" fill="none" stroke="#CDD8D5" stroke-width="1"/>
+      <text x="41" y="66" fill="#315570" font-size="15" font-weight="600" font-family="Menlo, Consolas, monospace">id</text>
+      <text x="41" y="99" font-size="17" font-family="Menlo, Consolas, monospace">11</text>
+      <text x="41" y="131" fill="#176653" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">12</text>
+      <text x="100" y="66" fill="#315570" font-size="15" font-weight="600" font-family="Menlo, Consolas, monospace">score</text>
+      <text x="100" y="99" font-size="17" font-family="Menlo, Consolas, monospace">90</text>
+      <text x="100" y="131" fill="#176653" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">80</text>
+      <text x="160" y="66" fill="#315570" font-size="15" font-weight="600" font-family="Menlo, Consolas, monospace">name</text>
+      <text x="160" y="99" font-size="17" font-family="Menlo, Consolas, monospace">Cy</text>
+      <text x="160" y="131" fill="#176653" font-size="17" font-weight="600" data-text-role="key" font-family="Menlo, Consolas, monospace">Bo</text>
+    </g>
+    <g id="innodb-leaf-pages-primary2">
+      <rect id="innodb-leaf-pages-primary2-page" data-node="true" x="233" y="44" width="174" height="98" rx="8" fill="#FFFEFA" stroke="#B8C9D0"/>
+      <rect x="234" y="45" width="172" height="31" rx="7" fill="#E7EFF4" stroke="none"/>
+      <rect x="234" y="69" width="172" height="7" rx="0" fill="#E7EFF4" stroke="none"/>
+      <path d="M233 76h174M233 109h174" fill="none" stroke="#CDD8D5" stroke-width="1"/>
+      <text x="258" y="66" fill="#315570" font-size="15" font-weight="600" font-family="Menlo, Consolas, monospace">id</text>
+      <text x="258" y="99" font-size="17" font-family="Menlo, Consolas, monospace">13</text>
+      <text x="258" y="131" font-size="17" font-family="Menlo, Consolas, monospace">14</text>
+      <text x="317" y="66" fill="#315570" font-size="15" font-weight="600" font-family="Menlo, Consolas, monospace">score</text>
+      <text x="317" y="99" font-size="17" font-family="Menlo, Consolas, monospace">90</text>
+      <text x="317" y="131" font-size="17" font-family="Menlo, Consolas, monospace">70</text>
+      <text x="377" y="66" fill="#315570" font-size="15" font-weight="600" font-family="Menlo, Consolas, monospace">name</text>
+      <text x="377" y="99" font-size="17" font-family="Menlo, Consolas, monospace">Ada</text>
+      <text x="377" y="131" font-size="17" font-family="Menlo, Consolas, monospace">Dan</text>
+    </g>
+    <g id="innodb-leaf-pages-primary3">
+      <rect id="innodb-leaf-pages-primary3-page" data-node="true" x="450" y="44" width="174" height="98" rx="8" fill="#FFFEFA" stroke="#B8C9D0"/>
+      <rect x="451" y="45" width="172" height="31" rx="7" fill="#E7EFF4" stroke="none"/>
+      <rect x="451" y="69" width="172" height="7" rx="0" fill="#E7EFF4" stroke="none"/>
+      <path d="M450 76h174M450 109h174" fill="none" stroke="#CDD8D5" stroke-width="1"/>
+      <text x="475" y="66" fill="#315570" font-size="15" font-weight="600" font-family="Menlo, Consolas, monospace">id</text>
+      <text x="475" y="99" font-size="17" font-family="Menlo, Consolas, monospace">15</text>
+      <text x="475" y="131" font-size="17" font-family="Menlo, Consolas, monospace">16</text>
+      <text x="534" y="66" fill="#315570" font-size="15" font-weight="600" font-family="Menlo, Consolas, monospace">score</text>
+      <text x="534" y="99" font-size="17" font-family="Menlo, Consolas, monospace">75</text>
+      <text x="534" y="131" font-size="17" font-family="Menlo, Consolas, monospace">85</text>
+      <text x="594" y="66" fill="#315570" font-size="15" font-weight="600" font-family="Menlo, Consolas, monospace">name</text>
+      <text x="594" y="99" font-size="17" font-family="Menlo, Consolas, monospace">Eva</text>
+      <text x="594" y="131" font-size="17" font-family="Menlo, Consolas, monospace">Fay</text>
+    </g>
+    <g id="innodb-leaf-pages-primary-links">
+      <path d="M191 87h41" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#innodb-leaf-pages-arrow)"/>
+      <path d="M232 99h-41" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#innodb-leaf-pages-arrow)"/>
+      <path d="M408 87h41" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#innodb-leaf-pages-arrow)"/>
+      <path d="M449 99h-41" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#innodb-leaf-pages-arrow)"/>
+    </g>
+    <g id="innodb-leaf-pages-secondary">
+      <text x="16" y="174" fill="#315570" font-size="18" font-weight="600" text-anchor="start">二级索引</text>
+      <text x="624" y="174" fill="#536360" font-size="15" text-anchor="end">按 score 排序，同分时按主键 id 排序</text>
+    </g>
+    <g id="innodb-leaf-pages-score1">
+      <rect id="innodb-leaf-pages-score1-page" data-node="true" x="16" y="187" width="174" height="98" rx="8" fill="#FFFEFA" stroke="#B8C9D0"/>
+      <rect x="17" y="188" width="172" height="31" rx="7" fill="#E7EFF4" stroke="none"/>
+      <rect x="17" y="212" width="172" height="7" rx="0" fill="#E7EFF4" stroke="none"/>
+      <path d="M16 219h174M16 252h174" fill="none" stroke="#CDD8D5" stroke-width="1"/>
+      <text x="63" y="209" fill="#315570" font-size="15" font-weight="600" font-family="Menlo, Consolas, monospace">score</text>
+      <text x="63" y="242" font-size="17" font-family="Menlo, Consolas, monospace">70</text>
+      <text x="63" y="274" font-size="17" font-family="Menlo, Consolas, monospace">75</text>
+      <text x="148" y="209" fill="#315570" font-size="15" font-weight="600" font-family="Menlo, Consolas, monospace">id</text>
+      <text x="148" y="242" font-size="17" font-family="Menlo, Consolas, monospace">14</text>
+      <text x="148" y="274" font-size="17" font-family="Menlo, Consolas, monospace">15</text>
+    </g>
+    <g id="innodb-leaf-pages-score2">
+      <rect id="innodb-leaf-pages-score2-page" data-node="true" x="233" y="187" width="174" height="98" rx="8" fill="#FFFEFA" stroke="#B8C9D0"/>
+      <rect x="234" y="188" width="172" height="31" rx="7" fill="#E7EFF4" stroke="none"/>
+      <rect x="234" y="212" width="172" height="7" rx="0" fill="#E7EFF4" stroke="none"/>
+      <rect x="235" y="220" width="170" height="31" rx="5" fill="#D6F0E5" stroke="none"/>
+      <path d="M233 219h174M233 252h174" fill="none" stroke="#CDD8D5" stroke-width="1"/>
+      <text x="280" y="209" fill="#315570" font-size="15" font-weight="600" font-family="Menlo, Consolas, monospace">score</text>
+      <text x="280" y="242" fill="#176653" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">80</text>
+      <text x="280" y="274" font-size="17" font-family="Menlo, Consolas, monospace">85</text>
+      <text x="365" y="209" fill="#315570" font-size="15" font-weight="600" font-family="Menlo, Consolas, monospace">id</text>
+      <text x="365" y="242" fill="#176653" font-size="17" font-weight="600" data-text-role="key" font-family="Menlo, Consolas, monospace">12</text>
+      <text x="365" y="274" font-size="17" font-family="Menlo, Consolas, monospace">16</text>
+    </g>
+    <g id="innodb-leaf-pages-score3">
+      <rect id="innodb-leaf-pages-score3-page" data-node="true" x="450" y="187" width="174" height="98" rx="8" fill="#FFFEFA" stroke="#B8C9D0"/>
+      <rect x="451" y="188" width="172" height="31" rx="7" fill="#E7EFF4" stroke="none"/>
+      <rect x="451" y="212" width="172" height="7" rx="0" fill="#E7EFF4" stroke="none"/>
+      <path d="M450 219h174M450 252h174" fill="none" stroke="#CDD8D5" stroke-width="1"/>
+      <text x="497" y="209" fill="#315570" font-size="15" font-weight="600" font-family="Menlo, Consolas, monospace">score</text>
+      <text x="497" y="242" font-size="17" font-family="Menlo, Consolas, monospace">90</text>
+      <text x="497" y="274" font-size="17" font-family="Menlo, Consolas, monospace">90</text>
+      <text x="582" y="209" fill="#315570" font-size="15" font-weight="600" font-family="Menlo, Consolas, monospace">id</text>
+      <text x="582" y="242" font-size="17" font-family="Menlo, Consolas, monospace">11</text>
+      <text x="582" y="274" font-size="17" font-family="Menlo, Consolas, monospace">13</text>
+    </g>
+    <g id="innodb-leaf-pages-score-links">
+      <path d="M191 230h41" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#innodb-leaf-pages-arrow)"/>
+      <path d="M232 242h-41" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#innodb-leaf-pages-arrow)"/>
+      <path d="M408 230h41" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#innodb-leaf-pages-arrow)"/>
+      <path d="M449 242h-41" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#innodb-leaf-pages-arrow)"/>
+    </g>
+    <g id="innodb-leaf-pages-page-pointers">
+      <path d="M18 308h40" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#innodb-leaf-pages-arrow)"/>
+      <path d="M58 320h-40" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#innodb-leaf-pages-arrow)"/>
+      <text x="68" y="320" fill="#536360" font-size="15" text-anchor="start">相邻叶子页双向连接</text>
+      <text x="624" y="320" fill="#176653" font-weight="600" text-anchor="end">同一行记录　id = 12，score = 80</text>
+    </g>
+  </g>
+</svg>

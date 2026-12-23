@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="264" viewBox="0 0 600 264" role="img" lang="zh-CN" aria-labelledby="innodb-covering-index-title innodb-covering-index-desc">
+  <title id="innodb-covering-index-title">同一个 score 索引，哪条查询需要回表？</title>
+  <desc id="innodb-covering-index-desc">从二级索引查到 score 为 80 的记录，索引中已有 id 12。查询 id 可以直接返回，查询 name 则用主键 12 到聚簇索引中查到 Bo。</desc>
+  <defs>
+    <marker id="innodb-covering-index-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="#315570"/>
+    </marker>
+  </defs>
+  <rect width="600" height="264" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#232A2B" stroke-linejoin="round">
+    <g id="innodb-covering-index-filter">
+      <text x="18" y="30" fill="#315570" font-size="18" font-weight="600" text-anchor="start" font-family="Menlo, Consolas, monospace">WHERE score = 80</text>
+      <text x="582" y="30" fill="#536360" text-anchor="end">二级索引 (score)</text>
+      <path d="M18 45H582" fill="none" stroke="#CDD8D5" stroke-width="1"/>
+    </g>
+    <g id="innodb-covering-index-score">
+      <rect id="innodb-covering-index-score-page" data-node="true" x="18" y="101" width="144" height="98" rx="8" fill="#FFFEFA" stroke="#B8C9D0"/>
+      <rect x="19" y="102" width="142" height="31" rx="7" fill="#E7EFF4" stroke="none"/>
+      <rect x="19" y="126" width="142" height="7" rx="0" fill="#E7EFF4" stroke="none"/>
+      <rect x="20" y="134" width="140" height="31" rx="5" fill="#D6F0E5" stroke="none"/>
+      <path d="M18 133h144M18 166h144" fill="none" stroke="#CDD8D5" stroke-width="1"/>
+      <text x="58" y="123" fill="#315570" font-size="15" font-weight="600" font-family="Menlo, Consolas, monospace">score</text>
+      <text x="58" y="156" fill="#176653" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">80</text>
+      <text x="58" y="188" font-size="17" font-family="Menlo, Consolas, monospace">85</text>
+      <text x="128" y="123" fill="#315570" font-size="15" font-weight="600" font-family="Menlo, Consolas, monospace">id</text>
+      <text x="128" y="156" fill="#176653" font-size="17" font-weight="600" data-text-role="key" font-family="Menlo, Consolas, monospace">12</text>
+      <text x="128" y="188" font-size="17" font-family="Menlo, Consolas, monospace">16</text>
+    </g>
+    <g id="innodb-covering-index-covered">
+      <path d="M162 149H190" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <path d="M190 149V86H224" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#innodb-covering-index-arrow)"/>
+      <rect id="innodb-covering-index-get-id" data-node="true" x="224" y="64" width="152" height="44" rx="8" fill="#FFFEFA" stroke="#B8C9D0"/>
+      <text x="300" y="92" fill="#315570" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">SELECT id</text>
+      <path d="M376 86H414" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#innodb-covering-index-arrow)"/>
+      <rect id="innodb-covering-index-result" data-node="true" x="414" y="64" width="168" height="44" rx="8" fill="#DCF1E7" stroke="#80B7A2"/>
+      <text x="498" y="92" fill="#176653" font-size="18" font-weight="600" data-text-role="key">直接返回 12</text>
+    </g>
+    <g id="innodb-covering-index-lookup">
+      <path d="M190 149V181H224" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#innodb-covering-index-arrow)"/>
+      <rect id="innodb-covering-index-get-name" data-node="true" x="224" y="159" width="152" height="44" rx="8" fill="#FFFEFA" stroke="#B8C9D0"/>
+      <text x="300" y="187" fill="#315570" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">SELECT name</text>
+      <path d="M376 181H414" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#innodb-covering-index-arrow)"/>
+      <text x="498" y="143" fill="#935207" font-weight="600">回表查 id = 12</text>
+      <rect id="innodb-covering-index-row" data-node="true" x="414" y="159" width="168" height="44" rx="8" fill="#FFF1DA" stroke="#DBBB83"/>
+      <text x="498" y="187" fill="#935207" font-size="18" font-weight="600" data-text-role="key">返回 Bo</text>
+      <text x="498" y="231" fill="#536360" font-size="15">从聚簇索引取 name</text>
+      <text x="90" y="231" fill="#536360" font-size="15">二级索引叶子页</text>
+    </g>
+  </g>
+</svg>
