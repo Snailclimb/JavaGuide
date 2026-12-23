@@ -197,13 +197,11 @@ const buildSeoDescription = (page, app) => {
     page.frontmatter.description,
   );
 
+  if (page.path === "/")
+    return trimDescription(existingDescription || app.siteData.description);
+
   if (existingDescription.length >= MIN_META_DESCRIPTION_LENGTH)
     return trimDescription(existingDescription);
-
-  if (page.path === "/")
-    return trimDescription(
-      "JavaGuide 是一份面向 Java 后端开发者和面试准备人群的学习指南，系统覆盖 Java 基础、集合、并发、JVM、MySQL、Redis、分布式、高并发、高可用、系统设计、消息队列、计算机基础和 AI 应用开发等核心知识，适合校招社招复习、查缺补漏和规划学习路线。",
-    );
 
   if (page.path === "/home.html")
     return trimDescription(
@@ -317,7 +315,9 @@ export default hopeTheme({
       customHead: (head, page, app) => {
         page.frontmatter.description = buildSeoDescription(page, app);
 
-        if (page.path === "/")
+        if (page.path === "/") {
+          // 首页标题已包含站名，避免 VuePress 再追加「 | JavaGuide」。
+          head.push(["title", {}, page.title]);
           head.push([
             "script",
             { type: "application/ld+json" },
@@ -325,11 +325,10 @@ export default hopeTheme({
               "@context": "https://schema.org",
               "@type": "WebSite",
               name: "JavaGuide",
-              alternateName: "Java 面试指南",
+              alternateName: "Java面试指南",
               url: "https://javaguide.cn/",
               inLanguage: "zh-CN",
-              description:
-                "JavaGuide 是一份 Java 面试和后端通用面试指南，覆盖 Java、MySQL、Redis、Spring、分布式和系统设计等核心知识。",
+              description: page.frontmatter.description,
               publisher: {
                 "@type": "Person",
                 name: "Guide",
@@ -337,6 +336,7 @@ export default hopeTheme({
               },
             }),
           ]);
+        }
 
         if (page.path === "/home.html")
           head.push([

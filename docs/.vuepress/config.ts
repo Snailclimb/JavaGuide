@@ -9,7 +9,7 @@ export default defineUserConfig({
 
   title: "JavaGuide",
   description:
-    "JavaGuide 是一份面向后端开发/后端面试的学习与复习指南，覆盖 Java、数据库/MySQL、Redis、分布式、高并发、高可用、系统设计等核心知识。",
+    "JavaGuide 是一份免费开源的 Java面试指南与后端 + AI 全栈学习指南，系统覆盖 Java、Go、Python、计算机基础、数据库、分布式、高并发、系统设计、前端开发、AI 应用开发和 AI 编程，适合校招、社招、跳槽面试及全栈开发能力提升。",
   lang: "zh-CN",
 
   head: [

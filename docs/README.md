@@ -1,18 +1,18 @@
 ---
 home: true
 icon: "mdi:home-outline"
-title: JavaGuide（Java 面试 & 后端通用知识体系）
-description: JavaGuide 是一份在 GitHub 上获得 159.9K Star 的 Java 面试与后端知识体系指南，免费开源，系统覆盖 Java、计算机基础、数据库、分布式、高并发、高可用、系统设计与 AI 应用开发，适合校招、社招、跳槽和后端能力体系化复习。
+title: JavaGuide（Java面试指南 & 后端 + AI 全栈开发）
+description: JavaGuide 是一份免费开源的 Java面试指南与后端 + AI 全栈学习指南，系统覆盖 Java、Go、Python、计算机基础、数据库、分布式、高并发、系统设计、前端开发、AI 应用开发和 AI 编程，适合校招、社招、跳槽面试及全栈开发能力提升。
 heroImage: /logo.svg
 heroText: JavaGuide
-tagline: 在 GitHub 上获得 159.9K Star 的 Java 面试与后端知识体系，覆盖计算机基础、数据库、分布式、高并发、系统设计与 AI 应用开发
+tagline: 从 Java 面试到后端 + AI 全栈开发，覆盖 Java、Go、Python、计算机基础、数据库、分布式、高并发、系统设计、AI 应用开发和 AI 编程。
 sitemap:
   changefreq: weekly
   priority: 0.9
 head:
   - - meta
     - name: keywords
-      content: JavaGuide,Java面试,Java面试指南,Java八股文,后端面试,后端开发,数据库面试,MySQL面试,Redis面试,分布式,高并发,高性能,高可用,系统设计,消息队列,缓存,计算机网络,Linux,AI面试,AI应用开发,Agent,RAG,MCP,LLM,AI编程
+      content: JavaGuide,Java面试,Java面试指南,Java八股文,后端面试,后端开发,Go面试,Python面试,全栈开发,计算机基础,数据库面试,MySQL面试,Redis面试,分布式,高并发,高性能,高可用,系统设计,消息队列,缓存,计算机网络,Linux,AI面试,AI应用开发,AI编程,AI Agent开发,Agent,RAG,MCP,LLM
   - - meta
     - property: og:image
       content: https://javaguide.cn/logo.png
@@ -65,14 +65,16 @@ footer: |-
 
 ## 关于 JavaGuide
 
-JavaGuide 是一份面向 Java 和后端开发者的开源知识库，已在 GitHub 获得 **159.9K Star**。项目从 Java 面试复习出发，逐步扩展为覆盖后端核心技术、工程实践和 AI 应用开发的系统化学习指南。
+JavaGuide 最初是一份 Java 面试指南，后来逐步加入了 Go 和 Python 后端面试题、全栈开发实战、AI 应用开发和 AI 编程等内容。
 
 截至 2026 年 12 月 17 日，JavaGuide 自 2018 年开源以来已有 **666 位贡献者** 参与维护，累计提交 **6,417 次**。[GitHub 仓库](https://github.com/Snailclimb/JavaGuide)已有 **46,058 个 Fork**，仍有 [19 个 Issue](https://github.com/Snailclimb/JavaGuide/issues) 和 [4 个 PR](https://github.com/Snailclimb/JavaGuide/pulls) 处于开放状态。
 
 网站内容覆盖：
 
-- **后端面试**：Java 基础、集合、并发、JVM、MySQL、Redis、分布式、系统设计等核心知识。
+- **后端面试**：Java、Go、Python、计算机基础、MySQL、Redis、分布式、高并发、系统设计等核心知识。
+- **全栈开发**：用 TypeScript、Vue 和 React 写页面，联调后端接口，测试和部署应用。
 - **AI 应用开发**：大模型（LLM）基础、Agent 智能体、RAG 检索增强生成、MCP 协议等前沿技术。
+- **AI 编程**：用 Claude Code、Codex 等工具读代码、排查问题和编写测试。
 
 真心希望能够把这个项目做好，真正能够帮助到有需要的朋友！
 
