@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="305" viewBox="0 0 560 305" role="img" lang="zh-CN" aria-labelledby="cached-thread-pool-title cached-thread-pool-desc">
+  <title id="cached-thread-pool-title">CachedThreadPool 如何决定复用线程还是新建线程？</title>
+  <desc id="cached-thread-pool-desc">核心线程数为 0。新任务到达时，线程池尝试通过 SynchronousQueue 直接移交任务。有线程正在等待接收时，交给它执行。否则尝试创建新线程。默认空闲超时为 60 秒。</desc>
+  <rect x="0" y="0" width="560" height="305" rx="13" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <g id="cached-thread-pool-handoff">
+      <text x="18" y="32" font-size="19" fill="#2E5272" font-weight="650" font-family="Menlo, Consolas, monospace" text-anchor="start">newCachedThreadPool()</text>
+      <text x="542" y="32" font-size="16" fill="#51605F" font-weight="550" text-anchor="end">核心线程数为 0</text>
+      <rect id="cached-thread-pool-execute" data-node="true" x="18" y="53" width="146" height="46" rx="7" fill="#E3EDF5"/>
+      <text x="91" y="82" font-size="19" fill="#2E5272" font-weight="600" font-family="Menlo, Consolas, monospace">execute(C)</text>
+      <rect id="cached-thread-pool-offer" data-node="true" x="206" y="53" width="336" height="46" rx="7" fill="#FFFEFA" stroke="#CED7D3" stroke-width="1.3"/>
+      <text x="374" y="82" font-size="16" fill="#232A2B" font-weight="550">在 SynchronousQueue 上调用 offer(C)</text>
+      <path d="M168 76H202" stroke="#2E5272" stroke-width="2" fill="none" data-connector="true" data-from="cached-thread-pool-execute" data-to="cached-thread-pool-offer"/>
+      <path d="M196 71l6 5 -6 5" stroke="#2E5272" stroke-width="2" fill="none"/>
+      <text x="280" y="137" font-size="19" fill="#232A2B" font-weight="650">有工作线程正在等任务吗？</text>
+    </g>
+    <g id="cached-thread-pool-choice">
+      <path d="M143 161H417M280 148V161" stroke="#91A39E" stroke-width="1.65" fill="none"/>
+      <path d="M143 161v25m-5 -6 5 6 5 -6" stroke="#16694F" stroke-width="2" fill="none"/>
+      <text x="155" y="181" font-size="16" fill="#16694F" font-weight="600" text-anchor="start">有</text>
+      <rect x="18" y="191" width="250" height="64" rx="7" fill="#DDF0E6"/>
+      <text x="143" y="217" font-size="21" fill="#16694F" font-weight="650" data-text-role="key">复用等待中的线程</text>
+      <text x="143" y="242" font-size="16" fill="#16694F" font-weight="500">offer 成功，直接移交 C</text>
+      <path d="M417 161v25m-5 -6 5 6 5 -6" stroke="#8D5015" stroke-width="2" fill="none"/>
+      <text x="429" y="181" font-size="16" fill="#8D5015" font-weight="600" text-anchor="start">没有</text>
+      <rect x="292" y="191" width="250" height="64" rx="7" fill="#F9EACB"/>
+      <text x="417" y="217" font-size="21" fill="#8D5015" font-weight="650" data-text-role="key">尝试新建线程</text>
+      <text x="417" y="242" font-size="16" fill="#8D5015" font-weight="500">offer 失败，任务 C 不排队</text>
+    </g>
+    <g id="cached-thread-pool-timeout">
+      <text x="280" y="286" font-size="16" fill="#51605F" font-weight="500">SynchronousQueue 不存储任务，线程空闲 60 秒后退出。</text>
+    </g>
+  </g>
+</svg>

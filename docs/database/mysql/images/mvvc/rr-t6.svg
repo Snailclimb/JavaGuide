@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="544" height="271" viewBox="0 0 544 271" role="img" lang="zh-CN" aria-labelledby="rr-t6-title rr-t6-desc">
+  <title id="rr-t6-title">RR 下事务 103 在 T6 读到哪个版本？</title>
+  <desc id="rr-t6-desc">事务 103 对 id = 1 的记录做快照读，沿用 T4 的 Read View，m_ids = [101, 102]。事务 101 在 T4 之后才提交，李四和张三仍不可见。沿版本链从新到旧，首个可见版本的 name 为菜花。</desc>
+  <rect x="0" y="0" width="544" height="271" rx="13" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <g id="rr-t6-snapshot">
+      <text x="18" y="34" font-size="21" fill="#232A2B" font-weight="650" text-anchor="start">RR  ·  T6</text>
+      <text x="132" y="33" font-size="16" fill="#51605F" font-weight="550" text-anchor="start">事务 103 快照读</text>
+      <text x="278" y="33" font-size="16" fill="#51605F" font-weight="550" font-family="Menlo, Consolas, monospace" text-anchor="start">id = 1</text>
+      <text x="526" y="34" font-size="22" fill="#16694F" font-weight="650" text-anchor="end" data-text-role="key">读到菜花</text>
+      <rect x="16" y="49" width="512" height="41" rx="7" fill="#EBE6F5"/>
+      <text x="32" y="76" font-size="17" fill="#66508E" font-weight="600" text-anchor="start">沿用 T4 的 Read View</text>
+      <text x="510" y="76" font-size="17" fill="#66508E" font-weight="600" font-family="Menlo, Consolas, monospace" text-anchor="end">m_ids = [101, 102]</text>
+    </g>
+    <g id="rr-t6-chain">
+      <text x="113" y="119" font-size="15" fill="#51605F" font-weight="550">当前记录</text>
+      <path d="M177 120v-6H284M366 114H473v6" stroke="#ABB9B7" stroke-width="1.4" fill="none"/>
+      <text x="325" y="119" font-size="15" fill="#51605F" font-weight="500">历史版本</text>
+      <rect id="rr-t6-row0" data-node="true" x="71" y="132" width="84" height="64" rx="7" fill="#F9EACB" stroke="#DFC49C" stroke-width="1.3"/>
+      <text x="113" y="159" font-size="21" fill="#8D5015" font-weight="650">王五</text>
+      <text x="113" y="183" font-size="15" fill="#8D5015" font-weight="500">事务 102</text>
+      <path d="M158 164H173" stroke="#2E5272" stroke-width="2" fill="none" data-connector="true" data-from="rr-t6-row0" data-to="rr-t6-row1"/>
+      <path d="M168 160l5 4 -5 4" stroke="#2E5272" stroke-width="2" fill="none"/>
+      <text x="113" y="221" font-size="15" fill="#8D5015" font-weight="500">不可见</text>
+      <rect id="rr-t6-row1" data-node="true" x="177" y="132" width="84" height="64" rx="7" fill="#F9EACB" stroke="#DFC49C" stroke-width="1.3"/>
+      <text x="219" y="159" font-size="21" fill="#8D5015" font-weight="650">李四</text>
+      <text x="219" y="183" font-size="15" fill="#8D5015" font-weight="500">事务 101</text>
+      <path d="M264 164H279" stroke="#2E5272" stroke-width="2" fill="none" data-connector="true" data-from="rr-t6-row1" data-to="rr-t6-row2"/>
+      <path d="M274 160l5 4 -5 4" stroke="#2E5272" stroke-width="2" fill="none"/>
+      <text x="219" y="221" font-size="15" fill="#8D5015" font-weight="500">不可见</text>
+      <rect id="rr-t6-row2" data-node="true" x="283" y="132" width="84" height="64" rx="7" fill="#F9EACB" stroke="#DFC49C" stroke-width="1.3"/>
+      <text x="325" y="159" font-size="21" fill="#8D5015" font-weight="650">张三</text>
+      <text x="325" y="183" font-size="15" fill="#8D5015" font-weight="500">事务 101</text>
+      <path d="M370 164H385" stroke="#2E5272" stroke-width="2" fill="none" data-connector="true" data-from="rr-t6-row2" data-to="rr-t6-row3"/>
+      <path d="M380 160l5 4 -5 4" stroke="#2E5272" stroke-width="2" fill="none"/>
+      <text x="325" y="221" font-size="15" fill="#8D5015" font-weight="500">不可见</text>
+      <rect id="rr-t6-row3" data-node="true" x="389" y="132" width="84" height="64" rx="7" fill="#DDF0E6" stroke="#16694F" stroke-width="1.3"/>
+      <text x="431" y="159" font-size="21" fill="#16694F" font-weight="650" data-text-role="key">菜花</text>
+      <text x="431" y="183" font-size="15" fill="#16694F" font-weight="500">事务 1</text>
+      <path d="M399 216l4 4 8 -10" stroke="#16694F" stroke-width="2.4" fill="none"/>
+      <text x="440" y="221" font-size="17" fill="#16694F" font-weight="650">返回</text>
+    </g>
+    <g id="rr-t6-reason">
+      <path d="M18 233H526" stroke="#CED7D3" stroke-width="1.2" fill="none"/>
+      <text x="272" y="257" font-size="16" fill="#232A2B" font-weight="500">事务 101 在 T4 之后才提交，李四和张三仍不可见。</text>
+    </g>
+  </g>
+</svg>

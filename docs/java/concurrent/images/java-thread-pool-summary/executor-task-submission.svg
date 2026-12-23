@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="286" viewBox="0 0 560 286" role="img" lang="zh-CN" aria-labelledby="executor-task-submission-title executor-task-submission-desc">
+  <title id="executor-task-submission-title">主线程用 execute 和 submit 提交任务有什么区别？</title>
+  <desc id="executor-task-submission-desc">主线程向 ExecutorService 提交任务。execute 接受 Runnable，返回类型是 void。submit 接受 Runnable 或 Callable，返回 Future。主线程可以调用 get 等待结果，也可通过 cancel 尝试取消任务。</desc>
+  <rect x="0" y="0" width="560" height="286" rx="13" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <g id="executor-task-submission-columns">
+      <text x="280" y="34" font-size="20" fill="#232A2B" font-weight="650">主线程向 ExecutorService 提交任务</text>
+      <path d="M18 51H542" stroke="#CED7D3" stroke-width="1.25" fill="none"/>
+      <text x="96" y="79" font-size="16" fill="#51605F" font-weight="550">任务对象</text>
+      <text x="282" y="79" font-size="16" fill="#51605F" font-weight="550">提交方法</text>
+      <text x="466" y="79" font-size="16" fill="#51605F" font-weight="550">方法返回值</text>
+    </g>
+    <g id="executor-task-submission-execute">
+      <rect id="executor-task-submission-execute-task" data-node="true" x="18" y="92" width="156" height="50" rx="7" fill="#FFFEFA" stroke="#CED7D3" stroke-width="1.3"/>
+      <text x="96" y="123" font-size="17" fill="#232A2B" font-weight="550" font-family="Menlo, Consolas, monospace">Runnable</text>
+      <rect id="executor-task-submission-execute-method" data-node="true" x="213" y="92" width="138" height="50" rx="7" fill="#E3EDF5"/>
+      <text x="282" y="124" font-size="21" fill="#2E5272" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">execute()</text>
+      <rect id="executor-task-submission-execute-return" data-node="true" x="390" y="92" width="152" height="50" rx="7" fill="#E8EBE8"/>
+      <text x="466" y="124" font-size="21" fill="#51605F" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">void</text>
+      <path d="M178 117H209" stroke="#2E5272" stroke-width="2" fill="none" data-connector="true" data-from="executor-task-submission-execute-task" data-to="executor-task-submission-execute-method"/>
+      <path d="M203 112l6 5 -6 5" stroke="#2E5272" stroke-width="2" fill="none"/>
+      <path d="M355 117H386" stroke="#51605F" stroke-width="2" fill="none" data-connector="true" data-from="executor-task-submission-execute-method" data-to="executor-task-submission-execute-return"/>
+      <path d="M380 112l6 5 -6 5" stroke="#51605F" stroke-width="2" fill="none"/>
+    </g>
+    <g id="executor-task-submission-submit">
+      <rect id="executor-task-submission-submit-task" data-node="true" x="18" y="159" width="156" height="50" rx="7" fill="#FFFEFA" stroke="#CED7D3" stroke-width="1.3"/>
+      <text x="96" y="180" font-size="17" fill="#232A2B" font-weight="550" font-family="Menlo, Consolas, monospace">Runnable</text>
+      <text x="96" y="200" font-size="15" fill="#232A2B" font-weight="550" font-family="Menlo, Consolas, monospace">或 Callable&lt;T&gt;</text>
+      <rect id="executor-task-submission-submit-method" data-node="true" x="213" y="159" width="138" height="50" rx="7" fill="#E3EDF5"/>
+      <text x="282" y="191" font-size="21" fill="#2E5272" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">submit()</text>
+      <rect id="executor-task-submission-submit-return" data-node="true" x="390" y="159" width="152" height="50" rx="7" fill="#DDF0E6"/>
+      <text x="466" y="191" font-size="21" fill="#16694F" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">Future</text>
+      <path d="M178 184H209" stroke="#2E5272" stroke-width="2" fill="none" data-connector="true" data-from="executor-task-submission-submit-task" data-to="executor-task-submission-submit-method"/>
+      <path d="M203 179l6 5 -6 5" stroke="#2E5272" stroke-width="2" fill="none"/>
+      <path d="M355 184H386" stroke="#16694F" stroke-width="2" fill="none" data-connector="true" data-from="executor-task-submission-submit-method" data-to="executor-task-submission-submit-return"/>
+      <path d="M380 179l6 5 -6 5" stroke="#16694F" stroke-width="2" fill="none"/>
+    </g>
+    <g id="executor-task-submission-operations">
+      <path d="M18 227H542" stroke="#CED7D3" stroke-width="1.25" fill="none"/>
+      <text x="20" y="261" font-size="17" fill="#16694F" font-weight="600" font-family="Menlo, Consolas, monospace" text-anchor="start">future.get()</text>
+      <text x="157" y="261" font-size="16" fill="#232A2B" font-weight="500" text-anchor="start">等待结果</text>
+      <path d="M249 242V269" stroke="#CED7D3" stroke-width="1.3" fill="none"/>
+      <text x="269" y="261" font-size="16" fill="#16694F" font-weight="600" font-family="Menlo, Consolas, monospace" text-anchor="start">future.cancel(…)</text>
+      <text x="540" y="261" font-size="16" fill="#232A2B" font-weight="500" text-anchor="end">尝试取消任务</text>
+    </g>
+  </g>
+</svg>

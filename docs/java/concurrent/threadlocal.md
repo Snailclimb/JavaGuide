@@ -14,7 +14,7 @@ head:
 
 ### 前言
 
-![](./images/thread-local/1.png)
+![同一个 ThreadLocal 在两个线程各自的 ThreadLocalMap 中分别保存了 11 和 27](./images/thread-local/threadlocal-overview.svg)
 
 **全文共 10000+字，31 张图，这篇文章同样耗费了不少的时间和精力才创作完成，原创不易，请大家点点关注+在看，感谢。**
 
@@ -159,21 +159,33 @@ public class ThreadLocalDemo {
 弱引用key:null,值:def
 ```
 
-![](./images/thread-local/3.png)
+**弱引用被清除后，值还在吗？**
 
-如图所示，因为这里创建的 `ThreadLocal` 并没有指向任何值，也就是没有任何引用：
+下面这行代码没有把新建的 `ThreadLocal` 保存到变量里。
 
 ```java
 new ThreadLocal<>().set(s);
 ```
 
-在这次示例运行中，垃圾收集器处理了只剩弱引用的 `ThreadLocal`，所以我们看到 `referent=null`。但这取决于 JVM 是否实际执行并完成相应的垃圾回收。如果**改动一下代码：**
+![调试器中 Entry 的 referent 已为 null，value 仍为 def](./images/thread-local/threadlocal-cleared.png)
 
-![](./images/thread-local/4.png)
+这次调试中，`referent` 已变为 `null`，但 `value` 仍是 `"def"`。垃圾收集器清除了弱引用，`Entry` 仍然持有这个值。调用 `System.gc()` 并不能保证每次都看到这个结果。
 
-这个问题刚开始看，如果没有过多思考，**弱引用**，还有**垃圾回收**，那么肯定会觉得是 `null`。
+**保留强引用时，调试器里有什么变化？**
 
-其实是不对的，因为题目说的是在做 `ThreadLocal.get()` 操作，证明其实还是有**强引用**存在的，所以 `key` 并不为 `null`，如下图所示，`ThreadLocal` 的**强引用**仍然是存在的。
+下面摘出关键步骤。我们把 `ThreadLocal` 保存在局部变量里，并在请求垃圾回收后继续使用它。
+
+```java
+ThreadLocal<Object> threadLocal =
+    new ThreadLocal<>();
+threadLocal.set(s);
+System.gc();
+threadLocal.get();
+```
+
+![调试器中 Entry 的 referent 仍指向 ThreadLocal 对象，value 为 def](./images/thread-local/threadlocal-retained.png)
+
+这次 `value` 仍为 `"def"`，而 `referent` 指向 `ThreadLocal@767`。后面还要调用 `threadLocal.get()`，所以此时仍有强引用指向这个对象。下图展示了此时的引用关系。
 
 ![](./images/thread-local/5.png)
 
@@ -245,11 +257,33 @@ public class ThreadLocal<T> {
 
 这个常量不是斐波那契数，而是由黄金分割比例推导出的 32 位散列增量。连续创建的 `ThreadLocal` 使用这个增量生成哈希码，再对长度为 2 的幂的数组取低位时，可以让槽位分布较均匀。
 
-我们自己可以尝试下：
+假设数组长度为 16，初始哈希码为 0。每次先加上 `0x61c88647`，再用 `& 15` 取出低 4 位，看看连续 16 次计算得到的槽位下标。
 
-![](./images/thread-local/8.png)
+```java
+class ThreadLocalSlots {
+  public static void main(
+      String[] args) {
+    int hash = 0;
+    int mask = 16 - 1;
+    for (int i = 0; i < 16; i++) {
+      hash += 0x61c88647;
+      int slot = hash & mask;
+      System.out.print(slot);
+      System.out.print(
+        i % 8 == 7 ? "\n" : " ");
+    }
+  }
+}
+```
 
-可以看到产生的哈希码分布较均匀，感兴趣的可以进一步了解基于黄金分割比例的乘法散列。
+按计算顺序输出，每行 8 个下标。
+
+```text
+7 14 5 12 3 10 1 8
+15 6 13 4 11 2 9 0
+```
+
+这 16 次计算恰好覆盖了 0 到 15 的全部槽位，每个下标只出现一次。
 
 ### `ThreadLocalMap` Hash 冲突
 
@@ -831,9 +865,11 @@ private void init(ThreadGroup g, Runnable target, String name,
 
 当前端发送请求到**服务 A**时，**服务 A**会生成一个类似 `UUID` 的 `traceId` 字符串，将此字符串放入当前线程的 `ThreadLocal` 中，在调用**服务 B**的时候，将 `traceId` 写入到请求的 `Header` 中，**服务 B**在接收请求时会先判断请求的 `Header` 中是否有 `traceId`，如果存在则写入自己线程的 `ThreadLocal` 中。
 
-![](./images/thread-local/30.png)
+![Kibana 日志详情中红框标出的 requestId 字段](./images/thread-local/kibana-request-id.png)
 
-图中的 `requestId` 即为我们各个系统链路关联的 `traceId`，系统间互相调用，通过这个 `requestId` 即可找到对应链路，这里还有会有一些其他场景：
+这套系统把链路标识 `traceId` 记在日志的 `requestId` 字段里。用红框中的值检索，就能找到各个服务为同一次请求记录的日志。
+
+如果请求经过消息队列、线程池或 Feign 远程调用，怎样把 `traceId` 传到下一步？
 
 ![](./images/thread-local/31.png)
 

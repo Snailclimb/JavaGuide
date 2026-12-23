@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="584" height="314" viewBox="0 0 584 314" role="img" lang="zh-CN" aria-labelledby="async-proxy-title async-proxy-desc">
+  <title id="async-proxy-title">Spring 的 @Async 调用何时会提交给线程池？</title>
+  <desc id="async-proxy-desc">在默认代理模式下，启用异步支持后，后置处理器为匹配的 Bean 配置带异步通知的代理。外部调用经代理拦截后，拦截器选择执行器、封装并提交任务。示例使用线程池。同类内 this 直接调用绕过代理。</desc>
+  <rect x="0" y="0" width="584" height="314" rx="13" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <g id="async-proxy-setup">
+      <text x="20" y="33" font-size="19" fill="#2E5272" font-weight="650" text-anchor="start">①  初始化代理</text>
+      <text x="564" y="32" font-size="15" fill="#51605F" font-weight="500" text-anchor="end">默认代理模式</text>
+      <rect x="20" y="49" width="148" height="55" rx="7" fill="#E3EDF5"/>
+      <text x="94" y="82" font-size="17" fill="#2E5272" font-weight="600" font-family="Menlo, Consolas, monospace">@EnableAsync</text>
+      <path d="M174 76H200m-6 -5l6 5 -6 5" stroke="#2E5272" stroke-width="2" fill="none"/>
+      <rect x="207" y="49" width="170" height="55" rx="7" fill="#FFFEFA" stroke="#CED7D3" stroke-width="1.3"/>
+      <text x="292" y="72" font-size="16" fill="#232A2B" font-weight="600">后置处理器</text>
+      <text x="292" y="94" font-size="15" fill="#51605F" font-weight="500">匹配 @Async 方法</text>
+      <path d="M383 76H409m-6 -5l6 5 -6 5" stroke="#2E5272" stroke-width="2" fill="none"/>
+      <rect x="416" y="49" width="148" height="55" rx="7" fill="#E3EDF5"/>
+      <text x="490" y="72" font-size="16" fill="#2E5272" font-weight="550">为代理添加</text>
+      <text x="490" y="94" font-size="16" fill="#2E5272" font-weight="600">异步 Advisor</text>
+    </g>
+    <g id="async-proxy-invocation">
+      <text x="20" y="139" font-size="19" fill="#2E5272" font-weight="650" text-anchor="start">②  通过代理调用</text>
+      <text x="564" y="138" font-size="15" fill="#51605F" font-weight="500" text-anchor="end">以线程池为例</text>
+      <rect x="20" y="158" width="108" height="84" rx="7" fill="#FFFEFA" stroke="#CED7D3" stroke-width="1.3"/>
+      <text x="74" y="191" font-size="19" fill="#232A2B" font-weight="600">调用方</text>
+      <path d="M63 205L55 212L63 219M78 203L70 221M85 205L93 212L85 219" stroke="#2E5272" stroke-width="2.2" fill="none"/>
+      <path d="M134 200H195m-6 -5l6 5 -6 5" stroke="#2E5272" stroke-width="2" fill="none"/>
+      <text x="164" y="185" font-size="15" fill="#2E5272" font-weight="550">调用</text>
+      <rect x="202" y="158" width="180" height="84" rx="7" fill="#E3EDF5"/>
+      <text x="292" y="184" font-size="22" fill="#2E5272" font-weight="650" data-text-role="key">代理拦截</text>
+      <text x="292" y="209" font-size="16" fill="#2E5272" font-weight="500">选择执行器</text>
+      <text x="292" y="230" font-size="16" fill="#2E5272" font-weight="500">封装为异步任务</text>
+      <path d="M389 200H451m-6 -5l6 5 -6 5" stroke="#66508E" stroke-width="2" fill="none"/>
+      <text x="420" y="185" font-size="16" fill="#66508E" font-weight="550">提交任务</text>
+      <rect x="458" y="158" width="106" height="84" rx="7" fill="#EBE6F5"/>
+      <text x="511" y="191" font-size="22" fill="#66508E" font-weight="650" data-text-role="key">线程池</text>
+      <text x="511" y="220" font-size="15" fill="#66508E" font-weight="550">执行目标方法</text>
+    </g>
+    <g id="async-proxy-self-invocation">
+      <path d="M20 261H564" stroke="#CED7D3" stroke-width="1.3" fill="none"/>
+      <text x="20" y="291" font-size="17" fill="#A13E32" font-weight="600" font-family="Menlo, Consolas, monospace" text-anchor="start">this.asyncMethod()</text>
+      <text x="219" y="291" font-size="16" fill="#232A2B" font-weight="500" text-anchor="start">直接调用自身方法，绕过代理，仍同步执行。</text>
+    </g>
+  </g>
+</svg>

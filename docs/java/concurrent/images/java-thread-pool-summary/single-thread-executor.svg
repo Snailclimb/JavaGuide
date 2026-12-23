@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="296" viewBox="0 0 560 296" role="img" lang="zh-CN" aria-labelledby="single-thread-executor-title single-thread-executor-desc">
+  <title id="single-thread-executor-title">newSingleThreadExecutor() 中任务 A 完成后，线程 1 会取走哪个任务？</title>
+  <desc id="single-thread-executor-desc">从空线程池开始依次提交 A、B、C、D。新建一个线程执行 A，B、C、D 依次排队。A 完成后，原线程取出 B。工作队列为 LinkedBlockingQueue。</desc>
+  <rect x="0" y="0" width="560" height="296" rx="13" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <g id="single-thread-executor-example">
+      <text x="18" y="32" font-size="19" fill="#2E5272" font-weight="650" font-family="Menlo, Consolas, monospace" text-anchor="start">newSingleThreadExecutor()</text>
+      <text x="542" y="32" font-size="16" fill="#232A2B" font-weight="550" text-anchor="end">一次只执行 1 个任务</text>
+      <text x="18" y="64" font-size="16" fill="#51605F" font-weight="500" text-anchor="start">向空线程池依次提交 A、B、C、D</text>
+      <text x="542" y="64" font-size="15" fill="#51605F" font-weight="500" font-family="Menlo, Consolas, monospace" text-anchor="end">LinkedBlockingQueue</text>
+      <path d="M18 81H542" stroke="#CED7D3" stroke-width="1.25" fill="none"/>
+    </g>
+    <g id="single-thread-executor-before">
+      <text x="120.5" y="110" font-size="16" fill="#232A2B" font-weight="600">新建一个线程执行 A</text>
+      <rect id="single-thread-executor-before-worker1" data-node="true" x="18" y="125" width="205" height="38" rx="6" fill="#E3EDF5"/>
+      <text x="34" y="150" font-size="16" fill="#2E5272" font-weight="550" text-anchor="start">线程 1</text>
+      <text x="126" y="150" font-size="16" fill="#2E5272" font-weight="500" text-anchor="start">执行</text>
+      <text x="191" y="152" font-size="23" fill="#2E5272" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">A</text>
+      <text x="18" y="193" font-size="15" fill="#51605F" font-weight="500" text-anchor="start">队尾</text>
+      <text x="223" y="193" font-size="15" fill="#51605F" font-weight="500" text-anchor="end">队首</text>
+      <path d="M64 187H177m-5 -4 5 4 -5 4" stroke="#91A39E" stroke-width="1.5" fill="none"/>
+      <rect id="single-thread-executor-before-queue" data-node="true" x="18" y="202" width="205" height="48" rx="6" fill="#FFFEFA" stroke="#CED7D3" stroke-width="1.3"/>
+      <rect x="156" y="208" width="60" height="36" rx="5" fill="#DDF0E6"/>
+      <text x="186" y="233" font-size="22" fill="#16694F" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">B</text>
+      <rect x="91" y="208" width="60" height="36" rx="5" fill="#F9EACB"/>
+      <text x="121" y="233" font-size="22" fill="#8D5015" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">C</text>
+      <rect x="26" y="208" width="60" height="36" rx="5" fill="#F9EACB"/>
+      <text x="56" y="233" font-size="22" fill="#8D5015" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">D</text>
+    </g>
+    <g id="single-thread-executor-after">
+      <text x="439.5" y="110" font-size="16" fill="#232A2B" font-weight="600">A 完成，线程 1 取出 B</text>
+      <rect id="single-thread-executor-after-worker1" data-node="true" x="337" y="125" width="205" height="38" rx="6" fill="#DDF0E6"/>
+      <text x="353" y="150" font-size="16" fill="#16694F" font-weight="550" text-anchor="start">线程 1</text>
+      <text x="445" y="150" font-size="16" fill="#16694F" font-weight="500" text-anchor="start">执行</text>
+      <text x="510" y="152" font-size="23" fill="#16694F" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">B</text>
+      <text x="337" y="193" font-size="15" fill="#51605F" font-weight="500" text-anchor="start">队尾</text>
+      <text x="542" y="193" font-size="15" fill="#51605F" font-weight="500" text-anchor="end">队首</text>
+      <path d="M383 187H496m-5 -4 5 4 -5 4" stroke="#91A39E" stroke-width="1.5" fill="none"/>
+      <rect id="single-thread-executor-after-queue" data-node="true" x="337" y="202" width="205" height="48" rx="6" fill="#FFFEFA" stroke="#CED7D3" stroke-width="1.3"/>
+      <rect x="475" y="208" width="60" height="36" rx="5" fill="#F9EACB"/>
+      <text x="505" y="233" font-size="22" fill="#8D5015" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">C</text>
+      <rect x="410" y="208" width="60" height="36" rx="5" fill="#F9EACB"/>
+      <text x="440" y="233" font-size="22" fill="#8D5015" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">D</text>
+    </g>
+    <g id="single-thread-executor-take">
+      <path d="M227 226H280V144H333" stroke="#16694F" stroke-width="2" fill="none" data-connector="true" data-from="single-thread-executor-before-queue" data-to="single-thread-executor-after-worker1"/>
+      <path d="M327 139l6 5 -6 5" stroke="#16694F" stroke-width="2" fill="none"/>
+      <text x="292" y="182" font-size="15" fill="#16694F" font-weight="600" text-anchor="start">取出</text>
+      <text x="307" y="207" font-size="22" fill="#16694F" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">B</text>
+      <text x="280" y="278" font-size="16" fill="#232A2B" font-weight="500">同一时刻只有一个任务在执行，C 和 D 仍在排队。</text>
+    </g>
+  </g>
+</svg>

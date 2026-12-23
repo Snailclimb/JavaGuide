@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="504" height="236" viewBox="0 0 504 236" role="img" lang="zh-CN" aria-labelledby="linux-file-permissions-title linux-file-permissions-desc">
+  <title id="linux-file-permissions-title">怎样读懂 ls -l 输出中的 drwxr-xr-x？</title>
+  <desc id="linux-file-permissions-desc">games 是目录。所有者可读、写、进入，所属组和其他用户可读、进入，不能写。权限位上的短横线表示没有对应权限。</desc>
+  <rect x="0" y="0" width="504" height="236" rx="13" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <g id="linux-file-permissions-example">
+      <text x="22" y="34" font-size="17" fill="#51605F" font-weight="550" font-family="Menlo, Consolas, monospace" text-anchor="start">ls -l</text>
+      <text x="252" y="35" font-size="22" fill="#232A2B" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">drwxr-xr-x</text>
+      <text x="482" y="34" font-size="17" fill="#51605F" font-weight="550" font-family="Menlo, Consolas, monospace" text-anchor="end">games</text>
+      <path d="M22 51H482" stroke="#CED7D3" stroke-width="1.3" fill="none"/>
+    </g>
+    <g id="linux-file-permissions-type">
+      <text x="63" y="81" font-size="17" fill="#51605F" font-weight="600">文件类型</text>
+      <rect x="20" y="93" width="86" height="47" rx="7" fill="#EAECE9"/>
+      <text x="63" y="125" font-size="27" fill="#51605F" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">d</text>
+      <text x="63" y="166" font-size="16" fill="#232A2B" font-weight="500">目录</text>
+    </g>
+    <g id="linux-file-permissions-owner">
+      <text x="173" y="81" font-size="17" fill="#2E5272" font-weight="600">所有者</text>
+      <rect x="114" y="93" width="118" height="47" rx="7" fill="#E3EDF5"/>
+      <text x="141" y="125" font-size="27" fill="#2E5272" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">r</text>
+      <text x="173" y="125" font-size="27" fill="#2E5272" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">w</text>
+      <text x="205" y="125" font-size="27" fill="#2E5272" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">x</text>
+      <text x="173" y="166" font-size="16" fill="#232A2B" font-weight="500">读、写、进入</text>
+    </g>
+    <g id="linux-file-permissions-group">
+      <text x="299" y="81" font-size="17" fill="#16694F" font-weight="600">所属组</text>
+      <rect x="240" y="93" width="118" height="47" rx="7" fill="#DDF0E6"/>
+      <text x="267" y="125" font-size="27" fill="#16694F" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">r</text>
+      <text x="299" y="125" font-size="27" fill="#16694F" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">-</text>
+      <text x="331" y="125" font-size="27" fill="#16694F" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">x</text>
+      <text x="299" y="166" font-size="16" fill="#232A2B" font-weight="500">读、进入</text>
+    </g>
+    <g id="linux-file-permissions-other">
+      <text x="425" y="81" font-size="17" fill="#66508E" font-weight="600">其他用户</text>
+      <rect x="366" y="93" width="118" height="47" rx="7" fill="#EBE6F5"/>
+      <text x="393" y="125" font-size="27" fill="#66508E" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">r</text>
+      <text x="425" y="125" font-size="27" fill="#66508E" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">-</text>
+      <text x="457" y="125" font-size="27" fill="#66508E" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">x</text>
+      <text x="425" y="166" font-size="16" fill="#232A2B" font-weight="500">读、进入</text>
+    </g>
+    <g id="linux-file-permissions-legend">
+      <path d="M22 184H482" stroke="#CED7D3" stroke-width="1.3" fill="none"/>
+      <text x="24" y="215" font-size="19" fill="#232A2B" font-weight="650" font-family="Menlo, Consolas, monospace" text-anchor="start">r</text>
+      <text x="48" y="215" font-size="16" fill="#51605F" font-weight="500" text-anchor="start">读</text>
+      <text x="105" y="215" font-size="19" fill="#232A2B" font-weight="650" font-family="Menlo, Consolas, monospace" text-anchor="start">w</text>
+      <text x="129" y="215" font-size="16" fill="#51605F" font-weight="500" text-anchor="start">写</text>
+      <text x="185" y="215" font-size="19" fill="#232A2B" font-weight="650" font-family="Menlo, Consolas, monospace" text-anchor="start">x</text>
+      <text x="209" y="215" font-size="16" fill="#51605F" font-weight="500" text-anchor="start">进入目录</text>
+      <text x="318" y="215" font-size="19" fill="#232A2B" font-weight="650" font-family="Menlo, Consolas, monospace" text-anchor="start">-</text>
+      <text x="342" y="215" font-size="16" fill="#51605F" font-weight="500" text-anchor="start">无对应权限</text>
+    </g>
+  </g>
+</svg>

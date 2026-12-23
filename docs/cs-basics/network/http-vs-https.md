@@ -135,7 +135,7 @@ SSL/TLS 介绍到这里，了解信息安全的朋友又会想到一个安全隐
 >
 > 签名验证只是证书验证的一部分。客户端还需要检查目标主机名、有效期、用途、基本约束和名称约束等条件，全部通过后才接受服务器身份。
 
-![CA 通过数字签名证明证书未被篡改](./images/http-vs-https/digital-signature.png)
+![CA 用私钥对证书的待签名部分签名，客户端用签发 CA 的公钥验签](./images/http-vs-https/digital-signature.svg)
 
 总结来说，带有证书的公钥传输机制如下：
 

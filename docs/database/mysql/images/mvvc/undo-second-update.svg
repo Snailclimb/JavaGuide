@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="544" height="266" viewBox="0 0 544 266" role="img" lang="zh-CN" aria-labelledby="undo-second-update-title undo-second-update-desc">
+  <title id="undo-second-update-title">第二次更新如何通过 undo log 找回旧值？</title>
+  <desc id="undo-second-update-desc">事务 101 提交后，事务 102 把 id = 1 的 name 从张三改为李四。DB_ROLL_PTR 指向 undo 记录，可据此还原张三的版本。再沿回滚指针回溯，可还原最初的菜花。</desc>
+  <rect x="0" y="0" width="544" height="266" rx="13" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <g id="undo-second-update-update">
+      <text x="20" y="33" font-size="20" fill="#232A2B" font-weight="650" text-anchor="start">第二次更新</text>
+      <text x="524" y="33" font-size="18" fill="#2E5272" font-weight="600" text-anchor="end">事务 102</text>
+      <rect x="18" y="48" width="508" height="40" rx="7" fill="#E3EDF5"/>
+      <text x="272" y="74" font-size="17" fill="#2E5272" font-weight="550" font-family="Menlo, Consolas, monospace">UPDATE user SET name = '李四' WHERE id = 1;</text>
+    </g>
+    <g id="undo-second-update-history">
+      <text x="90" y="119" font-size="16" fill="#2E5272" font-weight="600">当前记录</text>
+      <path d="M202 120v-6H266.5M459.5 114H524v6" stroke="#ABB9B7" stroke-width="1.4" fill="none"/>
+      <text x="363" y="119" font-size="15" fill="#51605F" font-weight="500">由 undo log 还原的旧版本</text>
+      <rect id="undo-second-update-row0" data-node="true" x="20" y="132" width="140" height="78" rx="8" fill="#E3EDF5" stroke="#8AA8BE" stroke-width="1.3"/>
+      <text x="90" y="164" font-size="22" fill="#2E5272" font-weight="650" data-text-role="key">李四</text>
+      <text x="90" y="192" font-size="15" fill="#2E5272" font-weight="500" font-family="Menlo, Consolas, monospace">DB_TRX_ID 102</text>
+      <path d="M163 171H198" stroke="#2E5272" stroke-width="2" fill="none" data-connector="true" data-from="undo-second-update-row0" data-to="undo-second-update-row1"/>
+      <path d="M193 167l5 4 -5 4" stroke="#2E5272" stroke-width="2" fill="none"/>
+      <rect id="undo-second-update-row1" data-node="true" x="202" y="132" width="140" height="78" rx="8" fill="#FFFEFA" stroke="#CED7D3" stroke-width="1.3"/>
+      <text x="272" y="164" font-size="22" fill="#232A2B" font-weight="650" data-text-role="key">张三</text>
+      <text x="272" y="192" font-size="15" fill="#51605F" font-weight="500" font-family="Menlo, Consolas, monospace">DB_TRX_ID 101</text>
+      <path d="M345 171H380" stroke="#2E5272" stroke-width="2" fill="none" data-connector="true" data-from="undo-second-update-row1" data-to="undo-second-update-row2"/>
+      <path d="M375 167l5 4 -5 4" stroke="#2E5272" stroke-width="2" fill="none"/>
+      <rect id="undo-second-update-row2" data-node="true" x="384" y="132" width="140" height="78" rx="8" fill="#FFFEFA" stroke="#CED7D3" stroke-width="1.3"/>
+      <text x="454" y="164" font-size="22" fill="#232A2B" font-weight="650" data-text-role="key">菜花</text>
+      <text x="454" y="192" font-size="15" fill="#51605F" font-weight="500" font-family="Menlo, Consolas, monospace">DB_TRX_ID 1</text>
+    </g>
+    <g id="undo-second-update-rollback">
+      <path d="M20 226H524" stroke="#CED7D3" stroke-width="1.2" fill="none"/>
+      <text x="272" y="251" font-size="16" fill="#51605F" font-weight="500">沿 DB_ROLL_PTR 回溯两次，依次还原出张三和菜花。</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="544" height="266" viewBox="0 0 544 266" role="img" lang="zh-CN" aria-labelledby="undo-first-update-title undo-first-update-desc">
+  <title id="undo-first-update-title">第一次更新如何通过 undo log 找回旧值？</title>
+  <desc id="undo-first-update-desc">事务 101 把 id = 1 的 name 从菜花改为张三。DB_ROLL_PTR 指向 undo 记录，可据此还原菜花的版本。</desc>
+  <rect x="0" y="0" width="544" height="266" rx="13" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <g id="undo-first-update-update">
+      <text x="20" y="33" font-size="20" fill="#232A2B" font-weight="650" text-anchor="start">第一次更新</text>
+      <text x="524" y="33" font-size="18" fill="#2E5272" font-weight="600" text-anchor="end">事务 101</text>
+      <rect x="18" y="48" width="508" height="40" rx="7" fill="#E3EDF5"/>
+      <text x="272" y="74" font-size="17" fill="#2E5272" font-weight="550" font-family="Menlo, Consolas, monospace">UPDATE user SET name = '张三' WHERE id = 1;</text>
+    </g>
+    <g id="undo-first-update-history">
+      <text x="152" y="119" font-size="16" fill="#2E5272" font-weight="600">当前记录</text>
+      <text x="392" y="119" font-size="16" fill="#51605F" font-weight="550">由 undo log 还原</text>
+      <rect id="undo-first-update-row0" data-node="true" x="65" y="132" width="174" height="78" rx="8" fill="#E3EDF5" stroke="#8AA8BE" stroke-width="1.3"/>
+      <text x="152" y="164" font-size="22" fill="#2E5272" font-weight="650" data-text-role="key">张三</text>
+      <text x="152" y="192" font-size="15" fill="#2E5272" font-weight="500" font-family="Menlo, Consolas, monospace">DB_TRX_ID 101</text>
+      <path d="M242 171H301" stroke="#2E5272" stroke-width="2" fill="none" data-connector="true" data-from="undo-first-update-row0" data-to="undo-first-update-row1"/>
+      <path d="M296 167l5 4 -5 4" stroke="#2E5272" stroke-width="2" fill="none"/>
+      <rect id="undo-first-update-row1" data-node="true" x="305" y="132" width="174" height="78" rx="8" fill="#FFFEFA" stroke="#CED7D3" stroke-width="1.3"/>
+      <text x="392" y="164" font-size="22" fill="#232A2B" font-weight="650" data-text-role="key">菜花</text>
+      <text x="392" y="192" font-size="15" fill="#51605F" font-weight="500" font-family="Menlo, Consolas, monospace">DB_TRX_ID 1</text>
+    </g>
+    <g id="undo-first-update-rollback">
+      <path d="M20 226H524" stroke="#CED7D3" stroke-width="1.2" fill="none"/>
+      <text x="272" y="251" font-size="16" fill="#51605F" font-weight="500">DB_ROLL_PTR 指向本次更新写入的 undo 记录。</text>
+    </g>
+  </g>
+</svg>

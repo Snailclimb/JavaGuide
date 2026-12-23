@@ -483,7 +483,7 @@ protected Object doSubmit(Callable<Object> task, AsyncTaskExecutor executor, Cla
 
 ### 总结
 
-![Async原理总结](./images/async/async.png)
+![Spring 代理拦截 @Async 方法调用并向线程池提交任务，直接通过 this 调用会绕过代理](./images/async/async-proxy.svg)
 
 理解 `@Async` 原理的核心在于理解 `@EnableAsync` 注解，该注解开启了异步任务的功能。
 

@@ -74,7 +74,7 @@ public class ScheduledThreadPoolExecutor
 
 **`Executor` 框架的使用示意图**：
 
-![Executor 框架的使用示意图](./images/java-thread-pool-summary/Executor框架的使用示意图.png)
+![主线程向 ExecutorService 提交任务，execute 接收 Runnable 并返回 void，submit 接收 Runnable 或 Callable 并返回 Future](./images/java-thread-pool-summary/executor-task-submission.svg)
 
 1. 主线程首先要创建实现 `Runnable` 或者 `Callable` 接口的任务对象。
 2. 把创建完成的实现 `Runnable`/`Callable` 接口的 对象直接交给 `ExecutorService` 执行: `ExecutorService.execute（Runnable command）`）或者也可以把 `Runnable` 对象或 `Callable` 对象提交给 `ExecutorService` 执行（`ExecutorService.submit（Runnable task）` 或 `ExecutorService.submit（Callable <T> task）`）。
@@ -721,9 +721,9 @@ Exception in thread "main" java.util.concurrent.TimeoutException
 
 #### 执行任务过程介绍
 
-`FixedThreadPool` 的 `execute()` 方法运行示意图（该图片来源：《Java 并发编程的艺术》）：
+以 `newFixedThreadPool(2)` 为例，依次提交 A、B、C、D 四个任务。假设 A 先完成，线程 1 接下来会从队首取出 C（下图参考《Java 并发编程的艺术》重绘）。
 
-![FixedThreadPool的execute()方法运行示意图](./images/java-thread-pool-summary/FixedThreadPool.png)
+![两个工作线程分别执行 A 和 B，A 先完成后线程 1 取出 C，D 继续排队](./images/java-thread-pool-summary/fixed-thread-pool.svg)
 
 **上图说明：**
 
@@ -772,9 +772,9 @@ Exception in thread "main" java.util.concurrent.TimeoutException
 
 #### 执行任务过程介绍
 
-`SingleThreadExecutor` 的运行示意图（该图片来源：《Java 并发编程的艺术》）：
+同样依次提交 A、B、C、D 四个任务，`SingleThreadExecutor` 只有一个工作线程。A 完成后，排在队首的是 B（下图参考《Java 并发编程的艺术》重绘）。
 
-![SingleThreadExecutor的运行示意图](./images/java-thread-pool-summary/SingleThreadExecutor.png)
+![单个工作线程执行完 A 后取出 B，C 和 D 继续排队](./images/java-thread-pool-summary/single-thread-executor.svg)
 
 **上图说明** :
 
@@ -817,9 +817,9 @@ Exception in thread "main" java.util.concurrent.TimeoutException
 
 #### 执行任务过程介绍
 
-`CachedThreadPool` 的 `execute()` 方法的执行示意图（该图片来源：《Java 并发编程的艺术》）：
+向 `CachedThreadPool` 提交任务 C 时，线程池会先尝试把它直接交给正在等待任务的工作线程（下图参考《Java 并发编程的艺术》重绘）。
 
-![CachedThreadPool的execute()方法的执行示意图](./images/java-thread-pool-summary/CachedThreadPool-execute.png)
+![SynchronousQueue 的 offer 成功时复用等待中的线程，失败时线程池尝试新建线程执行任务](./images/java-thread-pool-summary/cached-thread-pool.svg)
 
 **上图说明：**
 

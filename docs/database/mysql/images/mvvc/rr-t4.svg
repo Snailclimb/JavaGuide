@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="544" height="271" viewBox="0 0 544 271" role="img" lang="zh-CN" aria-labelledby="rr-t4-title rr-t4-desc">
+  <title id="rr-t4-title">RR 下事务 103 在 T4 读到哪个版本？</title>
+  <desc id="rr-t4-desc">事务 103 对 id = 1 的记录做快照读，首次创建 Read View，m_ids = [101, 102]。事务 101 和 102 都未提交，跳过事务 101 的两个版本。沿版本链从新到旧，首个可见版本的 name 为菜花。</desc>
+  <rect x="0" y="0" width="544" height="271" rx="13" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <g id="rr-t4-snapshot">
+      <text x="18" y="34" font-size="21" fill="#232A2B" font-weight="650" text-anchor="start">RR  ·  T4</text>
+      <text x="132" y="33" font-size="16" fill="#51605F" font-weight="550" text-anchor="start">事务 103 快照读</text>
+      <text x="278" y="33" font-size="16" fill="#51605F" font-weight="550" font-family="Menlo, Consolas, monospace" text-anchor="start">id = 1</text>
+      <text x="526" y="34" font-size="22" fill="#16694F" font-weight="650" text-anchor="end" data-text-role="key">读到菜花</text>
+      <rect x="16" y="49" width="512" height="41" rx="7" fill="#E3EDF5"/>
+      <text x="32" y="76" font-size="17" fill="#2E5272" font-weight="600" text-anchor="start">首次创建 Read View</text>
+      <text x="510" y="76" font-size="17" fill="#2E5272" font-weight="600" font-family="Menlo, Consolas, monospace" text-anchor="end">m_ids = [101, 102]</text>
+    </g>
+    <g id="rr-t4-chain">
+      <text x="166" y="119" font-size="15" fill="#51605F" font-weight="550">当前记录</text>
+      <path d="M230 120v-6H284M366 114H420v6" stroke="#ABB9B7" stroke-width="1.4" fill="none"/>
+      <text x="325" y="119" font-size="15" fill="#51605F" font-weight="500">历史版本</text>
+      <rect id="rr-t4-row0" data-node="true" x="124" y="132" width="84" height="64" rx="7" fill="#F9EACB" stroke="#DFC49C" stroke-width="1.3"/>
+      <text x="166" y="159" font-size="21" fill="#8D5015" font-weight="650">李四</text>
+      <text x="166" y="183" font-size="15" fill="#8D5015" font-weight="500">事务 101</text>
+      <path d="M211 164H226" stroke="#2E5272" stroke-width="2" fill="none" data-connector="true" data-from="rr-t4-row0" data-to="rr-t4-row1"/>
+      <path d="M221 160l5 4 -5 4" stroke="#2E5272" stroke-width="2" fill="none"/>
+      <text x="166" y="221" font-size="15" fill="#8D5015" font-weight="500">不可见</text>
+      <rect id="rr-t4-row1" data-node="true" x="230" y="132" width="84" height="64" rx="7" fill="#F9EACB" stroke="#DFC49C" stroke-width="1.3"/>
+      <text x="272" y="159" font-size="21" fill="#8D5015" font-weight="650">张三</text>
+      <text x="272" y="183" font-size="15" fill="#8D5015" font-weight="500">事务 101</text>
+      <path d="M317 164H332" stroke="#2E5272" stroke-width="2" fill="none" data-connector="true" data-from="rr-t4-row1" data-to="rr-t4-row2"/>
+      <path d="M327 160l5 4 -5 4" stroke="#2E5272" stroke-width="2" fill="none"/>
+      <text x="272" y="221" font-size="15" fill="#8D5015" font-weight="500">不可见</text>
+      <rect id="rr-t4-row2" data-node="true" x="336" y="132" width="84" height="64" rx="7" fill="#DDF0E6" stroke="#16694F" stroke-width="1.3"/>
+      <text x="378" y="159" font-size="21" fill="#16694F" font-weight="650" data-text-role="key">菜花</text>
+      <text x="378" y="183" font-size="15" fill="#16694F" font-weight="500">事务 1</text>
+      <path d="M346 216l4 4 8 -10" stroke="#16694F" stroke-width="2.4" fill="none"/>
+      <text x="387" y="221" font-size="17" fill="#16694F" font-weight="650">返回</text>
+    </g>
+    <g id="rr-t4-reason">
+      <path d="M18 233H526" stroke="#CED7D3" stroke-width="1.2" fill="none"/>
+      <text x="272" y="257" font-size="16" fill="#232A2B" font-weight="500">事务 101 和 102 都未提交，跳过事务 101 的两个版本。</text>
+    </g>
+  </g>
+</svg>

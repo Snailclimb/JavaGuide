@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="552" height="338" viewBox="0 0 552 338" role="img" lang="zh-CN" aria-labelledby="transaction-managers-title transaction-managers-desc">
+  <title id="transaction-managers-title">Spring 的三个常用事务管理器怎样实现同一个接口？</title>
+  <desc id="transaction-managers-desc">AbstractPlatformTransactionManager 实现 PlatformTransactionManager 接口。JDBC、Hibernate 和 JPA 的三个事务管理器分别继承该抽象类。</desc>
+  <rect x="0" y="0" width="552" height="338" rx="13" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <g id="transaction-managers-interface">
+      <rect id="transaction-managers-contract" data-node="true" x="22" y="17" width="508" height="48" rx="8" fill="#E3EDF5"/>
+      <text x="76" y="47" font-size="17" fill="#2E5272" font-weight="650">接口</text>
+      <path d="M130 28V54" stroke="#ADBFCE" stroke-width="1.3" fill="none"/>
+      <text x="145" y="47" font-size="21" fill="#2E5272" font-weight="650" font-family="Menlo, Consolas, monospace" text-anchor="start" data-text-role="key">PlatformTransactionManager</text>
+    </g>
+    <g id="transaction-managers-base">
+      <path d="M277 105V77" stroke="#2E5272" stroke-width="1.8" fill="none" stroke-dasharray="4 4"/>
+      <path d="M277 65L270 77H284Z" stroke="#2E5272" stroke-width="1.6" fill="#FFFEFA"/>
+      <text x="297" y="91" font-size="16" fill="#2E5272" font-weight="550" text-anchor="start">实现</text>
+      <rect id="transaction-managers-abstract" data-node="true" x="22" y="105" width="508" height="48" rx="8" fill="#DDF0E6"/>
+      <text x="76" y="135" font-size="17" fill="#16694F" font-weight="650">抽象基类</text>
+      <path d="M130 116V142" stroke="#9CBEAF" stroke-width="1.3" fill="none"/>
+      <text x="145" y="135" font-size="17.5" fill="#16694F" font-weight="600" font-family="Menlo, Consolas, monospace" text-anchor="start">AbstractPlatformTransactionManager</text>
+    </g>
+    <g id="transaction-managers-implementations">
+      <path d="M43 299V165M43 211H64M43 255H64M43 299H64" stroke="#16694F" stroke-width="1.9" fill="none"/>
+      <path d="M43 153L36 165H50Z" stroke="#16694F" stroke-width="1.6" fill="#FFFEFA"/>
+      <text x="63" y="177" font-size="16" fill="#16694F" font-weight="550" text-anchor="start">继承</text>
+      <rect x="64" y="192" width="466" height="38" rx="6" fill="#FFFEFA" stroke="#CED7D3" stroke-width="1.3"/>
+      <text x="78" y="217" font-size="16" fill="#8D5015" font-weight="650" text-anchor="start">JDBC</text>
+      <text x="175" y="217" font-size="18" fill="#232A2B" font-weight="550" font-family="Menlo, Consolas, monospace" text-anchor="start">DataSourceTransactionManager</text>
+      <rect x="64" y="236" width="466" height="38" rx="6" fill="#FFFEFA" stroke="#CED7D3" stroke-width="1.3"/>
+      <text x="78" y="261" font-size="16" fill="#8D5015" font-weight="650" text-anchor="start">Hibernate</text>
+      <text x="175" y="261" font-size="18" fill="#232A2B" font-weight="550" font-family="Menlo, Consolas, monospace" text-anchor="start">HibernateTransactionManager</text>
+      <rect x="64" y="280" width="466" height="38" rx="6" fill="#FFFEFA" stroke="#CED7D3" stroke-width="1.3"/>
+      <text x="78" y="305" font-size="16" fill="#8D5015" font-weight="650" text-anchor="start">JPA</text>
+      <text x="175" y="305" font-size="18" fill="#232A2B" font-weight="550" font-family="Menlo, Consolas, monospace" text-anchor="start">JpaTransactionManager</text>
+    </g>
+  </g>
+</svg>

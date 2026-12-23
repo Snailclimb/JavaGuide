@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="336" viewBox="0 0 560 336" role="img" lang="zh-CN" aria-labelledby="fixed-thread-pool-title fixed-thread-pool-desc">
+  <title id="fixed-thread-pool-title">newFixedThreadPool(2) 中任务 A 完成后，线程 1 会取走哪个任务？</title>
+  <desc id="fixed-thread-pool-desc">从空线程池开始依次提交 A、B、C、D。按需新建两个线程分别执行 A、B，C 和 D 排队。A 先完成，线程 1 从队首取出 C，线程 2 仍在执行 B。工作队列为 LinkedBlockingQueue。</desc>
+  <rect x="0" y="0" width="560" height="336" rx="13" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <g id="fixed-thread-pool-example">
+      <text x="18" y="32" font-size="19" fill="#2E5272" font-weight="650" font-family="Menlo, Consolas, monospace" text-anchor="start">newFixedThreadPool(2)</text>
+      <text x="542" y="32" font-size="16" fill="#232A2B" font-weight="550" text-anchor="end">最多同时执行 2 个任务</text>
+      <text x="18" y="64" font-size="16" fill="#51605F" font-weight="500" text-anchor="start">向空线程池依次提交 A、B、C、D</text>
+      <text x="542" y="64" font-size="15" fill="#51605F" font-weight="500" font-family="Menlo, Consolas, monospace" text-anchor="end">LinkedBlockingQueue</text>
+      <path d="M18 81H542" stroke="#CED7D3" stroke-width="1.25" fill="none"/>
+    </g>
+    <g id="fixed-thread-pool-before">
+      <text x="120.5" y="110" font-size="16" fill="#232A2B" font-weight="600">新建两个线程执行 A、B</text>
+      <rect id="fixed-thread-pool-before-worker1" data-node="true" x="18" y="125" width="205" height="38" rx="6" fill="#E3EDF5"/>
+      <text x="34" y="150" font-size="16" fill="#2E5272" font-weight="550" text-anchor="start">线程 1</text>
+      <text x="126" y="150" font-size="16" fill="#2E5272" font-weight="500" text-anchor="start">执行</text>
+      <text x="191" y="152" font-size="23" fill="#2E5272" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">A</text>
+      <rect id="fixed-thread-pool-before-worker2" data-node="true" x="18" y="170" width="205" height="38" rx="6" fill="#E3EDF5"/>
+      <text x="34" y="195" font-size="16" fill="#2E5272" font-weight="550" text-anchor="start">线程 2</text>
+      <text x="126" y="195" font-size="16" fill="#2E5272" font-weight="500" text-anchor="start">执行</text>
+      <text x="191" y="197" font-size="23" fill="#2E5272" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">B</text>
+      <text x="18" y="233" font-size="15" fill="#51605F" font-weight="500" text-anchor="start">队尾</text>
+      <text x="223" y="233" font-size="15" fill="#51605F" font-weight="500" text-anchor="end">队首</text>
+      <path d="M64 227H177m-5 -4 5 4 -5 4" stroke="#91A39E" stroke-width="1.5" fill="none"/>
+      <rect id="fixed-thread-pool-before-queue" data-node="true" x="18" y="242" width="205" height="48" rx="6" fill="#FFFEFA" stroke="#CED7D3" stroke-width="1.3"/>
+      <rect x="156" y="248" width="60" height="36" rx="5" fill="#DDF0E6"/>
+      <text x="186" y="273" font-size="22" fill="#16694F" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">C</text>
+      <rect x="91" y="248" width="60" height="36" rx="5" fill="#F9EACB"/>
+      <text x="121" y="273" font-size="22" fill="#8D5015" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">D</text>
+    </g>
+    <g id="fixed-thread-pool-after">
+      <text x="439.5" y="110" font-size="16" fill="#232A2B" font-weight="600">A 先完成，线程 1 取出 C</text>
+      <rect id="fixed-thread-pool-after-worker1" data-node="true" x="337" y="125" width="205" height="38" rx="6" fill="#DDF0E6"/>
+      <text x="353" y="150" font-size="16" fill="#16694F" font-weight="550" text-anchor="start">线程 1</text>
+      <text x="445" y="150" font-size="16" fill="#16694F" font-weight="500" text-anchor="start">执行</text>
+      <text x="510" y="152" font-size="23" fill="#16694F" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">C</text>
+      <rect id="fixed-thread-pool-after-worker2" data-node="true" x="337" y="170" width="205" height="38" rx="6" fill="#E3EDF5"/>
+      <text x="353" y="195" font-size="16" fill="#2E5272" font-weight="550" text-anchor="start">线程 2</text>
+      <text x="445" y="195" font-size="16" fill="#2E5272" font-weight="500" text-anchor="start">执行</text>
+      <text x="510" y="197" font-size="23" fill="#2E5272" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">B</text>
+      <text x="337" y="233" font-size="15" fill="#51605F" font-weight="500" text-anchor="start">队尾</text>
+      <text x="542" y="233" font-size="15" fill="#51605F" font-weight="500" text-anchor="end">队首</text>
+      <path d="M383 227H496m-5 -4 5 4 -5 4" stroke="#91A39E" stroke-width="1.5" fill="none"/>
+      <rect id="fixed-thread-pool-after-queue" data-node="true" x="337" y="242" width="205" height="48" rx="6" fill="#FFFEFA" stroke="#CED7D3" stroke-width="1.3"/>
+      <rect x="475" y="248" width="60" height="36" rx="5" fill="#F9EACB"/>
+      <text x="505" y="273" font-size="22" fill="#8D5015" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">D</text>
+    </g>
+    <g id="fixed-thread-pool-take">
+      <path d="M227 266H280V144H333" stroke="#16694F" stroke-width="2" fill="none" data-connector="true" data-from="fixed-thread-pool-before-queue" data-to="fixed-thread-pool-after-worker1"/>
+      <path d="M327 139l6 5 -6 5" stroke="#16694F" stroke-width="2" fill="none"/>
+      <text x="292" y="182" font-size="15" fill="#16694F" font-weight="600" text-anchor="start">取出</text>
+      <text x="307" y="207" font-size="22" fill="#16694F" font-weight="650" font-family="Menlo, Consolas, monospace" data-text-role="key">C</text>
+      <text x="280" y="318" font-size="16" fill="#232A2B" font-weight="500">线程 2 还在执行 B，D 要等任一线程空闲后才能执行。</text>
+    </g>
+  </g>
+</svg>

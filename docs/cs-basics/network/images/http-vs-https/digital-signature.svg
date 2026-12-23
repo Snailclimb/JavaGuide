@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="252" viewBox="0 0 560 252" role="img" lang="zh-CN" aria-labelledby="digital-signature-title digital-signature-desc">
+  <title id="digital-signature-title">谁给服务器证书签名，谁验证签名？</title>
+  <desc id="digital-signature-desc">CA 用私钥对证书的待签名部分签名。客户端用签发 CA 的公钥、待签名部分和数字签名验签。验签通过后还要检查证书链、域名和有效期等。</desc>
+  <rect x="0" y="0" width="560" height="252" rx="13" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <g id="digital-signature-certificate">
+      <path d="M188 18H350L374 42V184Q374 192 366 192H188Q180 192 180 184V26Q180 18 188 18Z" stroke="#94A6AA" stroke-width="1.5" fill="#FFFEFA"/>
+      <path d="M350 18V42H374" stroke="#94A6AA" stroke-width="1.5" fill="#E3EDF5"/>
+      <text x="277" y="46" font-size="18" fill="#232A2B" font-weight="650">服务器证书</text>
+      <rect x="192" y="60" width="170" height="68" rx="7" fill="#E3EDF5"/>
+      <text x="277" y="86" font-size="17" fill="#2E5272" font-weight="650">待签名部分</text>
+      <text x="277" y="113" font-size="15" fill="#2E5272" font-weight="500">域名、服务器公钥等</text>
+      <rect x="192" y="139" width="170" height="41" rx="7" fill="#F9EACB"/>
+      <path d="M206 164q21 -31 14 -12t8 4q-4 12 9 5h7" stroke="#8D5015" stroke-width="1.9" fill="none"/>
+      <text x="300" y="166" font-size="17" fill="#8D5015" font-weight="650">数字签名</text>
+    </g>
+    <g id="digital-signature-issue">
+      <text x="76" y="44" font-size="18" fill="#232A2B" font-weight="650">签发 CA</text>
+      <path d="M180 85H109m6 -5l-6 5 6 5" stroke="#2E5272" stroke-width="2" fill="none"/>
+      <circle cx="61" cy="85" r="8" fill="none" stroke="#8D5015" stroke-width="2.6"/>
+      <path d="M69 85h25m-2 0v7m-8 -7v5" stroke="#8D5015" stroke-width="2.6" fill="none"/>
+      <text x="76" y="122" font-size="21" fill="#8D5015" font-weight="650" data-text-role="key">用私钥签名</text>
+      <path d="M76 137V160H179m-6 -5 6 5 -6 5" stroke="#8D5015" stroke-width="2" fill="none"/>
+    </g>
+    <g id="digital-signature-verify">
+      <text x="480" y="44" font-size="18" fill="#232A2B" font-weight="650">客户端</text>
+      <circle cx="465" cy="79" r="8" fill="none" stroke="#16694F" stroke-width="2.6"/>
+      <path d="M473 79h25m-2 0v7m-8 -7v5" stroke="#16694F" stroke-width="2.6" fill="none"/>
+      <path d="M374 92H395V160H374M395 126H417m-6 -5 6 5 -6 5" stroke="#16694F" stroke-width="2" fill="none"/>
+      <text x="482" y="114" font-size="17" fill="#16694F" font-weight="550">用签发 CA 的</text>
+      <text x="482" y="141" font-size="21" fill="#16694F" font-weight="650" data-text-role="key">公钥验签</text>
+      <path d="M24 207H536" stroke="#CED7D3" stroke-width="1.2" fill="none"/>
+      <text x="280" y="234" font-size="16" fill="#51605F" font-weight="500">验签通过后，还要检查证书链、域名、有效期等。</text>
+    </g>
+  </g>
+</svg>

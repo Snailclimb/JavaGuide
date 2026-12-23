@@ -131,23 +131,50 @@ private:
 
 **数据第一次被修改时：**
 
-![](./images/mvvc/c52ff79f-10e6-46cb-b5d4-3c9cbcc1934a.png)
+![第一次更新后，事务 101 写入张三，可通过 undo log 还原出菜花](./images/mvvc/undo-first-update.svg)
 
 **数据第二次被修改时：**
 
-![](./images/mvvc/6a276e7a-b0da-4c7b-bdf7-c0c7b7b3b31c.png)
+![第二次更新后，事务 102 写入李四，沿版本链可依次还原出张三和菜花](./images/mvvc/undo-second-update.svg)
 
 不同事务或者相同事务的对同一记录行的修改，会使该记录行的 `undo log` 成为一条链表，链首就是最新的记录，链尾就是最早的旧记录。
 
 ### 数据可见性算法
 
-在 `InnoDB` 存储引擎中，创建一个新事务后，执行每个 `select` 语句前，都会创建一个快照（Read View），**快照中保存了当前数据库系统中正处于活跃（没有 commit）的事务的 ID 号**。其实简单的说保存的是系统中当前不应该被本事务看到的其他事务 ID 列表（即 m_ids）。当用户在这个事务中要读取某个记录行的时候，`InnoDB` 会将该记录行的 `DB_TRX_ID` 与 `Read View` 中的一些变量及当前事务 ID 进行比较，判断是否满足可见性条件
+快照读使用 Read View 判断记录的哪个版本可见。其中，`m_ids` 保存了创建快照时仍然活跃的其他读写事务的 ID。
 
-[具体的比较算法](https://github.com/facebook/mysql-8.0/blob/8.0/storage/innobase/include/read0types.h#L161)如下([图源](https://leviathan.vip/2019/03/20/InnoDB%E7%9A%84%E4%BA%8B%E5%8A%A1%E5%88%86%E6%9E%90-MVCC/#MVCC-1))：
+InnoDB 用记录的 `DB_TRX_ID` 调用 `ReadView::changes_visible()`。返回 `true` 表示当前快照能读到这个版本，返回 `false` 则需要沿版本链继续查找。
 
-![](./images/mvvc/8778836b-34a8-480b-b8c7-654fe207a8c2.png)
+下面根据 [MySQL 8.0 源码](https://github.com/mysql/mysql-server/blob/8.0/storage/innobase/include/read0types.h#L146-L169)整理，保留了[原图](https://leviathan.vip/2019/03/20/InnoDB%E7%9A%84%E4%BA%8B%E5%8A%A1%E5%88%86%E6%9E%90-MVCC/#MVCC-1)中的判断顺序。
 
-1. 如果记录 DB_TRX_ID < m_up_limit_id，那么表明最新修改该行的事务（DB_TRX_ID）在当前事务创建快照之前就提交了，所以该记录行的值对当前事务是可见的
+```cpp
+bool changes_visible(
+  trx_id_t id,
+  const table_name_t &name) const {
+  ut_ad(id > 0);
+
+  // 创建快照前已提交，或由当前事务写入
+  if (id < m_up_limit_id ||
+    id == m_creator_trx_id) {
+    return true;
+  }
+
+  check_trx_id_sanity(id, name);
+  if (id >= m_low_limit_id) {
+    return false;
+  }
+  if (m_ids.empty()) {
+    return true;
+  }
+
+  // 若 ID 在活跃列表中，则不可见
+  const auto *p = m_ids.data();
+  return !std::binary_search(
+    p, p + m_ids.size(), id);
+}
+```
+
+1. 如果 `DB_TRX_ID < m_up_limit_id`，说明修改这个版本的事务在快照创建前就已提交。如果 `DB_TRX_ID == m_creator_trx_id`，说明这个版本由当前事务写入。两种情况下，该版本都可见。
 
 2. 如果 DB_TRX_ID >= m_low_limit_id，那么表明最新修改该行的事务（DB_TRX_ID）在当前事务创建快照之后才修改该行，所以该记录行的值对当前事务不可见。跳到步骤 5
 
@@ -172,15 +199,32 @@ private:
 
 虽然 RC 和 RR 都通过 `MVCC` 来读取快照数据，但由于 **生成 Read View 时机不同**，从而在 RR 级别下实现可重复读
 
-举个例子：
+在 `user` 表里，`id = 1` 这条记录的 `name` 最初是“菜花”。事务 101 和 102 先后修改这个字段，事务 103 在 **T4、T6、T9** 各做一次快照读。
 
-![](./images/mvvc/6fb2b9a1-5f14-4dec-a797-e4cf388ed413.png)
+```sql
+SELECT * FROM user WHERE id = 1;
+```
+
+| 时刻   | 事务 101 | 事务 102 | 事务 103      |
+| :----- | :------- | :------- | :------------ |
+| T1     | 开始     | —        | —             |
+| T2     | —        | 开始     | 开始          |
+| T3     | 改为张三 | —        | —             |
+| **T4** | 改为李四 | —        | **第 1 次读** |
+| T5     | 提交     | 改为王五 | —             |
+| **T6** | —        | —        | **第 2 次读** |
+| T7     | —        | 改为赵六 | —             |
+| T8     | —        | 提交     | —             |
+| **T9** | —        | —        | **第 3 次读** |
+| T10    | —        | —        | 提交          |
+
+同一行的操作按从左到右的顺序执行。例如，T5 时事务 101 先提交，事务 102 再把 `name` 改为“王五”。
 
 ### 在 RC 下 ReadView 生成情况
 
 **1. 假设时间线来到 T4 ，那么此时数据行 id = 1 的版本链为：**
 
-![](./images/mvvc/a3fd1ec6-8f37-42fa-b090-7446d488fd04.png)
+![RC 下，事务 103 在 T4 跳过事务 101 尚未提交的两个版本，读到菜花](./images/mvvc/rc-t4.svg)
 
 由于 RC 级别下每次查询都会生成`Read View` ，并且事务 101、102 并未提交，此时 `103` 事务生成的 `Read View` 中活跃的事务 **`m_ids` 为：[101,102]** ，`m_low_limit_id`为：104，`m_up_limit_id`为：101，`m_creator_trx_id` 为：103
 
@@ -190,7 +234,7 @@ private:
 
 **2. 时间线来到 T6 ，数据的版本链为：**
 
-![](./images/mvvc/528559e9-dae8-4d14-b78d-a5b657c88391.png)
+![RC 下，事务 103 在 T6 新建 Read View，跳过王五，读到已提交的李四](./images/mvvc/rc-t6.svg)
 
 因为在 RC 级别下，重新生成 `Read View`，这时事务 101 已经提交，102 并未提交，所以此时 `Read View` 中活跃的事务 **`m_ids`：[102]** ，`m_low_limit_id`为：104，`m_up_limit_id`为：102，`m_creator_trx_id`为：103
 
@@ -200,7 +244,7 @@ private:
 
 **3. 时间线来到 T9 ，数据的版本链为：**
 
-![](./images/mvvc/6f82703c-36a1-4458-90fe-d7f4edbac71a.png)
+![RC 下，事务 103 在 T9 新建 Read View，读到最新版本赵六](./images/mvvc/rc-t9.svg)
 
 重新生成 `Read View`， 这时事务 101 和 102 都已经提交，所以 **m_ids** 为空，则 m_up_limit_id = m_low_limit_id = 104，最新版本事务 ID 为 102，满足 102 < m_low_limit_id，可见，查询结果为 `name = 赵六`
 
@@ -212,7 +256,7 @@ private:
 
 **1. 在 T4 情况下的版本链为：**
 
-![](./images/mvvc/0e906b95-c916-4f30-beda-9cb3e49746bf.png)
+![RR 下，事务 103 在 T4 首次创建 Read View，读到菜花](./images/mvvc/rr-t4.svg)
 
 在当前执行 `select` 语句时生成一个 `Read View`，此时 **`m_ids`：[101,102]** ，`m_low_limit_id`为：104，`m_up_limit_id`为：101，`m_creator_trx_id` 为：103
 
@@ -224,7 +268,7 @@ private:
 
 **2. 时间点 T6 情况下：**
 
-![](./images/mvvc/79ed6142-7664-4e0b-9023-cf546586aa39.png)
+![RR 下，事务 103 在 T6 沿用 T4 的 Read View，仍读到菜花](./images/mvvc/rr-t6.svg)
 
 在 RR 级别下只会生成一次`Read View`，所以此时依然沿用 **`m_ids`：[101,102]** ，`m_low_limit_id`为：104，`m_up_limit_id`为：101，`m_creator_trx_id` 为：103
 
@@ -238,7 +282,7 @@ private:
 
 **3. 时间点 T9 情况下：**
 
-![](./images/mvvc/cbbedbc5-0e3c-4711-aafd-7f3d68a4ed4e.png)
+![RR 下，事务 103 在 T9 沿用 T4 的 Read View，两个写事务都已提交，仍读到菜花](./images/mvvc/rr-t9.svg)
 
 此时情况跟 T6 完全一样，由于已经生成了 `Read View`，此时依然沿用 **`m_ids`：[101,102]** ，所以查询结果依然是 `name = 菜花`
 

@@ -126,6 +126,16 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "stored-procedure.svg": [540, 286],
     "database-design-cycle.svg": [540, 320],
   },
+  "database/mysql/innodb-implementation-of-mvcc.md": {
+    "undo-first-update.svg": [544, 266],
+    "undo-second-update.svg": [544, 266],
+    "rc-t4.svg": [544, 271],
+    "rc-t6.svg": [544, 271],
+    "rc-t9.svg": [544, 271],
+    "rr-t4.svg": [544, 271],
+    "rr-t6.svg": [544, 271],
+    "rr-t9.svg": [544, 271],
+  },
   "database/mysql/mysql-index-invalidation.md": {
     "skip-scan-boundary.svg": [520, 322],
   },
@@ -190,6 +200,9 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "direct-byte-buffer.svg": [532, 290],
     "hotspot-object-creation.svg": [572, 414],
   },
+  "cs-basics/network/http-vs-https.md": {
+    "digital-signature.svg": [560, 252],
+  },
   "cs-basics/network/tcp-connection-and-disconnection.md": {
     "connection-queues.svg": [600, 298],
     "handshake-isn.svg": [520, 344],
@@ -200,11 +213,38 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
   "cs-basics/network/tcp-time-wait.md": {
     "time-wait-retry.svg": [480, 310],
   },
+  "cs-basics/operating-system/linux-intro.md": {
+    "linux-file-permissions.svg": [504, 236],
+  },
+  "cs-basics/operating-system/operating-system-basic-questions-01.md": {
+    "macos-desktop.png": [620, 403],
+  },
   "java/concurrent/java-concurrent-questions-02.md": {
     "stamped-lock-modes.svg": [480, 306],
   },
   "java/concurrent/java-concurrent-questions-03.md": {
     "ttl-context-transfer.svg": [496, 252],
+  },
+  "java/concurrent/java-thread-pool-summary.md": {
+    "executor-task-submission.svg": [560, 286],
+    "fixed-thread-pool.svg": [560, 336],
+    "single-thread-executor.svg": [560, 296],
+    "cached-thread-pool.svg": [560, 305],
+  },
+  "java/concurrent/threadlocal.md": {
+    "threadlocal-overview.svg": [568, 334],
+    "threadlocal-cleared.png": [438, 170],
+    "threadlocal-retained.png": [438, 170],
+    "kibana-request-id.png": [480, 112],
+  },
+  "system-design/framework/spring/async.md": {
+    "async-proxy.svg": [584, 314],
+  },
+  "system-design/framework/spring/Async.md": {
+    "async-proxy.svg": [584, 314],
+  },
+  "system-design/framework/spring/spring-transaction.md": {
+    "transaction-managers.svg": [552, 338],
   },
   "full-stack/frontend-stack-selection.md": {
     "selection-reset.svg": [480, 216],

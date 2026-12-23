@@ -174,7 +174,7 @@ Spring 框架中，事务管理相关最重要的 3 个接口如下：
 
 **`PlatformTransactionManager` 接口的具体实现如下:**
 
-![](./images/spring-transaction/PlatformTransactionManager.png)
+![JDBC、Hibernate 和 JPA 的事务管理器都继承了实现 PlatformTransactionManager 接口的抽象基类](./images/spring-transaction/transaction-managers.svg)
 
 `PlatformTransactionManager`接口中定义了三个方法：
 

@@ -85,7 +85,9 @@ Unix 是早期最具影响力的多用户、多任务操作系统之一，后来
 
 苹果自家的操作系统，编程体验和 Linux 相当，但是界面、软件生态以及用户体验各方面都要比 Linux 操作系统更好。
 
-![macOS 桌面操作系统界面](./images/macos.png)
+![macOS Sonoma 桌面，顶部为菜单栏，底部为程序坞，桌面上摆放着多个小组件](./images/macos-desktop.png)
+
+_macOS Sonoma 桌面，截自 [Apple 发布的官方示例](https://www.apple.com.cn/newsroom/2023/09/macos-sonoma-is-available-today/)。_
 
 ### 用户态和内核态
 
