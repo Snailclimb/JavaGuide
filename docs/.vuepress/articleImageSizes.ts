@@ -10,7 +10,16 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "simplify-parallel-review.svg": [584, 272],
   },
   "ai-coding/practices/mattpocock-skills.md": {
+    "grilling-decision-tree.webp": [576, 384],
+    "mattpocock-research-sdk-events.webp": [504, 336],
+    "bug-reproduction-feedback-loop.webp": [480, 320],
     "review-worktree.svg": [600, 308],
+    "code-review-two-tracks.webp": [576, 384],
+    "mattpocock-skills-overview.webp": [480, 600],
+    "to-spec-test-seams.webp": [520, 347],
+    "implement-test-commit-review.webp": [576, 384],
+    "tdd-one-behavior-at-a-time.webp": [600, 400],
+    "mattpocock-skills-install-options.webp": [504, 336],
   },
   "ai/agent/agent-basis.md": {
     "llm-vs-ai-agent.webp": [480, 320],
