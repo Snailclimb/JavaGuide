@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="308" viewBox="0 0 600 308" role="img" lang="zh-CN" aria-labelledby="git-title git-desc">
+  <title id="git-title">审查当前分支时，Git 比较哪两个版本？</title>
+  <desc id="git-desc">共同祖先的 limit 是 10，main 后来改成 15。当前分支提交了 20，暂存了 30，工作区又改为 40。git diff --merge-base main 比较共同祖先的 10 和工作区的 40。第二条命令列出未跟踪的 note.md，排除已忽略的 debug.log。</desc>
+  <rect width="600" height="308" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" font-size="19" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <g id="history">
+      <text x="22" y="31" font-family="Menlo, Consolas, monospace" fill="#315570" text-anchor="start" font-size="19" font-weight="600">git diff --merge-base main</text>
+      <path d="M22 95H228M94 95C147 95 151 60 194 60H228" fill="none" stroke="#315570" stroke-width="2.4"/>
+      <circle cx="228" cy="60" r="6" fill="#FAF9F6" stroke="#315570" stroke-width="2.5"/>
+      <text x="246" y="66" text-anchor="start" fill="#535957">main 最新提交</text>
+      <text x="400" y="66" text-anchor="start" font-family="Menlo, Consolas, monospace" fill="#535957">limit = 15</text>
+      <path d="M228 95H506" stroke="#818F98" fill="none" stroke-width="2" stroke-dasharray="5 5"/>
+      <circle cx="94" cy="95" r="7.5" fill="#315570"/>
+      <circle cx="228" cy="95" r="6" fill="#315570"/>
+      <rect x="366" y="89" width="12" height="12" rx="2" fill="#FAF9F6" stroke="#535957" stroke-width="2.2"/>
+      <rect x="499" y="88" width="14" height="14" rx="2" fill="#216A53"/>
+      <g font-weight="600">
+        <text x="94" y="126" fill="#315570">共同祖先</text>
+        <text x="228" y="126">当前分支提交</text>
+        <text x="372" y="126">暂存区</text>
+        <text x="506" y="126" fill="#216A53">工作区</text>
+      </g>
+      <g font-family="Menlo, Consolas, monospace" font-weight="600" font-size="23" data-text-role="key">
+        <text x="94" y="155" fill="#315570">10</text>
+        <text x="228" y="155" fill="#535957">20</text>
+        <text x="372" y="155" fill="#535957">30</text>
+        <text x="506" y="155" fill="#216A53">40</text>
+      </g>
+    </g>
+    <g id="tracked">
+      <path d="M94 163V179M506 163V179" stroke="#315570" stroke-width="1.7" fill="none"/>
+      <rect x="18" y="177" width="152" height="40" rx="7" fill="#FAE3DA"/>
+      <rect x="430" y="177" width="152" height="40" rx="7" fill="#DDEFE5"/>
+      <g font-family="Menlo, Consolas, monospace" font-weight="600" font-size="19">
+        <text x="94" y="204" fill="#A43625">- limit = 10</text>
+        <text x="506" y="204" fill="#216A53">+ limit = 40</text>
+      </g>
+      <path d="M183 197H244M356 197H417l-7 -5m7 5 -7 5" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <text x="300" y="203" fill="#315570" font-weight="600">最终差异</text>
+    </g>
+    <path d="M20 232H580" fill="none" stroke="#D8D9D1" stroke-width="1.3"/>
+    <g id="untracked">
+      <text x="22" y="260" text-anchor="start" font-family="Menlo, Consolas, monospace" font-size="19" font-weight="600" fill="#315570">git ls-files --others --exclude-standard</text>
+      <text x="22" y="291" text-anchor="start" fill="#216A53">列出未跟踪的 <tspan font-family="Menlo, Consolas, monospace" font-weight="600" font-size="19">note.md</tspan></text>
+      <text x="578" y="291" text-anchor="end" fill="#535957">跳过已忽略的 <tspan font-family="Menlo, Consolas, monospace" font-size="19">debug.log</tspan></text>
+    </g>
+  </g>
+</svg>

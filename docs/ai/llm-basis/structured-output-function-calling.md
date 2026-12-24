@@ -12,7 +12,7 @@ head:
 
 ## 为什么“请返回 JSON”不可靠？
 
-先看一个非常常见的 Prompt：
+JSON 能解析，里面的字段却未必符合 Java 程序的要求。比如，让模型给一条用户反馈分类。
 
 ```text
 请判断下面用户反馈属于哪类工单，返回 JSON。
@@ -63,7 +63,7 @@ System.out.println(Category.valueOf("payment")); // 抛出 IllegalArgumentExcept
 
 ### 字段缺失
 
-你要求：
+后端要根据优先级安排工单，还要根据置信度决定是否转人工，`priority` 和 `confidence` 两个字段都得有。假设我们要求模型返回这样的对象。
 
 ```json
 {
@@ -83,7 +83,7 @@ System.out.println(Category.valueOf("payment")); // 抛出 IllegalArgumentExcept
 }
 ```
 
-这个对象缺少 `priority` 和 `confidence`。如果它们属于必填项，服务端就应返回校验错误；不能因为剩余字段能反序列化，就把不完整的对象送去规则引擎或数据库。
+收到这样的结果，服务端应指出缺了哪两个必填字段，在进入派单流程前拦下来。
 
 ### 类型错误
 
@@ -91,7 +91,7 @@ System.out.println(Category.valueOf("payment")); // 抛出 IllegalArgumentExcept
 
 ```json
 {
-  "orderId": "1029384756",
+  "orderId": "O202605070001",
   "needManualReview": "false",
   "confidence": "0.87"
 }
@@ -235,45 +235,41 @@ JSON Mode 约束语法，JSON Schema 描述契约，Structured Outputs 在生成
 
 ## Function Calling 到底调用了什么？
 
-Function Calling 这个名字很容易误导新人。很多人以为“模型调用函数”，好像模型真的执行了你的 Java 方法。
-
-模型根据用户问题和工具描述生成结构化调用意图。你的业务服务、Agent Runtime、MCP Host 或供应商托管环境再执行工具。
+模型根据用户问题和工具说明，给出想调用的工具名和参数。程序检查这些参数，执行对应的方法，再把结果交给模型。这就是 **Function Calling（函数调用）**。执行工具的可以是你的业务服务、Agent Runtime、MCP Host，也可以是供应商的托管环境。
 
 ### 模型生成的是调用意图
 
-一个典型工具调用链路如下：
+模型给出 `query_order` 和参数时，订单服务还没收到请求。订单有没有发货，得等程序查完才能回答。
 
 ![Function Calling 完整调用链路：模型只生成调用意图，真正执行工具的是业务侧](https://oss.javaguide.cn/github/javaguide/ai/llm/structured-output-function-calling-function-calling-pipeline.png)
 
-服务端先注册 `query_order` 的名称、用途和参数 Schema。用户问“帮我查一下订单 1029384756 到哪了”时，模型可以据此生成 `{"orderId": "1029384756"}`。到这里产生的仍是调用意图，订单系统尚未被访问。
-
-业务侧接到参数后，检查类型、必填项、用户权限和订单归属；涉及写操作时，还要处理幂等键。校验通过，才调用订单系统、数据库或 HTTP API。执行结果回填给模型后，模型再据此组织最终答复。
+服务端把 `query_order` 的名称、用途和参数 Schema 发给模型。收到模型给出的工具名和参数后，服务端检查必填项、字段类型和用户对这笔订单的访问权限，校验通过才查询订单，再把结果发回给模型。换成申请退款这样的写操作，执行前还得处理幂等问题。
 
 回填时还要带上对应调用的标识。Anthropic 用 `tool_result` 携带结果，`tool_use_id` 必须匹配原调用；Gemini 3 为每个 `functionCall` 生成唯一 `id`，回填时也必须带回。并行查询多个订单时，这些标识用于确定每份结果属于哪次调用，不能仅凭返回顺序配对。
 
+![查订单 B 的结果先返回，按 call_8 配给 B。订单 A 的结果后返回，按 call_7 配给 A](../framework/images/langchain/tool-call-matching.svg)
+
 ### 为什么需要工具调用意图？
 
-订单接口需要确定的参数，但用户通常不会按接口字段描述需求。
-
-用户会说：
+模型可以把用户的日常说法转成接口参数。拿不准的必填项，得先从可信的上下文里查找，缺少依据时再追问用户。
 
 ```text
 我昨天买的那台咖啡机还没发货，帮我查下。
 ```
 
-后端 API 需要的是：
+“还没发货”说明用户关心物流，`includeLogistics` 可以填 `true`。但“昨天买的那台咖啡机”推不出订单号。假设这里只有一个按订单号查询的工具，对话里也没提过订单号，就得先问用户“方便提供一下订单号吗？”
+
+用户补充“订单号是 O202605070001”后，模型才有足够的信息给出下面这组参数。`schemaVersion` 是工具说明里约定的固定值。
 
 ```json
 {
-  "userId": "U10086",
+  "schemaVersion": "query_order_v1",
   "orderId": "O202605070001",
   "includeLogistics": true
 }
 ```
 
-模型从这句话中识别查询意图并填入参数后，服务端才有机会按接口契约逐项校验。但它只负责映射，不负责替你绕过权限、查数据库、扣库存、发短信。
-
-工具调用只完成意图与参数映射。权限、资源归属、业务状态和副作用仍由执行层判断。
+**怎么没有 `userId`？** 服务端从登录信息里取得当前用户和租户，再[检查这个用户有没有权限查看这笔订单](https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html#mitigation)。换成别人的订单号，哪怕格式完全正确，服务端也会拒绝越权查询。
 
 ## Function Calling、MCP Tool、HTTP API、Agent Skill 是什么关系？
 
@@ -291,31 +287,26 @@ Function Calling 这个名字很容易误导新人。很多人以为“模型调
 
 ### Function Calling 如何映射到 HTTP API？
 
-普通 HTTP API 是后端系统的确定性接口。例如：
-
-```http
-GET /api/orders/O202605070001
-```
-
-Function Calling 是模型输出的调用意图。例如：
+服务端用工具名找到对应的处理方法，再由这个方法把参数转换成 HTTP 请求。接着看刚才的咖啡机订单。模型给出的是工具名和参数，下面省略了调用 ID 等字段。
 
 ```json
 {
   "name": "query_order",
   "arguments": {
+    "schemaVersion": "query_order_v1",
     "orderId": "O202605070001",
     "includeLogistics": true
   }
 }
 ```
 
-两者之间通常需要一个工具执行层做映射：
+服务端检查参数和访问权限后，按订单接口的约定，把订单号放进路径，把物流选项放进查询参数。
 
-```text
-模型工具调用 query_order → 服务端校验参数 → 调用 GET /api/orders/{orderId}
+```http
+GET /api/orders/O202605070001?includeLogistics=true
 ```
 
-所以，Function Calling 可以包一层 HTTP API，但 HTTP API 本身不是 Function Calling。
+如果订单服务就在同一个应用里，也可以直接调用 Java 方法。模型看到的工具定义不用变。
 
 ### MCP Tool 解决的是哪一层标准化？
 
@@ -435,14 +426,11 @@ Schema 确定之后，还要与消费方约定字段含义、版本兼容、失�
 
 ### 4. 必填字段要谨慎，但不要偷懒
 
-以 OpenAI Structured Outputs 严格模式为例，常见约束包括：`additionalProperties: false`、所有声明的属性都必须出现在 `required` 中、对象必须显式声明 `type`，并且只接受 JSON Schema 的一部分关键字。`pattern`、`format`、`minLength`、`oneOf` 等关键字在不同模型版本和供应商中的支持度不同，落地前应核对目标模型的 supported schemas 文档。真正需要先确定的是字段缺失时的业务语义：业务允许未知，就不能让模型靠编造值填满 Schema。
+**字段必须出现，值也必须已知吗？** 不一定。可选字段可以省略。必填字段必须出现，如果业务允许暂时不知道退款单号，可以在 Schema 里允许它取 `null`，用 `"refundId": null` 表示。工单分类也可以像前面那样，给 `category` 留一个表示信息不足的枚举值。
 
-常见做法有两种：
+以 OpenAI Structured Outputs 严格模式为例，常见约束包括 `additionalProperties: false`、所有声明的属性都必须出现在 `required` 中、对象必须显式声明 `type`，并且只接受 JSON Schema 的一部分关键字。`pattern`、`format`、`minLength`、`oneOf` 等关键字在不同模型版本和供应商中的支持度不同，落地前应核对目标模型的 supported schemas 文档。
 
-- 用 `null` 明确表达未知，例如 `"refundId": null`。
-- 用状态字段表达缺信息，例如 `"status": "NEED_MORE_INFO"`。
-
-必填字段缺失时校验失败。可选字段则允许省略。如果业务需要区分“没传”和“传了，但值未知”，可以在 Schema 中明确允许 `null`，或者增加表示状态的字段。
+**没返回 `category` 时，能直接算作 `NEED_MORE_INFO` 吗？** 不能。用户只说“我的订单有问题”，模型明确选择 `NEED_MORE_INFO`，客服可以追问出了什么问题。要是模型漏了必填的 `category`，该处理的是模型输出，追问用户也补不上这个字段。
 
 ### 5. 版本兼容：Schema 也要有版本号
 
@@ -520,15 +508,17 @@ $.confidence: must be number
 
 Schema 能检查类型和结构，但检查不了业务权限。
 
-比如：
+比如，查询咖啡机订单时，下面这组参数能通过后文的 Schema 校验。
 
 ```json
 {
-  "orderId": "O202605070001"
+  "schemaVersion": "query_order_v1",
+  "orderId": "O202605070001",
+  "includeLogistics": true
 }
 ```
 
-字符串类型通过校验后，订单归属、退款状态和客服权限仍然没有得到验证。这些信息来自身份系统与订单系统，需要服务端继续查询和判断。
+订单号格式正确，订单归属、退款状态和客服权限仍然没有得到验证。这些信息来自身份系统与订单系统，需要服务端继续查询和判断。
 
 服务端至少要做三层校验：
 
@@ -833,6 +823,7 @@ public class ToolCallDispatcher {
 | 订单存在，当前用户有权查看          | `OK`                | 是                   |
 | 把 `true` 改成字符串 `"true"`       | `INVALID_ARGUMENTS` | 否                   |
 | 去掉订单号开头的大写字母 `O`        | `INVALID_ARGUMENTS` | 否                   |
+| 多传一个 `userId` 字段              | `INVALID_ARGUMENTS` | 否                   |
 | 换成无权访问该订单的另一租户用户    | `FORBIDDEN`         | 否                   |
 | 权限校验通过，但查询时已找不到订单  | `ORDER_NOT_FOUND`   | 是                   |
 | 把工具名改成未注册的 `cancel_order` | `UNSUPPORTED_TOOL`  | 否                   |

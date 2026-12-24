@@ -134,7 +134,7 @@ Prompt 是输入给大语言模型（LLM）的任务指令。LLM 根据当前上
 
 ### 结构化输出
 
-先看一个非常常见的 Prompt：
+**结构化输出**让模型按程序约定的格式返回数据。Java 后端要把工单类型读成枚举，除了要求结果是合法的 JSON，还得约定字段名和可选值。下面这条提示词只提了第一项要求。
 
 ```text
 请判断下面用户反馈属于哪类工单，返回 JSON。
@@ -198,7 +198,7 @@ Prompt 是输入给大语言模型（LLM）的任务指令。LLM 根据当前上
 
 ### AI 应用评测
 
-公开 Benchmark 可以用来筛掉明显不合适的模型，不能代替业务验证。真实请求会带有错别字、口语缩写、截图、多语言和前后矛盾，少数高风险路径也可能被平均分掩盖。
+评测 AI 应用，先把“答对”写成可以逐条检查的条件。例如，应用有没有查对订单？回答里的签收时间和物流记录是否一致？公开 Benchmark 可以用来初筛模型，业务评测还得覆盖真实请求中的口语、错别字、缺失信息和少数高风险操作。
 
 业务评测通常从 Golden Set 开始。每条用例都要包含输入、预期结果或成功标准、场景标签和评分方式。RAG 需要分别评估检索与生成；Agent 除了最终回答，还要检查工具选择、参数、执行轨迹和外部系统的真实状态。
 
@@ -251,9 +251,11 @@ Agent Loop 把模型决策和工具执行连成反馈循环。每轮读取当前
 
 ### ReAct
 
-ReAct 是 Reasoning + Acting，由 Shunyu Yao 等人在 2022 年提出，论文是[《ReAct: Synergizing Reasoning and Acting in Language Models》](https://react-lm.github.io/)。它把推理、行动和观察交替放进同一条轨迹：模型先决定一个动作，环境返回结果，下一轮再依据这份结果继续。
+**ReAct（Reasoning + Acting）** 是一种把推理和行动交替进行的方法。模型先决定要查什么，程序执行查询并把结果交回模型。模型根据这次观察到的结果，再决定继续查还是直接回答。
 
-比如模型不知道订单当前状态时，可以先调用查询工具。订单系统返回“已支付、待发货”后，模型再决定直接回答，还是继续查询物流。外部结果给后续判断提供了依据，但不会自动保证答案正确。
+还是查耳机那笔订单。如果订单系统返回“已支付、待发货”，客服可以直接说明还没发货。如果返回的是运单号，客服就可以接着查物流。用户问的是同一个问题，**第一次查询的结果改变了下一步要做的事**。
+
+这种做法由 Shunyu Yao 等人在 2022 年的论文[《ReAct: Synergizing Reasoning and Acting in Language Models》](https://react-lm.github.io/)中提出。
 
 ![ReAct-LLM](https://oss.javaguide.cn/github/javaguide/ai/agent/ReAct-LLM.png)
 
@@ -281,7 +283,7 @@ Agent 把下一步选择交给模型，Workflow 则由代码或图结构预先�
 
 ### 多 Agent
 
-多 Agent 管理的是能够独立完成子目标的执行者，多阶段 Prompt Chain 管理的是一条 Workflow 中的处理步骤。把一个角色拆成独立 Agent 的前提，是它拥有自己的 Prompt、工具、上下文、权限、运行状态和交付结果。
+多个 Agent 分工完成同一项任务时，每个 Agent 都能围绕自己的子目标决定下一步。只把一份材料依次交给模型做摘要、翻译和润色，步骤都由程序排好，这种做法通常叫 Prompt Chain（提示词链）。
 
 不同环节需要明显不同的工具、权限和上下文，或者任务能够拆成几个相对独立的方向时，多 Agent 才可能带来收益。若几个角色共用相同上下文和工具，只是分别生成相似文本，增加的主要是模型调用次数、延迟和归并成本。
 
@@ -299,15 +301,17 @@ Agent 把下一步选择交给模型，Workflow 则由代码或图结构预先�
 
 ### Context Engineering
 
-上下文混乱时，即使模型能力足够，Agent 也可能漏掉约束、重复调用工具或偏离当前任务。
+准备调用模型时，程序得决定这一轮带上哪些消息、工具和查询结果，哪些可以省略或压缩。这就是 **Context Engineering（上下文工程）**。
 
-Context Engineering 负责在有限的 Token 窗口中选择、组织和更新模型当前需要的信息，包括规则、记忆、工具描述、会话状态、外部观察结果和 Token 预算。Prompt Engineering 更关注指令本身如何表达，是其中一个更局部的问题。
+比如用户追问“那还能退吗”，这时要拿到签收日期和适用的退货政策，整条物流轨迹通常可以省掉。至于怎么告诉模型“按签收日期计算退货期限”，属于 Prompt Engineering 关心的问题。
 
 ![Context Engineering 和 Prompt Engineering 差别](https://oss.javaguide.cn/github/javaguide/ai/context-engineering/context-engineering-vs-context-engineering-dimension-comparison.png)
 
 进一步的设计方法见[《提示词工程（Prompt Engineering）》](https://javaguide.cn/ai/agent/prompt-engineering.html)和[《上下文工程（Context Engineering）》](https://javaguide.cn/ai/agent/context-engineering.html)。
 
 ### Memory
+
+模型下一轮还能用上哪些旧信息，取决于应用保存了什么、又取回了什么。应用保存并复用这些信息的机制，通常称为 **Memory（记忆）**。
 
 ![Agent 记忆分类全景图](https://oss.javaguide.cn/github/javaguide/ai/agent/agent-memory-memory-taxonomy.svg)
 
@@ -325,7 +329,7 @@ Context Engineering 负责在有限的 Token 窗口中选择、组织和更新�
 
 **长期记忆和 RAG 有什么区别？**
 
-用户说“以后请用中文回答”，应用把这个偏好保存下来，下一次会话继续使用，这就是长期记忆。回答问题前先查产品手册，再根据查到的内容作答，这就用到了 RAG。
+长期记忆关心跨会话保留什么，RAG 关心回答前去哪里找材料、怎么用。用户说“以后请用中文回答”，应用保存这个偏好供下次会话使用，这就是长期记忆。回答问题前先查产品手册，再根据查到的内容作答，这就用到了 RAG。
 
 两者可以一起用。比如把用户过去确认的项目约定保存下来，回答新问题时检索相关约定，再补充到上下文。记忆可以存数据库、文件，也可以用向量检索，存在哪里并不能决定它属于哪一类。
 
@@ -333,13 +337,9 @@ Context Engineering 负责在有限的 Token 窗口中选择、组织和更新�
 
 ### MCP
 
-MCP 全称是 Model Context Protocol，中文一般叫“模型上下文协议”。名称中的三个词对应了协议的适用范围：
+**MCP（Model Context Protocol，模型上下文协议）** 规定客户端怎样发现和使用服务端提供的工具、资源和提示词。比如接入一个订单服务后，应用可以先列出它提供的工具，再按约定发起查询。
 
-- Model：面向大模型应用；
-- Context：把外部上下文、工具和数据源带给模型；
-- Protocol：用一套标准协议把交互方式定下来。
-
-MCP 定义了 **MCP Client 和 MCP Server 之间的通信方式**。Host 承载用户交互和模型调用，Client 与 Server 通信，Server 对外提供具体能力；模型本身不会因为接入 MCP 而获得内置插件。
+在这个过程中，负责用户交互和模型调用的应用叫 Host。它通过 MCP Client 与 MCP Server 通信。模型提出查单请求后，仍要由应用决定是否允许这次调用。
 
 ![MCP 图解](https://oss.javaguide.cn/github/javaguide/ai/skills/mcp-simple-diagram.png)
 
@@ -349,9 +349,9 @@ Function Calling、MCP、Agent 和 Skills 经常出现在同一套系统里，�
 
 ### Skills
 
-用户提出“帮我分析这份报表”时，Prompt 只表达了当前任务。模型若要读取文件，会通过 Function Calling 生成 `read_file` 的结构化参数；这个工具可以由 MCP Server 提供。至于分析顺序，例如先核对字段含义，再查异常值，最后结合业务解释结果，更适合写进 Skill。
+**Skill** 把一类任务的做法整理成 Agent 可以按需加载的说明。比如分析报表时，先核对字段含义，再查异常值，最后结合业务解释结果。这套做法可以写进 `SKILL.md`，下次就不用把每一步都写进提示词。
 
-Skill 是一份可被 Agent 发现、按需加载的任务说明。接口格式、日志字段、慢 SQL 排查顺序、代码 Review 的检查重点等团队经验，都可以放进 `SKILL.md`，避免每次把整套规则写进 Prompt。
+用户说“帮我分析这份报表”，这句话说明了当前任务。读取报表时，模型可以通过 Function Calling 提出调用 `read_file` 的请求，这个工具可以由 MCP Server 提供。
 
 ![Skill 和 Prompt、MCP、Function Calling 对比](https://oss.javaguide.cn/github/javaguide/ai/skills/skill-prompt-function-calling-mcp-comparison.webp)
 
@@ -463,13 +463,13 @@ Embedding 维度常见的有 768、1024、1536、3072 等。维度是模型设�
 
 ### 向量检索与向量数据库
 
-假设用户问“如何关闭自动续费”，文档标题却是“取消订阅”。两句话没有相同的关键词，怎么找出这篇文档呢？可以试试向量检索。
+**向量检索**根据问题向量和文档向量的相似度查找相关内容。用户问“如何关闭自动续费”，即使文档标题写的是“取消订阅”，也有机会找到这篇文档。
 
 1. 文档进入知识库后，先被切成 Chunk。
 2. 每个 Chunk 通过 Embedding 模型转成一个向量。
 3. 向量和原文、元数据一起写入向量数据库。
 4. 用户提问时，问题也会被转成查询向量。
-5. 向量数据库检索出最相似的 Top-K 文档向量。
+5. 向量数据库按相似度返回前 K 个候选片段。
 6. 系统把这些文档片段放进 Prompt，交给 LLM 生成答案。
 
 ![Embedding 和向量检索是什么关系？](https://oss.javaguide.cn/github/javaguide/ai/rag/rag-embedding-vector-retrieval.png)
@@ -484,7 +484,7 @@ Embedding 负责把文本变成可比较的向量，向量检索据此查找语�
 
 ### 文档处理
 
-文档从上传到进入向量库，中间要经过至少六个环节：
+文档处理要让系统既能找到一段原文，也能查到它来自哪份文档、哪个版本、谁有权阅读。以向量检索为例，从上传到入库通常要经过下面几个环节。
 
 ![RAG 文档处理总链路：上传前半段决定了后半段效果上限](https://oss.javaguide.cn/github/javaguide/ai/rag/rag-document-processing-overall-link.png)
 
@@ -502,15 +502,17 @@ Embedding 负责把文本变成可比较的向量，向量检索据此查找语�
 | Metadata    | 没保存来源、页码、版本、权限       | 无法过滤、无法引用         |
 | 入库        | 向量维度不一致、Token 超限         | 检索失败、索引损坏         |
 
-很多团队把精力放在换哪个 embedding 模型上面，但实际上如果数据在这一步就已经坏掉了，换模型只会让损坏更稳定。
+比如解析 PDF 时把表格里的产品名和价格错配了，换一个 Embedding 模型也找不回原来的对应关系。得先对照原表检查解析结果。
 
 ### Chunking
+
+把长文档拆成可以单独检索的片段，叫作**分块（Chunking）**。试着只读命中的那一段，还能看出条款适用于谁、有哪些例外吗？
 
 ![如何选择合适的切分策略？](https://oss.javaguide.cn/github/javaguide/ai/rag/rag-document-processing-chunking-strategy.png)
 
 如果文档本身有清晰结构，按结构切通常更合适。NVIDIA 的一组测试中，Page-Level Chunking（按页面切分）在金融报告和法律文档上表现最好，平均准确率为 0.648，方差也最低。页面边界在这类材料中经常承载章节或版式语义，切分时应尽量保留。
 
-不过别盲目迷信页面级切分。这个优势相对于 Token 切分其实只有 0.3-4.5 个百分点，而且在 FinanceBench 数据集上，1024-token 切分反而比页面级更优（0.579 vs 0.566）。NVIDIA 测试的文档类型（金融报告、法律文档）是分页本身就携带语义的场景——如果你的 PDF 是 Word 随便导出的那种，页面级切分不会带来额外收益。另外，查询类型也影响最优策略：事实型查询适合 256-512 Token 的小块，分析型查询适合 1024+ Token 或页面级切分。
+不过，按页切分相对按 Token 切分的优势随数据集而变。在同一组测试的 FinanceBench 数据集上，按 1024 个 Token 切分得分反而更高（0.579 对 0.566）。如果 PDF 恰好把条款和例外分到了两页，可以再试一版按小节切分的索引，用同一批问题比较检索结果，看有多少题能同时找齐条款和例外。
 
 不同文档类型可以先选一组符合其结构的切分方式，再用业务查询评测：
 
@@ -528,7 +530,7 @@ Parent-Child Chunk 将检索粒度和生成上下文分开。比如先用约 300
 
 ### Hybrid Search
 
-“如何取消订阅”和“关闭自动续费”用词不同，向量检索更容易建立语义关联；`E1027`、`ABX-4421` 这类错误码和型号则更适合 关键词检索。Hybrid Search 同时保留两路候选。
+**混合检索（Hybrid Search）** 把不同检索方式找到的候选合并起来。比如向量检索擅长把“如何取消订阅”和“关闭自动续费”联系起来，关键词检索则能帮我们找准 `E1027`、`ABX-4421` 这样的错误码和型号。
 
 | 查询类型                  | 向量检索表现         | BM25 表现    | 建议              |
 | ------------------------- | -------------------- | ------------ | ----------------- |
@@ -553,13 +555,9 @@ Microsoft Azure AI Search、Google Vertex AI Vector Search、Weaviate 等产品�
 
 ### Query Rewrite
 
-用户提交给检索系统的往往是这些短句：
+**查询改写（Query Rewrite）** 是在检索前把用户的问题改成更适合搜索的表达。多轮对话里，程序可以根据前文补全“这个”“那笔”指的是什么。
 
-- “这个报错咋整？”
-- “钱能退吗？”
-- “线上那个限流问题是不是又来了？”
-
-“这个”“钱”“线上那个问题”依赖会话上下文，直接检索时缺少对象和约束。Query Rewrite 会补充必要实体、同义表达或过滤条件，让查询更接近知识库中的写法，同时保留用户原始意图。
+比如用户刚聊过耳机订单，接着问“那还能退吗”，可以检索“耳机 签收后 退货期限”。如果上一轮同时提到了两件商品，退货条件又不同，就得先问清楚用户指哪一件。
 
 常见策略如下：
 
@@ -576,43 +574,34 @@ LangChain 的 `MultiQueryRetriever`、`SelfQueryRetriever` 等组件提供了对
 
 ### Rerank
 
-用户问：“线程池为什么会触发拒绝策略？”
+**重排（Rerank）** 对已经召回的候选重新打分，把更能回答问题的片段往前排。正确片段如果没进候选集，重排也找不回来。
 
-向量召回可能找出这些片段：
+比如用户问“线程池为什么会触发拒绝策略？”，向量检索按顺序找到了下面四条。
 
 1. 线程池核心参数说明。
 2. 拒绝策略枚举列表。
 3. 线程池已关闭，或线程数和工作队列都达到容量限制，无法接收新任务。
 4. 线程池使用示例代码。
 
-前两条与“线程池”“拒绝策略”在语义上接近，第 3 条才直接说明触发条件。双塔检索分别编码 query 和 document，再按向量距离快速召回；Rerank 通常使用 Cross-Encoder 或专用重排模型，把 query 与每条候选一起评分，将能够回答问题的内容排到前面。精度更细，计算开销也更高，因此一般只处理粗召回后的少量候选。
+前两条都提到了问题里的词，第 3 条才解释了触发条件。如果最后只能给模型两条，就得把第 3 条排进前两名。前面的向量检索可以分别编码问题和文档。常用的重排模型（如 Cross-Encoder）会把问题和每条候选放在一起评分，开销较大，通常只处理粗召回后的少量候选。
 
 一条常见链路如下，候选数量要结合延迟预算和评测结果调整：
 
 1. Metadata 预过滤。
 2. Hybrid Search 粗召回 30 到 100 条。
-3. 去重和相邻片段合并。
+3. 去重，按需合并相邻片段。
 4. Rerank 选出 5 到 10 条。
 5. 上下文压缩后放入 Prompt。
 
 ### GraphRAG
 
-![什么是 GraphRAG？](https://oss.javaguide.cn/github/javaguide/ai/rag/graphrag-simplified-architecture-diagram.png)
+**GraphRAG（图检索增强生成）** 在检索时利用实体之间的关系收集证据，再交给大模型生成答案。
 
-GraphRAG（Graph-based Retrieval-Augmented Generation）是一类把图结构用于检索增强的方案。系统可以把文档中的实体、关系和结构化上下文显式建模，查询时沿图关系收集证据，再交给大模型生成答案。
+比如，用户问“A 系统的负责人参加过哪些复盘？”系统说明里写了负责人是谁，复盘记录里只有参会人的姓名。先查出负责人，再沿着“参与”关系找到对应的复盘原文，两份资料就连起来了。
 
-GraphRAG 改变了检索对象。图数据库可以承载这些数据，但是否使用某个图数据库产品并不是判断 GraphRAG 的唯一条件。
+![同样查 A 系统负责人的复盘记录，向量检索按相似度找片段，图检索沿负责和参与关系找原文](https://oss.javaguide.cn/github/javaguide/ai/rag/graphrag-vs-rag.webp)
 
-传统向量 RAG 主要检索文本 Chunk。GraphRAG 可以检索节点、边、图路径和原始文本证据；社区摘要是 Microsoft GraphRAG 等实现采用的一种索引形式，并非所有 GraphRAG 系统都要求使用。
-
-打个比方：
-
-- **向量 RAG** 像在图书馆里按语义找几页相似内容。
-- **GraphRAG** 像先整理出人物关系图、事件时间线和主题目录，再沿着关系线索找证据。
-
-向量 RAG 擅长判断“这段话和我的问题像不像”，GraphRAG 更擅长理解“这些对象之间到底怎么连起来”。
-
-![GraphRAG 和传统向量 RAG 的本质区别](https://oss.javaguide.cn/github/javaguide/ai/rag/graphrag-vs-rag.webp)
+图数据库可以保存这些关系。判断一个系统是否用到了 GraphRAG，关键看检索时有没有用上图结构。除了沿着关系查原文，有的实现还会对联系紧密的一组实体生成摘要，用来回答涉及整体趋势的问题。Microsoft GraphRAG 中的社区摘要就是一个例子。
 
 | 维度     | 传统向量 RAG               | GraphRAG                               |
 | -------- | -------------------------- | -------------------------------------- |

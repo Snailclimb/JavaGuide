@@ -203,7 +203,7 @@ const vadInstance = await window.vad.MicVAD.new({
 
 ## 一次完整的语音对话是怎么跑起来的？
 
-以级联方案为例，一轮语音对话大致需要经过以下几个步骤。
+在级联方案里，ASR 把声音转成文字，应用决定何时把回答交给大模型，TTS 再把模型的回复念出来。**什么时候开始转写、什么时候提交、什么时候开始播放，是三个不同的决定。** 下面按职责拆开看，实际运行时有些步骤可以重叠。
 
 1. 音频采集：麦克风采集原始音频
 2. 前处理：AEC 消回声、NS 降噪、AGC 增益
@@ -242,7 +242,7 @@ const vadInstance = await window.vad.MicVAD.new({
 | TTS          | 首包合成、长句切分、声码器推理      | 句子级流式合成，预热音色       |
 | 播放         | 网络抖动、解码、播放器缓冲          | 边收边播，控制播放队列和缓冲区 |
 
-举个例子，假设我们记录了下面几个时刻，时间都相对于用户说完最后一个字的时刻计算。
+假设一个自动判断轮次的语音助手等待 400 毫秒才确认用户说完。下面以最后一个字说完的时刻为起点。这组数字只用来演示延迟怎么算，后面的语音面试采用手动提交。
 
 ```text
    0 ms   用户说完
@@ -256,7 +256,7 @@ const vadInstance = await window.vad.MicVAD.new({
 
 模型的首 Token 延迟是 `700 - 500 = 200` ms，用户却等了 1.15 秒才听到声音。要是从服务端确认用户说完的那一刻开始计时，就少算了前面 400 ms。
 
-上面的数字只是为了便于理解。实际项目中可以在客户端记录每一轮从说完到开始播放的耗时，统计 P95、P99，再结合各个环节的耗时排查慢在哪儿了。
+实际项目中可以在客户端记录每一轮从说完到开始播放的耗时，统计 P95、P99，再结合各个环节的耗时排查慢在哪儿了。
 
 ### 难点二：打断处理不是暂停按钮
 
@@ -268,7 +268,7 @@ const vadInstance = await window.vad.MicVAD.new({
 4. 把已经播放、未播放、被打断的内容写进对话状态
 5. 用新的用户音频开启下一轮理解
 
-interview-guide 里的这段代码就很容易让人误以为已经支持了插话打断。
+语音面试项目 interview-guide 采用了更简单的办法。面试官说话时，页面会停发麦克风音频。这能减少回声干扰，也意味着服务端在这段时间听不到用户插话。下面是简化后的判断。
 
 ```typescript
 // VoiceInterviewPage.tsx
@@ -283,7 +283,7 @@ const handleAudioData = (audioData: string) => {
 };
 ```
 
-仔细看一下，`isAiSpeakingRef.current` 为 `true` 时，方法直接返回了。这样确实可以减少扬声器回声对识别的影响，但用户这时候说的“等一下”也没发给服务端。后端即使能处理取消消息，也得有地方先检测到用户插话，发出这个消息。
+可以试着在播放期间说一句“等一下”。只要 `isAiSpeakingRef.current` 仍为 `true`，这段录音就不会送到服务端。要支持插话，还得在播放期间保留检测用户说话的能力。
 
 ### 难点三：噪声环境比测试环境复杂太多
 
@@ -330,14 +330,14 @@ const stream = await navigator.mediaDevices.getUserMedia({
 
 比如用户说“不是……我是说上个月那笔订单”，文本里能看到纠正，但看不到他是在打断 AI；系统如果不知道上一段回答播到哪里，就很难知道用户在否定哪一句。
 
-interview-guide 用 WebSocket 消息类型区分了不同状态：
+以 interview-guide 为例，前端需要区分正在变化的字幕、用户已提交的回答和面试官的回复。下面只列出相关的消息字段。
 
 ```typescript
 // voiceInterview.ts
 export interface WebSocketSubtitleMessage {
   type: "subtitle";
   text: string;
-  isFinal: boolean; // true 只表示这一段 ASR 转写已经结束或稳定
+  isFinal: boolean; // false 是预览，true 是本轮提交后的用户发言
 }
 
 export interface WebSocketAudioResponseMessage {
@@ -346,14 +346,15 @@ export interface WebSocketAudioResponseMessage {
   text: string; // 对应的文字
 }
 
-export interface WebSocketControlMessage {
+// 浏览器发给后端的控制消息（简化）
+interface WebSocketControlMessage {
   type: "control";
-  action: string; // 'submit' | 'cancel' | 'pause'
+  action: "submit" | "start_phase" | "end_interview";
   data?: Record<string, unknown>;
 }
 ```
 
-`isFinal` 是 ASR 事件状态，不等于用户已经点击或说出“提交”。如果产品采用手动提交，应由独立的 `control: submit` 事件确认；自动轮次模式则由端点检测、ASR 最终事件和业务状态共同决定是否提交，不能复用一个布尔值表达两层含义。
+这里有两个容易混淆的“结束”。ASR 确认了一段转写后，后端会把它并入这轮回答的草稿，发给页面的 `subtitle.isFinal` 仍是 `false`。用户点击提交，后端处理这次回答时，才会用 `isFinal=true` 将整轮用户发言发回页面。
 
 ### 难点五：回声导致的误打断
 
@@ -372,35 +373,15 @@ AI 播放的声音被麦克风采集后，VAD 或 ASR 可能误判为用户说�
 
 ## 从 interview-guide 看基础版语音 Agent 是怎么实现的？
 
-下面以 interview-guide 项目为例，看一个基础版语音面试 Agent 是怎么跑起来的。
+这个语音面试功能让候选人自己决定什么时候答完。说话时可以看字幕，停下来想一想也不会触发追问。点“提交回答”后，面试官才接着问。
 
 ### 整体架构
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                        前端 (React)                          │
-├─────────────────────────────────────────────────────────────┤
-│  AudioRecorder        WebSocket         VoiceInterviewPage   │
-│  - getUserMedia       - sendAudio       - 状态管理          │
-│  - AudioWorklet       - sendControl     - 手动提交          │
-│  - VAD 检测           - 控制消息         - 分块播放          │
-└─────────────────────────────────────────────────────────────┘
-                            │
-                            ▼
-┌─────────────────────────────────────────────────────────────┐
-│                     后端 (Spring Boot)                       │
-├─────────────────────────────────────────────────────────────┤
-│  VoiceInterviewWebSocketHandler                             │
-│  - 会话管理（创建、暂停、恢复、结束）                         │
-│  - ASR ready / reconnect 状态同步                            │
-│  - 音频路由到 ASR，手动 submit 后触发 LLM                     │
-│  - LLM 句子流输出，TTS 边合成边推送                           │
-├─────────────────────────────────────────────────────────────┤
-│  QwenAsrService          DashscopeLlmService      QwenTtsService │
-│  - qwen3-asr-flash-      - qwen-max / qwen-plus   - qwen-tts-    │
-│    realtime              - 工具调用支持           realtime       │
-└─────────────────────────────────────────────────────────────┘
-```
+React 页面和 Spring Boot 后端共用一条 WebSocket。提交前，`VoiceInterviewWebSocketHandler` 把音频转给 `QwenAsrService`，把识别结果作为字幕发回页面。提交后，后端把回答和历史交给聊天模型，再调用语音合成服务。下图画的是开启流式回复和分块播放时的一轮对话。
+
+![同一条 WebSocket 上，提交前往返的是音频和预览字幕，提交后才有模型追问和合成音频](./images/ai-voice/voice-turn-sequence.svg)
+
+想验证这条分界线，可以在浏览器的 Network 面板里打开 WebSocket 消息。回答一半停几秒，看看 `subtitle` 有没有更新。接着点提交，找到发出的 `control` 消息，核对 `action` 是否为 `submit`、`data.text` 是否和提交时的文字一致。
 
 ### 前端：音频采集与 VAD
 
@@ -459,13 +440,15 @@ gainNode.connect(audioContext.destination);
 
 这里有个设计选择：**为什么不等 VAD 触发 `onSpeechEnd` 再发音频？**
 
-因为 VAD 检测有延迟，等它确认用户说完了再开始发音频，会多等一段静音确认时间。更合理的做法是持续分块发送，VAD 触发 `onSpeechEnd` 只是告诉后端“这一段可能结束了，可以准备提交给 LLM”。
+等到检测出停顿才开始上传，识别服务就得等用户说完才能处理第一块音频。持续发送时，候选人还在说，页面就能显示前半句。前端的 `onSpeechEnd` 只是本地回调，不会替用户提交回答。
 
-不过，interview-guide 的语音面试没有采用“检测到静音就自动提交”。它的做法是**ASR 持续转写、用户手动点击提交**。这样可以避免候选人中途停顿时被系统抢答，也能解决“后面的话覆盖前面的回答”的体验问题：前端只把 ASR 结果作为回答草稿，进入下一轮面试由 `submit` 控制消息决定。
+**点提交的时候，最后半句还没识别完怎么办？** 页面会把当时已经显示的非空回答去掉首尾空白，放进 `data.text`。后端收到这段文字后，用它替换暂存的转写内容。已经显示的临时字幕也会随这次提交发出。还没显示的字，页面没法提前带上。
+
+![点击提交时，页面上已确认的前半句和仍在识别的后半句一起进入 data.text](./images/ai-voice/voice-subtitle-submit.svg)
 
 ### 前端：音频播放
 
-interview-guide 用了两种音频播放模式：
+后端一次发来完整的 WAV 时，页面可以直接播放。按句发来音频分片时，页面还要排队播放，上一句播完再取下一句。下面分别看两条路径的核心逻辑。
 
 **模式一：HTMLAudioElement（简单场景）：**
 
@@ -548,35 +531,38 @@ const playNextChunk = () => {
 
 分块播放的好处是能更快开始播放，不用等完整音频文件加载完。代价也很明确：要自己管理队列、顺序、取消和“最后一包”语义。
 
-新版实现里，服务端还会在所有 TTS 分片发送完成后额外推一个 `audio_complete` 控制消息。这样前端不再依赖某个音频分片必须带 `isLast=true`，即使某一句 TTS 合成失败，也能在已成功分片播放完后正确结束“面试官正在说话”的状态。
+**服务端发完和浏览器播完是两个时刻。** 收到 `audio_complete`，前端就知道后端这一轮分片已经发完。此时队列里可能还有声音没播，等播放队列清空、当前片段结束，页面才能结束“面试官正在说话”的状态。
 
 > ⚠️ **注意**：浏览器要求 AudioContext 必须在用户交互后创建或恢复（autoplay policy）。如果在页面加载时创建 AudioContext，大多数浏览器会将其置于 `suspended` 状态。建议在用户点击“开始面试”按钮时调用 `audioContext.resume()` 确保播放正常。
 
 ### 后端：WebSocket 会话管理
 
-后端通过 `VoiceInterviewWebSocketHandler` 管理会话生命周期：
+`VoiceInterviewWebSocketHandler` 分开处理音频和控制消息。收到音频就走识别流程，收到 `submit` 才取出这一轮回答。下面摘出 `handleControl` 的主要分支。
 
 ```java
-// VoiceInterviewWebSocketHandler.java
-public class VoiceInterviewWebSocketHandler {
-    // 会话状态：idle -> listening -> thinking -> speaking -> completed
-    // 支持：pause（暂停）、resume（恢复）、end（结束）
-
-    // 收到客户端音频
-    public void handleAudioMessage(String sessionId, String audioBase64) {
-        asrService.sendAudio(sessionId, decodeBase64(audioBase64));
-    }
-
-    // 收到客户端控制消息
-    public void handleControlMessage(String sessionId, String action, Map data) {
-        switch (action) {
-            case "submit" -> llmService.triggerResponse(sessionId, data);
-            case "cancel" -> cancelCurrentGeneration(sessionId);
-            case "pause" -> pauseSession(sessionId);
+switch (control.getAction()) {
+    case "submit":
+        if (control.getData() != null) {
+            Object textObj = control.getData().get("text");
+            if (textObj instanceof String text && !text.isBlank()) {
+                SessionState state = sessionStates.get(sessionId);
+                if (state != null) {
+                    state.setMergeBufferDirectly(text);
+                }
+            }
         }
-    }
+        flushMergedUtteranceToLlm(sessionId);
+        break;
+    case "end_interview":
+        interviewService.endSession(sessionId);
+        break;
+    case "start_phase":
+        interviewService.startPhase(sessionId, control.getPhase());
+        break;
 }
 ```
+
+暂停和恢复整场面试走的是 HTTP 接口。这里的 WebSocket 控制分支没有实现 `cancel`，后面会单独讲怎么设计插话打断。
 
 interview-guide 的会话状态机：
 
@@ -586,66 +572,33 @@ interview-guide 的会话状态机：
 | PAUSED      | 暂停（用户离开页面或主动暂停） | IN_PROGRESS       |
 | COMPLETED   | 面试结束                       | -                 |
 
-暂停/恢复机制很有用。比如用户接电话、切换标签页，可以暂停面试，回来后无缝继续。
+恢复原会话可以继续已提交的问答。浏览器还得重新建立 WebSocket，等后端发来 `asr_ready`，才能继续发音频。别把还在更新的字幕草稿当成已经保存的回答。
 
 ### 后端：ASR 服务
 
-后端的 ASR 服务封装了阿里云 DashScope 的接口：
+浏览器和业务后端的 WebSocket 已经连通，后端连接的识别服务却可能还没准备好。页面要等的 `asr_ready`，由后端的 `QwenAsrService` 通过就绪回调触发。
 
 ```java
-// QwenAsrService.java
-public void startTranscription(
-    String sessionId,
-    Consumer<String> onFinal,
-    Consumer<String> onPartial,
-    Runnable onReady,
-    Consumer<Throwable> onError
-) {
-    // 1. 创建会话并建立 WebSocket 连接
-    OmniRealtimeConversation conversation = new OmniRealtimeConversation(param, callback);
-    conversation.connect();
-
-    // 2. 配置：开启服务端 VAD，400 ms 静音判定结束
-    OmniRealtimeConfig config = OmniRealtimeConfig.builder()
-        .enableTurnDetection(true)
-        .turnDetectionSilenceDurationMs(400)
-        .build();
-
-    // 3. 发出会话配置。这里不能立刻把本地状态改成 ready
-    conversation.updateSession(config);
+// QwenAsrService，省略配置组装和异常处理
+conversation.connect();
+// config 包含音频格式、采样率和服务端 VAD 参数
+conversation.updateSession(config);
+if (sessions.get(sessionId) != asrSession) {
+    return;
 }
-
-// 4. callback 收到服务端 session.updated 事件后再开放音频上行
-public void onSessionUpdated(String sessionId) {
-    AsrSession asrSession = sessions.get(sessionId);
-    asrSession.markReady();
-    asrSession.getOnReady().run(); // 通知前端 asr_ready
-}
-
-public void sendAudio(String sessionId, byte[] audioData) {
-    AsrSession session = sessions.get(sessionId);
-    if (!session.awaitReady(1200)) {
-        throw new IllegalStateException("ASR session not ready");
-    }
-    String audioBase64 = Base64.getEncoder().encodeToString(audioData);
-    session.getConversation().appendAudio(audioBase64);
+asrSession.markReady();
+if (onReady != null) {
+    onReady.run();
 }
 ```
 
-这一步很关键。`new OmniRealtimeConversation(...)` 只创建对象，`connect()` 才建立连接；`updateSession(config)` 发出配置后，还要等待服务端 `session.updated` 事件。前端在收到后端 `asr_ready` 之前应禁用麦克风；如果就绪超时或收到 `error`，后端关闭旧连接、重新建立会话，并把重连状态推给前端。上面的回调名称是说明性写法，实际事件类型和方法名要按项目使用的 DashScope SDK 版本实现。
+看中间的判断。假如重连已经换了一条识别连接，旧连接的初始化这时才结束，就不能让它通知前端“已经就绪”。当前实现会在 `updateSession(config)` 返回并核对会话后标记就绪。识别服务的 `session.updated` 事件只记日志，不能把 `asr_ready` 理解成收到了这条远端确认。
 
-服务端返回识别结果时，Handler 会把增量文字推送给前端：
-
-```java
-// WebSocket 推送增量文字
-websocket.sendMessage(new WebSocketSubtitleMessage(
-    "subtitle",
-    transcript,
-    isFinal  // true 表示这是最终结果
-));
-```
+`sendAudio` 发送前还会等待本地就绪信号，最多等 1200 毫秒。另一个容易混淆的时间是服务端 VAD 的静音阈值。仓库的 `application.yml` 默认设为 2000 毫秒，可通过 `APP_VOICE_ASR_SILENCE_MS` 调整。它影响语音切段，**停顿两秒不会自动提交回答**。
 
 ### 后端：TTS 服务
+
+追问比较长时，可以让模型先生成第一句，语音服务立即开始合成，同时让模型继续生成下一句。后端通过 `InterviewSpeechSynthesizer` 调用合成服务，下面以 `QwenTtsService` 为例，简化展示一次合成。
 
 ```java
 // QwenTtsService.java
@@ -679,7 +632,7 @@ public byte[] synthesize(String text) throws Exception {
 
 示例省略了音频回调和业务异常映射，但没有把超时当成成功。实际实现还要在取消时关闭连接，并在捕获 `InterruptedException` 后恢复线程中断标记。
 
-Handler 拿到 PCM 数据后，转成 WAV 推送给前端：
+启用按句合成和分块发送后，Handler 把合成好的 PCM 封装成 WAV，再按原来的句序发给前端。下面的伪代码只保留提交和等待的部分。
 
 ```java
 // LLM 每输出一个完整句子，就提交给并发 TTS 队列
@@ -693,11 +646,15 @@ chunkEmitter.finish();
 chunkEmitter.awaitCompletion();
 ```
 
-这里要压的是整段等待时间：**LLM 边生成句子，TTS 边合成，前端边播放**。后端用 `max-concurrent-tts-per-session` 控制单会话并发 TTS 数量，用 `tts-timeout-seconds` 避免某一句卡住整轮播放；如果所有句子级 TTS 都失败，再退回整段文本合成兜底。
+**第二句先合成完，能先播吗？** 不能。`OrderedTtsChunkEmitter` 按提交顺序取合成结果。第二句即使先完成，也得等第一句先发出去，或等它失败、超时后再继续。
+
+![两句语音可以并行合成，第二句先完成也要等待，浏览器按原句序播放](./images/ai-voice/voice-tts-playback.svg)
+
+后端用 `max-concurrent-tts-per-session` 控制单会话合成并发数，用 `tts-timeout-seconds` 限制等待时间。如果一个分片也没发出且连接仍在，后端还会尝试合成整段回复。
 
 ## 怎么让语音 Agent 支持打断？
 
-现在我们来看看，怎么改进前面提到的面试功能，让用户在 AI 说话时也能插话。
+要让用户在播放途中插话，客户端得能听见用户、停掉旧音频，后端也得知道该取消哪一轮生成。最后还要把用户实际听到的内容记下来。下面是基于前面语音面试功能的改造方案。
 
 ### 打断的三层含义
 
@@ -830,7 +787,7 @@ WebRTC 很适合浏览器实时音频，但如果你做的是 App 或硬件方�
 
 ## 级联链路和原生实时模型各有什么优劣？
 
-这是选型时的核心问题。
+需要让用户校对转写、单独更换识别或合成服务时，级联方案更方便。要保留语气、停顿等声音信息，或者用户经常插话，可以用同一批录音评估原生实时模型，比较首段可听回复的延迟和打断效果。
 
 ### 方案一：级联式 ASR + LLM + TTS
 
@@ -949,20 +906,9 @@ interview-guide 当前采用的就是这个思路：LLM 流式输出过程中，
 
 ### 5. 全链路可观测
 
-interview-guide 用 Redis 缓存会话状态，方便查询同一场面试的上下文。
+用户反馈“我说完了，半天没人接话”，先对齐提交、模型开始回复、首段音频到达和浏览器开始播放的时间。后端已经记录了 `app.voice.interview.turn.duration` 和 `app.voice.interview.tts.duration` 等指标，播放器什么时候真正出声，还得看前端。
 
-```java
-// VoiceInterviewService.java
-private static final String SESSION_CACHE_KEY_PREFIX = "voice:interview:session:";
-
-private void cacheSession(VoiceInterviewSessionEntity session) {
-    String cacheKey = getSessionCacheKey(session.getId());
-    RBucket<VoiceInterviewSessionEntity> bucket = redissonClient.getBucket(cacheKey);
-    bucket.set(session, Duration.ofHours(CACHE_TTL_HOURS));
-}
-```
-
-不过，一场面试有多轮问答，光有会话 ID 还不够。可以给每轮问答分配一个 `turnId`，用它关联这一轮的 ASR、LLM、TTS 请求和客户端播放记录，分别统计下面这些指标。
+interview-guide 用 Redis 缓存会话状态。一场面试有多轮问答，光有会话 ID 还不够。可以给每轮问答分配一个 `turnId`，用它关联这一轮的 ASR、LLM、TTS 请求和客户端播放记录，分别统计下面这些指标。
 
 - 上行音频时长
 - 有效人声时长

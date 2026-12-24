@@ -106,11 +106,13 @@ var result = chatClient
 
 ## Advisor 是什么？
 
-熟悉 Servlet Filter 的同学对下面的过程应该不陌生。请求到达 Controller 之前，Filter 可以做一些处理。调用 `chain.doFilter()` 后，等下游处理完返回，它还有机会处理响应。
+Spring AI 的 [Advisor](https://docs.spring.io/spring-ai/reference/advisors/index.html) 可以在请求发给模型之前补充消息，在拿到回答之后保存记录。多个 Advisor 串成一条链，每个 Advisor 都能决定是否继续调用下一个。
 
-Spring AI 的 [Advisor](https://docs.spring.io/spring-ai/reference/advisors/index.html) 也有类似的工作方式。它可以在请求发给模型之前补充消息，在拿到回答之后保存记录。一个 Advisor 还可以直接返回结果，或者多次调用后面的 Advisor。
+这和 Servlet Filter 很像。Filter 调用 `chain.doFilter()`，等下游处理完返回，还可以处理响应。Advisor 也可以直接返回结果，或者多次调用后面的 Advisor。
 
 ### Advisor 顺序为什么会影响结果？
+
+**`getOrder()` 越小，越早处理请求，越晚处理响应。** 如果 B 检索时需要 A 补充的消息，A 就得排在 B 前面。
 
 假设有 A、B 两个 Advisor，A 的 `getOrder()` 返回 10，B 返回 20。两者都把请求往下传，模型只调用一次，执行顺序就是下面这样。
 
@@ -121,8 +123,6 @@ A 处理请求
   ← B 处理响应
 ← A 处理响应
 ```
-
-**`getOrder()` 越小，越早处理请求，越晚处理响应。** 如果两个 Advisor 的执行有先后要求，给它们设置不同的顺序值。
 
 把 A 和 B 换成读取历史消息和检索政策，就能看出顺序的重要性了。
 
@@ -180,9 +180,9 @@ Spring AI 提供了 [ToolContext](https://docs.spring.io/spring-ai/reference/too
 
 ## 为什么用户只问了一次，向量库却查了两次？
 
-把前面讲的检索和工具调用放到一起，就能拿到判断退货资格所需的两份信息了。一份是订单的签收时间，另一份是适用的退货规定。
+在这个例子中，检索 Advisor 默认排在工具调用 Advisor 后面。程序把查单结果交回模型时，又走了一遍检索逻辑，所以向量库也查了两次。
 
-假设我们给 `ChatClient` 提供了一个查订单的工具，用 `QuestionAnswerAdvisor` 检索退货规定，两个 Advisor 都用默认顺序。先不考虑缓存、重试和查询改写。一次问答可能留下这样一组调用记录。
+还是判断耳机能不能退。我们给 `ChatClient` 提供一个查签收时间的工具，用 `QuestionAnswerAdvisor` 检索退货规定，两个 Advisor 都用默认顺序。先不考虑缓存、重试和查询改写。一次问答可能留下这样一组调用记录。
 
 | 调用了什么         | 调用次数 |
 | ------------------ | -------- |
@@ -191,7 +191,7 @@ Spring AI 提供了 [ToolContext](https://docs.spring.io/spring-ai/reference/too
 | 订单查询接口       | 1 次     |
 | 向量数据库检索接口 | 2 次     |
 
-第一次调用模型，模型要求查订单。拿到订单数据后，再调一次模型生成回答。**退货规定为什么也查了两次？** 我们把两个 Advisor 的执行顺序展开看看。
+第一次调用模型，模型要求查订单。拿到订单数据后，再调一次模型生成回答。把两个 Advisor 的执行顺序展开，就能看到这两次检索分别发生在哪儿了。
 
 ```text
 ChatClient

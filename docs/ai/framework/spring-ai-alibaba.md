@@ -40,15 +40,13 @@ var agent = ReactAgent.builder()
 
 ## Agent Framework 和 Graph Core 有什么关系？
 
-创建 `ReactAgent` 的时候，我们只指定了名字、模型和工具，既没定义节点，也没指定执行顺序。刚才说的图在哪里呢？
+**Agent Framework 本身就运行在 Graph Core 之上。** 创建 `ReactAgent` 时，框架已经替我们组织好了节点和边。我们也可以直接用 `StateGraph` 定义自己的工作流，交给同一个图执行引擎运行。
 
 | 组件            | 在客服问答里负责什么？                                               |
 | --------------- | -------------------------------------------------------------------- |
 | Spring AI       | 把消息和工具描述交给模型，用 `ToolCallback` 调用已有的 Java 方法     |
 | Agent Framework | 组织模型和工具之间的多轮交互，提供路由、顺序执行、并行执行等组合方式 |
 | Graph Core      | 按节点间的依赖关系执行任务，管理状态更新和检查点                     |
-
-**Agent Framework 本身就运行在 Graph Core 之上。** 创建 `ReactAgent` 时，框架已经替我们组织好了节点和边。我们也可以直接用 `StateGraph` 定义自己的工作流，交给同一个图执行引擎运行。
 
 ![封装好的 Agent 和自定义工作流都由 Graph Core 执行，Spring AI 提供模型调用和工具支持](https://oss.javaguide.cn/github/javaguide/ai/framework/agent-framework-graph-core.webp)
 
@@ -94,9 +92,9 @@ var agent = ReactAgent.builder()
 
 ### Hook 和 Interceptor 有什么区别？
 
-假设你想给售后 Agent 加两个限制。整个任务最多调用 5 次模型，查订单接口超时以后允许重试一次。这两段逻辑分别放在哪儿比较合适？
+要在 Agent 运行到某一步时检查状态，可以用 Hook。要控制一次调用要不要执行、失败后要不要重试，可以用 Interceptor。
 
-**Hook（钩子）可以在 Agent 或模型执行前后参与图的执行。** 比如 `AgentHook` 可以在进入 Agent 时准备资料，在结束时检查结果。`ModelHook` 则可以在每次调用模型前后检查状态。前面那次问答只进入了一次售后 Agent，模型节点却经过了两次。要限制模型调用次数，可以用 `ModelCallLimitHook`。
+**Hook（钩子）可以在 Agent 或模型执行前后参与图的执行。** 比如 `AgentHook` 可以在进入 Agent 时准备资料，在结束时检查结果。`ModelHook` 则可以在每次调用模型前后检查状态。前面那次问答只进入了一次售后 Agent，模型节点却经过了两次。如果整个任务最多允许调用 5 次模型，可以用 `ModelCallLimitHook` 限制。
 
 **Interceptor（拦截器）可以包住一次具体调用。** 比如 `ToolInterceptor` 拿到查单请求，调用 `handler.call(request)` 执行工具。查单超时了，可以在这里判断是否还要再试一次。另一个常用的 `ModelInterceptor` 可以在调用模型前调整本次请求，拿到结果后再做处理。
 
@@ -126,7 +124,7 @@ return Map.of("policy", policy);
 
 ### 两个节点都返回 answer 怎么办？
 
-换货和发票两个节点都返回 `Map.of("answer", ...)`，汇总节点要从同一个 `answer` 字段里取两份答复。最后能读到什么？
+想让汇总节点拿到换货和发票两份答复，最简单的办法是让两个节点写不同的字段。如果都返回 `Map.of("answer", ...)`，能不能保留两份就取决于 `answer` 的合并规则了。
 
 Spring AI Alibaba 可以通过 [KeyStrategy](https://java2ai.com/docs/frameworks/graph-core/core/core-library/) 给不同的状态字段指定不同的合并规则。
 
@@ -247,6 +245,8 @@ var invoice = ReactAgent.builder()
 
 ### 可以并行处理的问题，换个问法还可以并行吗？
 
+看一个任务要不要用另一个任务的结果。两个 Agent 都能各自查到资料，也可能得等其中一个先做完判断。
+
 假如用户问的是“这副耳机如果只能退货，原来开的发票怎么办？如果能换货，发票还用重开吗？”
 
 要是只介绍两种情况各自的规定，两个 Agent 可以分头查。要是用户想知道**我这笔订单接下来该怎么办**，发票 Agent 就得先知道最终走的是退货还是换货。
@@ -257,13 +257,17 @@ var invoice = ReactAgent.builder()
 
 ## 怎么让 Agent 停下来等用户确认？
 
+可以在工具执行前用 [HumanInTheLoopHook](https://java2ai.com/docs/frameworks/agent-framework/advanced/human-in-the-loop/) 检查哪些操作需要确认，再用检查点保存暂停时的进度。
+
 用户看完客服的答复，接着说：“那就帮我提交换货申请吧，顺便查一下发票现在是什么状态。”
 
 这次用一个 `ReactAgent` 处理。模型在同一条回复里要求查发票、提交换货申请，只有提交申请需要审批。
 
 ### 只拦了提交申请，为什么连发票都没查？
 
-给 Agent 配置好检查点保存器和 [HumanInTheLoopHook](https://java2ai.com/docs/frameworks/agent-framework/advanced/human-in-the-loop/)，让模拟模型一次提出这两个工具请求，分别统计两个 Java 方法的调用次数。
+这个 Hook 检查的是同一轮模型回复里的整批请求。工具节点还没轮到执行，查发票自然也没开始。
+
+配置好检查点保存器和这个 Hook，让模拟模型一次提出这两个工具请求，分别统计两个 Java 方法的调用次数。
 
 | 观察时间                           | 查发票 | 提交换货申请 |
 | ---------------------------------- | ------ | ------------ |

@@ -28,7 +28,9 @@ head:
 
 ### ReActAgent 和 HarnessAgent 有什么关系？
 
-先用 `ReActAgent` 定义一个负责配件补寄的客服 Agent。这里的 `model` 是已经配置好的模型，`partsTools` 是一个封装了商城补寄服务的 Java 对象。
+`ReActAgent` 负责让模型和工具交替工作。`HarnessAgent` 在它的基础上增加了工作目录、对话历史压缩和子 Agent 等能力。只想让客服根据确认单提交补寄申请，用 `ReActAgent` 就够了。
+
+这里的 `model` 是已经配置好的模型，`partsTools` 是封装了商城补寄服务的 Java 对象。
 
 ```java
 Toolkit toolkit = new Toolkit();
@@ -42,19 +44,17 @@ ReActAgent agent = ReActAgent.builder()
     .build();
 ```
 
-这里的 `Model` 负责和大模型交互，`Toolkit` 负责管理工具。把模型和工具配置好，模型就能直接执行 `partsTools` 里的 Java 方法了吗？
+`Model` 负责和大模型交互，`Toolkit` 负责管理工具。模型只需要给出工具名和参数，执行 Java 方法的是框架。
 
-还得由程序来执行。看一下 [ReActAgent 的执行过程](https://github.com/agentscope-ai/agentscope-java/blob/v2.0.5/docs/v2/en/docs/building-blocks/agent.md#main-loop)，推理（Reasoning）时，模型根据收到的消息和工具描述提出调用请求。到了行动（Acting）这一步，框架根据工具名找到对应的 Java 方法并执行，再把结果放进下一轮发给模型的消息里。
+看一下 [ReActAgent 的执行过程](https://github.com/agentscope-ai/agentscope-java/blob/v2.0.5/docs/v2/en/docs/building-blocks/agent.md#main-loop)。推理（Reasoning）时，模型根据收到的消息和工具描述提出调用请求。到了行动（Acting）这一步，框架找到对应的 Java 方法并执行，再把结果放进下一轮发给模型的消息里。
 
 ![Agent 根据上一步的执行结果决定继续调用工具还是给出回答](https://oss.javaguide.cn/github/javaguide/ai/agent/agent-loop-flow.png)
 
-如果任务还需要独立的工作目录、压缩过长的对话历史，或者临时找另一个 Agent 帮忙处理，可以看看 `HarnessAgent`。它在 `ReActAgent` 的基础上组装了这些能力，底层仍然由 `ReActAgent` 执行推理和行动的循环。
-
 ### Agent、模型和会话是一一对应的吗？
 
-假设商城有 100 位用户同时联系客服，需要创建 100 个 `ReActAgent` 吗？
+同一个 `ReActAgent` 实例可以复用配置好的模型和工具，服务多个用户。要分清这次调用属于谁、接着哪段对话，程序得通过 `RuntimeContext` 指定用户和会话。
 
-可以让他们共用一个配置好模型和工具的 Agent 实例。每次调用时，程序通过 `RuntimeContext` 指定当前用户和会话。比如，用户 u1 在会话 s1 里申请补寄一对耳塞套，已经核对了尺寸和地址，确认单号是 D17。
+比如，用户 u1 在会话 s1 里申请补寄一对耳塞套，已经核对了尺寸和地址，确认单号是 D17。
 
 ```java
 RuntimeContext ctx = RuntimeContext.builder()
@@ -73,7 +73,7 @@ Mono<Msg> replyMono = agent.call("按确认单 D17 提交补寄申请。", ctx);
 
 ### 模型能看到 Java 方法里的哪些信息？
 
-假设补寄服务有个 `submit` 方法，提交时需要知道用户是谁、提交的是哪张确认单。可以给它包一层工具。
+模型能看到工具名、用途和需要它填写的参数。提交补寄申请要用到确认单号和用户 ID，我们只把前者交给模型填写，后者由服务端提供。看看 `submit` 方法的两个参数。
 
 ```java
 @Tool(name = "submit", description = "提交已确认的补寄申请")
@@ -93,6 +93,8 @@ public String submit(
 
 ### 工具调用请求和工具执行结果是怎么对应起来的？
 
+**框架用工具调用 ID 把请求和结果配成一对。** 即使模型一次要求查两张确认单，两次调用的工具同名，程序也能分清[先返回的结果属于哪次查询](./langchain.md#同一个工具调用两次-结果怎么对应)。
+
 AgentScope Java 用 **Msg 表示一条消息**。消息有角色，还可以包含多个内容块（ContentBlock）。普通文字可以放进 `TextBlock`，调用哪个工具、传什么参数也有专门的内容块。
 
 我们用一个模拟模型，固定让它第一次请求调用 `submit`，第二次返回一段写好的答复。工具换成本地 Java 方法，每执行一次就给计数器加 1，返回“补寄单 B26”。下面是一次正常运行后，从会话里读到的 4 条消息。
@@ -106,11 +108,13 @@ AgentScope Java 用 **Msg 表示一条消息**。消息有角色，还可以包�
 
 第一次调用模型时，模型能看到系统指令、用户消息和可用工具的描述。第二次调用时，多了中间两条消息。到这一步，模型才知道补寄单号是 B26。
 
-两条消息里的 t1 指向同一次工具调用。模型一次要求查两张确认单，工具名相同，[先返回的结果属于哪次查询](./langchain.md#同一个工具调用两次-结果怎么对应)，就得靠**工具调用 ID** 来区分。
+在这里，`ToolUseBlock` 和 `ToolResultBlock` 里的 t1 指向同一次调用。
 
 D17 和 B26 则是业务上的编号。前者标识用户确认的申请内容，后者是补寄服务创建的单号。下一轮模型再提交 D17，工具调用 ID 可能变成 t2，申请还是同一笔。
 
 ### maxIters 设为 1，模型最多调用一次吗？
+
+还可能再调一次。`maxIters` 限制的是 ReAct 循环的迭代次数，达到上限后，框架还可以让模型根据已有结果做总结。
 
 创建 Agent 时加上 `.maxIters(1)`，用同一个模拟模型再跑一遍。这次我们把每次调用模型时提供的工具列表也打印出来。
 
@@ -130,9 +134,9 @@ D17 和 B26 则是业务上的编号。前者标识用户确认的申请内容�
 
 ## 怎么知道 Agent 执行到哪一步了？
 
-假设前端想在客服回答之前，先显示一句“正在提交补寄申请”。等 `call` 返回最终消息再更新页面就有点晚了。
+可以用 `streamEvents` 订阅执行过程中产生的事件。比如，前端想在客服回答之前显示“正在提交补寄申请”，该等到哪个事件？
 
-可以用 `streamEvents` 订阅执行过程中产生的事件。我们给提交工具的第一行也加上一条日志，还是执行刚才那次正常的补寄申请。省掉部分事件，按收到的顺序看一下。
+我们在提交工具的第一行加了一条日志，再执行一次补寄申请。省掉部分事件，按收到的顺序看一下。
 
 ```text
 ToolCallEndEvent
@@ -159,9 +163,9 @@ ToolResultEndEvent
 
 ### AgentState 里保存了什么？
 
-用户接着问“刚才的单号是多少？”如果第二次只把这句话发给模型，模型连我们问的是订单号还是补寄单号都不知道。
-
 在 AgentScope Java 2.0 里，**`RuntimeContext` 用来传递本次调用需要的信息，`AgentState` 用来保存会话状态。** 前面看到的 4 条消息就保存在 `AgentState` 的上下文里。按需启用相应功能后，会话状态里还可以有历史摘要、待办事项、工具权限等信息。
+
+用户接着问“刚才的单号是多少？”如果第二次只把这句话发给模型，模型连我们问的是订单号还是补寄单号都不知道。
 
 这次创建 Agent 时，我们用 `.stateStore(new InMemoryAgentStateStore())` 配置了一个内存存储。先让 u1 在 s1 会话里完成一次正常提交，再换几组用户 ID 和会话 ID，都问一句“单号是多少？”
 
@@ -228,16 +232,14 @@ CompletableFuture<Msg> replyFuture = run.stream()
 
 ### 为什么一次调用既是 COMPLETED，又是 INTERRUPTED？
 
-现在换成中断第一次调用。它已经开始执行了。
+`COMPLETED` 说的是调用正常返回了一条消息，`INTERRUPTED` 说的是框架为什么生成这条消息。
 
-后端根据 `runId` 找到状态为 `RUNNING` 的那次调用，执行 `run.interrupt()`。等这次调用结束，从 `replyFuture` 拿到回复 `reply`，可能会看到下面这两条记录。
+这次我们要中断的是正在执行的第一次调用。后端根据 `runId` 找到状态为 `RUNNING` 的那次调用，执行 `run.interrupt()`。等这次调用结束，从 `replyFuture` 拿到回复 `reply`，可能会看到下面这两条记录。
 
 ```text
 run.status()              = COMPLETED
 reply.getGenerateReason() = INTERRUPTED
 ```
-
-一条说完成了，另一条说中断了。两个状态都没记错。
 
 **这时用的是协作式中断。** 框架先记下中断请求，等执行过程检查到这个信号，再做相应的处理。所以，即使 `interrupt()` 已经返回了 `true`，马上读 `run.status()` 仍然可能是 `RUNNING`。
 
@@ -303,7 +305,7 @@ reply.getGenerateReason() = INTERRUPTED
 
 ## 已经有 Spring 服务和工作流了，还需要 AgentScope Java 吗？
 
-我会先看看现在最难写的是哪段代码。
+已有服务能按固定步骤处理的请求，交给原来的程序就行。如果每一步查什么都要看上一步的结果，还希望能跟踪、中断这次执行，就值得看看 AgentScope Java。
 
 假设商城已经有了订单、库存、补寄等 Spring 服务。用户在库存页面选好小号耳塞套，点一下“查询”，直接调用库存服务就行。只是想把查询结果整理成一段用户容易看懂的话，可以用 [Spring AI](./spring-ai.md) 调用一次模型。
 

@@ -22,7 +22,7 @@ head:
 
 ## LangGraph 和 LangChain 有什么关系？
 
-如果你用 Python 版 [LangChain](./langchain.md) 1.x 开发过 Agent，可能已经用过 LangGraph 了。
+Python 版 [LangChain](./langchain.md) 1.x 用 LangGraph 来运行 Agent。调用 `create_agent` 时，LangChain 已经替我们定义好了图。
 
 ```python
 agent = create_agent(model, tools=tools)
@@ -42,11 +42,11 @@ agent = create_agent(model, tools=tools)
 
 ### 哪些步骤适合自己编排？
 
+**哪些步骤必须执行、什么条件下才能继续**，只要能事先定下来，就可以直接写进图里。
+
 拿审核技术文章来说，假设每一版稿件都得做两项检查。一项核对技术细节，另一项检查语句是否通顺。两项审核可以同时进行。即使技术审核已经发现了问题，也要等文字审核结束，把两份意见一起交给负责修改的模型。
 
 至于技术审核怎么做，得看稿子里写了什么。核对一个方法的用法，查官方文档可能就够了。要弄清楚这个方法在两个版本里的实现有什么差别，可能还得翻源码。这部分可以交给 LangChain 的 Agent，让模型根据查到的资料决定下一步做什么。
-
-**每一版稿件都要做哪几项审核、什么时候汇总意见、修改后要重新做哪些检查**，这些规则可以事先定下来，写在外层的图里。
 
 要是技术审核已经交了意见，文字审核却超时了，我们还希望能保留已经完成的工作。给图配上持久化的检查点，就可以把稿件版本、审核意见和执行进度一起保存下来。
 
@@ -56,9 +56,11 @@ agent = create_agent(model, tools=tools)
 
 ## State、Node 和 Edge 分别是什么？
 
-先把两项审核合起来看成一个步骤。初稿生成以后，审核通过就输出结果，没通过就根据反馈修改，再回到审核。
+审核一篇文章，稿件和意见保存在状态（State）里，写稿、审核、修改各是一个节点（Node），节点之间的边（Edge）规定接下来做哪一步。
 
-![文章审核流程中的节点、边和共享状态](https://oss.javaguide.cn/github/javaguide/ai/workflow/graph-core-elements.svg)
+先把两项审核合成一个节点，假设满分 100 分，达到 80 分就通过。没通过时，修改后的稿件直接送回审核。最多审核 3 次，第 3 次仍不合格就带着未通过的结论退出。
+
+![修改稿回到审核节点。达到 80 分就通过，第 3 次审核仍不达标也会退出](../agent/images/workflow-graph-loop/article-review-loop.svg)
 
 ### State 里要放哪些数据？
 
@@ -130,9 +132,7 @@ builder.add_edge(
 
 ### 两个并行节点能看到对方刚写入的数据吗？
 
-假设技术审核只用了 1 秒，文字审核用了 10 秒。第 5 秒的时候，文字审核能从自己的输入状态里读到刚才那条“最多重试 2 次”的意见吗？
-
-**读不到。** 技术审核已经交了意见，文字审核手里拿的还是刚开始审核时的那份稿件。
+**同一个执行步里的节点看不到彼此刚提交的状态更新。** 假设技术审核用了 1 秒就交出一条意见，指出稿件里应该写“最多重试 2 次”。文字审核要用 10 秒，到了第 5 秒，它手里的还是刚开始审核时的那份稿件。
 
 ![第 5 秒时技术审核意见还在等待合并，文字审核仍读到原来的输入，下一执行步的汇总节点才能读到两份意见](https://oss.javaguide.cn/github/javaguide/ai/framework/superstep-state-visibility.webp)
 
@@ -178,9 +178,9 @@ LangGraph 把图的执行划分成一个个 **Super-step（执行步）**。同�
 
 ### 默认是后写入的覆盖先写入的吗？
 
-假设我们用 `TypedDict` 定义状态，把 `reviews` 声明成了普通的 `list` 字段。
+不会。假设我们用 `TypedDict` 定义状态，把 `reviews` 声明成普通的 `list` 字段。**同一个执行步里有两个节点都更新这个普通字段**，LangGraph 会报 [INVALID_CONCURRENT_GRAPH_UPDATE](https://docs.langchain.com/oss/python/langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE)。
 
-前一步写了一个列表，后一步又写了一个列表，默认情况下后一个会替换掉前一个。可要是**同一个执行步里有两个节点都更新这个普通字段**，LangGraph 会报 [INVALID_CONCURRENT_GRAPH_UPDATE](https://docs.langchain.com/oss/python/langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE)。
+只有把这两次更新放在不同的执行步里，才会看到默认的替换行为。前一步写了一个列表，后一步又写了一个列表，留下的是后一个。
 
 就算两边返回的都是列表，框架也没法替你决定应该把它们拼在一起、去掉重复意见，还是只保留其中一份。让技术审核先返回几秒，同样解决不了这个问题。
 
@@ -276,7 +276,7 @@ config = {
 
 ### 等编辑确认的时候，程序要一直运行吗？
 
-第 2 版的两项审核都通过了，编辑明天才有时间看。我们可以在确认节点里调用 [`interrupt()`](https://docs.langchain.com/oss/python/langgraph/interrupts)。
+不用。配置好持久化的检查点保存器，在确认节点里调用 [`interrupt()`](https://docs.langchain.com/oss/python/langgraph/interrupts)，程序就能保存进度并暂停执行。假设第 2 版的两项审核都通过了，编辑明天才有时间看。
 
 ```python
 def approve(state):

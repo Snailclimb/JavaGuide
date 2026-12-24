@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="333" viewBox="0 0 520 333" role="img" aria-labelledby="voice-subtitle-submit-title voice-subtitle-submit-desc" lang="zh-CN" id="voice-subtitle-submit-root">
+  <title id="voice-subtitle-submit-title">点提交的那一刻，临时字幕会漏掉吗？</title>
+  <desc id="voice-subtitle-submit-desc">识别服务已经确认“先算文件哈希”，最新的临时结果是“只改文件名也能识别”。页面把两段合成预览字幕。点击提交回答时，两段一起进入提交帧的 data.text。后端用这份非空文本覆盖识别缓冲区，再把整段回答交给模型。</desc>
+  <rect width="520" height="333" rx="6" fill="#FAFAF7"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#272D2B">
+      <text x="20" y="36" font-size="21.5" font-weight="650" fill="#272D2B" text-anchor="start">点提交的那一刻，临时字幕会漏掉吗？</text>
+    <g id="voice-subtitle-submit-speech">
+      <text x="112" y="71" font-size="16" font-weight="600" fill="#315878" text-anchor="middle">前半句已定稿</text>
+      <text x="244" y="71" font-size="14" font-weight="450" fill="#545F5A" text-anchor="middle">停顿 2 秒</text>
+      <text x="395" y="71" font-size="16" font-weight="600" fill="#945222" text-anchor="middle">后半句仍在识别</text>
+      <path d="M23.00 104v4M28.87 102v8M34.73 97v18M40.60 91v30M46.47 95v22M52.33 101v10M58.20 99v14M64.07 92v28M69.93 85v42M75.80 92v28M81.67 99v14M87.53 102v8M93.40 103v6M99.27 100v12M105.13 95v22M111.00 99v14M116.87 103v6M122.73 101v10M128.60 96v20M134.47 90v32M140.33 86v40M146.20 91v30M152.07 97v18M157.93 101v10M163.80 103v6M169.67 98v16M175.53 94v24M181.40 97v18M187.27 101v10M193.13 103v6M199.00 104v4" fill="none" stroke="#537C9F" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M205 106H282" fill="none" stroke="#ADB5AC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 5"/>
+      <path d="M289.00 104v4M294.59 102v8M300.19 99v14M305.78 94v24M311.38 98v16M316.97 102v8M322.57 97v18M328.16 89v34M333.76 84v44M339.35 89v34M344.95 97v18M350.54 99v14M356.14 103v6M361.73 101v10M367.32 96v20M372.92 93v26M378.51 99v14M384.11 103v6M389.70 100v12M395.30 98v16M400.89 92v28M406.49 87v38M412.08 95v22M417.68 98v16M423.27 103v6M428.86 101v10M434.46 93v26M440.05 89v34M445.65 84v44M451.24 88v36M456.84 95v22M462.43 101v10M468.03 102v8M473.62 98v16M479.22 93v26M484.81 97v18M490.41 102v8M496.00 104v4" fill="none" stroke="#BB7D3E" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M24 135v6h174v-6M110 141V148Q110 154 116 154H198V163" fill="none" stroke="#5D7F9A" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M194 157l4 6 4-6" fill="none" stroke="#5D7F9A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M289 135v6h207v-6M392 141V163" fill="none" stroke="#B77A42" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M388 157l4 6 4-6" fill="none" stroke="#B77A42" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="voice-subtitle-submit-preview">
+      <text x="21" y="182" font-size="16" font-weight="620" fill="#272D2B" text-anchor="start">页面字幕</text>
+      <rect x="137" y="173" width="130" height="29" rx="3" fill="#E2ECF4" stroke="none" stroke-width="1.4"/>
+      <rect x="269" y="173" width="167" height="29" rx="3" fill="#F9EAD4" stroke="none" stroke-width="1.4"/>
+      <text x="142" y="194" font-size="18" font-weight="550" fill="#315878" text-anchor="start">先算文件哈希，</text>
+      <text x="270" y="194" font-size="18" font-weight="550" fill="#945222" text-anchor="start">只改文件名也能识别</text>
+      <path d="M438 176v22" fill="none" stroke="#945222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M290 211V260" fill="none" stroke="#428364" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M286 254l4 6 4-6" fill="none" stroke="#428364" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="306" y="241" font-size="15.5" font-weight="550" fill="#2B6249" text-anchor="start">点击“提交回答”</text>
+      <text x="21" y="204" font-size="13.5" font-weight="440" fill="#545F5A" text-anchor="start" font-family="Menlo,Consolas,monospace">isFinal=false</text>
+    </g>
+    <g id="voice-subtitle-submit-submitted">
+      <text x="20" y="291" font-size="16.5" font-weight="600" fill="#2B6249" text-anchor="start" font-family="Menlo,Consolas,monospace">data.text</text>
+      <rect x="137" y="270" width="130" height="29" rx="3" fill="#E2ECF4" stroke="none" stroke-width="1.4"/>
+      <rect x="269" y="270" width="167" height="29" rx="3" fill="#F9EAD4" stroke="none" stroke-width="1.4"/>
+      <text x="142" y="291" font-size="18" font-weight="550" fill="#315878" text-anchor="start">先算文件哈希，</text>
+      <text x="270" y="291" font-size="18" font-weight="550" fill="#945222" text-anchor="start">只改文件名也能识别</text>
+      <text x="283" y="320" font-size="14.5" font-weight="460" fill="#545F5A" text-anchor="middle">后端用提交的整段文字覆盖识别缓冲区。</text>
+    </g>
+  </g>
+</svg>

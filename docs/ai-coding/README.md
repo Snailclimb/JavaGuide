@@ -93,7 +93,6 @@ AI 生成的代码，一定要过测试、审查和可回滚的提交管理。�
 - [10 个值得装的 DeepSeek Harness 插件](./practices/deepseek-harness-plugins.md)：精选 10 个高实用性的 DSH 插件与开源客户端，覆盖多后端终端、侧栏工作台、计划批注、上下文分析和飞书/微信机器人。
 - [OpenAI Codex 最佳实践指南](./practices/codex-best-practices.md)：讲 Codex 云端智能体和 CLI 怎么配提示词、工具权限和安全策略。
 - [高颜值 Claude Code 替代 OMP](./practices/oh-my-pi.md)：介绍这个高颜值 Claude Code 替代工具的 Hashline、LSP/DAP、内置工具、多模型路由和上手配置。
-- [Claude Code Agent View 多会话管理](./practices/claudecode-agentview.md)：多 Agent 并行时，最怕状态乱、权限确认乱，这篇主要解决这个问题。
 
 ### Claude Code 原理进阶
 

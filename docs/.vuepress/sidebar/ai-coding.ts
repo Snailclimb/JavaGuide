@@ -56,10 +56,6 @@ export const aiCoding = arraySidebar([
         link: "practices/claude-md-best-practices",
       },
       {
-        text: "用 Agent View 管理多会话",
-        link: "practices/claudecode-agentview",
-      },
-      {
         text: "Spec Coding 规范驱动开发",
         link: "practices/spec-coding",
       },

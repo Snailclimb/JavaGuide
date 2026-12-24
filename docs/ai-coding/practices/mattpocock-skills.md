@@ -84,7 +84,11 @@ head:
 
 > 用 code-review 审当前分支，目标分支是 main。原始需求是“只能导出当前租户的订单，每次最多查 31 天”。请对照仓库规范和这两条验收条件审改动，把发现的问题、对应的文件位置和漏测的情况贴回来。
 
-`code-review` 从当前分支和 `main` 的共同祖先看起，也会检查还没执行 `git add` 的新文件。看结果时，**Standards** 这一路对照的是 `CONTRIBUTING.md` 等仓库约定，**Spec** 这一路对照的是原始需求。如果提交信息里有 Issue 编号，它会尝试找回需求。找不到规格就会跳过 Spec，所以我建议直接把 Issue 带上。
+**没提交的改动也会一起审。** `code-review` 会找出当前分支和 `main` 的共同祖先，拿它跟当前工作区做比较。哪怕你刚把 `limit` 改成 40，还没执行 `git add`，这次审查也能看到。还没跟踪、也没被 Git 忽略的新文件，Git 会单独列出来。
+
+![Git 比较共同祖先和工作区的代码，另列未被忽略的新文件](./images/mattpocock-skills/review-worktree.svg)
+
+看结果时，**Standards** 这一路对照的是 `CONTRIBUTING.md` 等仓库约定，**Spec** 这一路对照的是原始需求。`code-review` 会优先找提交信息里关联的 Issue。如果连需求文档也没找到，它会问你去哪儿找。等你确认没有原始需求，才会跳过 Spec 审查。
 
 ![同一份 Diff 如何按仓库规范和原始需求分开审查](https://oss.javaguide.cn/github/javaguide/ai/skills/code-review-two-tracks.webp)
 

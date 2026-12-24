@@ -356,7 +356,7 @@ git commit -m "[test] add order export tests"
 git commit -m "[review] fix tenant permission check"
 ```
 
-等流程跑顺以后，也比较熟练之后，再考虑 **worktree 并行、[Agent View](https://javaguide.cn/ai-coding/practices/claudecode-agentview.html)** 这类玩法。
+等流程跑顺以后，也比较熟练之后，再考虑 **worktree 并行、[Agent View](./claudecode-tips.md#多实例和-worktree)** 这类玩法。
 
 ![多 Agent 并行会话](https://oss.javaguide.cn/github/javaguide/ai/coding/claudecode/multi-agent-parallel-sessions.png)
 

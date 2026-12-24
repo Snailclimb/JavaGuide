@@ -35,7 +35,7 @@ Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
 
 ### Harness 和 Prompt / Context Engineering 的关系
 
-同样是修复一个失败的单元测试，Prompt Engineering、Context Engineering 和 Harness Engineering 分别做了哪些事情呢？
+修一个失败的单元测试，Prompt 写清楚要修什么，Context 让模型看到出错的代码和断言。要把修改写进文件、重新运行测试，再根据报告决定是否继续，就得靠 Harness。
 
 ![Harness 和 Prompt/Context Engineering 的关系](https://oss.javaguide.cn/github/javaguide/ai/harness/harness-engineering-layers-arch.png)
 
@@ -66,9 +66,9 @@ Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
 
 ### 一个成熟的 Harness 长什么样？
 
-组件接通以后，任务仍然可能失败。例如，工具已经返回错误，Agent 却继续执行下一步；或者文件已经改好，新会话又从头做了一遍。排查这些问题时，需要继续看组件之间怎么配合。
+判断 Harness 是否够用，可以跟着一次失败的任务往下查。工具报错后，程序能否把错误交回模型，让它调整下一步？中途换了会话，能否查到文件已经改过、还有哪些测试没跑？
 
-下图按职责分了六层，用来检查一次任务经过了哪些环节。这是本文的归纳，不是协议规定的架构。
+下面按职责把这些工作分成六层，方便逐项排查。实际实现时可以把多层放在同一个进程里。
 
 ![Harness Engineering 六层架构](https://oss.javaguide.cn/github/javaguide/ai/harness/harness-engineering-six-layer-architecture.svg)
 
@@ -161,7 +161,9 @@ P0 到 P2 只是一般的投入顺序。任务本身要求的授权和检查要�
 
 ### 你的 Harness 到哪个阶段了？
 
-下表是对常见配置的粗略归纳，编号方便讨论，不是成熟度标准。使用现成编码 Agent 时，即使没有给项目写规则，工具通常也已经提供了基础 Harness。是否需要并行 Agent 或自动修复，要看任务与验证条件，不能按编号逐级照搬。
+挑一项最近交给 Agent 做的改动，看看哪些步骤还要你手动接着做。比如，Agent 能改代码，测试却总得你自己跑，那就先把测试命令和失败结果接进来。
+
+使用现成编码 Agent 时，即使没写项目规则，工具通常也已经提供了基础 Harness。下表只是把常见的配置分组，是否需要并行 Agent 或自动修复，还得看任务本身和验证条件。
 
 | 阶段                  | 特征                                   | 工程师角色              |
 | --------------------- | -------------------------------------- | ----------------------- |

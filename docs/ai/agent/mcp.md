@@ -73,7 +73,7 @@ Host 是用户使用的 AI 应用，例如 Claude Desktop、Cursor、VS Code 中
 
 ## 一次 MCP 调用大概怎么走？
 
-还是拿“分析这个仓库的最新提交”举例。
+Host 通过 Client 向 Server 查询有哪些工具。等模型选好工具，Host 检查通过后才发起调用。还是拿“分析这个仓库的最新提交”举例。
 
 ![MCP 调用时序图](https://oss.javaguide.cn/github/javaguide/ai/skills/mcp-call-seq.png)
 
@@ -82,7 +82,9 @@ Host 是用户使用的 AI 应用，例如 Claude Desktop、Cursor、VS Code 中
 3. **执行工具**。Host 检查这次调用，通过 Client 发送 `tools/call`。Server 校验仓库访问权限和参数，查询 Git，返回结果。
 4. **使用结果**。Host 把结果交给模型。如果拿到的只有提交说明，模型可能还需要查看这次提交的 diff，才能说清楚具体改了哪些代码。
 
-大家可以注意一下，`tools/list` 能列出 `git_log`，只说明当前能发现这个工具。真正查提交记录发生在第 3 步。
+**如果用户在第 2 步之后撤销了授权呢？** 假设授权由 Host 管理，要让撤权对当前会话生效，Host 得在第 3 步发出 `tools/call` 之前，按当前用户、Server 和工具名重新检查权限。`tools/list` 能列出 `git_log`，或 Server 说它只读，都不能代替这次检查。
+
+可以在同一会话里用相同参数请求两次 `git_log`，中间撤销授权。在 Host 里应该能看到第二次被拒，Server 只收到第一次调用。注意，撤权能拦住下一次调用，已经发出去的请求仍可能返回结果。
 
 工具的名称、`description`、参数说明和禁用场景会直接影响模型的选择。Server 接收到的参数也必须视为不可信输入：文件读取要限制目录，SQL 要参数化，高危操作要审批，返回数据要脱敏。
 

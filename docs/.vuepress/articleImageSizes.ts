@@ -9,8 +9,31 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
   "ai-coding/practices/claudecode-commands.md": {
     "simplify-parallel-review.svg": [584, 272],
   },
+  "ai-coding/practices/mattpocock-skills.md": {
+    "review-worktree.svg": [600, 308],
+  },
   "ai/agent/agent-basis.md": {
     "llm-vs-ai-agent.webp": [480, 320],
+    "java-tool-default-threshold.webp": [480, 320],
+  },
+  "ai/agent/agent-memory.md": {
+    "memory-vs-current-evidence.webp": [480, 320],
+  },
+  "ai/agent/context-engineering.md": {
+    "model-local-context.webp": [480, 320],
+  },
+  "ai/agent/loop-engineering.md": {
+    "article-review-loop.svg": [600, 326],
+  },
+  "ai/agent/multi-agent.md": {
+    "debate-evidence.svg": [560, 403],
+  },
+  "ai/agent/workflow-graph-loop.md": {
+    "article-review-loop.svg": [600, 326],
+    "timeout-retry-application-id.webp": [480, 320],
+  },
+  "ai/ai-core-concepts.md": {
+    "graphrag-vs-rag.webp": [480, 320],
   },
   "ai/framework/agentscope-java.md": {
     "agent-timeout-background-task.webp": [480, 320],
@@ -40,6 +63,7 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "chat-memory-identity.svg": [480, 248],
   },
   "ai/framework/langgraph.md": {
+    "article-review-loop.svg": [600, 326],
     "superstep-state-visibility.webp": [480, 320],
     "reducer-review-updates.webp": [480, 320],
     "superstep-join.svg": [520, 303],
@@ -74,8 +98,15 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "react-agent-graph.svg": [480, 273],
     "routing-output-keys.svg": [480, 284],
   },
+  "ai/interview-questions/llm-interview-questions.md": {
+    "sse-contiguous-progress.svg": [512, 196],
+  },
+  "ai/interview-questions/rag-interview-questions.md": {
+    "rag-evaluation.svg": [580, 292],
+  },
   "ai/llm-basis/llm-api-engineering.md": {
     "llm-request-stream.svg": [540, 280],
+    "sse-contiguous-progress.svg": [512, 196],
     "rate-limit-layers.svg": [530, 300],
     "validation-recovery.svg": [590, 338],
   },
@@ -84,11 +115,15 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "agent-tool-evaluation.svg": [550, 286],
     "evaluation-gates.svg": [554, 266],
   },
+  "ai/llm-basis/llm-model-selection.md": {
+    "blind-evaluation-same-input.webp": [480, 320],
+  },
   "ai/llm-basis/llm-operation-mechanism.md": {
     "token-budget.svg": [520, 263],
   },
   "ai/llm-basis/structured-output-function-calling.md": {
     "schema-capabilities.svg": [604, 252],
+    "tool-call-matching.svg": [480, 212],
     "schema-retry.svg": [536, 300],
     "structured-output-fallback.svg": [520, 294],
   },
@@ -96,9 +131,16 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "model-migration.svg": [530, 308],
   },
   "ai/rag/graphrag.md": {
+    "rag-index-and-retrieval-explainer.webp": [480, 320],
+    "graphrag-knowledge-relationship-explainer.webp": [480, 320],
+    "graphrag-vs-rag.webp": [480, 320],
     "hybrid-routing.svg": [560, 316],
   },
+  "ai/rag/rag-basis.md": {
+    "rag-index-and-retrieval-explainer.webp": [480, 320],
+  },
   "ai/rag/rag-document-processing.md": {
+    "rag-document-processing-semantic-loss.webp": [480, 320],
     "parent-child-chunks.svg": [536, 310],
     "multimodal-retrieval.svg": [604, 368],
   },
@@ -107,6 +149,7 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "index-alias-swap.svg": [536, 268],
   },
   "ai/rag/rag-optimization.md": {
+    "parent-child-chunks.svg": [536, 310],
     "evidence-path.svg": [580, 265],
     "optimization-loop.svg": [536, 272],
     "hybrid-rrf.svg": [542, 316],
@@ -118,6 +161,17 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
   },
   "ai/system-design/ai-application-architecture.md": {
     "application-layers.svg": [566, 324],
+  },
+  "ai/system-design/ai-observability.md": {
+    "evaluation-gates.svg": [554, 266],
+  },
+  "ai/system-design/ai-voice.md": {
+    "voice-turn-sequence.svg": [480, 583],
+    "voice-subtitle-submit.svg": [480, 307],
+    "voice-tts-playback.svg": [480, 278],
+  },
+  "ai/system-design/llm-gateway.md": {
+    "model-vs-provider-failover.webp": [480, 320],
   },
   "database/basis.md": {
     "dbms-functions.svg": [560, 280],

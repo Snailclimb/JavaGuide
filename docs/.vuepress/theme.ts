@@ -31,6 +31,8 @@ const legacyRedirects = {
   "/ai/ai-coding/cc-glm5.1.html": "/ai-coding/cases/cc-glm5.1.html",
   "/ai/ai-coding/trae-m2.7.html": "/ai-coding/cases/trae-m2.7.html",
   "/ai/llm-basis/ai-ide.html": "/ai-coding/practices/ai-ide.html",
+  "/ai-coding/practices/claudecode-agentview.html":
+    "/ai-coding/practices/claudecode-tips.html#多实例和-worktree",
   "/category/分布式系统/": "/distributed-system/",
   "/cs-basics/data-structure/bloom-filter/":
     "/cs-basics/data-structure/bloom-filter.html",

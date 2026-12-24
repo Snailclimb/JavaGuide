@@ -50,7 +50,7 @@ String reply = model.chat(message);
 
 ## 没有写实现类，接口的方法是谁执行的？
 
-给 `Assistant` 接口指定前面的 `model`，就可以拿到一个 `Assistant` 对象。
+LangChain4j 生成了一个实现 `Assistant` 接口的代理对象。调用 `assistant.chat(message)` 时，代理会把这次方法调用转换成模型请求。
 
 ```java
 Assistant assistant = AiServices.builder(Assistant.class)
@@ -62,7 +62,7 @@ String reply = assistant.chat(message);
 
 这个 `assistant` 和 MyBatis 里的 Mapper 一样，用到了[动态代理](../../java/basis/proxy.md#_3-1-jdk-动态代理机制)。以 LangChain4j 1.25.0 的默认实现为例，在 [DefaultAiServices](https://github.com/langchain4j/langchain4j/blob/1.25.0/langchain4j/src/main/java/dev/langchain4j/service/DefaultAiServices.java#L227-L258) 里可以看到熟悉的 `Proxy.newProxyInstance`。
 
-`build()` 返回的就是一个实现了 `Assistant` 接口的代理对象。等你调用 `assistant.chat(message)`，代理的 `InvocationHandler` 就能拿到这次调用对应的 `Method` 和实参数组 `args`。
+`build()` 返回的就是这个代理对象。等你调用 `assistant.chat(message)`，代理的 `InvocationHandler` 就能拿到这次调用对应的 `Method` 和实参数组 `args`。
 
 - 通过 `Method` 可以拿到方法和参数上的注解，知道提示词里哪些地方要填数据。
 - 通过 `args` 可以拿到用户传进来的消息。
@@ -100,7 +100,7 @@ interface TicketRouter {
 
 ## 改了返回类型，模型请求为什么也跟着变了？
 
-`classify` 返回的是字符串。假如模型有时回答“发票”，有时回答“发票问题”，还有一次回答“建议转给负责发票的同事”，你一看就知道该转给谁，写 `switch` 的同学可就犯难了。
+**代理在发请求之前就能读到方法的返回类型，因而能告诉模型按什么格式作答。** 比如，`classify` 返回的是字符串。假如模型有时回答“发票”，有时回答“发票问题”，还有一次回答“建议转给负责发票的同事”，你一看就知道该转给谁，写 `switch` 的同学可就犯难了。
 
 既然分类是固定的，干脆定义一个枚举，把 `TicketRouter` 里 `classify` 的返回类型从 `String` 改成 `Category`。
 
@@ -164,6 +164,8 @@ LangChain4j 会根据模型声明的能力和方法的返回类型[决定怎样�
 能返回合法的 JSON，和一定能返回包含 `value` 的对象，还有一段距离。具体可以看[《结构化输出与 Function Calling》](../llm-basis/structured-output-function-calling.md#生成阶段的三层约束对比)。
 
 ### 模型回答“发票”，能转换成 INVOICE 吗？
+
+不能。默认解析器能把 `invoice` 识别为 `INVOICE`，却不会自动把“发票”翻译成枚举常量名。
 
 我们让模拟模型返回几种不同的内容，看看同一个 `classify` 方法能拿到什么。前几行采用文本方式，最后一行采用上面的 JSON Schema。
 
@@ -245,9 +247,9 @@ Support support = AiServices.builder(Support.class)
 
 ### 检索到的文档放在哪里？
 
-给 AI Service 配置 `ContentRetriever`，就可以根据问题检索相关资料。要是还需要根据历史消息改写问题、从多个知识库检索、对结果重新排序，可以进一步配置 [RetrievalAugmentor](https://docs.langchain4j.dev/tutorials/rag/)。
+采用默认的内容注入方式，检索到的文档片段会加进用户消息。给 AI Service 配置 `ContentRetriever`，就可以根据问题检索相关资料。要是还需要根据历史消息改写问题、从多个知识库检索、对结果重新排序，可以进一步配置 [RetrievalAugmentor](https://docs.langchain4j.dev/tutorials/rag/)。
 
-假设检索到了两种发票的更正规定。采用默认的内容注入方式，用户消息里就会多出这两段材料。到了第一次调用模型的时候，模型已经能看到商城的规定了。
+假设检索到了电子发票和纸质发票的更正规定，第一次调用模型时，模型就能同时看到用户的问题和这两段规定。
 
 **用户下一次问“那另一单呢”，上次查到的规定还在吗？**
 
@@ -262,6 +264,8 @@ Support support = AiServices.builder(Support.class)
 把 [`storeRetrievedContentInChatMemory`](https://github.com/langchain4j/langchain4j/blob/1.25.0/langchain4j/src/main/java/dev/langchain4j/service/AiServices.java#L1699-L1718) 设成 `false`，当前请求仍然能用上检索结果，写入记忆的则是原来的用户消息。这个开关只影响之后写进去的消息。已经存下来的 V1 还可能出现在旧的用户消息或模型回答里。用 Spring AI 的同学可以对照一下[检索和会话记忆的执行顺序](./spring-ai.md#把检索移到工具循环外-旧规定怎么也跟着回来了)。
 
 ### 工具执行完，还要再检索一次吗？
+
+在这里，AI Services 只在进入工具调用循环前做一次检索增强。工具执行完，框架把结果加到已有的消息里，再交给模型。
 
 把查询发票的 Java 方法标上 `@Tool`，再把包含这个方法的对象注册给 AI Services，框架就能把工具的名称、用途和参数要求交给模型。
 
@@ -287,6 +291,8 @@ Support support = AiServices.builder(Support.class)
 再看 [Spring AI 里两次检索的例子](./spring-ai.md#为什么用户只问了一次-向量库却查了两次)。同样是调两次模型、执行一次工具，那里的检索 Advisor 默认在工具循环里，每次调用模型前都要经过它。这里的检索增强在进入循环前就做完了。
 
 ## 接口调用抛异常，工具执行成功了吗？
+
+**光看异常判断不了。** 如果工具已经执行完，代理却在解析最后一条模型回复时出错，调用方同样会收到异常。排查时，先把工具的执行记录和接口返回值分开看。
 
 如果客服只返回一个 `String`，调用方能看到回答，却不容易知道它参考了哪些资料、查了哪些订单。把前面的返回类型换成 `Result<String>`，就可以在一次成功的调用里拿到更多信息。
 

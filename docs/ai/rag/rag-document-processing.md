@@ -21,7 +21,7 @@ head:
 
 ## 文档从上传到入库要经过哪些环节？
 
-以常见的向量检索为例，文档从上传到入库的过程如下图所示。
+以向量检索为例，系统先检查文件格式，解析并清洗内容，再把文档切成片段，标明来源、版本、权限等信息，最后为片段生成向量并写入索引。
 
 ![RAG 文档处理总链路：上传前半段决定了后半段效果上限](https://oss.javaguide.cn/github/javaguide/ai/rag/rag-document-processing-overall-link.png)
 
@@ -42,6 +42,8 @@ head:
 Embedding 模型和向量库只能处理输入给它们的文本。多栏 PDF 的阅读顺序错乱、表格列关系丢失或 OCR 错字一旦进入索引，检索阶段无法从向量中还原原始结构。
 
 ## 如何选择合适的 Chunking 策略？
+
+先看一条回答需要哪些内容放在一起。上面的产品手册要把表头、单位和每一行数据放在一起，制度文档要尽量保留同一条款的适用条件和例外。结构不明确时，可以先按固定长度切分，再用同一批问题比较不同切法能否找全证据。
 
 ![如何选择合适的切分策略？](https://oss.javaguide.cn/github/javaguide/ai/rag/rag-document-processing-chunking-strategy.png)
 
@@ -93,7 +95,9 @@ Embedding 模型和向量库只能处理输入给它们的文本。多栏 PDF �
 
 ### Parent-Child Chunk：分离召回粒度与阅读粒度
 
-向量检索需要较小、主题聚焦的文本块来提高匹配精度，而生成模型需要包含前置条件和上下文的较长段落。Parent-Child Chunk（父子分块）将这两个目标拆开处理：用约 200–400 Token 的子块（Child Chunk）生成向量并建索引，同时通过 `parent_id` 关联到约 1000–1500 Token 的父块（Parent Chunk）或所属章节；在线检索命中子块后，按 `parent_id` 去重并拉取对应的父块送入 LLM 上下文。
+小片段容易命中具体问题，却可能缺少解释答案所需的前提。可以用小片段检索，命中后再取回它所属的较长段落给模型阅读。这种做法叫**父子分块（Parent-Child Chunk）**。
+
+比如把约 1000～1500 Token 的父块（Parent Chunk）切成约 200～400 Token 的子块（Child Chunk），给子块建向量索引，用 `parent_id` 记下它所属的父块或章节。检索命中多个子块后，按 `parent_id` 去重，同一父块只取一次。
 
 ![子块按 300 Token 建索引，检索命中后依靠 parent_id 取回 1200 Token 的父块作为上下文](./images/rag-document-processing/parent-child-chunks.svg)
 
@@ -109,13 +113,13 @@ Embedding 模型和向量库只能处理输入给它们的文本。多栏 PDF �
 
 ## 什么是语义丢失，为什么会发生？
 
-![语义丢失：上下文依赖关系被切碎](https://oss.javaguide.cn/github/javaguide/ai/rag/rag-document-processing-semantic-loss.webp)
+解析、清洗或切分时，把前置条件、指代对象或结构关系弄丢了，剩下的片段即使字字正确，也可能表达不出原意。这就是**语义丢失**。比如开头的 `标准版 20 7`，数字都在，却看不出各自代表什么。
 
-语义丢失是指原始文档中的前置条件、指代对象或结构关系，在解析、清洗、切分过程中被削弱或剥离，导致单看切分后的 Chunk 无法还原原意。
+![条件和结论被切成两段，检索只找到“需补充凭证”，漏掉了“若为特殊商品”](https://oss.javaguide.cn/github/javaguide/ai/rag/rag-document-processing-semantic-loss.webp)
 
 ### 语义丢失的四类常见场景
 
-1. **条件与结论分离**：一段业务规则前半部分写申请条件，后半部分写审批流程，中间的例外条款“若满足 X，需补充 Y 材料”恰好落在切分边界上，导致前后两个块各自缺失关键约束。
+1. **条件与结论分离**。像图里这样只取回“需补充凭证”，模型就可能以为所有商品都要补凭证。把“若为特殊商品”留在同一段里，再用普通商品和特殊商品各问一次，就能验证适用范围。
 2. **指代与背景丢失**：Chunk 只保留了孤立正文，丢掉了所属章节标题。模型读到“过去三年中该比例持续下降”时，无法判断“该比例”指的是某供应商的不良率还是某业务线的退货率。
 3. **表格行列关系破坏**：多行多列表格被普通文本提取器拉平为一串失去对齐的纯文本，表头、行主键与数值单元格之间的对应关系彻底丢失。
 4. **专有名词截断或断词**：英文 PDF 跨行连字符（如 `micro-\nservice`）、OCR 误识别（如把 `OAuth2` 识别成 `0Auth2`）或硬性按字符切分，把产品型号、接口名或内部代号拆碎，导致向量与关键词检索都无法命中。
@@ -133,9 +137,7 @@ Embedding 模型和向量库只能处理输入给它们的文本。多栏 PDF �
 
 ## 如何处理结构丢失问题？
 
-![结构丢失问题：不同格式，坑完全不一样](https://oss.javaguide.cn/github/javaguide/ai/rag/rag-document-processing-structure-loss.png)
-
-不同文件格式在解析阶段丢失结构的原因各不相同，不能全部交给同一个纯文本提取器。
+先对照原件，找出解析结果丢了哪种关系。多栏 PDF 要核对阅读顺序，Word 要核对标题层级，Excel 要看数值能不能对应到正确的行列和单位。
 
 ### PDF 多栏布局与复杂表格
 
@@ -215,9 +217,11 @@ Excel 的单元格含义由行表头、列表头、合并单元格和 Sheet 名�
 
 ## 如何设计分层校验策略？
 
+上传时查文件，解析后查内容，切分后再抽查拿到的片段能否独立读懂。把检查放在这三步，才能分清信息是在解析时就丢了，还是被切到了另一个片段里。
+
 ![分层校验策略：没有质检的管线，不是生产级管线](https://oss.javaguide.cn/github/javaguide/ai/rag/rag-document-processing-hierarchical-verification-strategy.png)
 
-文件上传成功、解析器没有抛异常，就可以直接入库了吗？假设一份 50 页的 PDF 最后只解析出了 10 个字，显然还得看看是不是扫描件。
+比如一份 50 页的 PDF 只解析出 10 个字，即使上传成功、解析器也没报错，还是得先看看它是不是扫描件。
 
 ### 三道校验关卡
 
@@ -338,13 +342,11 @@ retriever.vectorstore.add_documents([summary])
 
 ## 如何从零搭建文档处理管线？
 
-![如何从零搭一套企业级文档处理管线？](https://oss.javaguide.cn/github/javaguide/ai/rag/rag-document-processing-build-enterprise-document-processing-pipeline-from-scratch.png)
-
-搭建企业文档处理管线时，建议按格式复杂度分阶段推进，不要一开始就在所有文件上叠加高成本的视觉模型：
+先用结构清楚的文档跑通从上传到检索的全过程，拿几道有明确出处的问题核对结果。遇到多栏顺序错乱、表头丢失或图表无法检索时，再按问题补充相应的解析能力。
 
 1. **阶段一（结构化纯文本基线）**：先打通 Markdown、HTML、规范 Word 文档的解析，实现基于标题层级的递归切分，把 `doc_id`、`section_path`、更新时间、权限 ACL 写入 Metadata，跑通基础评测集。
 2. **阶段二（复杂版面 PDF 与表格治理）**：针对多栏 PDF、合并单元格表格和扫描件，接入 Docling、MinerU 或 LlamaParse 等版面感知解析器与 OCR 管线，补齐三层质量校验、超长表头重复拼接与异常文档降级队列。
-3. **阶段三（父子分块与多模态扩展）**：当坏例分析发现细粒度召回与长上下文完整性冲突时，引入 Parent-Child 分块或章节上下文增强；当业务高度依赖流程图、架构图或财报图表时，再按需接入 MLLM 图表描述与 Multi-Vector 检索。
+3. **阶段三（父子分块与多模态扩展）**：如果检索到了关键句，模型却因为缺少上文而答错，引入 Parent-Child 分块或章节上下文增强；当业务高度依赖流程图、架构图或财报图表时，再按需接入 MLLM 图表描述与 Multi-Vector 检索。
 
 ## 总结
 

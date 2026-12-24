@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="296" viewBox="0 0 512 296" role="img" aria-labelledby="voice-tts-playback-title voice-tts-playback-desc" id="voice-tts-playback-root">
+<title id="voice-tts-playback-title">第二句先合成，为什么后播放？</title>
+<desc id="voice-tts-playback-desc">第二句合成先完成，需要等待第一句就绪。后端按句序发送音频，浏览器依次播放第一句和第二句。</desc>
+<defs>
+      <style>#voice-tts-playback-root { --color-paper:   #FAF9F6;
+      --color-ink:     #232A2B;
+      --color-muted:   #4f5d75;
+      --color-accent:  #315570;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace; }
+      #voice-tts-playback-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #voice-tts-playback-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#voice-tts-playback-root .diagram-container { overflow-x: visible; }
+}</style><marker id="voice-tts-playback-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" fill="#315570"/></marker></defs>
+<rect x="0" y="0" width="512" height="296" rx="4" fill="#FAF9F6" stroke="none"/>
+<g font-family="PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B">
+<text x="20" y="38" font-size="25" font-weight="600">第二句先合成，为什么后播放？</text>
+<text x="104" y="76" font-size="19" fill="#535957">时间</text>
+<line x1="158" y1="70" x2="486" y2="70" stroke="#315570" stroke-width="2" marker-end="url(#voice-tts-playback-arrow)"/>
+<line x1="324" y1="87" x2="324" y2="229" stroke="#CFD1CB" stroke-dasharray="3 4"/>
+<text x="20" y="120" font-size="20" font-weight="600">第一句</text>
+<rect x="104" y="93" width="220" height="38" rx="4" fill="#E7EDF2" stroke="none"/>
+<text x="214" y="120" font-size="20" text-anchor="middle">合成</text>
+<text x="20" y="178" font-size="20" font-weight="600">第二句</text>
+<rect x="154" y="151" width="78" height="38" rx="4" fill="#E7EDF2" stroke="none"/>
+<text x="193" y="178" font-size="20" text-anchor="middle">合成</text>
+<rect x="232" y="151" width="92" height="38" rx="4" fill="#F6ECDA" stroke="none"/>
+<text x="278" y="178" font-size="20" text-anchor="middle" fill="#795321">等待</text>
+<text x="20" y="238" font-size="20" font-weight="600">浏览器</text>
+<rect x="324" y="211" width="88" height="38" rx="4" fill="#E9F2EC" stroke="none"/>
+<text x="368" y="238" font-size="19" text-anchor="middle" fill="#315D4A">播第一句</text>
+<rect x="416" y="211" width="80" height="38" rx="4" fill="#E9F2EC" stroke="none"/>
+<text x="456" y="238" font-size="19" text-anchor="middle" fill="#315D4A">播第二句</text>
+<line x1="20" y1="260" x2="492" y2="260" stroke="#CFD1CB" />
+<text x="20" y="285" font-size="19" fill="#535957">条形长度示意先后与重叠，未计实际耗时。</text>
+</g>
+</svg>

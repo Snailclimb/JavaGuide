@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="622" viewBox="0 0 512 622" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">一轮语音面试的消息时序</title>
+  <desc id="desc">浏览器和面试后端共用一条 WebSocket。提交前，浏览器发送音频，后端转给 ASR，并把识别结果作为预览字幕推回。点提交后，后端拿回答和历史请求聊天模型，推送流式文字，把生成的句子交给 TTS，再按顺序把合成的音频发回浏览器播放。</desc>
+  <defs>
+    <marker id="request" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 9 4.5 0 9Z" fill="#315570"/></marker>
+    <marker id="reply" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 9 4.5 0 9Z" fill="#535957"/></marker>
+    <marker id="submit" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 9 4.5 0 9Z" fill="#795321"/></marker>
+  </defs>
+  <style>
+    text { font: 18px "PingFang SC", "Microsoft YaHei", sans-serif; text-anchor: middle; fill: #232A2B; }
+    .actor, .phase { font-size: 20px; font-weight: 600; }
+    .phase { text-anchor: start; }
+    .protocol { font: 600 19px Menlo, Consolas, monospace; fill: #315570; }
+    .lifeline { fill: none; stroke: #BDBEB7; stroke-width: 1.5; stroke-dasharray: 3 5; }
+    .request, .reply, .submit { fill: none; stroke-width: 1.8; }
+    .request { stroke: #315570; marker-end: url(#request); }
+    .reply { stroke: #535957; stroke-dasharray: 5 3; marker-end: url(#reply); }
+    .submit { stroke: #795321; stroke-width: 2.5; marker-end: url(#submit); }
+    .action { paint-order: stroke; stroke: #FAF9F6; stroke-width: 5px; stroke-linejoin: round; }
+    @media (max-width:390px) { text { font-size: 20px; } .actor, .phase { font-size: 21px; } }
+  </style>
+  <rect width="512" height="622" rx="9" fill="#FAF9F6"/>
+  <g fill="#FFFEFA" stroke="#D8D9D1">
+    <rect x="9" y="12" width="76" height="37" rx="6"/><rect x="134" y="12" width="76" height="37" rx="6"/>
+    <rect x="247" y="12" width="61" height="37" rx="6"/><rect x="326" y="12" width="97" height="37" rx="6"/>
+    <rect x="443" y="12" width="60" height="37" rx="6"/>
+  </g>
+  <g class="actors">
+    <text class="actor" x="47" y="38">浏览器</text><text class="actor" x="172" y="38">后端</text>
+    <text class="actor" x="278" y="38">ASR</text><text class="actor" x="375" y="38">聊天模型</text><text class="actor" x="473" y="38">TTS</text>
+  </g>
+  <path class="lifeline" d="M47 49V609 M172 49V609 M278 49V609 M375 49V609 M473 49V609"/>
+  <path d="M47 53v17h125V53" fill="none" stroke="#315570" stroke-width="1.8"/>
+  <rect x="55" y="56" width="109" height="28" rx="5" fill="#E7EDF2"/>
+  <text class="protocol" x="109" y="76">WebSocket</text>
+  <rect x="8" y="95" width="496" height="34" rx="5" fill="#EDF1F3"/>
+  <text class="phase" x="20" y="119">提交前 · 录音期间反复更新字幕</text>
+  <g class="action">
+    <text x="110" y="155">音频 audio</text><text x="225" y="192">音频片段</text>
+    <text x="225" y="229">识别结果</text><text x="110" y="266">字幕 subtitle</text>
+  </g>
+  <path class="request" d="M47 164H170"/><path class="request" d="M172 201H276"/>
+  <path class="reply" d="M278 238H174"/><path class="reply" d="M172 275H49"/>
+  <rect x="8" y="291" width="496" height="36" rx="5" fill="#F6ECDA"/>
+  <text class="phase" x="20" y="316" style="fill:#795321">点击“提交回答” · 开始生成追问</text>
+  <g class="action">
+    <text x="110" y="352" style="fill:#795321;font-weight:600">submit</text>
+    <text x="273" y="391">当前回答和历史</text><text x="273" y="430">流式返回追问</text>
+    <text x="110" y="469">文字 text</text><text x="322" y="508">按句送去合成</text>
+    <text x="322" y="547">返回语音片段</text><text x="110" y="586">audio_chunk</text>
+  </g>
+  <path class="submit" d="M47 361H170"/>
+  <path class="request" d="M172 400H373"/><path class="reply" d="M375 439H174"/>
+  <path class="reply" d="M172 478H49"/><path class="request" d="M172 517H471"/>
+  <path class="reply" d="M473 556H174"/><path class="reply" d="M172 595H49"/>
+</svg>

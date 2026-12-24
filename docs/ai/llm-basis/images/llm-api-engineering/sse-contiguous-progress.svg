@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="196" viewBox="0 0 512 196" role="img" lang="zh-CN" aria-labelledby="replay-title replay-desc">
+  <title id="replay-title">先收到第 14 条，应用的恢复进度是多少？</title>
+  <desc id="replay-desc">第 12 条已显示。第 14 条先到时暂存它，第 13 条仍缺失，应用只能确认到 12。补齐 13 后按顺序显示 13 和 14，连续进度才更新到 14。</desc>
+  <rect width="512" height="196" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" text-anchor="middle" font-weight="550" font-size="16" stroke-linecap="round" stroke-linejoin="round">
+    <g id="head" fill="#4C575B" font-size="15">
+      <text x="66" y="27">收到的事件</text>
+      <text x="248" y="27">按序号排列</text>
+      <text x="445" y="27">应用连续进度</text>
+      <path d="M16 40H496M16 115H496" stroke="#D8D9D1"/>
+    </g>
+    <g id="gap">
+      <text x="66" y="84" font-size="17">14 先到</text>
+      <rect x="126" y="51" width="74" height="53" rx="7" fill="#E3F1EB" stroke="#92BCA9"/>
+      <rect x="211" y="51" width="74" height="53" rx="7" fill="#FFF9F1" stroke="#AE6835" stroke-dasharray="5 4" stroke-width="1.5"/>
+      <rect x="296" y="51" width="74" height="53" rx="7" fill="#E8EFF8" stroke="#A2BBD4"/>
+      <g font-size="19" font-weight="650">
+        <text x="163" y="73" fill="#216A53">12</text>
+        <text x="248" y="73" fill="#974814">13</text>
+        <text x="333" y="73" fill="#315570">14</text>
+      </g>
+      <g font-size="15">
+        <text x="163" y="94" fill="#216A53">已显示</text>
+        <text x="248" y="94" fill="#974814">缺失</text>
+        <text x="333" y="94" fill="#315570">暂存</text>
+      </g>
+      <text data-text-role="key" x="445" y="86" font-size="25" font-weight="700" fill="#974814">12</text>
+    </g>
+    <g id="complete">
+      <text x="66" y="160" font-size="17">补到 13</text>
+      <g fill="#E3F1EB" stroke="#92BCA9">
+        <rect x="126" y="127" width="74" height="53" rx="7"/>
+        <rect x="211" y="127" width="74" height="53" rx="7"/>
+        <rect x="296" y="127" width="74" height="53" rx="7"/>
+      </g>
+      <g fill="#216A53">
+        <g font-size="19" font-weight="650">
+          <text x="163" y="149">12</text>
+          <text x="248" y="149">13</text>
+          <text x="333" y="149">14</text>
+        </g>
+        <g font-size="15">
+          <text x="163" y="170">已显示</text>
+          <text x="248" y="170">已显示</text>
+          <text x="333" y="170">已显示</text>
+        </g>
+        <text data-text-role="key" x="445" y="162" font-size="25" font-weight="700">14</text>
+      </g>
+    </g>
+  </g>
+</svg>

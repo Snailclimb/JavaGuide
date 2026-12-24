@@ -34,7 +34,7 @@ chain = prompt | model | parser
 
 ### Chain 是怎么把几个组件串起来的？
 
-下面以 Python 版 LangChain 1.7.0 为例，配套使用 `langchain-core` 1.9.5 和 LangGraph 1.3.5。
+`|` 先把几个组件按顺序连起来，调用 `invoke` 时，前一个组件的输出才会传给后一个组件。下面以 Python 版 LangChain 1.7.0 为例，配套使用 `langchain-core` 1.9.5 和 LangGraph 1.3.5。
 
 假设商城的订单服务已经查出了用户的订单信息，保存在 `order_info` 里。要让大模型把查询结果整理成一段用户能看懂的话，可以把订单信息交给刚才那条链。
 
@@ -55,11 +55,9 @@ Runnable 提供了 `invoke`、`batch`、`stream` 等方法，分别用于单次�
 
 ### 不同厂商的模型怎么用同一套接口调用？
 
-再看链中间的 `model`。假设我们要告诉模型“只能根据查到的订单信息回答”，再把用户的问题发给它，这两段话能不能拼成一个字符串？
-
-拼在一起当然能发出去。不过，原来哪句话是应用给模型的要求，哪句话是用户说的，就得靠模型自己从这段文字里分辨了。用聊天模型时，可以把前一句放在 `SystemMessage` 里，后一句放在 `HumanMessage` 里。
-
 单独调用 `model.invoke(messages)` 时，LangChain 对应的模型适配器会把这些[消息](https://docs.langchain.com/oss/python/langchain/messages)转换成厂商 API 接受的格式，再把返回结果整理成 `AIMessage`。这样，换了模型，应用仍然可以从 `AIMessage.tool_calls` 里取出工具调用请求。
+
+比如，应用要求模型“只能根据查到的订单信息回答”，用户问“这两笔订单哪一单还没发货”。把两句话拼成一个字符串，模型得自己分辨哪句是应用的要求。用聊天模型时，可以把前一句放在 `SystemMessage` 里，后一句放在 `HumanMessage` 里。
 
 统一了调用方式，模型的能力还是有差别的。比如有的模型能在同一条回复里提出多个工具调用请求，有的模型一次只能提出一个。
 
@@ -106,7 +104,7 @@ Java 项目里用 [Spring AI](./spring-ai.md) 的 `@Tool` 和 `ToolContext` 也�
 
 ### 模型返回了工具名，函数就执行了吗？
 
-现在有位用户想一起查两笔订单。
+**模型给出工具名和参数，只说明它请求调用函数。** 函数有没有执行，还得看谁接到了这条消息。比如，有位用户想一起查两笔订单。
 
 > 订单 A 和 B，哪一单还没发货？
 
@@ -136,9 +134,9 @@ result = agent.invoke(
 
 ### 同一个工具调用两次，结果怎么对应？
 
-假设模型在同一条回复里要求调用两次 `get_order`，第一条请求查 A，第二条查 B。程序并行执行这两次查询，B 先查完了，返回“待发货”。过了一会儿，A 也查完了，返回“已发货”。
+按每次工具调用的 ID 对应。假设模型在同一条回复里要求调用两次 `get_order`，第一条请求查 A，第二条查 B。程序并行执行这两次查询，B 先查完了，返回“待发货”。过了一会儿，A 也查完了，返回“已发货”。
 
-我们故意让查询接口只返回一个 `status` 字段，不返回订单号。**两次调用的工具名一样，模型怎么知道“待发货”说的是哪一单呢？**
+假如查询接口只返回一个 `status` 字段，没有订单号，程序就得把每次查询的 ID 随结果一起交回模型。
 
 先看第一条 `AIMessage` 里的 `tool_calls`，只保留和查询有关的字段。
 
@@ -181,9 +179,9 @@ result = agent.invoke(
 
 ### 工具返回的字典会自动写入 Agent 的状态吗？
 
-`get_order` 返回的是个字典，里面有 `status`。查完订单以后，能直接读 `result["status"]` 吗？
+默认不会。`get_order` 返回的字典里虽然有 `status`，查完订单以后却不能直接读 `result["status"]`。
 
-默认不行。翻一下前面的消息记录就知道了。查 A、查 B 各得到一条 `ToolMessage`，两个订单的状态分别在这两条消息的 `content` 里。Agent 的状态里更新了 `messages`，不会因为[工具返回的字典](https://docs.langchain.com/oss/python/langchain/tools#return-an-object)里有个 `status`，就多出一个同名字段。
+查 A、查 B 各得到一条 `ToolMessage`，两个订单的状态分别在这两条消息的 `content` 里。Agent 的状态里更新了 `messages`，不会因为[工具返回的字典](https://docs.langchain.com/oss/python/langchain/tools#return-an-object)里有个 `status`，就多出一个同名字段。
 
 如果用户选中了订单 B，后面的节点都要用到这个订单号，可以在 Agent 的状态里定义一个 `selected_order_id` 字段，让工具返回 [`Command(update=...)`](https://docs.langchain.com/oss/python/langchain/tools#return-a-command) 来更新它。更新当前图时，还要在 `messages` 里带上与这次调用对应的 `ToolMessage`。
 
@@ -238,6 +236,8 @@ LangChain 提供了 [Middleware（中间件）](https://docs.langchain.com/oss/p
 
 ### 短期记忆和长期记忆有什么区别？
 
+短期记忆让 Agent 在同一个会话里接着聊。希望用户换个会话也能用上原来的偏好，就得把这些信息单独保存，需要时再读回来。这是长期记忆的一种用法。
+
 `create_agent` 创建的 Agent 用 **State（状态）** 保存运行过程中产生的数据。前面我们翻看的 `messages` 就是状态里的一个字段。第一次调用模型得到的工具请求和随后查到的发货状态，都可以在同一次 Agent 运行中交给模型继续使用。
 
 用户再发来一条消息，程序又会调用一次 `agent.invoke`。前面的代码没有配置记忆。如果这次只传“那这一单还能改收货地址吗”，Agent 就拿不到刚才那段对话了。应用可以自己把历史消息一起传进来，也可以给 Agent 配置[检查点保存器 `checkpointer`](./langgraph.md#检查点里保存了什么)，用同一个 `thread_id` 继续对话。框架就能从保存的状态里找回前面的消息。这是 LangChain 实现[短期记忆](https://docs.langchain.com/oss/python/langchain/short-term-memory)的一种方式。
@@ -257,6 +257,8 @@ LangChain 提供了 [Middleware（中间件）](https://docs.langchain.com/oss/p
 现在订单号和规定都有了，**还缺 B 的拣货状态**。即使刚查过，等用户点“修改地址”时，仓库也可能已经开始拣货。最终能不能改，要由订单服务在处理这次修改时判断。
 
 ## 结构化输出能保证模型答对吗？
+
+不能。程序可以检查订单状态是不是约定的几个值之一，却还得查原始订单，才能判断状态有没有填错。
 
 假如客服页面要给每一笔订单显示一个状态标签，我们可以用 Python 的 Pydantic 来描述期望拿到的数据。为了方便说明，这里只考虑两种发货状态。
 

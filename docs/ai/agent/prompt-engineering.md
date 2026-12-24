@@ -44,7 +44,7 @@ Prompt 是提供给大语言模型（LLM）的输入指令，可以包含任务�
 
 ### 为什么要拆成四要素
 
-还是开头的订单查询代码。我们可以把问题问得更具体一些。
+把任务、背景、角色和格式分开看，很容易发现漏掉了哪些条件。开头让模型评审订单查询代码，想让它算出 SQL 条数，还得告诉它订单有几笔、查询会不会走缓存。
 
 ```text
 请从 Java 后端开发者的角度评审这段订单查询代码，重点看数据库访问次数。
@@ -83,13 +83,15 @@ Prompt 是提供给大语言模型（LLM）的输入指令，可以包含任务�
 
 ## 常用提示技巧有哪些？
 
+选哪种技巧，要看模型哪里没答好。评审代码时漏查了循环里的数据库访问，可以把检查拆成几步。已经找对了问题，输出格式却不统一，就给一份合格的示例，或直接约定字段和类型。
+
 ![六大核心技巧](https://oss.javaguide.cn/github/javaguide/ai/context-engineering/prompt-six-core-techniques.svg)
 
 ### 角色扮演
 
-把前面的“请从 Java 后端开发者的角度评审”改成“你是一位有 10 年经验的 Java 架构师”，模型就能发现更多问题吗？
+角色能提示模型从哪个角度看问题。把“请从 Java 后端开发者的角度评审”改成“你是一位有 10 年经验的 Java 架构师”，检查范围却没有变得更具体。
 
-大家可以试一下。假如你的目的是排查慢 SQL，直接告诉它重点关注循环查库、索引使用和锁竞争，回答就有了明确的检查范围。“10 年经验”这几个字可没法补上缺失的执行计划。
+假如目的是排查慢 SQL，直接告诉模型重点关注循环查库、索引使用和锁竞争，回答就有了明确的检查范围。“10 年经验”这几个字也补不上缺失的执行计划。
 
 ### 思维链（Chain-of-Thought，CoT）
 
@@ -138,7 +140,9 @@ Zero-shot CoT 最简单，直接加一句“请给出关键步骤后再回答”
 
 ### 少样本学习
 
-提取人名、年龄、职业时，只说“输出 JSON”还没有规定字段名和类型。给出一组输入与输出，模型就能看到 `name`、`age`、`occupation` 应该如何填写：
+只靠文字很难讲清输出要求时，可以先给模型看几组输入和期望的输出，再让它照着处理新样本。这种写法叫少样本提示（Few-shot Prompting）。
+
+比如，提取人名、年龄、职业时，只说“输出 JSON”还没有规定字段名和类型。下面只给一组示例（One-shot），让模型看到 `name`、`age`、`occupation` 应该如何填写。
 
 ```text
 请从文本中提取人名、年龄、职业，输出 JSON 格式。
@@ -157,6 +161,8 @@ Zero-shot CoT 最简单，直接加一句“请给出关键步骤后再回答”
 示例数量没有通用的“超过 3 个就收益下降”的界限。[Anthropic 官方文档](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#use-examples-effectively)强调相关性、多样性和清楚的结构。可以从少量典型样例开始，根据错误类型补充；内容重复却不能改善测试结果的示例，会额外占用 Token。
 
 ### 任务分解
+
+如果最终结果有误，光看答案却找不到原因，可以把任务拆成几步，分别检查每一步的输出。
 
 ![任务分解](https://oss.javaguide.cn/github/javaguide/ai/context-engineering/task-decomposition.svg)
 
@@ -186,9 +192,11 @@ BabyAGI 这类架构里，则会把任务拆给几个不同 Agent：
 
 ### 结构化输出
 
+结构化输出让程序能按约定的字段和类型读取模型的回答。比如，题库系统拿到面试题之后，可以分别把题目、类型、分类和追问存进对应的字段。
+
 ![结构化输出格式对比](https://oss.javaguide.cn/github/javaguide/ai/context-engineering/structured-output-formats.svg)
 
-程序要读取模型结果时，先确定字段名、类型和允许的取值。例如下面的 `QuestionListDTO` 约定返回 `questions` 列表，每项包含题目、类型、分类和追问。
+先把程序需要的数据结构定义好。下面用 `QuestionListDTO` 表示一份题单，`questions` 列表的每一项对应一道题。
 
 以 Spring AI 为例，我们可以用 `BeanOutputConverter` 生成格式说明，通过 `getFormat()` 取出来，拼接到系统提示词中。
 
@@ -413,6 +421,8 @@ Prompt Injection 和 Jailbreak 有重叠，不能只按输入来源划分。前�
 
 ### 三层防护
 
+即使模型把邮件里的一句话当成了操作指令，也要让程序有机会拦下来。设计防护措施时，先限定任务能用哪些工具，再把外部内容和应用指令分开，执行前还要核对权限。
+
 ![prompt-injection-protection-three-layer-defense-in-depth-system](https://oss.javaguide.cn/github/javaguide/ai/context-engineering/prompt-injection-protection-three-layer-defense-in-depth-system.svg)
 
 邮件总结任务只需要读取邮件，就没有必要给它数据库删除权限。工具清单、API Key 和数据库账号都应按这个任务配置；需要运行代码时，再通过正确配置的 Docker 或 WebAssembly 沙箱限制可访问的资源。
@@ -456,11 +466,9 @@ Prompt Injection 和 Jailbreak 有重叠，不能只按输入来源划分。前�
 
 ### 提示词路由
 
-多 Agent 或多模块协作时，一个 Prompt 很难处理所有任务。
+客服收到“发票怎么改”，可以先查规定。收到“发票申请到哪一步了”，就得查申请记录。同样提到发票，这两次需要的资料和工具并不一样。
 
-提示词路由（Prompt Routing）先识别请求类型，再选择对应的检索、分析或诊断链路。
-
-比如：
+程序先识别请求类型，再选择对应的提示词、检索方式或工具。这个过程叫提示词路由（Prompt Routing）。其他任务也可以这样分。
 
 - 没有业务系统上下文的问题，直接回复
 - 基础知识问题，走文档检索加 QA 模型
@@ -484,6 +492,8 @@ RAG 把检索到的材料放入上下文，模型据此回答。提示词可以�
 查询返回的 `order_id` 还要能用于后续调用。字段名称、含义和类型应保持一致，避免模型把展示单号当成内部主键。返回值可以只包含当前任务需要的状态和标识，不必附上整份业务记录。工具粒度与返回内容的取舍可参考 [Anthropic 的工具设计说明](https://www.anthropic.com/research/writing-tools-for-agents)，MCP 的具体接入见 [MCP 详解](./mcp.md)。
 
 ## 用回归集维护 Prompt
+
+改一句 Prompt，可能补上了这次漏掉的字段，却让以前答对的例子出了错。把有代表性的输入和预期结果存成一组测试用例，每次修改后重跑，就能发现这种变化。
 
 前面提到，模型有时会漏掉职业字段。假设我们要求“只提取原文明确说明的当前职业，没提到就返回 `null`”，至少要用下面几种输入试一下。
 
