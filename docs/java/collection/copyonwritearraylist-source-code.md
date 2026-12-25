@@ -232,6 +232,41 @@ public E remove(int index) {
 }
 ```
 
+### 修改元素
+
+`CopyOnWriteArrayList` 在修改元素时也会使用写时复制。
+
+```java
+/**
+ * 将列表中的指定位置替换为指定元素
+ *
+ * @throws IndexOutOfBoundsException {@inheritDoc}
+ */
+public E set(int index, E element) {
+    final ReentrantLock lock = this.lock;
+    lock.lock();
+    try {
+        Object[] elements = getArray();
+        E oldValue = get(elements, index);
+
+        if (oldValue != element) {
+            int len = elements.length;
+            Object[] newElements = Arrays.copyOf(elements, len);
+            newElements[index] = element;
+            setArray(newElements);
+        } else {
+            // 并非完全等同于“无操作”（no-op）；它确保了 volatile 写入语义。
+            setArray(elements);
+        }
+        return oldValue;
+    } finally {
+        lock.unlock();
+    }
+}
+```
+
+修改元素时会判断一下指定位置处的原元素 `oldValue` 与新元素 `element` 是否等价；如果等价，那么不会进行复制，而是直接调用 `setArray(elements)` .
+
 ### 判断元素是否存在
 
 `CopyOnWriteArrayList` 提供了两个用于判断指定元素是否在列表中的方法：
