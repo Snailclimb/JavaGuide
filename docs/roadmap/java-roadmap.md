@@ -14,7 +14,7 @@ head:
 
 ## Java 后端学习路线概览
 
-如果你是零基础，我建议先学 [Java 基础和集合](#java-基础)，接着学 [MySQL](#mysql) 和 JDBC，再学 [Spring Boot](#常用框架) 和 [MyBatis](#mybatis)。**不用等到学完并发和 JVM 才开始做项目。**
+如果你是零基础，我建议先学 [Java 基础和集合](./java-roadmap.md#java-基础)，接着学 [MySQL](./java-roadmap.md#mysql) 和 JDBC，再学 [Spring Boot](./java-roadmap.md#常用框架) 和 [MyBatis](./java-roadmap.md#mybatis)。**不用等到学完并发和 JVM 才开始做项目。**
 
 [IDEA](#idea)、[Git](#git)、[Maven](#maven) 这些工具平时写代码就会用到，边用边学就行。等到要部署项目了，再花点时间熟悉 [Linux](#linux) 和 [Docker](#docker)。
 

@@ -509,7 +509,7 @@ Carlini 后来在 [Building a C compiler with a team of parallel Claudes](https:
 | 大：跨模块重构、新子系统   | 主 Agent + Sub-agent                                 | 搜索、审查、日志分析交给子代理                  |
 | 超大：长期迭代或独立系统   | 多 Agent + handoff / Reset，或连续会话 + AutoCompact | 阶段切换写 handoff，是否 Reset 取决于模型和任务 |
 
-`/compact`、Sub-agent、`/context` 的命令细节，可以看之前的 [Claude Code 使用指南](https://javaguide.cn/ai-coding/claudecode-tips.html "Claude Code 使用指南") 和 [Claude Code 核心命令详解](https://javaguide.cn/ai-coding/claudecode-commands.html "Claude Code 核心命令详解")。
+`/compact`、Sub-agent、`/context` 的命令细节，可以看之前的 [Claude Code 使用指南](../practices/claudecode-tips.md "Claude Code 使用指南") 和 [Claude Code 核心命令详解](../practices/claudecode-commands.md "Claude Code 核心命令详解")。
 
 我一般不会等 AutoCompact 贴线才动。`/context` 到七成左右，或者已经出现重复搜索、忘约束的苗头时，手动 `/compact` 并告诉它要保留什么，摘要器手里会有更清楚的重点。等系统被动触发，窗口里往往已经混进旧日志、旧判断和一堆临时探索结果。
 

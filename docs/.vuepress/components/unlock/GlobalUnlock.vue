@@ -64,6 +64,14 @@ function closeDialog() {
   pendingHeading = null;
 }
 
+function findHiddenHeading(hash: string) {
+  if (!boundary || !hash) return null;
+  const heading = document.getElementById(tryDecodeURIComponent(hash.slice(1)));
+  if (!heading || !content?.contains(heading)) return null;
+  const position = boundary.compareDocumentPosition(heading);
+  return position & Node.DOCUMENT_POSITION_FOLLOWING ? heading : null;
+}
+
 function handleTocClick(event: MouseEvent) {
   if (
     !boundary ||
@@ -82,12 +90,8 @@ function handleTocClick(event: MouseEvent) {
   );
   if (!link || link.target === "_blank") return;
 
-  const heading = document.getElementById(
-    tryDecodeURIComponent(link.hash.slice(1)),
-  );
-  if (!heading || !content?.contains(heading)) return;
-  const position = boundary.compareDocumentPosition(heading);
-  if (!(position & Node.DOCUMENT_POSITION_FOLLOWING)) return;
+  const heading = findHiddenHeading(link.hash);
+  if (!heading) return;
 
   // 让主题继续收起移动端目录，等验证通过后再执行锚点跳转。
   event.preventDefault();
@@ -111,7 +115,9 @@ function detach() {
 }
 
 async function reveal() {
-  const heading = pendingHeading;
+  // 从摘要直接进入预览区之后的章节时，阅读全文后继续定位到原锚点。
+  const heading =
+    pendingHeading ?? findHiddenHeading(router.currentRoute.value.hash);
   detach();
   if (!heading) return;
 

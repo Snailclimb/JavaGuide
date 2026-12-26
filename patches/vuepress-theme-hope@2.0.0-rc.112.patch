@@ -9,3 +9,15 @@ diff --git a/dist/node/index.js b/dist/node/index.js
 +      if (to.path === _from.path && to.hash !== _from.hash && to.fullPath !== _from.fullPath)
 +        return false;
        if (to.hash) return { el: to.hash };
+diff --git a/dist/Blog-DkYczXV8.js b/dist/Blog-DkYczXV8.js
+--- a/dist/Blog-DkYczXV8.js
++++ b/dist/Blog-DkYczXV8.js
+@@ -371,1 +371,1 @@
+-					if (event.target?.matches("summary")) return;
++					if (event.target?.closest("summary, .vp-article-excerpt a[href]")) return;
+diff --git a/dist/client/components/blog/ArticleItem.js b/dist/client/components/blog/ArticleItem.js
+--- a/dist/client/components/blog/ArticleItem.js
++++ b/dist/client/components/blog/ArticleItem.js
+@@ -38,1 +38,1 @@
+-                    if (event.target?.matches("summary"))
++                    if (event.target?.closest("summary, .vp-article-excerpt a[href]"))

@@ -73,7 +73,7 @@ RPC 示意图如下：
 - [微服务面试题总结](https://javaguide.cn/distributed-system/microservices-interview-questions.html)
 - [RPC 基础常见面试题总结](https://javaguide.cn/distributed-system/rpc/rpc-intro.html)
 - [Dubbo 常见面试题总结](https://javaguide.cn/distributed-system/rpc/dubbo.html)
-- [HTTP 和 RPC 有什么区别？](https://javaguide.cn/distributed-system/rpc/http&rpc.html)
+- [HTTP 和 RPC 有什么区别？](../cs-basics/network/http-vs-rpc.md)
 - [API 网关基础知识总结](https://javaguide.cn/distributed-system/api-gateway.html)
 - [Spring Cloud Gateway 常见问题总结](https://javaguide.cn/distributed-system/spring-cloud-gateway-questions.html)
 

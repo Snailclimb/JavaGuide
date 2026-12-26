@@ -19,7 +19,7 @@ head:
 
 如果你没在对话里提过签收时间，程序也没查过订单或物流，模型说得再肯定，这个日期也信不得。要让客服答对，得给它提供这笔订单的物流信息。
 
-在这个例子里，[大语言模型](#llm)可以理解问题、组织回答，[工具调用](./llm-basis/structured-output-function-calling.md#function-calling-到底调用了什么)可以帮应用查物流。如果用户追问“签收后多久能退”，还可以通过 [RAG](#什么是-rag) 查商城的退货政策。至于先查什么、信息不够时要不要追问，可以由程序规定，也可以交给 [Agent](#什么是-agent) 判断。
+在这个例子里，[大语言模型](./ai-core-concepts.md#llm)可以理解问题、组织回答，[工具调用](./llm-basis/structured-output-function-calling.md#function-calling-到底调用了什么)可以帮应用查物流。如果用户追问“签收后多久能退”，还可以通过 [RAG](./ai-core-concepts.md#什么是-rag) 查商城的退货政策。至于先查什么、信息不够时要不要追问，可以由程序规定，也可以交给 [Agent](./ai-core-concepts.md#什么是-agent) 判断。
 
 第一次接触这些概念的同学可以按顺序看，遇到不熟悉的名词也可以直接点目录。每一部分都附了相应的详细文章。
 

@@ -31,7 +31,7 @@ head:
 
 这篇文章主要讲 Claude Code Skills 的技术实现和运行方式。我会参考社区源码分析材料看实现细节，但当前用法以官方文档和 changelog 为准。
 
-如果你想先系统了解 Agent Skills 和 Prompt、MCP、Function Calling 的区别，可以看我之前写的 [Agent Skills 是什么？和 Prompt、MCP 到底差在哪？](https://javaguide.cn/ai/agent/skills.html)。如果更关心有哪些现成 Skill 值得装，可以直接看 [AI 编程必备 Skills 推荐：TDD、代码审查、网页自动化与 MCP 实战](https://javaguide.cn/ai-coding/programmer-essential-skills.html)。
+如果你想先系统了解 Agent Skills 和 Prompt、MCP、Function Calling 的区别，可以看我之前写的 [Agent Skills 是什么？和 Prompt、MCP 到底差在哪？](https://javaguide.cn/ai/agent/skills.html)。如果更关心有哪些现成 Skill 值得装，可以直接看 [AI 编程 Skills 选型清单：需求澄清、TDD、代码审查与 UI 设计](../practices/programmer-essential-skills.md)。
 
 ## Skills 解决了什么问题
 
