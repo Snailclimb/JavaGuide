@@ -9,8 +9,6 @@ tag:
 sidebar: false
 ---
 
-<!-- @include: @small-advertisement.snippet.md -->
-
 同样是“检索不到答案”，有可能是文档压根儿没入库，也有可能是正确的段落排在第 6 名，程序只取了前 5 名。面试时如果只说“我们加了重排”，面试官可能还会问你是怎么确定问题出在排序上的。
 
 我建议大家复习的时候，先试着自己回答，再对照文中的例子，看看哪一步还没弄明白。
@@ -49,4 +47,4 @@ sidebar: false
 - [RAG 专题](../rag/)
 - [AI 系统设计专题](../system-design/)
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

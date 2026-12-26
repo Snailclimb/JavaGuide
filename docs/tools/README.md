@@ -15,8 +15,6 @@ head:
       content: 开发工具,Maven,Gradle,Git,GitHub,Docker,IDEA,依赖管理,项目构建,版本控制,容器化部署,后端开发
 ---
 
-<!-- @include: @small-advertisement.snippet.md -->
-
 这份 **开发工具知识体系** 面向后端学习和日常开发，围绕“项目构建 -> 依赖管理 -> 版本控制 -> 协作提效 -> 容器化交付”的顺序整理本站开发工具相关文章。
 
 开发工具不只是会敲几个命令，更重要的是理解它们在团队协作、工程规范、环境一致性和交付效率中的作用。
@@ -89,4 +87,4 @@ head:
 - [Spring&Spring Boot](../system-design/framework/spring/)
 - [开源项目](../open-source-project/)
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

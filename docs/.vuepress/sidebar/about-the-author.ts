@@ -27,7 +27,15 @@ export const aboutTheAuthor = arraySidebar([
       "deprecated-java-technologies",
       "my-article-was-stolen-and-made-into-video-and-it-became-popular",
       "dog-that-copies-other-people-essay",
-      "zhishixingqiu-two-years",
+    ],
+  },
+  {
+    text: "项目与会员",
+    icon: ICONS.PROJECT,
+    collapsible: false,
+    children: [
+      { text: "CGuide 介绍与会员权益", link: "cguide" },
+      { text: "知识星球介绍（历史版）", link: "zhishixingqiu-two-years" },
     ],
   },
 ]);

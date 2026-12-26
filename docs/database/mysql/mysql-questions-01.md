@@ -595,11 +595,11 @@ MySQL 5.6 开始，查询缓存已默认禁用。MySQL 8.0 开始，已经不再
 
 ## ⭐️MySQL 日志
 
-上诉问题的答案可以在[《Java 面试指北》(付费，点击链接领取优惠卷)](https://javaguide.cn/zhuanlan/java-mian-shi-zhi-bei.html) 的 **「技术面试题篇」** 中找到。
+先看 [MySQL 三大日志详解](./mysql-logs.md)，弄清楚 redo log、binlog 和 undo log 各自记录了什么。相关面试题和答案收录在[《Java 面试指北》](../../zhuanlan/java-mian-shi-zhi-bei.md)里。
 
 ![《Java 面试指北》技术面试题篇](https://oss.javaguide.cn/javamianshizhibei/technical-interview-questions.png)
 
-文章地址：<https://www.yuque.com/snailclimb/mf2z3k/zr4kfk> （密码获取：<https://t.zsxq.com/avfM0>）。
+已有阅读权限的同学可以查看[语雀原文](https://www.yuque.com/snailclimb/mf2z3k/zr4kfk)和[原帖中的访问密码](https://t.zsxq.com/avfM0)。
 
 ## ⭐️MySQL 事务
 
@@ -965,11 +965,11 @@ MySQL 提供了两个方法来处理 ip 地址
 
 ### 有哪些常见的 SQL 优化手段？
 
-[《Java 面试指北》(付费)](https://javaguide.cn/zhuanlan/java-mian-shi-zhi-bei.html) 的 **「技术面试题篇」** 有一篇文章详细介绍了常见的 SQL 优化手段，非常全面，清晰易懂！
+可以先看[常见 SQL 优化手段总结](../../high-performance/sql-optimization.md)。我也在[《Java 面试指北》](../../zhuanlan/java-mian-shi-zhi-bei.md)里整理了相关面试题。
 
 ![常见的 SQL 优化手段](https://oss.javaguide.cn/javamianshizhibei/javamianshizhibei-sql-optimization.png)
 
-文章地址：https://www.yuque.com/snailclimb/mf2z3k/abc2sv （密码获取：<https://t.zsxq.com/avfM0>）。
+已有阅读权限的同学可以查看[语雀原文](https://www.yuque.com/snailclimb/mf2z3k/abc2sv)和[原帖中的访问密码](https://t.zsxq.com/avfM0)。
 
 ### 如何分析 SQL 的性能？
 
@@ -1091,4 +1091,4 @@ MySQL 性能优化是一个系统性工程，涉及多个方面，在面试中�
 - 深入剖析 MySQL 自增锁：<https://juejin.cn/post/6968420054287253540>
 - 在数据库中不可重复读和幻读到底应该怎么分？：<https://www.zhihu.com/question/392569386>
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

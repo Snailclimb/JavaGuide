@@ -96,7 +96,7 @@ head:
 
 RocketMQ、 Kafka、Pulsar、QMQ 都提供了事务相关的功能。事务允许事件流应用将消费，处理，生产消息整个过程定义为一个原子操作。
 
-详细介绍可以查看 [分布式事务详解(付费)](https://javaguide.cn/distributed-system/distributed-transaction.html) 这篇文章。
+想了解本地消息表和事务消息是怎么解决数据一致性问题的，可以看[分布式事务解决方案详解](../../distributed-system/distributed-transaction.md)。
 
 ![分布式事务详解 - MQ事务](https://oss.javaguide.cn/github/javaguide/csdn/07b338324a7d8894b8aef4b659b76d92.png)
 
@@ -372,4 +372,4 @@ Pulsar 更新记录（可以直观看到项目是否还在维护）：<https://g
 - KRaft: Apache Kafka Without ZooKeeper：<https://developer.confluent.io/learn/kraft/>
 - 消息队列的使用场景是什么样的？：<https://mp.weixin.qq.com/s/4V1jI6RylJr7Jr9JsQe73A>
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

@@ -10,8 +10,6 @@ head:
       content: 数据库,数据库管理系统,DBMS,数据库系统,DBA,SQL,DDL,DML,数据模型,关系型数据库,主键,外键,ER图
 ---
 
-<!-- @include: @small-advertisement.snippet.md -->
-
 数据库知识基础，这部分内容一定要理解记忆。虽然这部分内容只是理论知识，但是非常重要，这是后面学习 MySQL 数据库的基础。PS: 这部分内容由于涉及太多概念性内容，所以参考了维基百科和百度百科相应的介绍。
 
 ## 什么是数据库, 数据库管理系统, 数据库系统, 数据库管理员?
@@ -362,4 +360,4 @@ Tips：你应该更多地关注在使用场景上，而不是执行效率。
 - <https://www.zhihu.com/question/24696366/answer/29189700>
 - <https://blog.csdn.net/bieleyang/article/details/77149954>
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

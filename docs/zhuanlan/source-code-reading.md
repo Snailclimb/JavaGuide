@@ -1,28 +1,28 @@
 ---
-title: Java 必读源码系列 | Dubbo + Netty + Spring Boot 源码解析
-description: Java 主流框架源码解析专栏，涵盖 Dubbo、Netty、Spring Boot 等框架的源码深入解读，助力后端开发者理解底层原理与设计思想。
-category: 知识星球
+title: Java 必读源码系列 | Dubbo、Netty 与 Spring Boot
+description: 从一次远程调用、一次消息解码和一个 Bean 的注册入手，阅读 Dubbo 2.6.x、Netty 4.x 和 Spring Boot 2.1 源码。
+category: 源码阅读
 star: true
 head:
   - - meta
     - name: keywords
-      content: Java源码,源码解析,Dubbo源码,Netty源码,Spring Boot源码,框架源码,源码阅读,Java源码学习,开源框架源码
+      content: Java源码,源码解析,Dubbo源码,Netty源码,Spring Boot源码,框架源码,源码阅读
 ---
 
-## 介绍
+《Java 必读源码系列》是我在 JavaGuide 知识星球整理的源码阅读笔记。[CGuide 年度会员和永久会员](../about-the-author/cguide.md#如何开通-javaguide-会员)都可以加我微信领取完整版。我的微信在会员中心，添加时请备注“网站会员”。
 
-**《Java 必读源码系列》** 是我的[知识星球](../about-the-author/zhishixingqiu-two-years.md)的一个内部小册，目前已经整理了 Dubbo 2.6.x、Netty 4.x、Spring Boot 2.1 等框架/中间件的源码。后续还会整理更多值得阅读的优质源码，持续完善中。
+已经在知识星球获得永久阅读权的同学，仍可通过原渠道阅读。加入过星球的同学还可以[领取 CGuide 老球友权益](../about-the-author/cguide.md#老球友如何领取权益)。
 
-结构清晰，内容详细，非常适合想要深入学习框架/中间件源码的同学阅读。
+## 从哪里开始读？
+
+第一次看框架源码，我建议先找一个能跑起来的例子。给自己提一个能用断点验证的问题，跟着一次调用走完，再回头看涉及的类各自负责什么。
+
+- **Dubbo 2.6.x**。调用一个接口方法时，客户端怎么选出服务提供者？先看 [Dubbo 的服务引用与负载均衡](../distributed-system/rpc/dubbo.md)，再从代理对象跟到实际发出请求的位置。
+- **Netty 4.x**。同一条连接连续发来两条消息，接收端一次只读到半条怎么办？可以结合[手写 RPC 框架](./handwritten-rpc-framework.md)，观察解码器什么时候会把消息交给下一个 Handler。
+- **Spring Boot 2.1**。为什么自己定义了一个 Bean，框架就不再创建默认的那个？先看 [Spring Boot 自动装配原理](../system-design/framework/spring/spring-boot-auto-assembly-principles.md)，再比较添加自定义 Bean 前后的条件匹配结果。
 
 ## 内容概览
 
-![](https://oss.javaguide.cn/xingqiu/image-20220621091832348.png)
+![《Java 必读源码系列》目录](https://oss.javaguide.cn/xingqiu/image-20220621091832348.png)
 
-<!-- @include: @planet2.snippet.md -->
-
-## 更多专栏
-
-除了《Java 必读源码系列》之外，我的知识星球还有 [《Java 面试指北》](https://mp.weixin.qq.com/s?__biz=Mzg2OTA0Njk0OA==&mid=2247536358&idx=2&sn=a6098093107d596d3c426c9e71e871b8&chksm=cea1012df9d6883b95aab61fd815a238c703b2d4b36d78901553097a4939504e3e6d73f2b14b&token=710779655&lang=zh_CN#rd)、[《后端面试高频系统设计&场景题》](https://mp.weixin.qq.com/s?__biz=Mzg2OTA0Njk0OA==&mid=2247536451&idx=1&sn=5eae2525ac3d79591dd86c6051522c0b&chksm=cea10088f9d6899e0aee4146de162a6de6ece71ba4c80c23f04d12b1fd48c087a31bc7d413f4&token=710779655&lang=zh_CN#rd)、[《手写 RPC 框架》](./handwritten-rpc-framework.md)等多个专栏。进入星球之后，统统都可以免费阅读。
-
-![](https://oss.javaguide.cn/xingqiu/image-20220211231206733.png)
+阅读时先核对依赖版本。比如跟着 Spring Boot 2.1 的笔记找自动配置入口，换到新版本时，配置文件的位置和加载过程都可能有变化。找不到同名类或方法时，先切回笔记对应的版本跑通示例，再对照自己项目里的实现。

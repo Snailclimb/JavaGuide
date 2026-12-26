@@ -117,7 +117,7 @@ Superpowers 用一套完整方法覆盖开发过程，[mattpocock/skills](https:
 
 ## 我用 grilling 澄清了一次真实需求
 
-这个案例来自我的开源项目 [《SpringAI 智能面试平台》（2.0 版本已开源）](https://javaguide.cn/zhuanlan/interview-guide.html)。当时我准备把模拟面试和知识库打通，给 `grilling` 的任务也很直接：帮我把这件事想清楚。
+这个案例来自我的开源项目 [AI 模拟面试 2.0](../../zhuanlan/interview-guide.md)。当时我准备把模拟面试和知识库打通，给 `grilling` 的任务也很直接：帮我把这件事想清楚。
 
 现有实现比我预想的更接近“打通”：知识库面试和普通模拟面试都在使用 `InterviewSession`，作答、评估和部分前端页面也已经复用。这次没有必要先改底层，得先确定首期产品范围。
 

@@ -11,8 +11,6 @@ head:
       content: Java开源项目,Java实战项目,Java项目推荐,Java技术教程,Java系统设计项目,Java工具库,开源项目推荐,后端项目,简历项目
 ---
 
-<!-- @include: @small-advertisement.snippet.md -->
-
 这份 **Java 开源项目精选** 面向 Java 后端学习、项目实战和工具选型，整理 GitHub 和 Gitee 上仍在维护的 Java/JVM 项目。
 
 项目数量不是越多越好。这里更看重代码活跃度、文档质量和可运行性，也会尽量说明项目适合解决什么问题。欢迎在 [JavaGuide Issues 区](https://github.com/Snailclimb/JavaGuide/issues) 推荐你认可的项目。
@@ -60,6 +58,6 @@ head:
 - [分布式系统知识体系](../distributed-system/)
 - [高性能系统知识体系](../high-performance/)
 - [技术书籍精选](../books/)
-- [星球专属优质专栏](../zhuanlan/)
+- [实战项目与面试专栏](../zhuanlan/)
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

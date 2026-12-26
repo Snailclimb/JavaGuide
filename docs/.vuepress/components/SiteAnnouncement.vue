@@ -3,10 +3,10 @@
     <strong><span aria-hidden="true">🎉</span>{{ announcement.label }}</strong>
     <template v-for="(item, index) in announcement.links" :key="item.link">
       <span v-if="index" class="separator" aria-hidden="true">·</span>
-      <RouteLink :to="item.link" :aria-label="item.text">
+      <AutoLink class="no-external-link-icon" :config="item">
         <span class="full-label">{{ item.text }}</span>
         <span class="short-label">{{ item.shortText }}</span>
-      </RouteLink>
+      </AutoLink>
     </template>
     <button type="button" aria-label="关闭公告" @click="dismiss">
       <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
@@ -23,7 +23,7 @@
 
 <script setup lang="ts">
 import { onMounted, onUnmounted } from "vue";
-import { RouteLink } from "vuepress/client";
+import { AutoLink } from "vuepress/client";
 import { announcement, dismissalKey } from "../announcement.js";
 
 let timer: number | undefined;
@@ -129,10 +129,11 @@ onUnmounted(() => {
     font-weight: 650;
   }
 
-  a {
+  a.auto-link {
     display: inline-flex;
     align-items: center;
     height: 100%;
+    padding-inline: 0;
     color: inherit;
     text-decoration: none;
 
@@ -200,6 +201,10 @@ onUnmounted(() => {
     button {
       inset-inline-end: 2px;
     }
+  }
+
+  @media (max-width: 349px) {
+    padding-inline-end: 32px;
   }
 }
 </style>

@@ -10,8 +10,6 @@ head:
       content: ThreadLocal,线程池,Executor框架,Future,CompletableFuture,并发工具类,并发容器,并发面试题
 ---
 
-<!-- @include: @article-header.snippet.md -->
-
 ## ThreadLocal
 
 ### ThreadLocal 有什么用？
@@ -983,9 +981,7 @@ CPU 密集型简单理解就是利用 CPU 计算能力的任务比如你在内�
 
 ![动态配置线程池参数最终效果](https://oss.javaguide.cn/github/javaguide/java/concurrent/meituan-dynamically-configuring-thread-pool-parameters.png)
 
-还没看够？我在[《后端面试高频系统设计&场景题》](https://javaguide.cn/zhuanlan/back-end-interview-high-frequency-system-design-and-scenario-questions.html)中详细介绍了如何设计一个动态线程池，这也是面试中常问的一道系统设计题。
-
-![《后端面试高频系统设计&场景题》](https://oss.javaguide.cn/xingqiu/back-end-interview-high-frequency-system-design-and-scenario-questions-fengmian.png)
+可以做个缩容实验。先让队列里积压 6 个任务，再把容量从 8 调到 4，观察已入队的任务能否执行完，以及队列什么时候能接受新任务。
 
 如果我们的项目也想要实现这种效果的话，可以借助现成的开源项目：
 
@@ -1580,4 +1576,4 @@ public int await() throws InterruptedException, BrokenBarrierException {
 - Java 并发之 AQS 详解：<https://www.cnblogs.com/waterystone/p/4920797.html>
 - Java 并发包基石-AQS 详解：<https://www.cnblogs.com/chengxiao/archive/2017/07/24/7141160.html>
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

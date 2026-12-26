@@ -10,8 +10,6 @@ head:
       content: JWT是什么,JWT解析,JWT Token,JWT鉴权,JSON Web Token,Token认证,无状态,Header Payload Signature,签名算法,登录鉴权,CSRF
 ---
 
-<!-- @include: @article-header.snippet.md -->
-
 ## JWT 是什么？
 
 JWT（JSON Web Token）是 [RFC 7519](https://datatracker.ietf.org/doc/html/rfc7519) 定义的一种紧凑、URL 安全的声明表示格式。登录成功后，服务端可以把用户标识、权限范围和过期时间等声明写入 JWT；客户端在后续请求中携带它，服务端验证签名和相关声明后再决定是否放行。
@@ -177,4 +175,4 @@ HMACSHA256(
 6. 根据客户端类型选择安全的令牌存储方式，限制令牌有效期、权限范围和接收方；高风险场景还要考虑撤销、重放检测或发送者约束。
 7. 密钥必须妥善保管并支持轮换。更完整的安全要求可以参考 [RFC 8725：JSON Web Token Best Current Practices](https://www.rfc-editor.org/rfc/rfc8725.html)。
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

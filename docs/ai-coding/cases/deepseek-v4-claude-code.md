@@ -8,8 +8,6 @@ head:
       content: DeepSeek V4,Claude Code,AI编程,代码审计,Agent Coding,V4-Pro,V4-Flash
 ---
 
-<!-- @include: @article-header.snippet.md -->
-
 2026 年 4 月 24 日，DeepSeek 发布并开源了 V4 Preview。技术报告和社区测试很多，但我更关心它放进真实代码库后的表现。
 
 开源模型在对话和写作上已经做得相当成熟，各家你追我赶，迭代速度肉眼可见。但 Agent Coding 是另一回事。
@@ -186,9 +184,13 @@ Flyway 是 Java 生态中最成熟的数据库迁移方案之一，用文件命�
 
 这个案例里的结论很具体：Spring Boot 4.x 集成 Flyway 时，应使用对应的官方 Starter，不能只引入 `flyway-core` 就假定迁移会自动执行。其他第三方库是否需要独立 Starter，要分别查对应版本的 Spring Boot 文档，不能由这个案例一概而论。
 
-## 实战三：AI 面试平台对接 DeepSeek
+<!-- markdownlint-disable-next-line MD033 -->
 
-我们的 AI 智能面试辅助平台目前已经新增了多模型切换和配置功能，DeepSeek 也已经支持了。
+<span id="实战三-ai-面试平台对接-deepseek"></span>
+
+## 实战三：AI 模拟面试 2.0 对接 DeepSeek
+
+AI 模拟面试 2.0 支持配置和切换多个模型，这里我用 DeepSeek 试了一下。
 
 和实战一一样，对接最新模型整个过程是一遍过的，就不重复贴过程了。我们直接看效果。
 

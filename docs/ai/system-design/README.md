@@ -10,8 +10,6 @@ tag:
 sidebar: false
 ---
 
-<!-- @include: @small-advertisement.snippet.md -->
-
 用户问智能客服“我的订单能退款吗？”和“帮我把这笔订单退了”，后端的处理逻辑有什么区别？
 
 前一个问题要查售后规则和订单状态。后一个问题还涉及修改业务数据。比如说，用户点了确认，退款接口却超时了。这时能不能再调一次退款接口？怎么知道钱到底退了没有？
@@ -65,4 +63,4 @@ sidebar: false
 - [RAG 专题](../rag/)
 - [AI 应用开发面试题专题](../interview-questions/)
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

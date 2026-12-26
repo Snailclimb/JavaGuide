@@ -210,7 +210,7 @@ Anthropic 建议保持 `CLAUDE.md` 精简不超过 200 行，只保留 Claude �
 
 #### 项目级示例：把仓库规矩写成速查卡
 
-我的 [interview-guide](https://javaguide.cn/zhuanlan/interview-guide.html) 使用的是项目级 `CLAUDE.md`。根目录文件保留技术栈、常用命令、分层边界、异常处理、事务规则和禁止清单，详细规范再交给 `.claude/rules/`。
+下面是我开发 [AI 模拟面试 2.0](../../zhuanlan/interview-guide.md) 时用过的一版项目级 `CLAUDE.md`。当时我把技术栈、常用命令和分层边界写在根目录，详细规范放进 `.claude/rules/`。现在仓库的共享规则维护在 `AGENTS.md`，`CLAUDE.md` 负责引用它。
 
 读这份精简版时，可以先看三处：`Must Follow` 规定各层代码该怎么写，`Never Do` 列出项目里明确禁止的写法，`More Rules` 指向更详细的规范。
 

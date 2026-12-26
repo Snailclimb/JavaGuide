@@ -10,8 +10,6 @@ head:
       content: 面向对象,封装继承多态,接口,抽象类,深拷贝浅拷贝,Object类,equals,hashCode,String,字符串常量池,Java面试题
 ---
 
-<!-- @include: @article-header.snippet.md -->
-
 ## 面向对象基础
 
 ### ⭐️ 面向对象和面向过程的区别
@@ -903,4 +901,4 @@ public static String getStr() {
 - Java String 源码解读：<http://keaper.cn/2020/09/08/java-string-mian-mian-guan/>
 - R 大（RednaxelaFX）关于常量折叠的回答：<https://www.zhihu.com/question/55976094/answer/147302764>
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

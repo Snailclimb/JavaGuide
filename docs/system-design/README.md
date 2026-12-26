@@ -15,8 +15,6 @@ head:
       content: 系统设计,系统设计面试题,设计模式,RESTful API,软件工程,代码重构,单元测试,认证授权,JWT,SSO,权限系统,数据安全,Spring,Spring Boot,MyBatis,Netty,定时任务,实时消息推送,后端面试
 ---
 
-<!-- @include: @small-advertisement.snippet.md -->
-
 这份 **系统设计知识体系** 面向后端学习、工程实践和面试复习，围绕“把业务需求拆成稳定、可维护、可扩展的工程方案”整理本站系统设计相关文章。
 
 系统设计不是只背秒杀、短链、Feed 流这类场景题。真正落到后端开发里，还需要理解 API 设计、代码质量、设计模式、框架原理、认证授权、数据安全、定时任务和实时消息推送等基础能力。
@@ -107,4 +105,4 @@ head:
 - [数据库](../database/)
 - [计算机网络](../cs-basics/network/other-network-questions.md)
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

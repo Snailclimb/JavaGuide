@@ -1473,4 +1473,4 @@ RocketMQ 这么做的原因是 **提高数据的写入效率** ，不分 Topic �
 - **主从复制**：同步复制提升副本可靠性，异步复制提升吞吐但可能丢失未复制消息
 - **DLedger**：基于 Raft 协议实现自动主从切换，提升高可用能力
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

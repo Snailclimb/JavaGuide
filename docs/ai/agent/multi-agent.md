@@ -12,8 +12,6 @@ head:
       content: 多Agent,Multi-Agent,多智能体协作,工作流,多智能体辩论,Prompt Chain,任务拆分,状态共享,冲突处理,失败恢复,A2A
 ---
 
-<!-- @include: @article-header.snippet.md -->
-
 **多个 Agent 协作时，每个 Agent 负责一个子目标，自己决定怎么完成。** 至于谁先开始、谁要等别人的结果、少了一份材料还能不能继续，可以交给程序来管。
 
 假设我们准备给站内搜索加上[重排](../rag/embedding-reranker.md)，让模型把更相关的结果往前放。一个 Agent 查当前版本支不支持重排，另一个查启用后的接口耗时。第一个找到了对应版本的手册，第二个超时了。调研报告还能写吗？

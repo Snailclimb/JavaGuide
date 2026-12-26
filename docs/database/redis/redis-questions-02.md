@@ -10,8 +10,6 @@ head:
       content: Redis面试题,Redis事务,Redis性能优化,Redis缓存穿透,Redis缓存击穿,Redis缓存雪崩,Redis bigkey,Redis hotkey,Redis慢查询,Redis内存碎片,Redis集群,Redis Sentinel,Redis Cluster,Redis pipeline,Redis Lua脚本
 ---
 
-<!-- @include: @article-header.snippet.md -->
-
 ## Redis 事务
 
 ### 什么是 Redis 事务？
@@ -227,7 +225,7 @@ Redis 中有一些原生支持批量操作的命令，比如：
 
 > Redis Cluster 并没有使用一致性哈希，采用的是 **哈希槽分区**，每一个键值对都属于一个 **hash slot（哈希槽）**。当客户端发送命令请求的时候，需要先根据 key 通过上面的计算公式找到的对应的哈希槽，然后再查询哈希槽和节点的映射关系，即可找到目标 Redis 节点。
 >
-> 我在 [Redis 集群详解（付费）](https://javaguide.cn/database/redis/redis-cluster.html) 这篇文章中详细介绍了 Redis Cluster 这部分的内容，感兴趣地可以看看。
+> 想继续复习分片和故障转移，可以对照[《Redis 集群详解》的目录](./redis-cluster.md)自测。
 
 #### pipeline
 
@@ -732,7 +730,7 @@ Bloom Filter 会使用一个较大的 bit 数组来保存所有的数据，数�
 
 **针对 Redis 服务不可用的情况**：
 
-1. **Redis 集群**：采用 Redis 集群，避免单机出现问题整个缓存服务都没办法使用。Redis Cluster 和 Redis Sentinel 是两种最常用的 Redis 集群实现方案，详细介绍可以参考：[Redis 集群详解(付费)](https://javaguide.cn/database/redis/redis-cluster.html)。
+1. **Redis 集群**：采用 Redis 集群，避免单机出现问题整个缓存服务都没办法使用。Redis Cluster 和 Redis Sentinel 是两种最常用的 Redis 集群实现方案，相关问题可以参考[《Redis 集群详解》的目录](./redis-cluster.md)。
 2. **多级缓存**：设置多级缓存，例如本地缓存+Redis 缓存的二级缓存组合，当 Redis 缓存出现问题时，还可以从本地缓存中获取到部分数据。
 
 **针对大量缓存同时失效的情况**：
@@ -823,7 +821,7 @@ Bloom Filter 会使用一个较大的 bit 数组来保存所有的数据，数�
 6. Redis Cluster 扩容缩容期间可以提供服务吗？
 7. Redis Cluster 中的节点是怎么进行通信的？
 
-**参考答案**：[Redis 集群详解（付费）](https://javaguide.cn/database/redis/redis-cluster.html)。
+这些问题收录在《Java 面试指北》里，可以查看[《Redis 集群详解》专栏预览](./redis-cluster.md)。
 
 ## Redis 使用规范
 
@@ -847,4 +845,4 @@ Bloom Filter 会使用一个较大的 bit 数组来保存所有的数据，数�
 - Bigkey 问题的解决思路与方式探索：<https://mp.weixin.qq.com/s/Sej7D9TpdAobcCmdYdMIyA>
 - Redis 延迟问题全面排障指南：<https://mp.weixin.qq.com/s/mIc6a9mfEGdaNDD3MmfFsg>
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

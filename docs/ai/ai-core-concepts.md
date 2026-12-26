@@ -15,8 +15,6 @@ head:
       content: AI核心概念,大模型核心概念,LLM,Token,Agent,Agent Loop,ReAct,Plan-and-Execute,RAG,Embedding,MCP,Skills,多Agent,Prompt Engineering,Context Engineering,Function Calling,Tool Calling,GraphRAG,LLM Gateway,AI评测,AI可观测性,Prompt Injection,语音Agent
 ---
 
-<!-- @include: @small-advertisement.snippet.md -->
-
 假如你问智能客服“我买的耳机到哪儿了”，它回答“昨天已经签收了”。这个“昨天”是怎么来的？
 
 如果你没在对话里提过签收时间，程序也没查过订单或物流，模型说得再肯定，这个日期也信不得。要让客服答对，得给它提供这笔订单的物流信息。
@@ -712,4 +710,4 @@ Prompt Injection 描述的是攻击指令进入应用并改变既定任务；间
 
 打断也不只是暂停播放器。系统要停止当前 TTS、清空待播放队列、取消仍在生成的模型请求，并判断已经触发的工具能否撤销。工具存在外部副作用时，打断策略需要和幂等、补偿及任务状态一起设计。
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

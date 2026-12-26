@@ -10,8 +10,6 @@ head:
       content: Java虚拟线程,Virtual Threads,Project Loom,Java 21新特性,轻量级线程,协程,虚拟线程原理
 ---
 
-<!-- @include: @article-header.snippet.md -->
-
 一个 Web 请求进来，代码要查数据库、调远程接口、读写文件。按传统的同步写法，这个请求会占住一个平台线程，哪怕大部分时间都在等 I/O。
 
 线程池能缓解线程创建成本，但不能改变一个事实：平台线程数量仍然受操作系统线程数量、内存和调度成本限制。当并发请求继续增加时，线程池里的线程会被排队任务占满，吞吐量很快卡住。
@@ -568,4 +566,4 @@ I/O 密集型任务大部分时间在等待外部资源。平台线程等待时�
 - [Inside Java: Managing Throughput with Virtual Threads](https://inside.java/2024/02/04/sip094/)
 - [Quarkus Blog: When Quarkus meets Virtual Threads](https://quarkus.io/blog/virtual-thread-1/)
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

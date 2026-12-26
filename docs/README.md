@@ -20,8 +20,8 @@ actions:
   - text: 开始阅读
     link: /home.md
     type: primary
-  - text: 知识星球
-    link: /about-the-author/zhishixingqiu-two-years.md
+  - text: 🚀 实战项目
+    link: /about-the-author/cguide.md
     type: default
 footer: |-
   <a href="https://beian.miit.gov.cn/" target="_blank">鄂ICP备2020015769号-1</a> | 主题: <a href="https://theme-hope.vuejs.press/" target="_blank">VuePress Theme Hope</a>
@@ -39,25 +39,28 @@ footer: |-
 - **AI 应用开发**：[AI 应用开发面试指南](./ai/)（⭐新增）：面向后端开发者梳理大模型基础、Prompt、Agent、RAG、MCP、LLM API 工程和 AI 系统设计等高频知识；如果想系统学习，可以配合 [AI 应用开发与 Agent 学习路线（2026 最新版）](./roadmap/java-to-ai-roadmap.md) 和 [后端转 AI Agent 学习建议（2026 最新版）](./roadmap/backend-to-ai-agent-roadmap.md)。
 - **AI 编程实战**：[AI 编程实践指南](./ai-coding/)（⭐新增）：聚焦 Claude Code、Codex、AI IDE、CLI Agent、上下文管理和 AI 辅助开发工作流，帮助你把 AI 真正用进日常编码。
 - **学习路线**：[学习路线合集（2026 最新版）](./roadmap/)：整理 Java 后端、AI 应用开发、AI Agent 和全栈开发等方向的系统学习建议。
-- **延伸资料**：
-  - [《Java 面试指北》](https://javaguide.cn/zhuanlan/java-mian-shi-zhi-bei.html)：四年打磨，和 JavaGuide 开源版的内容互补，带你从零开始系统准备后端面试！
-  - [《后端面试高频系统设计&场景题》](https://javaguide.cn/zhuanlan/back-end-interview-high-frequency-system-design-and-scenario-questions.html)：30+ 道高频系统设计和场景面试，助你应对当下中大厂面试趋势。
+- **[《Java 面试指北》公开节选](./zhuanlan/java-mian-shi-zhi-bei.md#可以直接阅读的文章)** 介绍如何安排复习、写简历，讲清楚自己在项目中的贡献。[CGuide 年度会员和永久会员](./about-the-author/cguide.md#如何开通-javaguide-会员)都可以加我微信领取完整版。
+- **[《后端面试系统设计》](./zhuanlan/back-end-interview-high-frequency-system-design-and-scenario-questions.md)** 两名骑手同时抢一单，怎么保证只有一个人成功？结合抢单、秒杀、短链等案例，练习设计方案、回答面试追问。
 
-## 我的其他项目和产品
+<div class="home-project-heading">
 
-<div class="home-projects">
+## CGuide 实战项目
 
-### 开源项目
+[查看全部教程](https://cguide.cn/books/)
 
-- [<img src="./images/projects/interview-guide.svg" width="42" height="42" alt="" /> InterviewGuide](https://github.com/Snailclimb/interview-guide) AI 智能面试辅助平台实战项目。[配套教程](https://javaguide.cn/zhuanlan/interview-guide.html)
-- [<img src="./images/projects/aiguide.svg" width="42" height="42" alt="" /> AIGuide](https://github.com/Snailclimb/AIGuide) AI 应用开发、AI 编程实战与面试指南。
-- [<img src="./images/projects/xg-tech-diagrams.svg" width="42" height="42" alt="" /> xg-tech-diagrams](https://github.com/Snailclimb/xg-tech-diagrams) 为技术文章生成插画、draw.io 流程图和 SVG。[配图风格库](https://draw.javaguide.cn/)
-- [<img src="./images/projects/xg-dev-skills.svg" width="42" height="42" alt="" /> xg-dev-skills](https://github.com/Snailclimb/xg-dev-skills) AI 编程开发 Skills，帮你查 Bug、评审代码、设计方案。
+</div>
 
-### 实用工具
+<CGuideProjects />
 
-- [<img src="./images/projects/dshnav.png" width="42" height="42" alt="" /> DeepSeek Harness 插件导航](https://dshnav.com/) 按用途查找插件，对比运行环境和安装条件。
-- [<img class="focus-logo" src="./images/projects/xg-focus.svg" width="42" height="42" alt="" /> XG Focus](https://github.com/Snailclimb/xg-focus) Mac 番茄钟，定时提醒你休息、放松眼睛。
+<div class="home-project-actions">
+
+[🚀 了解 CGuide](./about-the-author/cguide.md)
+
+</div>
+
+<div class="home-project-links">
+
+其他项目：[InterviewGuide](https://github.com/Snailclimb/interview-guide) [AIGuide](https://github.com/Snailclimb/AIGuide) [xg-tech-diagrams](https://github.com/Snailclimb/xg-tech-diagrams) [配图风格库](https://draw.javaguide.cn/) [xg-dev-skills](https://github.com/Snailclimb/xg-dev-skills) [DeepSeek Harness 插件导航](https://dshnav.com/) [XG Focus](https://github.com/Snailclimb/xg-focus)
 
 </div>
 

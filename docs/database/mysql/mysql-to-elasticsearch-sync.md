@@ -332,4 +332,4 @@ MQ 中的消息已经消费完，ES 仍可能留着 MySQL 中已删除的商品�
 - [MySQL 8.4：DATE、DATETIME 和 TIMESTAMP 类型](https://dev.mysql.com/doc/refman/8.4/en/datetime.html)
 - [Spring Framework：Task Execution and Scheduling](https://docs.spring.io/spring-framework/reference/integration/scheduling.html)
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

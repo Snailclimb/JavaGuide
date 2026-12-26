@@ -165,4 +165,4 @@ Publisher Confirm 只说明 Broker 已经处理这次发布，消息是否进入
 | 3～7 天  | 在通用问题之外，重点学习项目实际使用的一种 MQ，再补另外两种产品的定位和主要差异                                                                          | 能回答产品原理、异常处理和选型追问 |
 | 1 周以上 | 按本文顺序阅读专题文章，画出生产、存储、复制、消费、确认和补偿链路，并结合项目整理监控与故障恢复过程                                                     | 能从业务要求讲到配置、取舍和运维   |
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

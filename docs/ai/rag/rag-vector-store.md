@@ -145,7 +145,7 @@ ANN 允许漏掉一部分近邻。拿前面的例子来说，如果我们对分�
 
 ## 你的项目使用的什么向量索引算法？
 
-可以先说索引类型，再讲为什么选它、用什么数据验证。比如在 PostgreSQL 的 pgvector 扩展里用 HNSW，重点是看它能不能在可用内存和查询延迟的限制下，找回足够多的近邻。相关项目见 [《SpringAI 智能面试平台+RAG 知识库》](https://javaguide.cn/zhuanlan/interview-guide.html)。
+可以先说索引类型，再讲为什么选它、用什么数据验证。比如在 PostgreSQL 的 pgvector 扩展里用 HNSW，重点是看它能不能在可用内存和查询延迟的限制下，找回足够多的近邻。可以对照 [AI 模拟面试 2.0](../../zhuanlan/interview-guide.md) 的知识库检索功能来理解。
 
 HNSW（Hierarchical Navigable Small World）把向量组织成一张分层图。最底层包含所有节点，越往上节点越少。查询时先在上层缩小范围，再到底层细找。
 
@@ -258,7 +258,7 @@ IVFFLAT 用 K-Means 把向量空间切成多个桶。查询时先找最近的几
 
 ## 你为什么选择 PostgreSQL + pgvector？
 
-已有 PostgreSQL，想把文档、权限和向量放在一起管理，而且实测性能满足要求，就可以优先考虑 pgvector。具体项目可以参考 [《SpringAI 智能面试平台+RAG 知识库》](https://javaguide.cn/zhuanlan/interview-guide.html)。
+已有 PostgreSQL，想把文档、权限和向量放在一起管理，而且实测性能满足要求，就可以优先考虑 pgvector。我在 AI 模拟面试 2.0 里也用了这个方案。
 
 | 方案                    | 优点                     | 主要代价                   | 更适合的条件                                       |
 | ----------------------- | ------------------------ | -------------------------- | -------------------------------------------------- |
@@ -341,8 +341,6 @@ IVFFLAT 需要先有一定数据量再建索引，因为它要先聚类。pgvect
 ![VECTOR 列不能用作任何类型的键，包括主键、外键、唯一键和分区键](https://oss.javaguide.cn/github/javaguide/ai/rag/mysql9-vector-cannot-be-used-as-any-type-of-key.png)
 
 关于 MySQL 和 PostgreSQL 的详细对比，可以参考我写的这篇文章：[MySQL vs PostgreSQL，如何选择？](https://mp.weixin.qq.com/s/APWD-PzTcTqGUuibAw7GGw)。
-
-<!-- @include: @rag-project.snippet.md -->
 
 ## 总结
 

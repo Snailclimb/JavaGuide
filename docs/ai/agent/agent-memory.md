@@ -8,8 +8,6 @@ head:
       content: AI Agent,记忆系统,Memory,短期记忆,长期记忆,上下文工程,Mem0,MemGPT,ZEP,Agent Skills
 ---
 
-<!-- @include: @article-header.snippet.md -->
-
 “上次我都跟你说了这个项目已经升级到 Java 21，怎么又给我生成了一份 Java 8 的配置？”
 
 遇到这个问题，我建议大家先看一下本次调用大模型时，到底有没有传入“项目已经升级到 Java 21”这条信息。

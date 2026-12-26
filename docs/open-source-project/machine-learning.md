@@ -1,6 +1,6 @@
 ---
 title: Java 优质开源 AI 项目
-description: 从模型接入、Agent 与工作流编排、JVM 模型推理三个方向比较 Java AI 开源项目，说明 Spring AI Alibaba 的维护状态，并结合智能面试平台和 PaiAgent 介绍实际用法。
+description: 从模型接入、Agent 与工作流编排、JVM 模型推理三个方向比较 Java AI 开源项目，说明 Spring AI Alibaba 的维护状态，并结合 AI 模拟面试 2.0 和 PaiAgent 介绍实际用法。
 category: 开源项目
 icon: "mdi:robot-outline"
 ---
@@ -67,11 +67,15 @@ icon: "mdi:robot-outline"
 
 ## 实战
 
-### 智能面试平台
+<!-- markdownlint-disable-next-line MD033 -->
+
+<span id="智能面试平台"></span>
+
+### AI 模拟面试 2.0
 
 [interview-guide](https://github.com/Snailclimb/interview-guide) 用 Spring Boot 和 Spring AI 实现简历评分、模拟面试和知识库问答。读源码可以跟一份首次上传的简历走一遍。后端先提取正文，把原件存入 RustFS，再把正文和对象键写入 PostgreSQL。Redis Stream 投递评分任务后，消费者按简历 ID 取出正文、调用模型，最后保存报告。在同一项目里看知识库问答，还能看到 pgvector 检索文档片段的用途。
 
-![智能面试平台的前端、后端、模型服务与存储架构](https://oss.javaguide.cn/xingqiu/pratical-project/interview-guide/interview-guide-architecture-diagram.png)
+![AI 模拟面试 2.0 的前端、后端、模型服务与存储架构](https://oss.javaguide.cn/xingqiu/pratical-project/interview-guide/interview-guide-architecture-diagram.png)
 
 ### AI 工作流编排系统
 

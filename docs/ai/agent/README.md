@@ -9,8 +9,6 @@ tag:
 sidebar: false
 ---
 
-<!-- @include: @small-advertisement.snippet.md -->
-
 “帮我看看今天早上 `user-service` 的接口为什么这么慢。”
 
 假如你来排查，看到慢 SQL 告警，可能会去查执行计划。假如同一时段频繁发生 Full GC，你大概率会先翻一下 GC 日志。**接下来查什么，得看上一步查到了什么。**
@@ -74,4 +72,4 @@ sidebar: false
 - [AI 应用开发面试题专题](../interview-questions/)
 - [Agent 项目面试怎么讲？](../interview-questions/agent-project-interview-guide.md)
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

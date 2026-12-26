@@ -8,8 +8,6 @@ head:
       content: AI 应用架构,Prompt 管理,模型网关,RAG,Memory,Tool Calling,LLM Observability,LLM Evaluation,Java 后端
 ---
 
-<!-- @include: @article-header.snippet.md -->
-
 假设让你用 Java 实现一个公司内部的智能问答系统，员工可以通过它查询公司的各项规章制度，你会怎么做？
 
 比如，员工问“出差住酒店，一晚上最多能报销多少钱？”，我们可以先从知识库中检索出差旅报销制度，再把相关条款和员工的问题一起发给大模型，让它根据这些条款回答。

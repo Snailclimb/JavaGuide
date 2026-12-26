@@ -356,4 +356,4 @@ curl -i http://127.0.0.1:18080/assets/missing.js
 
 发布之前，我建议大家用旧页面调一下新接口，检查[接口的向后兼容性](./spring-dto-compatibility.md)。即使旧版静态文件都能正常加载，接口不再返回旧页面用到的字段，页面照样可能显示不全。
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

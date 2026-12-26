@@ -2,6 +2,7 @@ import { viteBundler } from "@vuepress/bundler-vite";
 import { defineUserConfig } from "vuepress";
 import { announcementInit } from "./announcement.js";
 import { getArticleImageSize } from "./articleImageSizes.js";
+import { articleProjects, guideBanners } from "./cguideBanner.js";
 import theme from "./theme.js";
 
 export default defineUserConfig({
@@ -63,8 +64,70 @@ export default defineUserConfig({
 
   theme,
 
-  // 在打包前按原始路径识别配图，兼容内联为 data URI 的 SVG。
   extendsMarkdown(md) {
+    md.core.ruler.before("block", "cguide-migration-notice", (state) => {
+      const { filePathRelative: page, frontmatter } = state.env;
+      if (state.inlineMode || !page) return;
+
+      // 保留历史链接和原文，但不再通过文章列表、星标或站点地图推荐旧页。
+      if (page === "about-the-author/zhishixingqiu-two-years.md") {
+        state.env.frontmatter = {
+          ...frontmatter,
+          article: false,
+          star: false,
+          sitemap: false,
+        };
+        // 仅在渲染时替换两处活动内容，保留下一个标题和“如何加入”的原锚点。
+        const content = state.src.replace(
+          /^目前星球正在做活动，.*(?:\r?\n(?!#).*)*/gm,
+          "<CGuideMigrationNotice links-only />\n",
+        );
+        state.src = `<script setup>
+import CGuideMigrationNotice from "@source/.vuepress/components/CGuideMigrationNotice.vue";
+</script>
+
+<CGuideMigrationNotice />
+
+${content}`;
+      }
+    });
+
+    md.core.ruler.after("block", "cguide-banner", (state) => {
+      const { filePathRelative: page, frontmatter } = state.env;
+      if (state.inlineMode || !page) return;
+
+      const layout = guideBanners[page];
+      const project = articleProjects[page];
+      if (
+        (!layout && !project) ||
+        frontmatter?.cguideBanner === false ||
+        frontmatter?.home ||
+        /<CGuide(?:Banner|BookCard|Projects)\b/.test(state.src)
+      )
+        return;
+
+      // 用解析后的一级章节定位导语末尾，避免误匹配代码块中的 Markdown 示例。
+      const position = project
+        ? 0
+        : state.tokens.findIndex(
+            (token) =>
+              token.type === "heading_open" &&
+              token.tag === "h2" &&
+              token.level === 0,
+          );
+      if (position < 0) return;
+
+      const banner = new state.Token("html_block", "", 0);
+      banner.block = true;
+      banner.content = project
+        ? `<CGuideBanner compact project-id="${project}" />\n`
+        : layout === "compact"
+          ? "<CGuideBanner compact />\n"
+          : "<CGuideBanner />\n";
+      state.tokens.splice(position, 0, banner);
+    });
+
+    // 在打包前按原始路径识别配图，兼容内联为 data URI 的 SVG。
     const image = md.renderer.rules.image!;
     md.renderer.rules.image = (tokens, index, options, env, renderer) => {
       const token = tokens[index];

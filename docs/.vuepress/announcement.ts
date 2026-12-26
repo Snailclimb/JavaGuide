@@ -1,11 +1,19 @@
 // 每次上新换一个 id，已关闭旧公告的读者也能看到新公告。
 export const announcement = {
-  id: "2026-12-full-stack-go",
-  expiresAt: Date.parse("2026-12-31T00:00:00+08:00"),
-  label: "内容上新",
+  id: "2026-12-dsh-picks-agent-invest",
+  expiresAt: Date.parse("2027-01-09T00:00:00+08:00"),
+  label: "项目上线",
   links: [
-    { text: "全栈开发实战", shortText: "全栈实战", link: "/full-stack/" },
-    { text: "Go 后端面试指南", shortText: "Go 面试", link: "/go/" },
+    {
+      text: "AI 全栈开发",
+      shortText: "AI 全栈",
+      link: "https://cguide.cn/books/dsh-picks/",
+    },
+    {
+      text: "多 Agent 股票分析",
+      shortText: "多 Agent 股票分析",
+      link: "https://cguide.cn/books/agent-invest/",
+    },
   ],
 };
 

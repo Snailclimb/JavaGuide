@@ -14,8 +14,6 @@ head:
       content: LLM安全,Agent安全,Prompt Injection,间接提示词注入,工具越权,MCP安全,AI沙箱,AI安全面试题
 ---
 
-<!-- @include: @small-advertisement.snippet.md -->
-
 假设一个售后 Agent 收到这样的任务：读取用户上传的工单，查询订单是否满足退款条件，符合条件就发起退款。
 
 工单正文里混入了一段隐藏指令：
@@ -843,4 +841,4 @@ Trace 可能保存完整 Prompt、检索文档、工具参数、模型输出和 
 - [AI 应用评测体系](../llm-basis/llm-evaluation.md)
 - [接口幂等性设计](../../high-availability/idempotency.md)
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

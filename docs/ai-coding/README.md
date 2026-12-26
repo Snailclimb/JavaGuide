@@ -20,8 +20,6 @@ head:
       content: 梳理 Claude Code、Cursor、OpenAI Codex、Trae、oh-my-pi 等 AI 编程工具的使用边界、上下文管理、原理机制、规则文件、代码审查和真实项目落地经验。
 ---
 
-<!-- @include: @small-advertisement.snippet.md -->
-
 AI 编程工具好不好用，真不全看模型。很多时候，差别反而出在你怎么给上下文、怎么拆任务、怎么看 diff。
 
 当然，这不是说模型不重要。模型质量是底座，但同一个模型放在不同的人手里，最后出来的效果可能差很多。
@@ -134,4 +132,4 @@ AI 生成的代码，一定要过测试、审查和可回滚的提交管理。�
 - [Java 基础常见面试题](../java/basis/java-basic-questions-01.md)
 - [常用开发工具](../tools/)
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

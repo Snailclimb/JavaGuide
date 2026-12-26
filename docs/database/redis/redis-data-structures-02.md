@@ -221,4 +221,4 @@ user2
 - 《Redis 深度历险：核心原理与应用实践》1.6 四两拨千斤——HyperLogLog
 - 布隆过滤器,位图,HyperLogLog：<https://hogwartsrico.github.io/2020/06/08/BloomFilter-HyperLogLog-BitMap/index.html>
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

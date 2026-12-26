@@ -9,8 +9,6 @@ tag:
 sidebar: false
 ---
 
-<!-- @include: @small-advertisement.snippet.md -->
-
 假设你给一个工单系统加了自动分类的功能。用户反馈“钱已经扣了，订单还显示待支付”，模型返回了 `{"category":"payment"}`。
 
 这段 JSON 能正常解析，Java 程序就一定能用吗？假设你的 `Category` 枚举里定义了 `PAYMENT`，直接调用 `Category.valueOf("payment")` 就会抛出 `IllegalArgumentException`。
@@ -50,4 +48,4 @@ sidebar: false
 - [RAG 专题](../rag/)
 - [AI 应用开发面试题专题](../interview-questions/)
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

@@ -179,4 +179,4 @@ span 是层的意思，比如在第一个实例算是第一层， 请求代理�
 - ID 映射的短网址：<https://dwz.cn/2047601319t66> (演示使用，可能无法正确打开)
 - 转进制后的短网址：<https://dwz.cn/2ezwDJ0> (演示使用，可能无法正确打开)
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

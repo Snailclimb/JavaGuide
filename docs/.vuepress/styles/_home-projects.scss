@@ -1,127 +1,90 @@
-#markdown-content .home-projects {
-  ul {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px 16px;
-    margin: 14px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  li {
-    position: relative;
-    isolation: isolate;
-    margin: 0;
-    padding: 17px 19px 17px 76px;
-    border: 1px solid var(--vp-c-divider);
-    border-radius: 12px;
-    color: var(--vp-c-text-mute);
-    font:
-      15px/1.6 -apple-system,
-      "PingFang SC",
-      system-ui,
-      sans-serif;
-    text-align: start;
-    text-wrap: balance;
-    word-break: keep-all;
-    overflow-wrap: anywhere;
-
-    &:hover,
-    &:focus-within {
-      border-color: var(--vp-c-accent);
-      background: var(--vp-c-accent-soft);
-    }
-  }
-
-  // 首个链接覆盖整张卡片，教程和配图风格库保留独立的点击区域。
-  li > a:first-child {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 4px;
-    color: var(--vp-c-text);
-    font-size: 17px;
-    font-weight: 650;
-    line-height: 1.4;
-    text-decoration: none;
-    text-wrap: pretty;
-
-    &::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-    }
-
-    &::after {
-      flex: none;
-      width: 16px;
-      height: 16px;
-      margin-inline-start: auto;
-      background-color: var(--vp-c-text-subtle);
-    }
+.vp-project-home .vp-hero-action {
+  &.default {
+    background: var(--vp-c-accent-soft);
+    color: var(--vp-c-accent);
 
     &:hover,
     &:focus-visible {
-      color: var(--vp-c-accent);
+      background: var(--vp-c-accent-bg);
+      color: var(--vp-c-white);
     }
   }
 
-  img {
-    position: absolute;
-    top: 20px;
-    left: 19px;
-    width: 42px;
+  @media (max-width: 359px) {
+    margin-inline: 5px;
+    padding-inline: 12px;
+  }
+}
+
+#markdown-content .home-project-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  margin-top: 1.5rem;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--vp-c-border);
+
+  h2 {
+    margin: 0;
+    padding: 0;
+    border: none;
+    scroll-margin-top: calc(var(--navbar-height) + 1rem);
   }
 
-  // XG Focus 的 macOS 图标四周自带约 10% 的透明留白。
-  .focus-logo {
-    transform: scale(1.24);
+  p {
+    margin: 0;
+    font-size: 15px;
   }
+}
 
-  li > a ~ a {
-    position: relative;
-    z-index: 2;
-    padding-block: 4px;
-    font-size: 14px;
+#markdown-content .home-project-actions p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 22px;
+  margin: 18px 0 0;
+  font-size: 15px;
+  font-family: -apple-system, "PingFang SC", system-ui, sans-serif;
+
+  a {
+    padding-block: 6px;
     white-space: nowrap;
   }
 
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    li {
-      transition:
-        transform 0.18s,
-        border-color 0.18s,
-        background-color 0.18s;
+  a:first-child {
+    padding: 8px 21px;
+    border-radius: 22px;
+    background: var(--vp-c-accent-soft);
+    font-weight: 600;
+  }
+}
 
-      &:hover {
-        transform: translateY(-2px);
-      }
-    }
+@media (max-width: 550px) {
+  #markdown-content .home-project-heading h2 {
+    font-size: clamp(18px, 5.6vw, 21px);
   }
 
-  @media (max-width: 880px) {
-    ul {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 10px;
-    }
+  #markdown-content .home-project-heading p,
+  #markdown-content .home-project-actions p {
+    font-size: 14px;
   }
 
-  @media (max-width: 580px) {
-    li {
-      padding: 13px 14px;
-      font-size: 14px;
-    }
+  #markdown-content .home-project-actions p {
+    column-gap: 14px;
 
-    li > a:first-child {
-      margin-bottom: 7px;
-      font-size: 16px;
-    }
-
-    img {
-      position: static;
-      flex: none;
-      width: 29px;
+    a:first-child {
+      padding-inline: 12px;
     }
   }
+}
+
+#markdown-content .home-project-links p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  color: var(--vp-c-text-mute);
+  font-size: 15px;
 }

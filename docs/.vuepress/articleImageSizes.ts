@@ -6,6 +6,35 @@ const interactionPage =
 // 按 docs/ 下的文章路径和原图文件名配置例外，优先于系列默认值。
 // 高度按原图比例四舍五入，供加载前预留空间（CSS px）。
 export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
+  "about-the-author/cguide.md": {
+    "screenshot-cguide-desktop-reading.webp": [800, 230],
+    "screenshot-cguide-mobile-reading.webp": [540, 545],
+    "screenshot-cguide-backend-system-design-toc-v2.webp": [800, 416],
+    "screenshot-cguide-resume-review-inbox.webp": [528, 640],
+    "image-20220725093504807.png": [800, 437],
+    "image-20220211223559179.png": [800, 634],
+  },
+  // 旧星球链接可直达文末的“如何加入”，上方截图需在加载前占位。
+  "about-the-author/zhishixingqiu-two-years.md": {
+    "640-20230727145252757.png": [800, 402],
+    "praise-that-the-planet-received.png": [800, 490],
+    "job-hunting-results-from-members-2025.png": [800, 418],
+    "image-20220211231206733.png": [800, 866],
+    "javamianshizhibei-content-overview.png": [800, 1571],
+    "practical-project-introduction-template.png": [800, 396],
+    "image-20220723120918434.png": [450, 295],
+    "image-20230421154518800.png": [800, 173],
+    "image-20230902091117181.png": [620, 1784],
+    "Xnip2023-04-21_15-48-13.png": [800, 861],
+    "image-20220304123156348.png": [588, 255],
+    [encodeURIComponent("简历修改2.jpg")]: [286, 1220],
+    "image-20220725093504807.png": [800, 437],
+    "image-20220211223559179.png": [800, 634],
+    "image-20220308143815840.png": [450, 505],
+    [encodeURIComponent("球友每日打卡也能学到很多东西.jpg")]: [450, 441],
+    [encodeURIComponent("确实是学习交流的好地方.jpg")]: [450, 443],
+    "1682063464099.png": [650, 633],
+  },
   "ai-coding/practices/claudecode-commands.md": {
     "simplify-parallel-review.svg": [584, 272],
   },
@@ -462,6 +491,22 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "latency-percentiles.svg": [646, 279],
     "query-latency.svg": [648, 246],
     "read-timeout.svg": [640, 282],
+  },
+  "zhuanlan/agent-invest.md": {
+    "tutorial-overview.webp": [640, 763],
+    "analysis-restored.webp": [800, 500],
+    "history-skill-review-desktop-1440.jpg": [800, 500],
+    "review-zero-rate-1280.jpg": [800, 450],
+    "system-overview.svg": [671, 636],
+  },
+  "zhuanlan/back-end-interview-high-frequency-system-design-and-scenario-questions.md":
+    {
+      "tutorial-overview.webp": [640, 763],
+      "partial-refund-allocation.webp": [600, 400],
+      "set-vs-hyperloglog.webp": [540, 360],
+    },
+  "zhuanlan/dsh-picks.md": {
+    "tutorial-overview.webp": [640, 763],
   },
 };
 

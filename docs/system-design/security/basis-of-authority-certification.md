@@ -268,4 +268,4 @@ OAuth 2.0 比较常用的场景就是第三方登录，当你的网站接入了�
 - Introduction to JSON Web Tokens：<https://jwt.io/introduction>
 - JSON Web Token Claims：<https://auth0.com/docs/secure/tokens/json-web-tokens/json-web-token-claims>
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

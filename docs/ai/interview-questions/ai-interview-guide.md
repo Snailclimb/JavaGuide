@@ -19,8 +19,6 @@ head:
       content: 按大模型基础、AI Agent、RAG 和 AI 系统设计整理常见面试问题，并链接到对应专题文章。
 ---
 
-<!-- @include: @article-header.snippet.md -->
-
 “我用 Spring AI 做了个智能客服，支持知识库问答，还能帮用户创建售后工单。”
 
 如果简历上写了这么一个项目，你觉得面试官会接着问什么？

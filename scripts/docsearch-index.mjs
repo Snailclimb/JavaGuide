@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { setTimeout as delay } from "node:timers/promises";
-import { load } from "cheerio";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { extractRecords } from "./docsearch-records.mjs";
 
 const appId = process.env.DOCSEARCH_APP_ID;
 const apiKey = process.env.DOCSEARCH_ADMIN_API_KEY;
@@ -26,9 +26,6 @@ const algoliaHeaders = {
   "X-Algolia-API-Key": apiKey,
   "Content-Type": "application/json",
 };
-
-const textOf = ($, selector) =>
-  $(selector).first().text().replace(/\s+/g, " ").trim();
 
 async function algoliaRequest(path, body, method = "POST") {
   const response = await fetch(`${algoliaHost}${path}`, {
@@ -114,110 +111,6 @@ function extractUrlsFromSitemap(xml) {
     .filter((url) => !url.endsWith("/404.html"));
 
   return maxUrls > 0 ? urls.slice(0, maxUrls) : urls;
-}
-
-function recordFor({ url, title, hierarchy, content, anchor, type, position }) {
-  const recordUrl = anchor ? `${url}#${anchor}` : url;
-
-  return {
-    objectID: `${url}#${position}`,
-    hierarchy,
-    content,
-    anchor,
-    url: recordUrl,
-    url_without_anchor: url,
-    type,
-    lang: "zh-CN",
-    language: "zh-CN",
-    version: "current",
-    tags: ["javaguide"],
-    weight: {
-      pageRank: 0,
-      level: type === "content" ? 0 : Number(type.replace("lvl", "")) || 0,
-      position,
-    },
-    title,
-  };
-}
-
-function extractRecords(url, html) {
-  const $ = load(html);
-  const contentRoot = $("#markdown-content");
-
-  if (!contentRoot.length) {
-    return [];
-  }
-
-  const title =
-    textOf($, ".vp-page-title h1") ||
-    textOf($, "main h1") ||
-    textOf($, "title") ||
-    "JavaGuide";
-
-  const hierarchy = {
-    lvl0: "JavaGuide",
-    lvl1: title,
-    lvl2: null,
-    lvl3: null,
-    lvl4: null,
-    lvl5: null,
-    lvl6: null,
-  };
-  const records = [
-    recordFor({
-      url,
-      title,
-      hierarchy: { ...hierarchy },
-      content: null,
-      anchor: null,
-      type: "lvl1",
-      position: 0,
-    }),
-  ];
-  let currentAnchor = null;
-
-  contentRoot
-    .find("h2,h3,h4,h5,h6,p,li,td,blockquote")
-    .each((index, element) => {
-      const tag = element.name;
-      const content = $(element).text().replace(/\s+/g, " ").trim();
-
-      if (!content) {
-        return;
-      }
-
-      const isHeading = /^h[2-6]$/.test(tag);
-
-      if (isHeading) {
-        const level = Number(tag.slice(1));
-
-        for (let i = level; i <= 6; i += 1) {
-          hierarchy[`lvl${i}`] = null;
-        }
-
-        hierarchy[`lvl${level}`] = content;
-        currentAnchor = $(element).attr("id") || currentAnchor;
-      }
-
-      const anchor =
-        $(element).attr("id") ||
-        $(element).closest("[id]").attr("id") ||
-        currentAnchor;
-
-      records.push(
-        recordFor({
-          url,
-          title,
-          hierarchy: { ...hierarchy },
-          content: isHeading ? null : content,
-          anchor,
-          type: isHeading ? `lvl${tag.slice(1)}` : "content",
-          position: index + 1,
-        }),
-      );
-    });
-
-  return records;
 }
 
 async function mapConcurrent(items, worker, limit) {

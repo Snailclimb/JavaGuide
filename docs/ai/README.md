@@ -23,8 +23,6 @@ head:
       content: 从大模型调用、Agent、RAG、MCP、Prompt 工程到评测和系统设计，梳理后端开发者进入 AI 应用开发需要补齐的关键知识。
 ---
 
-<!-- @include: @small-advertisement.snippet.md -->
-
 假如让你给一个现有的 Java 商城加个智能客服，用户问了下面三个问题。
 
 - **“你们这儿买的耳机，拆封了还能退吗？”** 得查商城的退货规定。可以把相关条款查出来，交给大模型组织回答，这就用到了 [RAG](./rag/rag-basis.md)。
@@ -144,4 +142,4 @@ head:
 - [高性能系统知识体系](../high-performance/)
 - [分布式系统知识体系](../distributed-system/)
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

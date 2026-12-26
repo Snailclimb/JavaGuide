@@ -159,7 +159,7 @@ Spring 的准备重点是项目里真实使用的功能。先看[Spring 常见�
 4. 根据瓶颈增加缓存、异步、分片、限流或降级。
 5. 说明失败场景、数据一致性、监控和容量验证。
 
-入门先看[系统设计常见面试题总结](../system-design/system-design-questions.md)、[高性能系统设计面试题](../high-performance/high-performance-system-interview-questions.md)和[高可用系统设计面试题](../high-availability/high-availability-system-interview-questions.md)。短链、秒杀、海量数据处理等完整场景可参考[后端面试高频系统设计与场景题](../zhuanlan/back-end-interview-high-frequency-system-design-and-scenario-questions.md)。
+入门先看[系统设计常见面试题总结](../system-design/system-design-questions.md)、[高性能系统设计面试题](../high-performance/high-performance-system-interview-questions.md)和[高可用系统设计面试题](../high-availability/high-availability-system-interview-questions.md)。短链、秒杀、海量数据处理等完整场景可参考[《后端面试系统设计》](../zhuanlan/back-end-interview-high-frequency-system-design-and-scenario-questions.md)。
 
 完成后选择两个题目口述，不看现成架构图。第一次先给基础方案，面试官增加流量、故障或一致性要求后再调整，重点讲清方案为什么变化。
 

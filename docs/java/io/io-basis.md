@@ -544,10 +544,8 @@ randomAccessFile.write(new byte[]{'H', 'I', 'J', 'K'});
 
 ![](https://oss.javaguide.cn/github/javaguide/java/io/20210609164749122.png)
 
-我在[《Java 面试指北》](https://javaguide.cn/zhuanlan/java-mian-shi-zhi-bei.html)中详细介绍了大文件的上传问题。
-
-![](https://oss.javaguide.cn/github/javaguide/java/image-20220428104115362.png)
+上传到一半断网了，客户端重新连接后怎么知道还缺哪些分片？服务端可以按上传任务记录已保存的分片编号。客户端先查询这些编号，再补传缺少的分片。
 
 `RandomAccessFile` 的实现依赖于 `FileDescriptor`（文件描述符） 和 `FileChannel`（内存映射文件）。
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

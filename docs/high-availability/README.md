@@ -15,8 +15,6 @@ head:
       content: 高可用系统,高可用系统设计,高可用面试题,SLA,可用性指标,限流,熔断,降级,超时重试,接口幂等,冗余设计,容灾,性能测试,故障演练,后端面试
 ---
 
-<!-- @include: @small-advertisement.snippet.md -->
-
 这份 **高可用系统知识体系** 面向后端学习、系统设计和面试复习，围绕“减少故障、隔离故障、快速恢复、降低重复请求和异常流量影响”整理本站高可用相关文章。
 
 如果你时间有限，建议先看 [高可用系统设计面试题总结](./high-availability-system-interview-questions.md)，快速建立高频问题清单；如果你想系统补基础，可以按下面的阅读顺序推进。
@@ -82,4 +80,4 @@ head:
 - [系统设计](../system-design/)
 - [消息队列专题](../high-performance/message-queue/)
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

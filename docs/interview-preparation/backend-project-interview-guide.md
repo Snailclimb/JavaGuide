@@ -275,4 +275,4 @@ head:
 - [高可用系统设计面试题](../high-availability/high-availability-system-interview-questions.md)
 - [性能测试和压力测试入门](../high-availability/performance-test.md)
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

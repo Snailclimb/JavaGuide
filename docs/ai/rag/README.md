@@ -9,8 +9,6 @@ tag:
 sidebar: false
 ---
 
-<!-- @include: @small-advertisement.snippet.md -->
-
 假设你给公司做了一个知识库问答系统。用户问“申请年假要提前多久？”，系统答“提前 3 个工作日”，还附上了《员工手册》的链接。
 
 点开一看，手册上明明写的是“提前 2 个工作日”。是知识库里还留着旧版手册，还是大模型看到了新规定却答错了？这个问题就涉及 RAG（检索增强生成）中的检索、更新和生成几个环节。
@@ -63,4 +61,4 @@ sidebar: false
 - [AI Agent 专题](../agent/)
 - [AI 应用开发面试题专题](../interview-questions/)
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

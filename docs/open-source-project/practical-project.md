@@ -13,7 +13,8 @@ icon: "mdi:projector-screen-outline"
 
 ## AI
 
-- [interview-guide](https://github.com/Snailclimb/interview-guide)：基于 Spring Boot 4.0、Java 21、Spring AI、PostgreSQL、pgvector、RustFS 和 Redis，实现简历分析、AI 模拟面试、知识库 RAG 检索等功能。
+- **[AI 模拟面试 2.0](https://github.com/Snailclimb/interview-guide)** 用 Java 25、Spring Boot 4.1 和 Spring AI 2.0 实现简历评分、语音面试和知识库问答。可以先上传一份虚构的简历，看看 AI 怎么根据项目经历追问，再对照源码读一读出题和评分逻辑。
+- **[AI 全栈开发](https://github.com/Snailclimb/xg-dsh-picks)** 是一个用 AI 辅助开发并上线的插件推荐站。想练习从后端到前端的完整开发流程，可以试着接入 GitHub 登录、编写自动化测试，再把网站部署到腾讯云。
 - [PaiAgent](https://github.com/itwanger/PaiAgent)：AI 工作流可视化编排平台，可通过拖拽组合模型和处理节点，适合学习工作流定义、任务调度和多模型接入。
 
 ## 快速开发平台

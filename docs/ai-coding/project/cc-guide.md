@@ -91,7 +91,7 @@ Claude Code 的认证方式可参考[官方认证文档](https://code.claude.com
 
 CC GUI 支持 **Skill（斜杠命令）**，可以把特定的审查流程整理成可复用说明。比如我配置了一个 `java-coding-standards` Skill，其中包含 Java 与 Spring Boot 的项目审查规则。
 
-这里我们直接以 [AI 智能面试平台](https://javaguide.cn/zhuanlan/interview-guide.html)项目为例，用的时候，直接在对话框输入：
+以 [AI 模拟面试 2.0](../../zhuanlan/interview-guide.md) 为例，我在对话框里输入了下面这段提示词。
 
 ```
 /java-coding-standards 检查一下 @infrastructure 下的代码

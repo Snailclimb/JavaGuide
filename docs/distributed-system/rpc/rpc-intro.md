@@ -135,16 +135,14 @@ Dubbo 也是 Spring Cloud Alibaba 里面的一个组件。
 
 ## 如何设计并实现一个 RPC 框架？
 
-**《手写 RPC 框架》** 是我的[知识星球](https://javaguide.cn/about-the-author/zhishixingqiu-two-years.html)的一个内部小册，我写了 12 篇文章来讲解如何从零开始基于 Netty+Kyro+Zookeeper 实现一个简易的 RPC 框架。
+我把 [guide-rpc-framework](https://github.com/Snailclimb/guide-rpc-framework) 的代码开源了。可以先让两个 Java 进程通过 Socket 完成一次远程调用，再换成 Netty，跟着请求走一遍代理、编码、网络传输和服务端调用的过程。
 
-麻雀虽小五脏俱全，项目代码注释详细，结构清晰，并且集成了 Check Style 规范代码结构，非常适合阅读和学习。
+![手写 Java RPC 框架的调用流程](https://oss.javaguide.cn/github/javaguide/distributed-system/rpc/guide-rpc-framework-architecture.webp)
 
-**内容概览**：
-
-![](https://oss.javaguide.cn/github/javaguide/image-20220308100605485.png)
+试着在同一条连接上连续发两个请求，让第二个请求先返回。客户端怎么把结果交给正确的调用方？可以跟着响应里的请求编号，看看客户端如何找到对应的 `CompletableFuture`。
 
 ## 既然有了 HTTP 协议，为什么还要有 RPC ？
 
 关于这个问题的详细答案，请看这篇文章：[有了 HTTP 协议，为什么还要有 RPC ？](../../cs-basics/network/http-vs-rpc.md) 。
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

@@ -99,7 +99,7 @@ Controller -> Service -> OpenAI SDK -> 返回答案
 
 我的建议是，先把模型调用集中到应用内的一个模块中。
 
-我的 [AI 面试平台](https://javaguide.cn/zhuanlan/interview-guide.html)走的就是这条路。项目没有单独部署网关，也没有引入专门的 LLM Gateway 组件，而是在应用内通过 `LlmProviderRegistry` 统一管理不同 Provider 的配置、默认模型、API Key、`ChatClient` 和 Embedding 模型，再用 `StructuredOutputInvoker` 收口结构化输出的校验、修复、重试和指标。这已经具备了轻量 LLM 网关的核心形态，能够满足当前项目的需求。
+[AI 模拟面试 2.0](../../zhuanlan/interview-guide.md) 走的就是这条路。项目没有单独部署网关，也没有引入专门的 LLM Gateway 组件，而是在应用内通过 `LlmProviderRegistry` 统一管理不同 Provider 的配置、默认模型、API Key、`ChatClient` 和 Embedding 模型，再用 `StructuredOutputInvoker` 收口结构化输出的校验、修复、重试和指标。这已经具备了轻量 LLM 网关的核心形态，能够满足当前项目的需求。
 
 跨 Provider 自动 Fallback、Token 预算、按调用统计费用和多维限流等功能，可以等项目有了实际需求再加。
 
@@ -685,7 +685,7 @@ LLM Gateway 做得好不好，不能只看“接了多少模型”。模型接�
 - 统计每个请求对应的 `attempt_id` 数量，看看是不是多次重试或切换了备用模型。
 - 对比每次调用的输入、输出和缓存用量，再看模型、价格和 Prompt 版本有没有变化。
 
-像我的 [AI 面试平台](https://javaguide.cn/zhuanlan/interview-guide.html)这样，第一版完全可以先在应用内统一封装模型调用。需要跨服务管理配额、路由和费用时，再考虑把网关单独部署。
+可以像 AI 模拟面试 2.0 一样，先在应用内统一封装模型调用。需要跨服务管理配额、路由和费用时，再考虑把网关单独部署。
 
 ## 参考资料
 

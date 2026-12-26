@@ -8,8 +8,6 @@ head:
       content: AI语音,ASR,TTS,VAD,实时语音Agent,Speech to Speech,语音识别,语音合成,端云混合,Realtime API
 ---
 
-<!-- @include: @article-header.snippet.md -->
-
 大家好，我是小 G。
 
 假设你正在参加一场 AI 模拟面试。面试官问“`HashMap` 是线程安全的吗？”你回答“不是……”，刚停顿了一下，它就开始问下一题了。实际上，你还准备解释一下为什么。
@@ -18,7 +16,7 @@ head:
 
 **怎么判断用户说完了？如果用户想插话，怎么让 AI 及时停下来？**
 
-下面我会结合 interview-guide 项目，和大家聊聊语音识别、语音合成、流式播放以及打断处理。
+下面我会结合 [AI 模拟面试 2.0](../../zhuanlan/interview-guide.md)（interview-guide）项目，和大家聊聊语音识别、语音合成、流式播放以及打断处理。
 
 ## 术语说明
 

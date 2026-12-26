@@ -2,15 +2,14 @@
   <a
     class="author-link"
     :class="{ dismissed }"
-    href="https://me.javaguide.cn/"
+    href="https://cguide.cn/books/"
     target="_blank"
     rel="noopener noreferrer"
-    aria-label="作者小 G，探索我的宇宙（在新标签页打开）"
+    aria-label="做项目，前往 CGuide（在新标签页打开）"
     @mouseenter="dismissed = false"
     @focus="dismissed = false"
   >
     <span class="author-label">
-      <!-- 与个人站导航共用 Lucide Snail 图标 -->
       <svg
         width="18"
         height="18"
@@ -22,19 +21,18 @@
         stroke-linejoin="round"
         aria-hidden="true"
       >
-        <path d="M2 13a6 6 0 1 0 12 0 4 4 0 1 0-8 0 2 2 0 0 0 4 0" />
-        <circle cx="10" cy="13" r="8" />
-        <path
-          d="M2 21h12c4.4 0 8-3.6 8-8V7a2 2 0 1 0-4 0v6M18 3l1.1 2.2M22 3l-1.1 2.2"
-        />
+        <path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16" />
       </svg>
-      作者小 G
+      做项目
       <span aria-hidden="true">↗</span>
     </span>
     <span class="author-card" aria-hidden="true">
-      <strong>你好，我是小 G<b>。</b></strong>
-      <small>JavaGuide 作者 · 独立开发者</small>
-      <span>探索我的宇宙 ↗</span>
+      <strong>跟小 G 做项目</strong>
+      <small>
+        Java 后端、AI 应用与全栈开发实战。<br />
+        AI 时代的程序员成长指南。
+      </small>
+      <span>前往 CGuide ↗</span>
     </span>
   </a>
 </template>
@@ -107,12 +105,24 @@ onUnmounted(() => document.removeEventListener("keydown", dismissOnEscape));
     inset: 10px 0 0;
     z-index: -1;
     border-radius: 14px;
-    background:
-      linear-gradient(90deg, #0b192eef, #0e223cc2 34%, transparent 65%),
-      #14253a url("https://me.javaguide.cn/art/moon.webp") center 69% / cover;
+    background: radial-gradient(ellipse at top right, #265b85, transparent 65%),
+      #10243e;
     box-shadow:
       0 9px 30px #0b213c30,
       0 1px 3px #07192e26;
+  }
+
+  &::after {
+    content: ">_";
+    position: absolute;
+    top: 30px;
+    right: 20px;
+    padding: 3px 8px 5px;
+    border: 1px solid #ffffff4d;
+    border-radius: 7px;
+    background: #0b192e66;
+    color: #ffd468;
+    font: 600 18px/1 monospace;
   }
 
   strong {
@@ -120,14 +130,11 @@ onUnmounted(() => document.removeEventListener("keydown", dismissOnEscape));
     color: white;
   }
 
-  b {
-    color: #ffd468;
-  }
-
   small {
-    margin: 8px 0 21px;
+    margin: 8px 0 14px;
     color: #ecf3fc;
-    font-size: 11.5px;
+    font-size: 13px;
+    line-height: 1.6;
     font-weight: 400;
   }
 }

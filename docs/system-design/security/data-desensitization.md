@@ -10,8 +10,6 @@ head:
       content: 数据脱敏,隐私保护,手机号脱敏,身份证脱敏,掩码规则,敏感数据,测试数据,合规
 ---
 
-<!-- @include: @article-header.snippet.md -->
-
 > 本文转载完善自[Hutool：一行代码搞定数据脱敏 - 京东云开发者](https://mp.weixin.qq.com/s/1qFWczesU50ndPPLtABHFg)。
 
 ## 什么是数据脱敏
@@ -533,4 +531,4 @@ public static <T> T execWithoutMask(Supplier<T> supplier) {
 - 聊聊如何自定义数据脱敏：<https://juejin.cn/post/7046567603971719204>
 - FastJSON 实现数据脱敏：<https://juejin.cn/post/7067916686141161479>
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

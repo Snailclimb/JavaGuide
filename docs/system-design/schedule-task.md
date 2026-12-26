@@ -202,9 +202,7 @@ Redis 是可以用来做延时任务的，基于 Redis 实现延时任务的功�
 1. Redis 过期事件监听
 2. Redisson 内置的延时队列
 
-这部分内容的详细介绍我放在了[《后端面试高频系统设计&场景题》](https://javaguide.cn/zhuanlan/back-end-interview-high-frequency-system-design-and-scenario-questions.html)中，有需要的同学可以进入星球后阅读学习。篇幅太多，这里就不重复分享了。
-
-![《后端面试高频系统设计&场景题》](https://oss.javaguide.cn/xingqiu/back-end-interview-high-frequency-system-design-and-scenario-questions-fengmian.png)
+如果服务重启时错过了过期通知，谁来关掉这笔订单？可以用定时任务扫描已超时的待支付订单，关单时再次检查订单状态，避免误关已经支付的订单。
 
 ### MQ
 
@@ -394,4 +392,4 @@ XXL-JOB 2015 年推出，使用门槛相对较低，采用中心化调度；Elas
 
 这篇文章并没有介绍到实际使用，但是，并不代表实际使用不重要。我在写这篇文章之前，已经动手写过相应的 Demo。像 Quartz，我在大学那会就用过。不过，当时用的是 Spring 。为了能够更好地体验，我自己又在 Spring Boot 上实际体验了一下。如果你并没有实际使用某个框架，就直接说它并不好用的话，是站不住脚的。
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

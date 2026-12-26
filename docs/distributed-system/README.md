@@ -15,8 +15,6 @@ head:
       content: 分布式系统,分布式系统入门,分布式系统面试题,中心化,去中心化,CAP,BASE,拜占庭将军问题,Paxos,Raft,ZAB,Gossip,RPC,Dubbo,API网关,分布式ID,分布式锁,分布式事务,配置中心,ZooKeeper,后端面试
 ---
 
-<!-- @include: @small-advertisement.snippet.md -->
-
 这份 **分布式系统知识体系** 面向后端学习、系统设计和面试复习，按“分布式入门 -> 通信调用 -> 服务治理 -> 一致性与协调 -> 工程实践”的顺序整理本站分布式相关文章。
 
 如果你刚开始学分布式，建议先看 [分布式系统入门](./distributed-system-intro.md)，建立整体认知；如果你时间有限，建议先看 [分布式系统面试题总结](./distributed-system-interview-questions.md)，快速建立高频问题清单。岗位明确考察微服务时，可以再看 [微服务面试题总结](./microservices-interview-questions.md)，串联服务拆分、通信、数据一致性和稳定性。
@@ -135,4 +133,4 @@ API 网关负责统一接入、路由转发、认证鉴权、限流熔断、灰�
 - [高性能系统设计](../high-performance/)
 - [计算机网络](../cs-basics/network/)
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

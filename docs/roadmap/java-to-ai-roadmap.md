@@ -341,9 +341,13 @@ Go 项目也可以做同样的实验。给模型调用设一个并发上限，�
 
 把运行方式、测试数据、预期结果和一次失败请求的排查过程写进 README。请一个没参与开发的朋友照着说明跑一遍，再让他换几种问法。遇到新问题，就多了一条有用的测试样本。
 
-### 智能面试平台
+<!-- markdownlint-disable-next-line MD033 -->
 
-想换个场景练习，也可以看看我的开源项目[智能面试平台](https://github.com/Snailclimb/interview-guide)（[Gitee 地址](https://gitee.com/SnailClimb/interview-guide)）。
+<span id="智能面试平台"></span>
+
+### AI 模拟面试 2.0
+
+想换个场景练习，也可以看看我的开源项目 [AI 模拟面试 2.0](https://github.com/Snailclimb/interview-guide)（[Gitee 地址](https://gitee.com/SnailClimb/interview-guide)）。
 
 可以先准备一份虚构的简历，写上“参与订单查询接口开发”，让模型根据项目经历出题。然后删掉其中一段技术描述，看看模型还会不会把没写过的技术当成候选人的亲身经历。简历解析、面试题生成和回答评价可以分开测，出错时更容易找到原因。
 

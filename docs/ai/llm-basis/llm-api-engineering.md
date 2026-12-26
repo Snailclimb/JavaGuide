@@ -83,7 +83,7 @@ SSE 通常通过 HTTP 响应承载，媒体类型是 `text/event-stream`，消�
 
 **空行才是事件分隔符**。单个换行只是结束当前字段行，不会直接结束事件。服务端手写 `data:` 时如果没有给正文每一行加字段前缀，客户端可能丢掉后续行；额外写入空行还会提前结束事件。Markdown 列表和代码块很容易触发这些情况。
 
-小 G 在[《SpringAI 智能面试平台+RAG 知识库》](https://javaguide.cn/zhuanlan/interview-guide.html)的知识库问答里用的就是 SSE。模型一边生成，浏览器一边展示。
+我在 [AI 模拟面试 2.0](../../zhuanlan/interview-guide.md) 的知识库问答里用的就是 SSE。模型一边生成，浏览器一边展示。
 
 ### Spring Boot + Spring AI 的 SSE 写法
 

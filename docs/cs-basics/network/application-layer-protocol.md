@@ -10,8 +10,6 @@ head:
       content: 应用层协议,HTTP,WebSocket,DNS,SMTP,FTP,特性,场景
 ---
 
-<!-- @include: @article-header.snippet.md -->
-
 应用层协议很多，HTTP、WebSocket、SMTP、POP3/IMAP、FTP、Telnet、SSH、RTP、DNS 这些名字也经常一起出现。
 
 这些协议不需要每一个都学到实现细节，但如果只记协议名，很容易在“用途、底层传输协议、典型场景”这几个点上混在一起。
@@ -323,4 +321,4 @@ DNS 通常使用 UDP，默认端口是 53。之所以优先使用 UDP，是因�
 - RFC 4571：Framing Real-time Transport Protocol（RTP） and RTP Control Protocol（RTCP） Packets over Connection-Oriented Transport
 - RFC 6891：Extension Mechanisms for DNS (EDNS(0))
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

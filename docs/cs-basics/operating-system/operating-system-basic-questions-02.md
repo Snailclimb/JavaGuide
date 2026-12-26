@@ -10,8 +10,6 @@ head:
       content: 操作系统面试题,内存管理,VSZ,RSS,PSS,虚拟内存,进程地址空间,进程隔离,共享内存,分页 vs 分段,页面置换算法,内存碎片,伙伴系统,TLB,Page Fault,缺页异常,SIGSEGV,Swap,OOM,阻塞I/O,read系统调用,零拷贝,mmap,sendfile,splice,I/O多路复用,select,poll,epoll,文件系统,inode,VFS,Page Cache,fsync
 ---
 
-<!-- @include: @article-header.snippet.md -->
-
 这篇《操作系统常见面试题总结（下）》承接上篇，重点放在 **内存管理、虚拟内存、分页分段、TLB、缺页异常、页面置换、I/O 多路复用、零拷贝、文件系统和磁盘调度**。
 
 如果说上篇更偏“进程、线程和并发控制”，这篇更偏“程序运行时到底怎么用内存、怎么做 I/O、怎么和文件系统交互”。这些内容看起来离业务代码比较远，但很多后端问题最终都会落到这里：为什么 mmap 能少一次拷贝？为什么 epoll 能撑住大量连接？为什么同一个虚拟地址在不同进程里互不影响？为什么频繁缺页会让系统变慢？
@@ -691,4 +689,4 @@ SSD 和 NVMe 设备没有机械寻道，不能直接套用上面的磁头调度�
 - 程序员的自我修养（七）：内存缺页错误：<https://liam.page/2017/09/01/page-fault/>
 - 虚拟内存的那点事儿：<https://juejin.cn/post/6844903507594575886>
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

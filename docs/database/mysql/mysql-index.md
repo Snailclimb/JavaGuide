@@ -549,4 +549,4 @@ mysql> EXPLAIN SELECT `score`,`name` FROM `cus_order` ORDER BY `score` DESC;
 - [树结构详解](../../cs-basics/data-structure/tree.md)：对比二叉搜索树、AVL、红黑树、B 树和 B+ 树。
 - [红黑树详解](../../cs-basics/data-structure/red-black-tree.md)：理解内存中自平衡搜索树的取舍，再对比 B+ 树为什么更适合磁盘索引。
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

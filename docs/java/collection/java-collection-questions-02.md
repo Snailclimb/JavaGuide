@@ -10,8 +10,6 @@ head:
       content: HashMap,ConcurrentHashMap,Hashtable,红黑树,哈希冲突,线程安全,集合面试题
 ---
 
-<!-- @include: @article-header.snippet.md -->
-
 ## Map（重要）
 
 ### ⭐️ HashMap 和 Hashtable 的区别
@@ -660,4 +658,4 @@ synchronizedMap(Map<K,V> m) //返回由指定映射支持的同步（线程安�
 synchronizedSet(Set<T> s) //返回指定 set 支持的同步（线程安全的）set。
 ```
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

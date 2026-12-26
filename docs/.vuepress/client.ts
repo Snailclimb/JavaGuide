@@ -9,6 +9,15 @@ import GlobalUnlock from "./components/unlock/GlobalUnlock.vue";
 const UnlockContent = defineAsyncComponent(
   () => import("./components/unlock/UnlockContent.vue"),
 );
+const CGuideProjects = defineAsyncComponent(
+  () => import("./components/CGuideProjects.vue"),
+);
+const CGuideBookCard = defineAsyncComponent(
+  () => import("./components/CGuideBookCard.vue"),
+);
+const CGuideBanner = defineAsyncComponent(
+  () => import("./components/CGuideBanner.vue"),
+);
 
 const CHUNK_LOAD_ERROR_PATTERN =
   /Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module|Unable to preload CSS/i;
@@ -21,6 +30,9 @@ export default defineClientConfig({
     app.component("AuthorLink", AuthorLink);
     app.component("SiteAnnouncement", SiteAnnouncement);
     app.component("UnlockContent", UnlockContent);
+    app.component("CGuideProjects", CGuideProjects);
+    app.component("CGuideBookCard", CGuideBookCard);
+    app.component("CGuideBanner", CGuideBanner);
 
     router.onError((error, to) => {
       if (typeof window === "undefined") return;

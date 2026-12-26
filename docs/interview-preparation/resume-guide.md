@@ -58,7 +58,7 @@ head:
 - 技术名词最好规范大小写比较好，比如 java->Java ，spring boot -> Spring Boot 。这个虽然有些面试官不会介意，但是很多面试官都会在意这个细节的。
 - 中文和数字英文之间加上空格的话看起来会舒服一点。
 
-另外，知识星球里还有真实的简历模板可供参考，地址：<https://t.zsxq.com/12ypxGNzU> （需加入[知识星球](https://javaguide.cn/about-the-author/zhishixingqiu-two-years.html)获取）。
+我之前在知识星球分享过一些[真实的简历模板](https://t.zsxq.com/12ypxGNzU)，有原帖访问权限的同学可以继续参考。
 
 ![](https://oss.javaguide.cn/javamianshizhibei/image-20230918073550606.png)
 
@@ -285,16 +285,6 @@ FAB 法则由下面 3 个单词组成（FAB 法则的名字就是由它们的首
 
 ## 简历修改
 
-到目前为止，我至少帮助 **6000+** 位球友提供了免费的简历修改服务。由于个人精力有限，修改简历仅限加入星球的读者，需要帮看简历的话，可以加入 [**JavaGuide 官方知识星球**](https://javaguide.cn/about-the-author/zhishixingqiu-two-years.html#%E7%AE%80%E5%8E%86%E4%BF%AE%E6%94%B9)（点击链接查看详细介绍）。
+不少同学写项目经历时，花了半页介绍系统架构，轮到自己做的事，只有一句“负责日常维护”。我看简历时，反而会追问一句，**你排查过最难的一个 Bug 是什么？**
 
-![img](https://oss.javaguide.cn/xingqiu/%E7%AE%80%E5%8E%86%E4%BF%AE%E6%94%B92.jpg)
-
-虽然收费只有培训班/训练营的百分之一，但是知识星球里的内容质量更高，提供的服务也更全面，非常适合准备 Java 面试和学习 Java 的同学。
-
-下面是星球提供的部分服务（点击下方图片即可获取知识星球的详细介绍）：
-
-[![星球服务](https://oss.javaguide.cn/xingqiu/xingqiufuwu.png)](../about-the-author/zhishixingqiu-two-years.md)
-
-这里再提供一份限时专属优惠卷：
-
-![知识星球30元优惠卷](https://oss.javaguide.cn/xingqiu/xingqiuyouhuijuan-30.jpg)
+比如，一笔订单发了两次积分。你查了哪些日志，怎么确定是消息发了两次，还是同一条消息被消费了两次？把这段经历写清楚，面试官就知道哪些问题是你亲手解决的。

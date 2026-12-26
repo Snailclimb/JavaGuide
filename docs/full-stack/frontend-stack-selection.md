@@ -118,4 +118,4 @@ JavaGuide 网站用的是 VuePress。大家现在看的这篇文章，发布之�
 
 我觉得有了 AI 之后，做技术选型最方便的地方就在这里。以前看完文档还拿不准的功能，现在可以让 AI 用项目里实际安装的版本试一下。看看到底是改几行配置就能解决，还是得自己写一大堆代码，再决定要不要引入这个依赖。
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

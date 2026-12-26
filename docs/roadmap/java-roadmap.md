@@ -52,7 +52,7 @@ head:
 
 学完一块知识，可以挑几道对应的面试题，试着用自己的话讲一遍。比如，学完集合后，能不能解释清楚 `HashSet` 是怎么判断两个对象是否重复的？
 
-各节都附了相关的学习资料。想集中复习的话，我还整理了一份 [Java 后端学习路线配套高频面试题集](https://t.zsxq.com/0eM78gbAr)（[JavaGuide 知识星球](https://javaguide.cn/about-the-author/zhishixingqiu-two-years.html)专属）。
+各节都附了相关的学习资料。想集中自测，可以从 [Java 高频问题](../java/#高频问题)里挑几道，先口述答案，再回到对应的文章查漏补缺。
 
 ## Java 核心
 
@@ -706,7 +706,7 @@ CDN 就是将静态资源分发到多个不同的地方以实现就近访问，�
 
 关于消息队列基础概念、技术选型方面的介绍，建议阅读我写的[消息队列基础知识总结](https://javaguide.cn/high-performance/message-queue/message-queue.html)这篇文章。
 
-Kafka、RocketMQ、RabbitMQ 学习资源推荐请看[知识星球](https://javaguide.cn/about-the-author/zhishixingqiu-two-years.html)的这篇帖子：<https://t.zsxq.com/0bEDFwgon> 。
+我把 Kafka、RocketMQ 和 RabbitMQ 的学习资料整理在了[消息队列专题](../high-performance/message-queue/)，可以按自己项目里用到的中间件选读。
 
 ### 读写分离&分库分表（掌握概念和原理即可）
 
@@ -795,10 +795,8 @@ Kafka、RocketMQ、RabbitMQ 学习资源推荐请看[知识星球](https://javag
 
 ![JavaGuide 官方公众号](https://oss.javaguide.cn/github/javaguide/gongzhonghaoxuanchuan.png)
 
-## 知识星球
+## 学完 Java，怎么做项目？
 
-为了帮助更多同学准备 Java 面试以及学习 Java ，我创建了一个纯粹的[Java 面试知识星球](https://javaguide.cn/about-the-author/zhishixingqiu-two-years.html)。虽然收费只有培训班/训练营的百分之一，但是知识星球里的内容质量更高，提供的服务也更全面，非常适合准备 Java 面试和学习 Java 的同学。
+学完 Spring Boot，可以试着做一个简历评分功能。先写一个上传简历的接口，把简历里的文字提取出来，再接入大模型给简历打分。
 
-**欢迎准备 Java 面试以及学习 Java 的同学加入我的 [知识星球](https://javaguide.cn/about-the-author/zhishixingqiu-two-years.html)，干货非常多，学习氛围也很不错！收费虽然是白菜价，但星球里的内容或许比你参加上万的培训班质量还要高。**
-
-[![星球服务](https://oss.javaguide.cn/xingqiu/xingqiufuwu.png)](https://javaguide.cn/about-the-author/zhishixingqiu-two-years.html)
+如果评分要等半分钟，用户得一直停在上传页面吗？试着把评分任务交给 Redis Stream，等后台处理完，用户再回来查看报告。

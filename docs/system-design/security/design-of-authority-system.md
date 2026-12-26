@@ -10,8 +10,6 @@ head:
       content: 权限系统设计,RBAC,ABAC,用户角色权限,资源权限,权限模型,权限校验,授权系统
 ---
 
-<!-- @include: @article-header.snippet.md -->
-
 > 作者：转转技术团队
 >
 > 原文：<https://mp.weixin.qq.com/s/ONMuELjdHYa0yQceTj01Iw>
@@ -211,4 +209,4 @@ head:
 - OWASP Authorization Cheat Sheet：<https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html>
 - 选择合适的权限模型：<https://docs.authing.cn/v2/guides/access-control/choose-the-right-access-control-model.html>
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

@@ -15,8 +15,6 @@ head:
       content: 面试准备,Java面试,后端面试,校招,社招,简历,项目经验,Java学习路线,面试重点,面经,JavaGuide
 ---
 
-<!-- @include: @small-advertisement.snippet.md -->
-
 这份 **面试准备知识体系** 面向 Java 后端校招和社招复习，围绕“制定计划 -> 完善简历 -> 梳理项目 -> 补齐技术重点 -> 自测复盘 -> 调整心态”的顺序整理本站面试准备相关文章。
 
 面试准备不是简单背题，更像一次面向岗位要求的系统工程：技术知识要扎实，简历和项目要经得起深挖，表达和复盘也要跟上。
@@ -94,4 +92,4 @@ head:
 - [高性能系统设计](../high-performance/)
 - [高可用系统设计](../high-availability/)
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

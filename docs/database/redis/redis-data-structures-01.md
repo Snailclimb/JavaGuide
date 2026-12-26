@@ -506,4 +506,4 @@ Redis 数据类型背后大量使用了基础数据结构。想从面试角度�
 - Redis Data types tutorial：<https://redis.io/docs/latest/develop/data-types/> 。
 - Redis 存储对象信息是用 Hash 还是 String : <https://segmentfault.com/a/1190000040032006>
 
-<!-- @include: @article-footer.snippet.md -->
+<!-- @include: @article-footer.snippet.md#support -->

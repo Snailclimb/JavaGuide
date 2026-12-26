@@ -176,8 +176,8 @@ Redis 5.0 新增了 `Stream` 数据结构。这是一个基于 Radix Tree（基�
 - [Redis 内存碎片详解](https://javaguide.cn/database/redis/redis-memory-fragmentation.html "Redis 内存碎片详解")
 - [Redis 常见阻塞原因总结](https://javaguide.cn/database/redis/redis-common-blocking-problems-summary.html "Redis 常见阻塞原因总结")
 
-我的 [《SpringAI 智能面试平台+RAG 知识库》](https://javaguide.cn/zhuanlan/interview-guide.html)项目就是用的 Redis Stream 作为消息队列。在我的项目的场景下，它几乎是最合适的选择，完全够用了。
+在 AI 模拟面试项目里，我用 Redis Stream 投递简历评分任务。用户上传简历后不用一直等着模型返回结果，消费者会从队列里取出任务，完成评分后再把报告写入数据库。
 
 ![系统架构图](https://oss.javaguide.cn/xingqiu/pratical-project/interview-guide/interview-guide-architecture-diagram.png)
 
-![AI 智能面试平台效果展示](https://oss.javaguide.cn/xingqiu/pratical-project/interview-guide/page-resume-history.png)
+![AI 模拟面试 2.0 的简历分析记录](https://oss.javaguide.cn/xingqiu/pratical-project/interview-guide/page-resume-history.png)
