@@ -1,5 +1,5 @@
 ---
-title: Java 必读源码系列 | Dubbo、Netty 与 Spring Boot
+title: Java 必读源码系列 | Dubbo + Netty + Spring Boot 源码解析
 description: 从一次远程调用、一次消息解码和一个 Bean 的注册入手，阅读 Dubbo 2.6.x、Netty 4.x 和 Spring Boot 2.1 源码。
 category: 源码阅读
 star: true

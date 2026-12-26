@@ -184,9 +184,7 @@ Flyway 是 Java 生态中最成熟的数据库迁移方案之一，用文件命�
 
 这个案例里的结论很具体：Spring Boot 4.x 集成 Flyway 时，应使用对应的官方 Starter，不能只引入 `flyway-core` 就假定迁移会自动执行。其他第三方库是否需要独立 Starter，要分别查对应版本的 Spring Boot 文档，不能由这个案例一概而论。
 
-<!-- markdownlint-disable-next-line MD033 -->
-
-<span id="实战三-ai-面试平台对接-deepseek"></span>
+<span id="实战三-ai-面试平台对接-deepseek"></span> <!-- markdownlint-disable-line MD033 -->
 
 ## 实战三：AI 模拟面试 2.0 对接 DeepSeek
 

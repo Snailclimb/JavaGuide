@@ -1,5 +1,5 @@
 ---
-title: JavaGuide 实战项目与面试专栏
+title: JavaGuide 优质专栏：Java 面试、系统设计、手写 RPC、源码阅读与 AI 实战项目
 description: 按学习目标选项目，查看 AI 模拟面试、多 Agent 股票分析、AI 全栈开发、手写 Java RPC 框架和后端面试系统设计的教程入口，以及原知识星球资料的阅读方式。
 category: CGuide
 sitemap:

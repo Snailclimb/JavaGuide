@@ -341,9 +341,7 @@ Go 项目也可以做同样的实验。给模型调用设一个并发上限，�
 
 把运行方式、测试数据、预期结果和一次失败请求的排查过程写进 README。请一个没参与开发的朋友照着说明跑一遍，再让他换几种问法。遇到新问题，就多了一条有用的测试样本。
 
-<!-- markdownlint-disable-next-line MD033 -->
-
-<span id="智能面试平台"></span>
+<span id="智能面试平台"></span> <!-- markdownlint-disable-line MD033 -->
 
 ### AI 模拟面试 2.0
 

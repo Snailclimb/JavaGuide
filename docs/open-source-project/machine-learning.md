@@ -67,9 +67,7 @@ icon: "mdi:robot-outline"
 
 ## 实战
 
-<!-- markdownlint-disable-next-line MD033 -->
-
-<span id="智能面试平台"></span>
+<span id="智能面试平台"></span> <!-- markdownlint-disable-line MD033 -->
 
 ### AI 模拟面试 2.0
 
