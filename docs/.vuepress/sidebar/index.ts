@@ -516,6 +516,10 @@ export default sidebar({
           link: "idempotency",
         },
         {
+          text: "多文件上传的幂等设计",
+          link: "multipart-upload-idempotency",
+        },
+        {
           text: "⭐服务限流详解",
           link: "limit-request",
         },
