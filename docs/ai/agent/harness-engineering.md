@@ -31,7 +31,7 @@ Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
 
 跨会话状态也由应用保存。模型能够分析输入中的测试结果，但不会凭空知道终端里刚发生了什么；上一轮的进度如果没有保存、没有重新加载，也不会自动出现在新会话中。LangChain 的 Vivek Trivedy 在[《The Anatomy of an Agent Harness》](https://www.langchain.com/blog/the-anatomy-of-an-agent-harness)中，正是从这些模型之外的工作来拆解 Harness。
 
-![Agent = Model + Harness](https://oss.javaguide.cn/github/javaguide/ai/harness/harness-agent-equals-model-harness-arch.png)
+![模型负责推理与生成，Harness 负责组织上下文、执行工具和回传结果](./images/harness-engineering/agent-harness.svg)
 
 ### Harness 和 Prompt / Context Engineering 的关系
 

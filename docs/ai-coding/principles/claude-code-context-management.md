@@ -43,7 +43,7 @@ Claude Code 执行 `/compact` 后，会用结构化摘要替换此前的会话�
 
 在 `Agent = Model + Harness` 这个公式里，模型提供推理能力，Harness 负责信息获取、工具调用和任务推进。上下文管理属于 Harness：它决定当前窗口保留哪些状态，清理哪些临时结果，以及哪些内容应写到窗口外。
 
-![Agent = Model + Harness](https://oss.javaguide.cn/github/javaguide/ai/harness/harness-agent-equals-model-harness-arch.png)
+![模型负责推理与生成，Harness 负责组织上下文、执行工具和回传结果](../../ai/agent/images/harness-engineering/agent-harness.svg)
 
 面试中问到这类问题，考察的通常是能否把 Agent 看作一个有状态系统。它和传统后端系统有一些相似之处（以下类比用于帮助理解，不是机制等价）：
 

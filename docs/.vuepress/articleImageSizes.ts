@@ -54,6 +54,7 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "pdf-skill-loading-dc525e4a73.webp": [480, 320],
   },
   "ai-coding/principles/claude-code-context-management.md": {
+    "agent-harness.svg": [700, 443],
     "return-prompt-context-25b8a420af.webp": [520, 347],
     "context-length-position.svg": [580, 320],
   },
@@ -85,6 +86,7 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "context-length-position.svg": [580, 320],
   },
   "ai/agent/harness-engineering.md": {
+    "agent-harness.svg": [700, 443],
     "context-length-position.svg": [580, 320],
     "minions-ci-review.svg": [600, 326],
   },
@@ -125,7 +127,7 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "mcp-simple-diagram.png": [800, 533],
     "skill-prompt-function-calling-mcp-comparison.webp": [800, 533],
     "skill-agent-execution-link.webp": [800, 450],
-    "harness-agent-equals-model-harness-arch.png": [800, 515],
+    "agent-harness.svg": [700, 443],
     "harness-engineering-layers-arch.png": [800, 586],
     "loop-engineering-outer-loop.webp": [800, 427],
     "graphrag-vs-rag.webp": [480, 320],
