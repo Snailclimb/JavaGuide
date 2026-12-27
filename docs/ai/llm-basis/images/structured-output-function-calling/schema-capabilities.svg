@@ -1,30 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="604" height="252" viewBox="0 0 604 252" role="img" lang="zh-CN" aria-labelledby="schema-capabilities-title schema-capabilities-desc">
-  <title id="schema-capabilities-title">JSON Mode、JSON Schema 与 Structured Outputs 分别保证什么？</title>
-  <desc id="schema-capabilities-desc">JSON Mode 约束语法，JSON Schema 定义字段、类型、枚举和必填约束，Structured Outputs 在生成时应用支持的约束。服务端仍需检查拒答、截断以及业务权限。</desc>
-  <rect width="604" height="252" rx="12" fill="#FAF9F6"/>
-  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" font-weight="500" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
-    <g id="schema-capabilities-matrix">
-      <text x="20" y="33" text-anchor="start" font-size="17" fill="#232A2B" font-weight="610">生成阶段</text>
-      <text x="210" y="33" text-anchor="start" font-size="17" fill="#216A53" font-weight="610">能力</text>
-      <text x="400" y="33" text-anchor="start" font-size="17" fill="#96550F" font-weight="610">边界</text>
-      <path d="M20 49H584" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
-      <text x="20" y="87" text-anchor="start" font-size="15" fill="#315570" font-weight="610" font-family="Menlo, Consolas, monospace">JSON Mode</text>
-      <rect x="201" y="64" width="178" height="36" rx="7" fill="#DDEFE5"/>
-      <text x="290" y="88" text-anchor="middle" font-size="15" fill="#216A53" font-weight="610">约束 JSON 语法</text>
-      <rect x="398" y="64" width="186" height="36" rx="7" fill="#F6E8CF"/>
-      <text x="491" y="88" text-anchor="middle" font-size="15" fill="#96550F" font-weight="610">可能漏掉必填字段</text>
-      <text x="20" y="139" text-anchor="start" font-size="15" fill="#315570" font-weight="610" font-family="Menlo, Consolas, monospace">JSON Schema</text>
-      <rect x="201" y="116" width="178" height="36" rx="7" fill="#DDEFE5"/>
-      <text x="290" y="140" text-anchor="middle" font-size="15" fill="#216A53" font-weight="610">定义字段、类型、枚举</text>
-      <rect x="398" y="116" width="186" height="36" rx="7" fill="#F6E8CF"/>
-      <text x="491" y="140" text-anchor="middle" font-size="15" fill="#96550F" font-weight="610">本身不执行生成</text>
-      <text x="20" y="191" text-anchor="start" font-size="15" fill="#315570" font-weight="610" font-family="Menlo, Consolas, monospace">Structured Outputs</text>
-      <rect x="201" y="168" width="178" height="36" rx="7" fill="#DDEFE5"/>
-      <text x="290" y="192" text-anchor="middle" font-size="15" fill="#216A53" font-weight="610" data-text-role="key">生成时约束输出结构</text>
-      <rect x="398" y="168" width="186" height="36" rx="7" fill="#F6E8CF"/>
-      <text x="491" y="192" text-anchor="middle" font-size="15" fill="#96550F" font-weight="610">部分关键字可能不支持</text>
-      <path d="M20 214H584" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
-      <text x="302" y="239" text-anchor="middle" font-size="15" fill="#232A2B">服务端仍需检查拒答、截断、权限和业务状态</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="264" viewBox="0 0 600 264" role="img" lang="zh-CN" aria-labelledby="schema-capabilities-title schema-capabilities-desc">
+  <title id="schema-capabilities-title">同一张支付工单，格式合规就能分对类吗？</title>
+  <desc id="schema-capabilities-desc">只看 category 字段。三个字符串都是合法 JSON 值。小写 payment 不符合枚举，LOGISTICS 符合枚举但业务分类错了，PAYMENT 才符合本例的支付问题。</desc>
+  <rect width="600" height="264" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" font-size="16" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+    <g id="schema-capabilities-ticket">
+      <text x="18" y="33" font-size="18" font-weight="650" fill="#232A2B" text-anchor="start">工单：付款成功，订单还显示待支付</text>
+      <text x="582" y="33" font-size="15" font-weight="500" fill="#535957" text-anchor="end">只检查 category 字段</text>
+      <path d="M18 49H582" fill="none" stroke="#D8D9D1" stroke-width="1.4"/>
+      <text x="96.0" y="78" font-size="16" font-weight="580" fill="#535957">模型返回值</text>
+      <text x="243.0" y="78" font-size="16" font-weight="580" fill="#535957">JSON 语法</text>
+      <text x="368.5" y="78" font-size="16" font-weight="580" fill="#535957">枚举校验</text>
+      <text x="508.5" y="78" font-size="16" font-weight="580" fill="#535957">业务分类</text>
+    </g>
+    <g id="schema-capabilities-case-1">
+      <rect x="18" y="92" width="156" height="43" rx="7" fill="#E3ECF2"/>
+      <text x="96" y="120" font-size="17" font-weight="650" fill="#315570" font-family="Menlo, Consolas, monospace">&quot;payment&quot;</text>
+      <rect x="184" y="92" width="118" height="43" rx="7" fill="#DDEFE5"/>
+      <text x="243.0" y="120" font-size="17" font-weight="520" fill="#17664E">合法</text>
+      <rect x="312" y="92" width="113" height="43" rx="7" fill="#F9E4DE"/>
+      <text x="368.5" y="120" font-size="17" font-weight="630" fill="#A33F2C" data-text-role="key">不通过</text>
+      <rect x="435" y="92" width="147" height="43" rx="7" fill="#ECEDE9"/>
+      <text x="508.5" y="120" font-size="17" font-weight="630" fill="#535957">先修正字段</text>
+    </g>
+    <g id="schema-capabilities-case-2">
+      <rect x="18" y="146" width="156" height="43" rx="7" fill="#E3ECF2"/>
+      <text x="96" y="174" font-size="17" font-weight="650" fill="#315570" font-family="Menlo, Consolas, monospace">&quot;LOGISTICS&quot;</text>
+      <rect x="184" y="146" width="118" height="43" rx="7" fill="#DDEFE5"/>
+      <text x="243.0" y="174" font-size="17" font-weight="520" fill="#17664E">合法</text>
+      <rect x="312" y="146" width="113" height="43" rx="7" fill="#DDEFE5"/>
+      <text x="368.5" y="174" font-size="17" font-weight="520" fill="#17664E">通过</text>
+      <rect x="435" y="146" width="147" height="43" rx="7" fill="#F9E4DE"/>
+      <text x="508.5" y="174" font-size="17" font-weight="630" fill="#A33F2C" data-text-role="key">误判成物流</text>
+    </g>
+    <g id="schema-capabilities-case-3">
+      <rect x="18" y="200" width="156" height="43" rx="7" fill="#E3ECF2"/>
+      <text x="96" y="228" font-size="17" font-weight="650" fill="#315570" font-family="Menlo, Consolas, monospace">&quot;PAYMENT&quot;</text>
+      <rect x="184" y="200" width="118" height="43" rx="7" fill="#DDEFE5"/>
+      <text x="243.0" y="228" font-size="17" font-weight="520" fill="#17664E">合法</text>
+      <rect x="312" y="200" width="113" height="43" rx="7" fill="#DDEFE5"/>
+      <text x="368.5" y="228" font-size="17" font-weight="520" fill="#17664E">通过</text>
+      <rect x="435" y="200" width="147" height="43" rx="7" fill="#DDEFE5"/>
+      <text x="508.5" y="228" font-size="17" font-weight="630" fill="#17664E">支付问题</text>
     </g>
   </g>
 </svg>

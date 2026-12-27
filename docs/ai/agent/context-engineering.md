@@ -16,8 +16,6 @@ head:
 
 ## 同样的 Agent，为什么表现差这么多？
 
-![以电商售后为例图解同样的 Agent，为什么表现差这么多](https://oss.javaguide.cn/github/javaguide/ai/context-engineering/why-the-same-agent-performs-so-differently.png)
-
 假设我们给电商系统接了一个售后 Agent。
 
 用户问：“我上周买的耳机右耳没声音了，怎么处理？”
@@ -33,11 +31,11 @@ head:
 
 模型据此可以回答：“查到您 3 月 25 日购买的耳机，这笔订单可以申请换货，同款目前有库存。是否需要发起换货申请？”用户确认后，应用再按业务流程执行工具；没有物流依据时，也不应额外承诺发货时间。
 
+![售后助手核对耳机订单、换货资格和库存，等用户确认后再申请换货](https://oss.javaguide.cn/github/javaguide/ai/context-engineering/exchange-confirmation-9139aa0f66.webp)
+
 这里改变的是模型收到的信息。订单归属和换货资格由业务服务校验，模型负责结合结果回答用户。保修期、退换期限是不同的业务条件，不能查到“仍在保修期”就直接判定可以退换。
 
 ## Context Engineering 到底在做什么？
-
-![Context Engineering 和 Prompt Engineering 差别](https://oss.javaguide.cn/github/javaguide/ai/context-engineering/context-engineering-vs-context-engineering-dimension-comparison.png)
 
 ### 和 Prompt Engineering 差别
 
@@ -52,13 +50,13 @@ Tobi Lutke 将 Context Engineering 概括为：
 - **Prompt Engineering**：把“回答售后问题”改为更明确的指令，例如要求依据查询结果回答、缺少签收时间时追问。
 - **Context Engineering**：决定从哪里读取签收时间、查到哪版政策、提供哪些工具，以及订单状态变化后怎样更新历史信息。Prompt 的编写也是其中的一部分。
 
+![用户追问能否退货时，指令说明如何回答，上下文提供签收日期和适用政策，完整物流轨迹留在后台](https://oss.javaguide.cn/github/javaguide/ai/context-engineering/return-prompt-context-25b8a420af.webp)
+
 Anthropic 官方博客用下图对比了这两个层面：
 
 ![Prompt engineering vs. context engineering](https://oss.javaguide.cn/github/javaguide/ai/context-engineering/context-engineering-vs-prompt-engineering.png)
 
 写好了指令，还需要检查请求中是否真的带上了相关材料。比如指令要求“按当前政策回答”，实际检索到的却是旧版政策，继续调整措辞并不能补上正确资料。
-
-![Prompt vs Context 工程维度对比](https://oss.javaguide.cn/github/javaguide/ai/context-engineering/prompt-vs-context-engineering-dimension-comparison.svg)
 
 我个人更喜欢另一个类比：**Context Engineering 就是 LLM 的内存管理。**
 
@@ -100,11 +98,11 @@ JSON Schema 用于描述字段和结构，Function Calling 还需要提供工具
 
 模型支持长上下文，表示它能接收相应长度的输入，不能由此推出它在这个长度下仍能准确完成所有任务。
 
-![上下文利用率的 40% 阈值现象](https://oss.javaguide.cn/github/javaguide/ai/harness/context-utilization-40-percent-threshold-phenomenon.svg)
-
-图中的 40% 是特定任务下的经验参考，不是所有模型共有的失效点。实际测试至少要区分输入长度和证据位置：增加无关材料，与把同一条证据从开头移到中间，改变的是不同条件。
+要弄清模型为什么漏掉一条要求，可以把输入长度和证据位置分开测试。
 
 例如，要求 Agent 评估登录改造时，资料里有一句：“老用户仍依赖旧版 token 校验，不能直接切到新鉴权模块。”如果这句话夹在大量会议记录和历史需求之间，模型可能给出直接切换的方案。虽然请求包含这条约束，最终回答却没有用上它。
+
+![用同一条旧版 token 校验要求，分别测试输入长度和证据位置对回答的影响](./images/context-engineering/context-length-position.svg)
 
 **Context Rot** 研究了输入长度变化对模型表现的影响。Chroma 的测试发现，即使在一些简单任务上，增加输入也会使模型表现变得不稳定。这个结果提示我们需要评测长上下文中的实际任务，而不能只看窗口规格。
 

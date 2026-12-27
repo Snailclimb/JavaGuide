@@ -109,16 +109,11 @@ Can.ac 的[编辑接口实验](https://blog.can.ac/2026/02/12/the-harness-proble
 
 Dex Horthy 用 Smart Zone 和 Dumb Zone 描述这类工作状态：前者较容易有效推进任务，后者则在上下文累积后开始表现变差。他在 [2025 年的文章](https://www.humanlayer.dev/blog/advanced-context-engineering)中介绍过把利用率控制在 40%–60% 的方法，[2026 年的访谈](https://newsletter.pragmaticengineer.com/p/context-engineering-with-dex-horthy)又谈到随模型和任务调整使用量。
 
-图中的约 40% 是对早期经验说法的简化，并不是所有模型都适用的分界。图和表用于说明这种变化，具体阈值仍需用自己的任务评测：
+怎样为自己的任务选压缩时机？以登录改造为例，可以先把“保留旧版 token 校验”放在开头，逐步追加无关记录。再固定总长度，只移动这条要求。每次都检查修改方案是否保留了旧版校验。
 
-![上下文利用率与任务质量的经验示意](https://oss.javaguide.cn/github/javaguide/ai/harness/context-utilization-40-percent-threshold-phenomenon.svg)
+![用同一条旧版 token 校验要求，分别测试输入长度和证据位置对回答的影响](./images/context-engineering/context-length-position.svg)
 
-| 区间       | 图中占比  | 想表达的现象                                         |
-| ---------- | --------- | ---------------------------------------------------- |
-| Smart Zone | 0 - ~40%  | 上下文较少且相关时，模型较容易聚焦任务               |
-| Dumb Zone  | 超过 ~40% | 无关信息持续累积时，可能遗漏要求、重复操作或调用出错 |
-
-以失败用例为例，几轮完整测试日志可能占了很大篇幅，当前需要的却只是其中一个报错。可以把日志原文放到文件里，在请求中保留错误位置和读取入口。模型需要前后文，再调用工具读取；下一步修改要用到的相关代码，则不能跟旧日志一起按比例删掉。
+回到前面的失败用例。几轮完整测试日志可能占了很大篇幅，当前需要的却只是其中一个报错。可以把日志原文放到文件里，在请求中保留错误位置和读取入口。模型需要前后文，再调用工具读取；下一步修改要用到的相关代码，则不能跟旧日志一起按比例删掉。
 
 换会话时，仅保留日志路径还不够。日志说明测试时发生了什么，却不一定记录测试以后又改了哪些文件。交接记录还需要留下已完成的修改和未通过的检查，否则新会话可能重新做一遍。Anthropic 对 Sonnet 4.5 采用的 context resets 会在后文展开，具体实现也可以参考[上下文工程](./context-engineering.md)。
 
@@ -321,7 +316,7 @@ Planner 接收 1-4 句话的产品描述，扩展为产品规格，规划时被�
 
 [Stripe 在 2026 年 2 月的第二篇 Minions 文章](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2)披露，每周合并的纯 Minions 生成 PR 已超过 1300 个，仍由人审查。一次典型任务从 Slack 请求开始，在隔离的 Devbox 中修改代码并运行检查，最后交付 PR。
 
-![Stripe 混合状态机编排架构](https://oss.javaguide.cn/github/javaguide/ai/harness/stripe-hybrid-state-machine-orchestration-architecture.svg)
+![Stripe Minions 最多运行两轮 CI，检查通过后由人审查，第二轮失败交给人处理](./images/harness-engineering/minions-ci-review.svg)
 
 它的 Blueprint 把实现、修复 CI 等不确定步骤交给 Agent，把运行 lint、推送变更等步骤写成确定性代码。因此，执行检查不依赖模型临时决定，失败反馈才会回到需要推理的节点。
 

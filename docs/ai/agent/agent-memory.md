@@ -20,8 +20,6 @@ head:
 
 先分清**下次要在哪儿用这条信息**。接着刚才的任务往下做，要找回当前会话的进度。换个会话还要按同一项目的约定写代码，得按项目找到仍然有效的约定。
 
-![Agent 记忆分类全景图](https://oss.javaguide.cn/github/javaguide/ai/agent/agent-memory-memory-taxonomy.svg)
-
 按这个范围，可以把记忆分为两类。
 
 - **短期记忆（Short-Term Memory）** 保存当前会话的进度。比如，刚才已经看过了 `pom.xml`，接下来要检查 CI 使用的 JDK 版本。
@@ -52,6 +50,10 @@ head:
 | 事实记忆 | 智能体知道什么     | 用户偏好、环境状态、显式事实 | 记住用户的技术栈偏好   |
 | 经验记忆 | 智能体如何改进     | 过往轨迹、成败教训、策略知识 | 从失败的代码审查中学习 |
 | 工作记忆 | 智能体当前思考什么 | 当前推理上下文、任务进展     | 多步推理中的中间状态   |
+
+把这几个角度放在一起看。订单服务的 Java 版本以文本存入项目资料，后续会话还能读取。同一条记录既是长期记忆，也是 Token 级记忆，按功能又属于事实记忆。
+
+![以项目使用 Java 21 为例，从使用范围、存储形式和内容类型看同一条记忆](https://oss.javaguide.cn/github/javaguide/ai/agent/project-memory-axes-51b3010fe9.webp)
 
 按内容性质还可以继续细分：
 
@@ -90,9 +92,9 @@ head:
 
 [《Lost in the Middle》](https://arxiv.org/abs/2307.03172)在多文档问答和键值检索任务中观察到，相关信息放在上下文首尾时，模型往往表现更好；移到中间，效果可能下降。这个结果说明“放得下”和“用得好”有区别，不能据此给所有模型规定一个统一的最佳长度。长输入还会增加处理开销；API 账单则要结合 Token 单价、缓存和长上下文定价来看。
 
-![上下文利用率的 40% 阈值现象](https://oss.javaguide.cn/github/javaguide/ai/harness/context-utilization-40-percent-threshold-phenomenon.svg)
+![用同一条旧版 token 校验要求，分别测试输入长度和证据位置对回答的影响](./images/context-engineering/context-length-position.svg)
 
-图中的 40% 来自特定模型和任务的观察，不是通用阈值；Lost in the Middle 的位置偏差与上下文增长后信息利用率下降是两件事，不能混为一谈。
+排查模型为什么漏掉了要求，可以把同一条约束放在开头，逐步追加无关日志。再固定总长度，把约束从开头移到中间。两组都检查模型有没有遵守这条约束。
 
 控制短期记忆的大小，常用的是缩减、卸载和隔离。三者处理的对象不同。
 

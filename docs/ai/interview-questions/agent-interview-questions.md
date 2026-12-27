@@ -53,11 +53,11 @@ head:
 
 你让助手“查一下订单 A”，接着又问“什么时候发的货”，助手从当前会话中找到订单号 A，用到的是短期记忆。如果你希望以后新开的会话也默认用中文回答，应用可以保存这个偏好，在需要时读取，这就是长期记忆的一种用法。
 
+![以项目使用 Java 21 为例，从使用范围、存储形式和内容类型看同一条记忆](https://oss.javaguide.cn/github/javaguide/ai/agent/project-memory-axes-51b3010fe9.webp)
+
 ### 把所有聊天记录都存下来，Agent 就有记忆了吗？
 
 保存记录只解决了“以后能不能找到”。假如你刚问完订单 A，又选中了订单 B，这时问“什么时候发货”，应用还得知道该取哪个订单号。如果把历史记录一股脑儿地发给模型，过期信息反而可能干扰这次查询。
-
-![Agent 记忆分类全景图](https://oss.javaguide.cn/github/javaguide/ai/agent/agent-memory-memory-taxonomy.svg)
 
 **相关问题**
 

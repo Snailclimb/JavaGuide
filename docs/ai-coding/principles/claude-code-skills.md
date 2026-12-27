@@ -304,7 +304,7 @@ Run this helper:
 
 这就是渐进式披露：先让模型知道“有这个能力”，命中后再读正文，正文里只放流程骨架，真正长的材料继续放到 supporting files。
 
-![渐进式披露（三层模型）](https://oss.javaguide.cn/github/javaguide/ai/skills/skills-progressive-disclosure-three-layer-model.png)
+![提取 PDF 文本时先读 Skill 目录，命中后读提取命令，暂不加载填表指南](https://oss.javaguide.cn/github/javaguide/ai/skills/pdf-skill-loading-dc525e4a73.webp)
 
 所以 `SKILL.md` 不适合写成超长 README。正文里优先写什么时候用、按什么顺序做、哪些情况别做、失败怎么兜底；长清单、模板和脚本说明放到 `references/`、`templates/`、`scripts/` 里。
 

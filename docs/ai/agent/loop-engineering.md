@@ -64,11 +64,13 @@ Agent 调用工具后，通常还要把输出交回模型，模型再决定继�
 
 假设第一轮报连接超时，第三轮连接已经正常，只剩业务断言失败。这次请求就应围绕当前断言组织材料，第一轮的完整日志可以留在外部文件里。
 
-![Context Engineering 和 Prompt Engineering 差别](https://oss.javaguide.cn/github/javaguide/ai/context-engineering/context-engineering-vs-context-engineering-dimension-comparison.png)
-
 这次可以只带上当前 diff、失败断言，以及“已排除连接超时”的结论。结论旁边保留 traceId 和日志路径，需要复核时再读原文。旧工具结果太长，也可以按这个方式移出上下文。
 
 `AGENTS.md`、`CLAUDE.md` 等项目规则仍由对应宿主加载。裁剪日志不应连同规则一起裁掉。移到磁盘的材料则要留下读取入口，不能只存一个文件，就默认下一轮会找到它。
+
+售后助手也可以这样处理。核对退货期限时，可以带上签收日期和适用政策，完整物流轨迹留在后台备查。
+
+![用户追问能否退货时，指令说明如何回答，上下文提供签收日期和适用政策，完整物流轨迹留在后台](https://oss.javaguide.cn/github/javaguide/ai/context-engineering/return-prompt-context-25b8a420af.webp)
 
 ### Harness Engineering：模型外面的执行环境
 
@@ -87,8 +89,6 @@ CI triage（失败分拣与排查）需要读取日志、运行测试，这些�
 把命令和排查步骤写进 `SKILL.md`，用 `description` 说明何时适用。后续任务命中这个 Skill，再读取正文中的目录限制、格式要求和 PR 模板。涉及数据库迁移时需要谁确认，也可以写在相关步骤旁边。
 
 不过，`SKILL.md` 里的“禁止修改”只是给 Agent 的要求。真要禁止写入，还得在工具或运行环境里限制路径。模型读到一句规则，并不等于操作系统已经把目录设成只读。
-
-![Skill 渐进式披露](https://oss.javaguide.cn/github/javaguide/ai/skills/agent-skills-progressive-disclosure.webp)
 
 同一类 CI 故障多次出现时，可以把用得上的排查步骤补进 Skill。下次遇到类似报错，Agent 就知道先查什么了。
 

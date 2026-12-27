@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="326" viewBox="0 0 600 326" role="img" lang="zh-CN" aria-labelledby="minions-ci-title minions-ci-desc">
+  <title id="minions-ci-title">Stripe Minions 怎样处理 CI 失败，何时交给工程师？</title>
+  <desc id="minions-ci-desc">Agent 按需求改代码，确定性节点执行 lint 并推送。第一轮 CI 失败时，Agent 可以根据反馈修复，再检查、推送并运行第二轮 CI。任一轮通过后都准备 PR 交给人审查，第二轮仍失败则把未解决的问题交给工程师。</desc>
+  <defs>
+    <marker id="minions-ci-next" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L9 5 0 10Z" fill="#315570"/>
+    </marker>
+    <marker id="minions-ci-review" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L9 5 0 10Z" fill="#216A53"/>
+    </marker>
+    <marker id="minions-ci-retry" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L9 5 0 10Z" fill="#945810"/>
+    </marker>
+  </defs>
+  <rect width="600" height="326" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#232A2B" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <g id="minions-ci-header" font-weight="620">
+      <text x="20" y="33" text-anchor="start" font-size="18">Stripe Minions 的代码交付流程</text>
+      <text x="580" y="34" text-anchor="end" font-size="20" fill="#315570">CI 总计最多 2 轮</text>
+      <path d="M20 49H580" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="minions-ci-steps" fill="none" stroke="#315570" stroke-width="2.1" marker-end="url(#minions-ci-next)">
+      <path d="M133 94H154"/>
+      <path d="M274 94H295"/>
+      <path d="M133 211H154"/>
+      <path d="M274 211H295"/>
+    </g>
+    <g id="minions-ci-agent" fill="#315570">
+      <rect x="18" y="65" width="111" height="58" rx="8" fill="#E3ECF2"/>
+      <text x="73.5" y="88" font-weight="620">Agent</text>
+      <text x="73.5" y="112">修改代码</text>
+      <rect x="18" y="182" width="111" height="58" rx="8" fill="#E3ECF2"/>
+      <text x="73.5" y="205" font-weight="620">Agent</text>
+      <text x="73.5" y="229">修复代码</text>
+    </g>
+    <g id="minions-ci-automated">
+      <g fill="#FFFEFA" stroke="#C5C9C3" stroke-width="1.3">
+        <rect x="158" y="65" width="112" height="58" rx="8"/>
+        <rect x="158" y="182" width="112" height="58" rx="8"/>
+      </g>
+      <text x="214" y="88" font-weight="620">确定性节点</text>
+      <text x="214" y="112" font-size="16">lint → push</text>
+      <text x="214" y="205" font-weight="620">确定性节点</text>
+      <text x="214" y="229" font-size="16">lint → push</text>
+      <g fill="#34474E" font-weight="620">
+        <rect x="299" y="71" width="96" height="46" rx="8" fill="#E7EAE7"/>
+        <text x="347" y="100">第 1 轮 CI</text>
+        <rect x="299" y="188" width="96" height="46" rx="8" fill="#E7EAE7"/>
+        <text x="347" y="217">第 2 轮 CI</text>
+      </g>
+    </g>
+    <g id="minions-ci-failure" fill="#895212">
+      <path d="M347 121V158H73.5V178" fill="none" stroke="#945810" stroke-width="2.1" marker-end="url(#minions-ci-retry)"/>
+      <text x="211" y="149" font-weight="570" font-size="16">首轮失败，把错误交给 Agent</text>
+      <path d="M347 238V279H444" fill="none" stroke="#945810" stroke-width="2.1" marker-end="url(#minions-ci-retry)"/>
+      <text x="397" y="270" font-size="16" font-weight="570">仍失败</text>
+      <rect x="448" y="250" width="134" height="58" rx="8" fill="#FAE9C6"/>
+      <text x="515" y="274" font-weight="620">工程师接手</text>
+      <text x="515" y="297" font-size="16">处理遗留问题</text>
+    </g>
+    <g id="minions-ci-success" fill="#216A53">
+      <path d="M399 94H426V211H399" fill="none" stroke="#216A53" stroke-width="2.1"/>
+      <circle cx="426" cy="152" r="3.4"/>
+      <path d="M426 152H444" fill="none" stroke="#216A53" stroke-width="2.1" marker-end="url(#minions-ci-review)"/>
+      <text x="426" y="81" font-size="16" font-weight="570">通过</text>
+      <text x="426" y="234" font-size="16" font-weight="570">通过</text>
+      <rect x="448" y="116" width="134" height="72" rx="8" fill="#DDEFE5"/>
+      <text x="515" y="144" font-size="17" font-weight="570">准备 PR</text>
+      <text x="515" y="174" font-size="23" font-weight="650" data-text-role="key">人工审查</text>
+    </g>
+  </g>
+</svg>

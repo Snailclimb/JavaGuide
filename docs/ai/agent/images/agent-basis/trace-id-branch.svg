@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="290" viewBox="0 0 560 290" role="img" lang="zh-CN" aria-labelledby="trace-id-branch-title trace-id-branch-desc">
+  <title id="trace-id-branch-title">查到一条慢 SQL，接下来查什么？</title>
+  <desc id="trace-id-branch-desc">请求 A 耗时 2 秒，日志中有一条耗时 1.8 秒的 SQL。核对 traceId 后，若 A 在等这条 SQL，就查执行计划。如果 SQL 属于 B，继续排查 A 的调用链。</desc>
+  <rect width="560" height="290" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" font-size="16" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+    <g id="trace-id-branch-question">
+      <text x="20" y="34" font-size="19" font-weight="650" fill="#232A2B" text-anchor="start">请求 A 耗时 2 秒</text>
+      <text x="540" y="34" font-size="18" font-weight="600" fill="#315570" text-anchor="end">慢 SQL 耗时 1.8 秒</text>
+      <path d="M20 51H540" fill="none" stroke="#D8D9D1" stroke-width="1.4"/>
+      <rect x="145" y="69" width="270" height="46" rx="7" fill="#E3ECF2"/>
+      <text x="280" y="99" font-size="18" font-weight="650" fill="#315570">核对 traceId 和调用链</text>
+      <path d="M280 115V131H146V151M280 131H414V151" fill="none" stroke="#315570" stroke-width="2"/>
+    </g>
+    <g id="trace-id-branch-same-request">
+      <path d="M141 146h10l-5 9Z" fill="#315570"/>
+      <rect x="20" y="156" width="252" height="115" rx="9" fill="#DDEFE5"/>
+      <text x="146" y="184" font-size="16" font-weight="610" fill="#17664E">A 在等这条 SQL</text>
+      <text x="146" y="221" font-size="19" font-weight="650" fill="#232A2B" data-text-role="key">查看 SQL 执行计划</text>
+      <text x="146" y="251" font-size="16" font-weight="520" fill="#535957">有没有全表扫描？</text>
+    </g>
+    <g id="trace-id-branch-other-request">
+      <path d="M409 146h10l-5 9Z" fill="#315570"/>
+      <rect x="288" y="156" width="252" height="115" rx="9" fill="#F9ECCD"/>
+      <text x="414" y="184" font-size="16" font-weight="610" fill="#8C510C">这条 SQL 属于 B</text>
+      <text x="414" y="221" font-size="19" font-weight="650" fill="#232A2B" data-text-role="key">继续查 A 的调用链</text>
+      <text x="414" y="251" font-size="16" font-weight="520" fill="#535957">哪一步耗时最长？</text>
+    </g>
+  </g>
+</svg>

@@ -69,7 +69,7 @@ Skill 和浏览器书签挺像。刚开始看到什么都想存，总觉得以�
 
 Skill 可以携带脚本、参考资料和模板，在命中任务后按需加载。团队需要统一安装和分发时，再用 Plugin 把这些能力打包起来。
 
-![渐进式披露（三层模型）](https://oss.javaguide.cn/github/javaguide/ai/skills/skills-progressive-disclosure-three-layer-model.png)
+![提取 PDF 文本时先读 Skill 目录，命中后读提取命令，暂不加载填表指南](https://oss.javaguide.cn/github/javaguide/ai/skills/pdf-skill-loading-dc525e4a73.webp)
 
 如果想系统了解 Skill 和 Prompt、MCP、Function Calling 的分工，可以看 [Agent Skills 是什么？和 Prompt、MCP 到底差在哪？](https://javaguide.cn/ai/agent/skills.html)。这篇文章只讨论怎么选和怎么删，不重复展开技术实现。
 

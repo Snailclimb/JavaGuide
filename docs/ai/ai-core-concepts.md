@@ -158,7 +158,7 @@ Prompt 是输入给大语言模型（LLM）的任务指令。LLM 根据当前上
 
 即使返回的结果符合 Schema，用户反馈的明明是支付问题，模型却选了 `LOGISTICS`，校验器也发现不了。可以对照[完整的工单分类示例](./llm-basis/structured-output-function-calling.md#json-schema-负责定义什么)看看每一条规则能检查出什么。
 
-![生成阶段三层约束：JSON Mode 管语法，JSON Schema 管契约，Structured Outputs 把契约前移到模型生成阶段](https://oss.javaguide.cn/github/javaguide/ai/llm/structured-output-function-calling-three-layer-constraint.webp)
+![支付工单的分类字段即使通过 JSON 和枚举校验，也可能被错分到物流类](./llm-basis/images/structured-output-function-calling/schema-capabilities.svg)
 
 ### Function Calling / Tool Calling
 
@@ -253,13 +253,11 @@ Agent Loop 把模型决策和工具执行连成反馈循环。每轮读取当前
 
 还是查耳机那笔订单。如果订单系统返回“已支付、待发货”，客服可以直接说明还没发货。如果返回的是运单号，客服就可以接着查物流。用户问的是同一个问题，**第一次查询的结果改变了下一步要做的事**。
 
+![ReAct 根据查单结果决定下一步，待发货时直接回复，已有运单号时继续查物流](https://oss.javaguide.cn/github/javaguide/ai/agent/order-next-action-17d722c261.webp)
+
 这种做法由 Shunyu Yao 等人在 2022 年的论文[《ReAct: Synergizing Reasoning and Acting in Language Models》](https://react-lm.github.io/)中提出。
 
-![ReAct-LLM](https://oss.javaguide.cn/github/javaguide/ai/agent/ReAct-LLM.png)
-
 落地 ReAct 时，运行时要保存执行历史和当前状态，向模型提供可用工具或 Skills，并把工具响应作为 Observation 关联到对应调用。系统告警、用户补充信息等环境变化，也要在后续轮次中更新。
-
-![ReAct 模式流程](https://oss.javaguide.cn/github/javaguide/ai/agent/agent-react-flow.png)
 
 多轮工具调用会增加响应延迟和 Token 消耗，结果质量也受工具描述、参数校验、返回数据和停止条件影响。Trace 可以记录它执行过哪些动作，但模型输出的推理文本不能直接等同于内部决策机制。
 
@@ -303,7 +301,7 @@ Agent 把下一步选择交给模型，Workflow 则由代码或图结构预先�
 
 比如用户追问“那还能退吗”，这时要拿到签收日期和适用的退货政策，整条物流轨迹通常可以省掉。至于怎么告诉模型“按签收日期计算退货期限”，属于 Prompt Engineering 关心的问题。
 
-![Context Engineering 和 Prompt Engineering 差别](https://oss.javaguide.cn/github/javaguide/ai/context-engineering/context-engineering-vs-context-engineering-dimension-comparison.png)
+![用户追问能否退货时，指令说明如何回答，上下文提供签收日期和适用政策，完整物流轨迹留在后台](https://oss.javaguide.cn/github/javaguide/ai/context-engineering/return-prompt-context-25b8a420af.webp)
 
 进一步的设计方法见[《提示词工程（Prompt Engineering）》](https://javaguide.cn/ai/agent/prompt-engineering.html)和[《上下文工程（Context Engineering）》](https://javaguide.cn/ai/agent/context-engineering.html)。
 
@@ -311,7 +309,7 @@ Agent 把下一步选择交给模型，Workflow 则由代码或图结构预先�
 
 模型下一轮还能用上哪些旧信息，取决于应用保存了什么、又取回了什么。应用保存并复用这些信息的机制，通常称为 **Memory（记忆）**。
 
-![Agent 记忆分类全景图](https://oss.javaguide.cn/github/javaguide/ai/agent/agent-memory-memory-taxonomy.svg)
+![以项目使用 Java 21 为例，从使用范围、存储形式和内容类型看同一条记忆](https://oss.javaguide.cn/github/javaguide/ai/agent/project-memory-axes-51b3010fe9.webp)
 
 记忆系统通常分两层：短期记忆和长期记忆。短期记忆是 Session 级的，服务当前任务；长期记忆跨越 Session，保存需要复用的用户偏好、历史决策和任务经验。两类数据的生命周期、权限和更新方式不同，存储时应在逻辑上分开。
 
@@ -343,7 +341,7 @@ Agent 把下一步选择交给模型，Workflow 则由代码或图结构预先�
 
 Function Calling、MCP、Agent 和 Skills 经常出现在同一套系统里，但各自处理不同问题：Function Calling 让模型表达调用工具的意图；MCP 规定宿主如何发现外部能力并连接后端服务；Agent 负责在多轮执行中决定下一步；Skills 则保存完成某类任务所需的流程和经验。
 
-![FC/MCP/Agent 三层关系图](https://oss.javaguide.cn/github/javaguide/ai/skills/mcp-fc-agent-layer.png)
+![模型提出读文件请求，Host 可以调用本地函数，也可以经 MCP Client 请求 Server，再把结果交回模型](./agent/images/mcp/local-or-mcp.svg)
 
 ### Skills
 
@@ -476,9 +474,9 @@ Embedding 负责把文本变成可比较的向量，向量检索据此查找语�
 
 只有几千条文档向量时，可以先在内存里逐个计算相似度。数据量增长后，如果查询延迟达不到要求，再考虑引入向量索引。
 
-向量数据库除了保存向量，还要处理相似度索引、元数据过滤、更新删除、并发查询和持久化等工程问题：
+向量数据库除了保存向量，还要处理索引、元数据过滤、更新删除、并发查询和持久化等问题。用近似索引缩小搜索范围时，可能漏掉回答需要的证据。比如下图中，前 5 个结果找对了 4 个，偏偏漏掉了包含关键条款的片段 E。
 
-![RAG 场景为什么需要向量数据库？](https://oss.javaguide.cn/github/javaguide/ai/rag/rag-why-need-vector-store.png)
+![近似检索和精确检索的前 5 个结果有 4 个相同，Recall@5 为 80%](./rag/images/rag-vector-store/ann-recall-example.svg)
 
 ### 文档处理
 

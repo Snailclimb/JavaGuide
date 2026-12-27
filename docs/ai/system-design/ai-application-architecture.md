@@ -119,7 +119,7 @@ Prompt 改动会改变回答内容，也可能改变检索、工具调用、成�
 
 Prompt 写法本身可以看 [大模型提示词工程（Prompt Engineering）是什么？提示词技巧有哪些？](../agent/prompt-engineering.md)。如果你关心的是“哪些信息该进上下文、进多少、什么时候压缩”，更适合看 [上下文工程（Context Engineering）是什么？和 Prompt Engineering 有什么区别？](../agent/context-engineering.md)。
 
-![Context Engineering 和 Prompt Engineering 差别](https://oss.javaguide.cn/github/javaguide/ai/context-engineering/context-engineering-vs-context-engineering-dimension-comparison.png)
+![用户追问能否退货时，指令说明如何回答，上下文提供签收日期和适用政策，完整物流轨迹留在后台](https://oss.javaguide.cn/github/javaguide/ai/context-engineering/return-prompt-context-25b8a420af.webp)
 
 ### RAG、Memory、Tool：三类上下文不要混在一起
 

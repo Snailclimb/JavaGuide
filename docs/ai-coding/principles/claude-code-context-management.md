@@ -60,7 +60,7 @@ Prompt Engineering 和 Context Engineering 的区别也在这里。前者关心�
 
 你把 System Prompt 写得再详细，也没办法搞定上下文管理。这反而会起到反作用，增加固定开销，让窗口更早进入高压区/危险区。
 
-![Context Engineering 和 Prompt Engineering 差别](https://oss.javaguide.cn/github/javaguide/ai/context-engineering/context-engineering-vs-context-engineering-dimension-comparison.png)
+![用户追问能否退货时，指令说明如何回答，上下文提供签收日期和适用政策，完整物流轨迹留在后台](https://oss.javaguide.cn/github/javaguide/ai/context-engineering/return-prompt-context-25b8a420af.webp)
 
 ## 窗口预算与信息加载
 
@@ -221,9 +221,9 @@ Cursor 这类 AI IDE 会做 Codebase Indexing，用索引辅助低延迟补全�
 
 ## 上下文为什么会退化
 
-长任务里，窗口扩大后会同时装入更多约束、日志和旧判断，当前决策所需的材料因此更难被稳定取用。一些社区实践把 40% 左右当作清理或压缩的提醒线；模型、任务类型和上下文结构不同，出现波动的位置也会变化。
+长任务里，旧日志和过时的判断会越积越多。要查清模型为什么漏掉一条约束，可以先固定它的位置，逐步增加日志，再固定总长度，把约束从开头移到中间。
 
-![社区经验中的上下文利用率管理线](https://oss.javaguide.cn/github/javaguide/ai/harness/context-utilization-40-percent-threshold-phenomenon.svg)
+![用同一条旧版 token 校验要求，分别测试输入长度和证据位置对回答的影响](../../ai/agent/images/context-engineering/context-length-position.svg)
 
 第 3 轮写下“不要改数据库 schema”，到第 30 轮时，这条限制可能被搜索结果和测试日志夹在中间。这类开头与结尾更容易被注意、中间内容容易遗漏的现象，通常称为 **Lost in the Middle**。
 

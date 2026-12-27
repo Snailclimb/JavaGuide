@@ -290,19 +290,15 @@ python scripts/migrate.py --verify --backup
 
 **先让模型知道有哪些 Skill，选中后再读正文，用到某一步时再看对应的参考资料。** 这样分几次把内容交给模型，叫作渐进式披露。把暂时用不上的内容留到需要时再读，就是延迟加载。
 
-![Skill 渐进式披露](https://oss.javaguide.cn/github/javaguide/ai/skills/agent-skills-progressive-disclosure.webp)
-
 ### 为什么不能把所有 Skill 一次性全塞进去？
 
 每读入一份 Skill 正文，留给用户问题、工具结果和历史消息的空间就少了一些。用户只要求提取 PDF 文本时，填表手册留在磁盘上即可。
 
 这样能减少无关内容的占用，至于回答是否更准确，还要用具体任务检查。**Context Rot**（上下文腐化）讨论上下文增长后的信息利用问题，**Lost in the Middle** 关注相关信息所处的位置；输入长度本身不能说明是哪种问题，具体区别见 [上下文为什么会失效](./context-engineering.md#上下文为什么会失效)。
 
-![渐进式披露](https://oss.javaguide.cn/github/javaguide/ai/skills/skills-progressive-disclosure.svg)
+以提取 PDF 文本为例，看看宿主什么时候加载哪些内容。
 
-以这份 PDF Skill 为例，三层加载分别读取不同的内容：
-
-![渐进式披露（三层模型）](https://oss.javaguide.cn/github/javaguide/ai/skills/skills-progressive-disclosure-three-layer-model.png)
+![提取 PDF 文本时先读 Skill 目录，命中后读提取命令，暂不加载填表指南](https://oss.javaguide.cn/github/javaguide/ai/skills/pdf-skill-loading-dc525e4a73.webp)
 
 **1. 广告层：先让模型知道有这个 Skill**
 

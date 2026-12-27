@@ -45,7 +45,7 @@ OpenAI 将这类机制称为 Function Calling，Anthropic 称为 Tool Use。模�
 
 README 返回后，模型发现仍缺少某个配置文件，就再提出一次读取请求。应用继续执行、回传结果，这样接起来的是 Agent Loop。MCP 负责其中 Client 与 Server 之间的消息传递，不负责判断还缺什么材料。
 
-![FC/MCP/Agent 三层关系图](https://oss.javaguide.cn/github/javaguide/ai/skills/mcp-fc-agent-layer.png)
+![模型提出读文件请求，Host 可以调用本地函数，也可以经 MCP Client 请求 Server，再把结果交回模型](./images/mcp/local-or-mcp.svg)
 
 不同场景的关注重点如下：
 
@@ -61,21 +61,19 @@ Agent 可以直接调用本地工具，MCP 也可以为固定工作流提供数�
 
 MCP 的通信链路由 Host、Client 和 Server 组成。
 
-![MCP 四层架构](https://oss.javaguide.cn/github/javaguide/ai/skills/mcp-four-layer-architecture.png)
-
 Host 是用户使用的 AI 应用，例如 Claude Desktop、Cursor、VS Code 中的 AI 插件或自建 Agent 平台。
 
 一个 Host 可以同时连接 Git、文件和数据库 Server，通常为每个 Server 维护一个 Client。Client 按对应 revision 发送消息：旧版 `2025-11-25` 有初始化握手，新版 `2026-07-28` 改为无状态请求。这里的无状态指 MCP 传输，不代表应用不能保存用户任务或业务数据。
 
 开发者主要编写 Server。文件读取、SQL 查询、GitHub Issue 查询和内部工单查询等能力，都可以由它向 Host 暴露。
 
-图里 Server 后面的数据库、文件和第三方 API 是能力的实际来源，不是新增的 MCP 角色。比如同一个订单查询工具，内部可以查数据库，也可以请求已有业务服务，Host 仍按相同的工具定义调用。
+Server 可以访问数据库、文件和第三方 API。比如同一个订单查询工具，内部可以查数据库，也可以请求已有业务服务，Host 仍按相同的工具定义调用。
 
 ## 一次 MCP 调用大概怎么走？
 
 Host 通过 Client 向 Server 查询有哪些工具。等模型选好工具，Host 检查通过后才发起调用。还是拿“分析这个仓库的最新提交”举例。
 
-![MCP 调用时序图](https://oss.javaguide.cn/github/javaguide/ai/skills/mcp-call-seq.png)
+![Host 发现 git_log 后在调用前复核权限，已撤权时不会发出 tools/call](./images/mcp/mcp-tool-authorization.svg)
 
 1. **发现工具**。Host 通过 MCP Client 发送 [`tools/list`](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#listing-tools)，拿到工具名、用途和参数定义。假设其中有个查询最近提交的工具 `git_log`。
 2. **选择工具**。Host 将允许使用的工具介绍给模型。模型根据用户的问题选择 `git_log`，并给出参数，比如只查最近一次提交。

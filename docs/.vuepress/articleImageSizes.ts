@@ -50,21 +50,60 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "tdd-one-behavior-at-a-time.webp": [600, 400],
     "mattpocock-skills-install-options.webp": [504, 336],
   },
+  "ai-coding/practices/skill-selection-and-pruning.md": {
+    "pdf-skill-loading-dc525e4a73.webp": [480, 320],
+  },
+  "ai-coding/principles/claude-code-context-management.md": {
+    "return-prompt-context-25b8a420af.webp": [520, 347],
+    "context-length-position.svg": [580, 320],
+  },
+  "ai-coding/principles/claude-code-hooks.md": {
+    "pdf-skill-loading-dc525e4a73.webp": [480, 320],
+  },
+  "ai-coding/principles/claude-code-memory.md": {
+    "pdf-skill-loading-dc525e4a73.webp": [480, 320],
+  },
+  "ai-coding/principles/claude-code-skills.md": {
+    "pdf-skill-loading-dc525e4a73.webp": [480, 320],
+  },
   "ai/agent/agent-basis.md": {
     "llm-vs-ai-agent.webp": [480, 320],
     "java-tool-default-threshold.webp": [480, 320],
+    "return-prompt-context-25b8a420af.webp": [520, 347],
+    "trace-id-branch.svg": [560, 290],
+    "contract-handoff-e656c122ea.webp": [480, 320],
   },
   "ai/agent/agent-memory.md": {
     "memory-vs-current-evidence.webp": [480, 320],
+    "project-memory-axes-51b3010fe9.webp": [520, 347],
+    "context-length-position.svg": [580, 320],
   },
   "ai/agent/context-engineering.md": {
     "model-local-context.webp": [480, 320],
+    "exchange-confirmation-9139aa0f66.webp": [480, 320],
+    "return-prompt-context-25b8a420af.webp": [520, 347],
+    "context-length-position.svg": [580, 320],
+  },
+  "ai/agent/harness-engineering.md": {
+    "context-length-position.svg": [580, 320],
+    "minions-ci-review.svg": [600, 326],
   },
   "ai/agent/loop-engineering.md": {
     "article-review-loop.svg": [600, 326],
+    "return-prompt-context-25b8a420af.webp": [520, 347],
+  },
+  "ai/agent/mcp.md": {
+    "local-or-mcp.svg": [600, 356],
+    "mcp-tool-authorization.svg": [560, 536],
   },
   "ai/agent/multi-agent.md": {
     "debate-evidence.svg": [560, 403],
+  },
+  "ai/agent/prompt-engineering.md": {
+    "mail-tool-permissions.svg": [580, 332],
+  },
+  "ai/agent/skills.md": {
+    "pdf-skill-loading-dc525e4a73.webp": [480, 320],
   },
   "ai/agent/workflow-graph-loop.md": {
     "article-review-loop.svg": [600, 326],
@@ -76,30 +115,26 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "llm-context-window.png": [800, 541],
     "llm-temperature-params.png": [800, 591],
     "prompt-four-element-framework.svg": [800, 373],
-    "structured-output-function-calling-three-layer-constraint.webp": [
-      800, 534,
-    ],
     "structured-output-function-calling-function-calling-pipeline.png": [
       800, 533,
     ],
     "agent-core-arch.png": [800, 533],
     "agent-loop-flow.png": [800, 533],
-    "ReAct-LLM.png": [800, 223],
-    "agent-react-flow.png": [800, 749],
-    "context-engineering-vs-context-engineering-dimension-comparison.png": [
-      800, 376,
-    ],
-    "agent-memory-memory-taxonomy.svg": [800, 273],
     "agent-memory-arch.png": [800, 533],
     "agent-memory-rag-vs-memory.svg": [800, 499],
     "mcp-simple-diagram.png": [800, 533],
-    "mcp-fc-agent-layer.png": [800, 735],
     "skill-prompt-function-calling-mcp-comparison.webp": [800, 533],
     "skill-agent-execution-link.webp": [800, 450],
     "harness-agent-equals-model-harness-arch.png": [800, 515],
     "harness-engineering-layers-arch.png": [800, 586],
     "loop-engineering-outer-loop.webp": [800, 427],
     "graphrag-vs-rag.webp": [480, 320],
+    "schema-capabilities.svg": [600, 264],
+    "order-next-action-17d722c261.webp": [480, 320],
+    "return-prompt-context-25b8a420af.webp": [520, 347],
+    "project-memory-axes-51b3010fe9.webp": [520, 347],
+    "local-or-mcp.svg": [600, 356],
+    "ann-recall-example.svg": [560, 248],
   },
   "ai/framework/agentscope-java.md": {
     "agent-timeout-background-task.webp": [480, 320],
@@ -127,6 +162,7 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "chat-model-ai-services.webp": [480, 320],
     "ai-services-proxy.svg": [520, 273],
     "chat-memory-identity.svg": [480, 248],
+    "invoice-schema-check.svg": [560, 253],
   },
   "ai/framework/langgraph.md": {
     "article-review-loop.svg": [600, 326],
@@ -164,6 +200,9 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "react-agent-graph.svg": [480, 273],
     "routing-output-keys.svg": [480, 284],
   },
+  "ai/interview-questions/agent-interview-questions.md": {
+    "project-memory-axes-51b3010fe9.webp": [520, 347],
+  },
   "ai/interview-questions/llm-interview-questions.md": {
     "sse-contiguous-progress.svg": [512, 196],
   },
@@ -175,6 +214,7 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "sse-contiguous-progress.svg": [512, 196],
     "rate-limit-layers.svg": [530, 300],
     "validation-recovery.svg": [590, 338],
+    "schema-capabilities.svg": [600, 264],
   },
   "ai/llm-basis/llm-evaluation.md": {
     "rag-evaluation.svg": [580, 292],
@@ -188,10 +228,10 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "token-budget.svg": [520, 263],
   },
   "ai/llm-basis/structured-output-function-calling.md": {
-    "schema-capabilities.svg": [604, 252],
     "tool-call-matching.svg": [480, 212],
     "schema-retry.svg": [536, 300],
     "structured-output-fallback.svg": [520, 294],
+    "schema-capabilities.svg": [600, 264],
   },
   "ai/rag/embedding-reranker.md": {
     "model-migration.svg": [530, 308],
@@ -224,9 +264,12 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
   },
   "ai/rag/rag-vector-store.md": {
     "vector-store-decision.svg": [616, 316],
+    "ann-recall-example.svg": [560, 248],
+    "hnsw-search-path.svg": [600, 386],
   },
   "ai/system-design/ai-application-architecture.md": {
     "application-layers.svg": [566, 324],
+    "return-prompt-context-25b8a420af.webp": [520, 347],
   },
   "ai/system-design/ai-observability.md": {
     "evaluation-gates.svg": [554, 266],

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="386" viewBox="0 0 600 386" role="img" lang="zh-CN" aria-labelledby="hnsw-search-title hnsw-search-desc">
+  <title id="hnsw-search-title">HNSW 怎样逐层搜索，为什么在底层保留多个候选？</title>
+  <desc id="hnsw-search-desc">同一字母表示同一节点，数字是它与查询向量的示例距离。第 2 层从 A 走到 B，在 B 降层。第 1 层从 B 走到 C，在 C 降到底层。底层保留两个候选，先查距离为 2 的 D，再查距离为 3 的 E。沿 E 找到距离为 1 的 F，这次查询最终返回 F。</desc>
+  <defs>
+    <marker id="hnsw-search-arrow" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L9 5 0 10Z" fill="#315570"/>
+    </marker>
+    <marker id="hnsw-search-hit" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L9 5 0 10Z" fill="#216A53"/>
+    </marker>
+    <g id="hnsw-search-node">
+      <rect x="-34" y="-20" width="68" height="40" rx="20" fill="#E3ECF2"/>
+      <circle cx="-14" r="20" fill="#315570"/>
+    </g>
+    <g id="hnsw-search-inactive">
+      <rect x="-34" y="-20" width="68" height="40" rx="20" fill="#ECEDE9"/>
+      <circle cx="-14" r="19" fill="#FFFEFA" stroke="#BDBEB7" stroke-width="1.5"/>
+    </g>
+    <g id="hnsw-search-candidate">
+      <rect x="-34" y="-20" width="68" height="40" rx="20" fill="#FAE9C6"/>
+      <circle cx="-14" r="20" fill="#945810"/>
+    </g>
+  </defs>
+  <rect width="600" height="386" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" font-size="18" stroke-linecap="round" stroke-linejoin="round">
+    <g id="hnsw-search-heading">
+      <text x="20" y="33" font-weight="620">HNSW 搜索示例</text>
+      <text x="580" y="33" text-anchor="end" font-size="16" fill="#535957">数字表示到查询向量的距离</text>
+      <path d="M20 49H580 M20 338H580" stroke="#D8D9D1" stroke-width="1.2"/>
+      <path d="M20 123H214 M250 123H580 M20 198H318 M354 198H580" stroke="#D8D9D1" stroke-dasharray="4 5"/>
+    </g>
+    <g id="hnsw-search-layers" font-weight="620">
+      <text x="20" y="92">第 2 层</text>
+      <text x="20" y="167">第 1 层</text>
+      <text x="20" y="260">第 0 层</text>
+      <text x="20" y="286" font-size="15" font-weight="500" fill="#535957">留 2 个候选</text>
+    </g>
+    <g id="hnsw-search-edges" fill="none">
+      <path d="M176 161H212 M176 239H212 M279 246L317 258 M164 257L172 279 M224 257L216 279" stroke="#BDBEB7" stroke-width="2.4"/>
+      <g stroke="#315570" stroke-width="2.7" marker-end="url(#hnsw-search-arrow)">
+        <path d="M179 86H209"/>
+        <path d="M232 109V138" stroke-dasharray="4 5"/>
+        <path d="M283 161H313"/>
+        <path d="M336 184V243" stroke-dasharray="5 5"/>
+        <path d="M384 258L416 242"/>
+        <path d="M384 278L416 294"/>
+      </g>
+      <path d="M488 304H513" stroke="#216A53" stroke-width="2.7" marker-end="url(#hnsw-search-hit)"/>
+    </g>
+    <g id="hnsw-search-upper" text-anchor="middle" fill="#315570" font-size="21" font-weight="620">
+      <use href="#hnsw-search-node" x="142" y="86"/>
+      <text x="128" y="94" fill="#FFFEFA">A</text>
+      <text x="161" y="94">9</text>
+      <use href="#hnsw-search-node" x="246" y="86"/>
+      <text x="232" y="94" fill="#FFFEFA">B</text>
+      <text x="265" y="94">6</text>
+      <text x="318" y="92" text-anchor="start" font-size="17" font-weight="500">从入口 A 走到 B，再降层</text>
+    </g>
+    <g id="hnsw-search-middle" text-anchor="middle" fill="#315570" font-size="21" font-weight="620">
+      <use href="#hnsw-search-inactive" x="142" y="161"/>
+      <text x="128" y="169" fill="#535957">A</text>
+      <text x="161" y="169" fill="#535957">9</text>
+      <use href="#hnsw-search-node" x="246" y="161"/>
+      <text x="232" y="169" fill="#FFFEFA">B</text>
+      <text x="265" y="169">6</text>
+      <use href="#hnsw-search-node" x="350" y="161"/>
+      <text x="336" y="169" fill="#FFFEFA">C</text>
+      <text x="369" y="169">4</text>
+      <text x="417" y="167" text-anchor="start" font-size="17" font-weight="500">从 B 走到 C，再降层</text>
+    </g>
+    <g id="hnsw-search-bottom" text-anchor="middle" font-size="21" font-weight="620">
+      <g fill="#535957">
+        <use href="#hnsw-search-inactive" x="142" y="239"/>
+        <text x="128" y="247">A</text>
+        <text x="161" y="247">9</text>
+        <use href="#hnsw-search-inactive" x="246" y="239"/>
+        <text x="232" y="247">B</text>
+        <text x="265" y="247">6</text>
+        <use href="#hnsw-search-inactive" x="194" y="297"/>
+        <text x="180" y="305">G</text>
+        <text x="213" y="305">7</text>
+      </g>
+      <use href="#hnsw-search-node" x="350" y="268"/>
+      <text x="336" y="276" fill="#FFFEFA">C</text>
+      <text x="369" y="276" fill="#315570">4</text>
+      <g fill="#8C500C">
+        <use href="#hnsw-search-candidate" x="451" y="232"/>
+        <text x="437" y="240" fill="#FFFEFA">D</text>
+        <text x="470" y="240" font-size="23" data-text-role="key">2</text>
+        <text x="499" y="238" font-size="16" font-weight="500" text-anchor="start">先查 D</text>
+        <use href="#hnsw-search-candidate" x="451" y="304"/>
+        <text x="437" y="312" fill="#FFFEFA">E</text>
+        <text x="470" y="312" font-size="23" data-text-role="key">3</text>
+      </g>
+      <rect x="516" y="284" width="68" height="40" rx="20" fill="#DDEFE5" stroke="#216A53" stroke-width="1.5"/>
+      <circle cx="536" cy="304" r="20" fill="#216A53"/>
+      <text x="536" y="312" fill="#FFFEFA">F</text>
+      <text x="569" y="312" fill="#216A53" font-size="23" data-text-role="key">1</text>
+    </g>
+    <g id="hnsw-search-result">
+      <text x="20" y="369" font-weight="500">D 比 E 近，沿 E 却能找到更近的 F</text>
+      <text x="580" y="369" text-anchor="end" font-weight="620" fill="#216A53" font-size="20">Top 1 返回 F</text>
+    </g>
+  </g>
+</svg>

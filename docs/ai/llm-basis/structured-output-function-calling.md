@@ -220,11 +220,11 @@ OpenAI、Anthropic 和 Gemini 都已经提供原生结构化输出能力，不�
 | 典型用途             | 简单 JSON 输出 | 定义数据契约和校验规则             | 分类、抽取、函数参数生成、Agent 中间结果 |
 | 仍需服务端校验       | 需要           | 需要                               | 仍然需要                                 |
 
-![生成阶段三层约束：JSON Mode 管语法，JSON Schema 管契约，Structured Outputs 把契约前移到模型生成阶段](https://oss.javaguide.cn/github/javaguide/ai/llm/structured-output-function-calling-three-layer-constraint.webp)
-
 JSON Mode 约束语法，JSON Schema 描述契约，Structured Outputs 在生成阶段应用契约。服务端仍要校验拒答、截断、权限和业务状态。
 
-![JSON Mode 管语法，JSON Schema 描述契约，Structured Outputs 在生成时应用支持的约束](./images/structured-output-function-calling/schema-capabilities.svg)
+回到前面的支付工单。单看 `category` 字段，`"LOGISTICS"` 和 `"PAYMENT"` 都能通过枚举校验，只有后者符合用户描述的问题。
+
+![支付工单的分类字段即使通过 JSON 和枚举校验，也可能被错分到物流类](./images/structured-output-function-calling/schema-capabilities.svg)
 
 结构化输出在工程中有两类常见落点：
 

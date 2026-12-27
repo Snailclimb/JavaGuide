@@ -159,9 +159,9 @@ OTHER
 
 LangChain4j 会根据模型声明的能力和方法的返回类型[决定怎样构造请求](https://github.com/langchain4j/langchain4j/blob/1.25.0/langchain4j/src/main/java/dev/langchain4j/service/DefaultAiServices.java#L430-L448)。模型支持并启用了这项能力，框架也能为返回类型生成相应的 Schema，就可以把格式要求单独放进请求参数。否则，像上面的枚举，就可以通过提示词告诉模型怎么回答。
 
-![JSON 语法、字段类型和生成时的约束分别起什么作用](https://oss.javaguide.cn/github/javaguide/ai/llm/structured-output-function-calling-three-layer-constraint.webp)
+![发票工单的三种 JSON 回答中，只有 INVOICE 同时满足 Schema 并分对了类](./images/langchain4j/invoice-schema-check.svg)
 
-能返回合法的 JSON，和一定能返回包含 `value` 的对象，还有一段距离。具体可以看[《结构化输出与 Function Calling》](../llm-basis/structured-output-function-calling.md#生成阶段的三层约束对比)。
+少了必填的 `value` 字段，结果就不符合 Schema。即使返回了合法的枚举值 `OTHER`，这张发票工单也分错了类。具体可以看[《结构化输出与 Function Calling》](../llm-basis/structured-output-function-calling.md#生成阶段的三层约束对比)。
 
 ### 模型回答“发票”，能转换成 INVOICE 吗？
 

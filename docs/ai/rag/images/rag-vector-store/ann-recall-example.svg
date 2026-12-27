@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="248" viewBox="0 0 560 248" role="img" lang="zh-CN" aria-labelledby="ann-recall-title ann-recall-desc">
+  <title id="ann-recall-title">同一个问题，近似检索找回了精确检索前五名中的几个片段？</title>
+  <desc id="ann-recall-desc">同一批向量中，精确检索的前五名是 A、B、C、D、E。近似检索只比较部分候选，返回 A、B、C、D、F。本次 Recall@5 为 4 除以 5，等于 80%。只有片段 E 含有回答所需的条款，这次却漏掉了它。</desc>
+  <rect width="560" height="248" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#232A2B" stroke-linejoin="round" stroke-linecap="round">
+    <g id="ann-recall-input">
+      <text x="20" y="33" font-weight="620">同一个问题，同一批向量</text>
+      <text x="540" y="33" font-size="16" text-anchor="end" fill="#535957">按相似度取前 5 个片段</text>
+      <path d="M20 49H540" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="ann-recall-common" fill="#216A53" text-anchor="middle" font-weight="620" font-size="22">
+      <path d="M157 109V140 M211 109V140 M265 109V140 M319 109V140" stroke="#6B9E8C" stroke-width="2" stroke-dasharray="3 5"/>
+      <g fill="#DDEFE5">
+        <rect x="134" y="67" width="46" height="44" rx="7"/>
+        <rect x="188" y="67" width="46" height="44" rx="7"/>
+        <rect x="242" y="67" width="46" height="44" rx="7"/>
+        <rect x="296" y="67" width="46" height="44" rx="7"/>
+        <rect x="134" y="138" width="46" height="44" rx="7"/>
+        <rect x="188" y="138" width="46" height="44" rx="7"/>
+        <rect x="242" y="138" width="46" height="44" rx="7"/>
+        <rect x="296" y="138" width="46" height="44" rx="7"/>
+      </g>
+      <text x="157" y="97">A</text>
+      <text x="211" y="97">B</text>
+      <text x="265" y="97">C</text>
+      <text x="319" y="97">D</text>
+      <text x="157" y="168">A</text>
+      <text x="211" y="168">B</text>
+      <text x="265" y="168">C</text>
+      <text x="319" y="168">D</text>
+    </g>
+    <g id="ann-recall-exact">
+      <text x="20" y="85" font-weight="620">精确检索</text>
+      <text x="20" y="108" font-size="16" fill="#535957">逐个比较向量</text>
+      <rect x="350" y="67" width="46" height="44" rx="7" fill="#FAE9C6" stroke="#B9791F" stroke-width="1.5"/>
+      <text x="373" y="97" text-anchor="middle" font-size="22" font-weight="650" fill="#8C500C" data-text-role="key">E</text>
+      <path d="M402 89H426" stroke="#B9791F" stroke-width="1.7"/>
+      <circle cx="402" cy="89" r="2.7" fill="#B9791F"/>
+      <text x="438" y="95" font-weight="600" fill="#8C500C">含关键条款</text>
+    </g>
+    <g id="ann-recall-approximate">
+      <text x="20" y="156" font-weight="620">近似检索</text>
+      <text x="20" y="179" font-size="16" fill="#535957">只查部分候选</text>
+      <rect x="350" y="138" width="46" height="44" rx="7" fill="#F8E3DB" stroke="#B34F36" stroke-width="1.5"/>
+      <text x="373" y="168" text-anchor="middle" font-size="22" font-weight="650" fill="#9C3925" data-text-role="key">F</text>
+      <path d="M402 160H426" stroke="#B34F36" stroke-width="1.7"/>
+      <circle cx="402" cy="160" r="2.7" fill="#B34F36"/>
+      <text x="438" y="166" font-weight="600" fill="#9C3925">缺少该条款</text>
+    </g>
+    <g id="ann-recall-score" font-weight="620">
+      <path d="M20 199H540" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="20" y="231" fill="#216A53">有 4 个相同，漏掉 E</text>
+      <text x="540" y="231" font-size="21" text-anchor="end" data-text-role="key" fill="#315570">本次 Recall@5 = 4 / 5 = 80%</text>
+    </g>
+  </g>
+</svg>

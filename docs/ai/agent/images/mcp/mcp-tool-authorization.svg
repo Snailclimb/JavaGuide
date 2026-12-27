@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="536" viewBox="0 0 560 536" role="img" lang="zh-CN" aria-labelledby="mcp-auth-title mcp-auth-desc">
+  <title id="mcp-auth-title">模型两次请求 git_log，为什么 MCP Server 只收到一次工具调用？</title>
+  <desc id="mcp-auth-desc">Host 通过内部的 MCP Client 用 tools/list 发现 git_log，提供给模型。模型选择工具并给出参数。Host 复核权限后发送 tools/call，Server 校验后返回提交记录，Host 把记录交给模型。用户撤销授权后，模型以相同参数再次提出请求，Host 复核时拒绝，第二次调用没有发到 Server。</desc>
+  <defs>
+    <marker id="mcp-auth-send" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L9 5 0 10Z" fill="#315570"/>
+    </marker>
+    <marker id="mcp-auth-return" viewBox="0 0 9 10" refX="8" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L9 5 0 10Z" fill="#535957"/>
+    </marker>
+  </defs>
+  <rect width="560" height="536" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#232A2B" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <g id="mcp-auth-participants" fill="#315570" font-size="18" font-weight="620">
+      <rect x="14" y="14" width="112" height="39" rx="7" fill="#E3ECF2"/>
+      <text x="70" y="40">模型</text>
+      <rect x="168" y="14" width="224" height="39" rx="7" fill="#E3ECF2"/>
+      <text x="280" y="40">Host（含 MCP Client）</text>
+      <rect x="430" y="14" width="120" height="39" rx="7" fill="#E3ECF2"/>
+      <text x="490" y="40">MCP Server</text>
+      <path d="M70 54V329 M280 54V189 M280 225V329 M490 54V329 M70 367V487 M280 367V410 M280 446V487 M490 367V487" stroke="#BDBEB7" stroke-width="1.7" stroke-dasharray="4 5" fill="none"/>
+    </g>
+    <g id="mcp-auth-discovery">
+      <rect x="84" y="66" width="182" height="52" rx="7" fill="#ECEDE9"/>
+      <text x="175" y="86" font-size="15" font-weight="570" fill="#535957">用户提问</text>
+      <text x="175" y="108" font-size="16">最近一次提交改了什么？</text>
+      <text x="385" y="78" font-weight="600" fill="#315570" font-family="Menlo, Consolas, monospace">tools/list</text>
+      <path d="M282 86H487" stroke="#315570" stroke-width="2" marker-end="url(#mcp-auth-send)"/>
+      <text x="385" y="111">git_log 及其参数定义</text>
+      <path d="M488 119H283" stroke="#535957" stroke-width="1.9" stroke-dasharray="6 4" marker-end="url(#mcp-auth-return)"/>
+    </g>
+    <g id="mcp-auth-selection">
+      <text x="175" y="138">问题和可用工具</text>
+      <path d="M278 146H73" stroke="#315570" stroke-width="2" marker-end="url(#mcp-auth-send)"/>
+      <text x="175" y="171">选择 git_log，给出参数</text>
+      <path d="M72 179H277" stroke="#535957" stroke-width="1.9" stroke-dasharray="6 4" marker-end="url(#mcp-auth-return)"/>
+    </g>
+    <g id="mcp-auth-authorized">
+      <rect x="192" y="190" width="176" height="35" rx="7" fill="#DDEFE5"/>
+      <text x="280" y="214" font-size="19" font-weight="620" fill="#216A53">复核权限 · 通过</text>
+      <text x="385" y="248" font-weight="600" fill="#315570" font-family="Menlo, Consolas, monospace">tools/call</text>
+      <path d="M282 256H487" stroke="#315570" stroke-width="2" marker-end="url(#mcp-auth-send)"/>
+      <text x="385" y="281">校验后返回提交记录</text>
+      <path d="M488 289H283" stroke="#535957" stroke-width="1.9" stroke-dasharray="6 4" marker-end="url(#mcp-auth-return)"/>
+      <text x="175" y="308">把提交记录交给模型</text>
+      <path d="M278 316H73" stroke="#315570" stroke-width="2" marker-end="url(#mcp-auth-send)"/>
+    </g>
+    <g id="mcp-auth-revoked">
+      <rect x="14" y="330" width="532" height="36" rx="7" fill="#FAE9C6"/>
+      <text x="280" y="355" font-size="19" font-weight="620" fill="#895212">同一会话中，用户撤销了授权</text>
+      <text x="175" y="391">再用相同参数请求 git_log</text>
+      <path d="M72 399H277" stroke="#315570" stroke-width="2" marker-end="url(#mcp-auth-send)"/>
+      <rect x="192" y="411" width="176" height="35" rx="7" fill="#F8E3DB"/>
+      <text x="280" y="435" font-size="19" font-weight="620" fill="#9C3925">复核权限 · 拒绝</text>
+      <text x="175" y="469">告知调用被拒</text>
+      <path d="M278 477H73" stroke="#535957" stroke-width="1.9" stroke-dasharray="6 4" marker-end="url(#mcp-auth-return)"/>
+      <text x="385" y="472" fill="#9C3925" font-weight="600">未发送 tools/call</text>
+    </g>
+    <g id="mcp-auth-totals" font-size="18" font-weight="620">
+      <path d="M20 493H540" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="20" y="522" text-anchor="start">模型请求 <tspan fill="#315570" data-text-role="key" font-size="22">2 次</tspan></text>
+      <text x="540" y="522" text-anchor="end">Server 只收到 <tspan fill="#216A53" data-text-role="key" font-size="22">1 次</tspan> tools/call</text>
+    </g>
+  </g>
+</svg>

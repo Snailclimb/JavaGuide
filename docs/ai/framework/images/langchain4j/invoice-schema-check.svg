@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="253" viewBox="0 0 560 253" role="img" lang="zh-CN" aria-labelledby="invoice-schema-check-title invoice-schema-check-desc">
+  <title id="invoice-schema-check-title">什么样的 JSON 能把发票工单分对？</title>
+  <desc id="invoice-schema-check-desc">用户想重开发票。空对象少了必填的 value 字段。OTHER 符合枚举，但把发票问题归到了其他类。INVOICE 既符合 Schema 又选对了类别。</desc>
+  <rect width="560" height="253" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" font-size="16" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+    <g id="invoice-schema-check-ticket">
+      <text x="18" y="33" font-size="18" font-weight="640" fill="#232A2B" text-anchor="start">“发票抬头写错了，能重开吗？”</text>
+      <text x="542" y="33" font-size="16" font-weight="500" fill="#535957" text-anchor="end">三个回答都是合法 JSON</text>
+      <path d="M18 51H542" fill="none" stroke="#D8D9D1" stroke-width="1.4"/>
+      <text x="139" y="81" font-size="16" font-weight="560" fill="#535957">模型返回的 JSON</text>
+      <text x="337" y="81" font-size="16" font-weight="560" fill="#535957">Schema 校验</text>
+      <text x="475" y="81" font-size="16" font-weight="560" fill="#535957">工单分类</text>
+    </g>
+    <g id="invoice-schema-check-sample-1">
+      <rect x="18" y="95" width="242" height="41" rx="7" fill="#E3ECF2"/>
+      <text x="139" y="122" font-size="17" font-weight="600" fill="#315570" font-family="Menlo, Consolas, monospace">{}</text>
+      <rect x="270" y="95" width="129" height="41" rx="7" fill="#F9E4DE"/>
+      <text x="334.5" y="122" font-size="17" font-weight="580" fill="#A33F2C">缺少 value</text>
+      <rect x="409" y="95" width="133" height="41" rx="7" fill="#ECEDE9"/>
+      <text x="475.5" y="122" font-size="17" font-weight="630" fill="#535957">无法分类</text>
+    </g>
+    <g id="invoice-schema-check-sample-2">
+      <rect x="18" y="144" width="242" height="41" rx="7" fill="#E3ECF2"/>
+      <text x="139" y="171" font-size="17" font-weight="600" fill="#315570" font-family="Menlo, Consolas, monospace">{&quot;value&quot;:&quot;OTHER&quot;}</text>
+      <rect x="270" y="144" width="129" height="41" rx="7" fill="#DDEFE5"/>
+      <text x="334.5" y="171" font-size="17" font-weight="580" fill="#17664E">通过</text>
+      <rect x="409" y="144" width="133" height="41" rx="7" fill="#F9E4DE"/>
+      <text x="475.5" y="171" font-size="17" font-weight="630" fill="#A33F2C">误分到其他</text>
+    </g>
+    <g id="invoice-schema-check-sample-3">
+      <rect x="18" y="193" width="242" height="41" rx="7" fill="#E3ECF2"/>
+      <text x="139" y="220" font-size="17" font-weight="600" fill="#315570" font-family="Menlo, Consolas, monospace">{&quot;value&quot;:&quot;INVOICE&quot;}</text>
+      <rect x="270" y="193" width="129" height="41" rx="7" fill="#DDEFE5"/>
+      <text x="334.5" y="220" font-size="17" font-weight="580" fill="#17664E">通过</text>
+      <rect x="409" y="193" width="133" height="41" rx="7" fill="#DDEFE5"/>
+      <text x="475.5" y="220" font-size="17" font-weight="630" fill="#17664E">发票</text>
+    </g>
+  </g>
+</svg>

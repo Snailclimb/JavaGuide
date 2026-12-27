@@ -208,7 +208,7 @@ Prompt 是给大语言模型的指令与上下文。Prompt Engineering 要处理
 
 Prompt Engineering 关注指令如何表达，Context Engineering 还要处理信息从哪里来、何时加载与何时移出。一次调用中的规则、记忆、工具描述和观察结果共同占用 Token 预算。
 
-![Context Engineering 和 Prompt Engineering 差别](https://oss.javaguide.cn/github/javaguide/ai/context-engineering/context-engineering-vs-context-engineering-dimension-comparison.png)
+![用户追问能否退货时，指令说明如何回答，上下文提供签收日期和适用政策，完整物流轨迹留在后台](https://oss.javaguide.cn/github/javaguide/ai/context-engineering/return-prompt-context-25b8a420af.webp)
 
 这块展开讲内容很多，可以单独看这两篇：[《提示词工程（Prompt Engineering）》](https://javaguide.cn/ai/agent/prompt-engineering.html) 和 [《上下文工程（Context Engineering）》](https://javaguide.cn/ai/agent/context-engineering.html)。
 
@@ -222,11 +222,11 @@ Prompt Engineering 关注指令如何表达，Context Engineering 还要处理�
 
 Shunyu Yao 等人在 2022 年的论文[《ReAct: Synergizing Reasoning and Acting in Language Models》](https://react-lm.github.io/)中提出了这种让推理（Reasoning）与行动（Acting）交替进行的方法。LangChain、LlamaIndex、AgentScope 中的部分 Agent 实现采用了类似方式。
 
-![ReAct-LLM](https://oss.javaguide.cn/github/javaguide/ai/agent/ReAct-LLM.png)
-
 回到 `user-service` 排障。假设这次先查了上午 9 点到 9 点半的慢 SQL 日志，找到一条耗时 1.8 秒的记录。它能解释前面耗时 2 秒的请求 A 吗？
 
 先核对 `traceId`。如果调用链显示请求 A 花了 1.8 秒在等这条 SQL，下一步可以查执行计划，看看有没有全表扫描。如果这条 SQL 属于请求 B，模型就得沿着请求 A 的调用链继续查，找出耗时最长的那一步。
+
+![ReAct 排查慢请求时先核对 traceId，再决定查 SQL 执行计划还是继续查请求 A 的调用链](./images/agent-basis/trace-id-branch.svg)
 
 报告整理后，应用通过通讯录工具查到负责人，核对收件人和授权，再调用邮件服务发送。要是邮件服务超时了，任务记录里应该写“发送结果待确认”，不能直接告诉用户“已发送”。
 
@@ -237,8 +237,6 @@ Shunyu Yao 等人在 2022 年的论文[《ReAct: Synergizing Reasoning and Actin
 3. 根据已有信息决定下一步动作的模型
 4. 查询监控和日志的工具，以及可选的排障 Skill
 5. 反馈观察机制，采集工具响应并追加回上下文
-
-![ReAct 模式流程](https://oss.javaguide.cn/github/javaguide/ai/agent/agent-react-flow.png)
 
 多轮查询要花更多时间。即使工具都执行成功了，模型也可能把请求 B 的慢 SQL 写进请求 A 的排查报告。保留每一步的工具请求和返回结果，事后就能核对报告里的结论有没有依据。
 
@@ -280,11 +278,11 @@ Reflection 通常叠加在 ReAct 或 Plan-and-Execute 上：执行过程中加�
 
 结构化任务契约把这些内容拆成可检查的字段，例如 `TaskID`、`Dependencies`、`AcceptanceCriteria`。开发 Agent 接收 JSON Payload 后，程序先检查必填项和依赖状态，再进入执行流程。需求说明仍然可以是自然语言，只是它被放进了有明确用途的字段。
 
+![用任务、依赖和验收条件交接开发任务，明确过期凭证应被拒绝](https://oss.javaguide.cn/github/javaguide/ai/agent/contract-handoff-e656c122ea.webp)
+
 这种做法与服务间传递 DTO 类似。Schema 能发现字段缺失和类型错误，但不能判断验收条件是否合理，证据和业务规则仍需另外核对。
 
 这种结构化交付不等于实现了 A2A 协议；跨进程 Agent 的能力发现、任务状态和产物交付，见 [多 Agent 篇的 A2A 一节](./multi-agent.md#a2a-能解决什么-不能解决什么)。
-
-![A2A 协议架构](https://oss.javaguide.cn/github/javaguide/ai/agent/agent-a2a.png)
 
 ### Agentic Workflows
 

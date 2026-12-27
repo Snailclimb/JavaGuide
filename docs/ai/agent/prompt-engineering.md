@@ -423,7 +423,7 @@ Prompt Injection 和 Jailbreak 有重叠，不能只按输入来源划分。前�
 
 即使模型把邮件里的一句话当成了操作指令，也要让程序有机会拦下来。设计防护措施时，先限定任务能用哪些工具，再把外部内容和应用指令分开，执行前还要核对权限。
 
-![prompt-injection-protection-three-layer-defense-in-depth-system](https://oss.javaguide.cn/github/javaguide/ai/context-engineering/prompt-injection-protection-three-layer-defense-in-depth-system.svg)
+![邮件里的恶意指令诱导模型请求删库，执行器按只读权限拒绝执行](./images/prompt-engineering/mail-tool-permissions.svg)
 
 邮件总结任务只需要读取邮件，就没有必要给它数据库删除权限。工具清单、API Key 和数据库账号都应按这个任务配置；需要运行代码时，再通过正确配置的 Docker 或 WebAssembly 沙箱限制可访问的资源。
 
