@@ -92,7 +92,7 @@ head:
 
 [《Lost in the Middle》](https://arxiv.org/abs/2307.03172)在多文档问答和键值检索任务中观察到，相关信息放在上下文首尾时，模型往往表现更好；移到中间，效果可能下降。这个结果说明“放得下”和“用得好”有区别，不能据此给所有模型规定一个统一的最佳长度。长输入还会增加处理开销；API 账单则要结合 Token 单价、缓存和长上下文定价来看。
 
-![用同一条旧版 token 校验要求，分别测试输入长度和证据位置对回答的影响](./images/context-engineering/context-length-position.svg)
+![用同一条旧版 token 校验要求，分别测试输入长度和证据位置对回答的影响](https://oss.javaguide.cn/github/javaguide/ai/context-engineering/context-length-position.svg)
 
 排查模型为什么漏掉了要求，可以把同一条约束放在开头，逐步追加无关日志。再固定总长度，把约束从开头移到中间。两组都检查模型有没有遵守这条约束。
 

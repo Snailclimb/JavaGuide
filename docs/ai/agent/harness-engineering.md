@@ -31,7 +31,7 @@ Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
 
 跨会话状态也由应用保存。模型能够分析输入中的测试结果，但不会凭空知道终端里刚发生了什么；上一轮的进度如果没有保存、没有重新加载，也不会自动出现在新会话中。LangChain 的 Vivek Trivedy 在[《The Anatomy of an Agent Harness》](https://www.langchain.com/blog/the-anatomy-of-an-agent-harness)中，正是从这些模型之外的工作来拆解 Harness。
 
-![模型负责推理与生成，Harness 负责组织上下文、执行工具和回传结果](./images/harness-engineering/agent-harness.svg)
+![模型负责推理与生成，Harness 负责组织上下文、执行工具和回传结果](https://oss.javaguide.cn/github/javaguide/ai/harness/agent-harness.svg)
 
 ### Harness 和 Prompt / Context Engineering 的关系
 
@@ -111,7 +111,7 @@ Dex Horthy 用 Smart Zone 和 Dumb Zone 描述这类工作状态：前者较容�
 
 怎样为自己的任务选压缩时机？以登录改造为例，可以先把“保留旧版 token 校验”放在开头，逐步追加无关记录。再固定总长度，只移动这条要求。每次都检查修改方案是否保留了旧版校验。
 
-![用同一条旧版 token 校验要求，分别测试输入长度和证据位置对回答的影响](./images/context-engineering/context-length-position.svg)
+![用同一条旧版 token 校验要求，分别测试输入长度和证据位置对回答的影响](https://oss.javaguide.cn/github/javaguide/ai/context-engineering/context-length-position.svg)
 
 回到前面的失败用例。几轮完整测试日志可能占了很大篇幅，当前需要的却只是其中一个报错。可以把日志原文放到文件里，在请求中保留错误位置和读取入口。模型需要前后文，再调用工具读取；下一步修改要用到的相关代码，则不能跟旧日志一起按比例删掉。
 

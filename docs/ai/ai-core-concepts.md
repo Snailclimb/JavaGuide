@@ -367,7 +367,7 @@ Skill 的加载和执行包含五步：
 
 Vivek Trivedi 在《The Anatomy of an Agent Harness》中也采用了先区分模型职责、再检查外围系统的思路。排查 Agent 时，除了模型输出，还要看上下文是否完整、工具是否可用、执行环境是否受控，以及失败后能否恢复。
 
-![模型负责推理与生成，Harness 负责组织上下文、执行工具和回传结果](./agent/images/harness-engineering/agent-harness.svg)
+![模型负责推理与生成，Harness 负责组织上下文、执行工具和回传结果](https://oss.javaguide.cn/github/javaguide/ai/harness/agent-harness.svg)
 
 Prompt Engineering、Context Engineering 和 Harness Engineering 的作用范围不同。Prompt 关注指令表达，Context 决定当前调用要提供哪些信息，Harness 管理模型之外的执行、验证、观测和恢复机制。
 

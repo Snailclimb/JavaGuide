@@ -102,7 +102,7 @@ JSON Schema 用于描述字段和结构，Function Calling 还需要提供工具
 
 例如，要求 Agent 评估登录改造时，资料里有一句：“老用户仍依赖旧版 token 校验，不能直接切到新鉴权模块。”如果这句话夹在大量会议记录和历史需求之间，模型可能给出直接切换的方案。虽然请求包含这条约束，最终回答却没有用上它。
 
-![用同一条旧版 token 校验要求，分别测试输入长度和证据位置对回答的影响](./images/context-engineering/context-length-position.svg)
+![用同一条旧版 token 校验要求，分别测试输入长度和证据位置对回答的影响](https://oss.javaguide.cn/github/javaguide/ai/context-engineering/context-length-position.svg)
 
 **Context Rot** 研究了输入长度变化对模型表现的影响。Chroma 的测试发现，即使在一些简单任务上，增加输入也会使模型表现变得不稳定。这个结果提示我们需要评测长上下文中的实际任务，而不能只看窗口规格。
 
