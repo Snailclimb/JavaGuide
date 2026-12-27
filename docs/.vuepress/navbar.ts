@@ -16,14 +16,8 @@ export default navbar([
     link: "/full-stack/",
     activeMatch: `^(?:/full-stack/|${interactionArticle}\\.html$)`,
   },
-  {
-    text: "AI 专题",
-    icon: "mdi:robot-outline",
-    children: [
-      { text: "AI 应用开发", icon: "mdi:robot-outline", link: "/ai/" },
-      { text: "AI 编程", icon: "mdi:code-tags", link: "/ai-coding/" },
-    ],
-  },
+  { text: "AI 应用开发", icon: "mdi:robot-outline", link: "/ai/" },
+  { text: "AI 编程", icon: "mdi:creation", link: "https://ai.javaguide.cn/" },
   {
     text: "更多",
     icon: "mdi:dots-horizontal",

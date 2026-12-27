@@ -12,22 +12,90 @@ body {
   color: var(--vp-c-accent);
 }
 
-// 给站名旁的作者入口留出空间，优先保留栏目文字和搜索按钮。
+$ai-coding-link: 'a[href="https://ai.javaguide.cn/"]';
+
+.nav-screen-links #{$ai-coding-link} {
+  color: var(--vp-c-accent);
+  font-weight: 600;
+}
+
+.vp-nav-links > .vp-nav-item:has(> #{$ai-coding-link}) {
+  // 手机也能一键直达，极窄屏从菜单进入。
+  @media (min-width: 360px) and (max-width: 719px) {
+    display: block !important;
+  }
+
+  > .auto-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding-inline: 12px;
+    border-radius: 16px;
+    background: #1768c4;
+    color: #fff;
+    font:
+      600 14px/32px system-ui,
+      sans-serif;
+    vertical-align: middle;
+
+    .vp-icon {
+      margin: 0;
+      color: #ffdf84;
+      font-size: 17px;
+    }
+
+    &::before {
+      content: none;
+    }
+
+    &::after {
+      width: 14px;
+      height: 14px;
+      margin: 0;
+      background-color: currentColor;
+    }
+
+    &:hover {
+      background: #1054a6;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--vp-c-accent);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 389px), (min-width: 720px) and (max-width: 839px) {
+      padding-inline: 9px;
+      font-size: 13px;
+
+      &::after {
+        display: none;
+      }
+    }
+  }
+}
+
+// 窄屏优先保留栏目文字和搜索按钮。
 @media (min-width: 720px) {
   .vp-navbar {
     column-gap: 8px;
   }
 }
 
-@media (max-width: 1199px) {
-  .vp-navbar .DocSearch-Button-Keys,
+@media (max-width: 1299px) {
+  .vp-navbar .DocSearch-Button-Keys {
+    display: none;
+  }
+}
+
+@media (max-width: 1219px) {
   .vp-nav-links > .vp-nav-item > .auto-link > .vp-icon,
   .vp-nav-links .vp-dropdown-title > .vp-icon {
     display: none;
   }
 }
 
-@media (max-width: 1079px) {
+@media (max-width: 1119px) {
   .vp-navbar .vp-site-name {
     display: none;
   }
@@ -37,7 +105,7 @@ body {
   }
 }
 
-@media (max-width: 959px) {
+@media (max-width: 999px) {
   .vp-navbar {
     padding-inline: 8px;
 
@@ -60,7 +128,11 @@ body {
   }
 }
 
-@media (max-width: 359px) {
+@media (max-width: 439px), (min-width: 720px) and (max-width: 839px) {
+  .vp-navbar {
+    column-gap: 4px;
+  }
+
   .vp-navbar .vp-toggle-sidebar-button {
     padding-inline-end: 4px;
   }

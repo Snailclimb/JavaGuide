@@ -82,10 +82,10 @@ onUnmounted(() => document.removeEventListener("keydown", dismissOnEscape));
     color: #e1efff;
   }
 
-  @media (min-width: 720px) and (max-width: 799px), (max-width: 359px) {
-    gap: 4px;
-    padding-inline: 6px;
+  @media (min-width: 720px) and (max-width: 839px), (max-width: 439px) {
+    padding-inline: 8px;
 
+    svg,
     span {
       display: none;
     }
