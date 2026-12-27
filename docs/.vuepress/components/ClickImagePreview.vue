@@ -84,7 +84,7 @@ const handleClick = (event: MouseEvent) => {
   previewImage.value = {
     src,
     alt: img.alt || "图片预览",
-    diagram: img.classList.contains("go-diagram"),
+    diagram: img.matches(".go-diagram, .scrollable-figure"),
     figure: img.classList.contains("article-figure"),
   };
 };

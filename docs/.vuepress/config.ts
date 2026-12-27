@@ -143,9 +143,13 @@ ${content}`;
       if (!token.attrGet("width") && !token.attrGet("height")) {
         const size = getArticleImageSize(page, src);
         if (size) {
+          const [width, height, preview] = size;
           token.attrJoin("class", "article-figure");
-          token.attrSet("width", String(size[0]));
-          token.attrSet("height", String(size[1]));
+          if (preview === "scroll") {
+            token.attrJoin("class", "scrollable-figure");
+          }
+          token.attrSet("width", String(width));
+          token.attrSet("height", String(height));
         }
       }
       return image(tokens, index, options, env, renderer);

@@ -1,4 +1,5 @@
-type ImageSize = [width: number, height: number];
+// 多图总览按窗口高度缩放后小字难读，可用 scroll 让读者放大后滚动查看。
+type ImageSize = [width: number, height: number, preview?: "scroll"];
 
 const interactionPage =
   "full-stack/frontend-backend-interaction-interview-questions.md";
@@ -36,8 +37,11 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "1682063464099.png": [650, 633],
   },
   "ai-coding/practices/claude-md-best-practices.md": {
+    "rule-file-roles-f82e7f2c9d.webp": [520, 347],
     "spec-pipeline.svg": [600, 490],
+    "context-focus-4f10af1ebb.webp": [520, 347],
     "claude-rule-loading.svg": [600, 344],
+    "claude-rule-includes-eb76d887ed.webp": [520, 347],
     "rule-maintenance.svg": [600, 496],
   },
   "ai-coding/practices/claudecode-commands.md": {
@@ -45,8 +49,12 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
   },
   "ai-coding/practices/claudecode-tips.md": {
     "claude-rule-loading.svg": [600, 344],
+    "skill-loading-e9af18573f.webp": [520, 347],
     "subagent-context.svg": [600, 337],
     "git-worktrees.svg": [600, 340],
+  },
+  "ai-coding/practices/codex-best-practices.md": {
+    "skill-loading-e9af18573f.webp": [520, 347],
   },
   "ai-coding/practices/drawio-chart-skill.md": {
     "rule-maintenance.svg": [600, 496],
@@ -67,6 +75,7 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "mattpocock-skills-install-options.webp": [504, 336],
   },
   "ai-coding/practices/skill-selection-and-pruning.md": {
+    "context-focus-4f10af1ebb.webp": [520, 347],
     "pdf-skill-loading-dc525e4a73.webp": [480, 320],
   },
   "ai-coding/practices/spec-coding.md": {
@@ -77,6 +86,8 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
   "ai-coding/practices/the-cool-tricks-for-vibe-coding.md": {
     "git-worktrees.svg": [600, 340],
     "spec-pipeline.svg": [600, 490],
+    "skill-loading-e9af18573f.webp": [520, 347],
+    "context-focus-4f10af1ebb.webp": [520, 347],
     "subagent-context.svg": [600, 337],
   },
   "ai-coding/principles/claude-code-context-management.md": {
@@ -90,6 +101,7 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
   },
   "ai-coding/principles/claude-code-memory.md": {
     "claude-rule-loading.svg": [600, 344],
+    "rule-file-roles-f82e7f2c9d.webp": [520, 347],
     "pdf-skill-loading-dc525e4a73.webp": [480, 320],
   },
   "ai-coding/principles/claude-code-multi-agent.md": {
@@ -98,6 +110,7 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "agent-handoff.svg": [600, 506],
   },
   "ai-coding/principles/claude-code-skills.md": {
+    "rule-file-roles-f82e7f2c9d.webp": [520, 347],
     "pdf-skill-loading-dc525e4a73.webp": [480, 320],
   },
   "ai/agent/agent-basis.md": {
@@ -114,6 +127,7 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
   },
   "ai/agent/context-engineering.md": {
     "model-local-context.webp": [480, 320],
+    "context-focus-4f10af1ebb.webp": [520, 347],
     "exchange-confirmation-9139aa0f66.webp": [480, 320],
     "return-prompt-context-25b8a420af.webp": [520, 347],
     "context-length-position.svg": [580, 320],
@@ -125,6 +139,7 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
   },
   "ai/agent/loop-engineering.md": {
     "article-review-loop.svg": [600, 326],
+    "skill-loading-e9af18573f.webp": [520, 347],
     "return-prompt-context-25b8a420af.webp": [520, 347],
   },
   "ai/agent/mcp.md": {
@@ -138,6 +153,7 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "mail-tool-permissions.svg": [580, 332],
   },
   "ai/agent/skills.md": {
+    "context-focus-4f10af1ebb.webp": [520, 347],
     "pdf-skill-loading-dc525e4a73.webp": [480, 320],
   },
   "ai/agent/workflow-graph-loop.md": {
@@ -342,14 +358,23 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
   "database/mysql/mysql-index-invalidation.md": {
     "skip-scan-boundary.svg": [520, 322],
   },
+  "database/mysql/mysql-to-elasticsearch-sync.md": {
+    "transactional-outbox-recovery.webp": [480, 270],
+    "brand-change-es-documents.webp": [548, 365],
+  },
+  "database/redis/redis-questions-02.md": {
+    "cache-expiry-batch-jitter.webp": [440, 293],
+  },
   "database/redis/redis-stream-mq.md": {
     "stream-pending-claim.svg": [574, 438],
+    "redis-stream-ack-pending-lag.webp": [580, 387],
   },
   "distributed-system/distributed-lock.md": {
     "stock-lock-timeline.svg": [604, 310],
   },
   "distributed-system/distributed-transaction.md": {
     "two-phase-decision.svg": [580, 321],
+    "transactional-outbox-recovery.webp": [480, 270],
   },
   "distributed-system/protocol/cap-and-base-theorem.md": {
     "cap-partition.svg": [530, 284],
@@ -384,6 +409,16 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "transaction-message-check.svg": [580, 378],
     "cluster-and-broadcast.svg": [506, 260],
   },
+  "high-availability/high-availability-system-design.md": {
+    "rate-limit-vs-concurrency.webp": [480, 320],
+  },
+  "high-availability/idempotency.md": {
+    "timeout-retry-application-id.webp": [480, 320],
+    "payment-callback-idempotency.webp": [600, 400],
+  },
+  "high-availability/timeout-and-retry.md": {
+    "rpc-timeout-lost-response.webp": [420, 280],
+  },
   "java/basis/java-basic-questions-01.md": {
     "prefix-postfix.svg": [480, 260],
     "int-bit-shifts.svg": [564, 288],
@@ -400,6 +435,11 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
   },
   "java/concurrent/java-concurrent-questions-01.md": {
     "thread-monitor-states.svg": [640, 326],
+  },
+  "java/concurrent/java-thread-pool-best-practices.md": {
+    "worker-count-vs-queue-length.webp": [440, 293],
+    "thread-pool-database-connections.webp": [488, 325],
+    "thread-pool-task-exceptions.webp": [480, 320],
   },
   "java/jvm/memory-area.md": {
     "thread-program-counter.svg": [528, 294],
@@ -427,6 +467,7 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
   },
   "cs-basics/operating-system/linux-intro.md": {
     "linux-file-permissions.svg": [504, 236],
+    "file-hardlink-symlink.webp": [720, 405],
   },
   "cs-basics/operating-system/operating-system-basic-questions-01.md": {
     "macos-desktop.png": [620, 403],
@@ -437,6 +478,7 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
   "java/concurrent/java-concurrent-questions-03.md": {
     "pool-size-and-queue.svg": [604, 320],
     "ttl-context-transfer.svg": [496, 252],
+    "thread-pool-task-exceptions.webp": [480, 320],
   },
   "java/concurrent/java-thread-pool-summary.md": {
     "pool-size-and-queue.svg": [604, 320],
@@ -459,6 +501,31 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
   },
   "system-design/framework/spring/spring-transaction.md": {
     "transaction-managers.svg": [552, 338],
+    "spring-proxy-self-invocation.webp": [504, 336],
+  },
+  "database/elasticsearch/elasticsearch-questions-01.md": {
+    "elasticsearch-shard-top-k.webp": [480, 320],
+  },
+  "system-design/framework/netty.md": {
+    "netty-eventloop-blocking.webp": [480, 320],
+  },
+  "system-design/framework/spring/springboot-knowledge-and-questions-summary.md":
+    {
+      "jdbc-template-backoff.webp": [510, 340],
+    },
+  "system-design/design-pattern.md": {
+    "freight-decorator-order.webp": [420, 280],
+  },
+  "interview-preparation/self-test-of-common-interview-questions.md": {
+    "worker-count-vs-queue-length.webp": [440, 293],
+    "cache-expiry-batch-jitter.webp": [440, 293],
+  },
+  "interview-preparation/java-roadmap.md": {
+    "mock-vs-concurrent-db-test.webp": [480, 320],
+  },
+  "system-design/system-design-questions.md": {
+    "expired-code-poster.webp": [480, 320],
+    "tutorial-overview.webp": [504, 601, "scroll"],
   },
   "distributed-system/distributed-process-coordination/zookeeper/zookeeper-plus.md":
     {
@@ -478,8 +545,33 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "proxy-types-and-invocation.svg": [564, 282],
     "bean-init-callback-order.svg": [590, 300],
   },
+  "database/redis/redis-questions-01.md": {
+    "cache-expiry-batch-jitter.webp": [440, 293],
+    "redis-io-threads-command-execution.webp": [480, 320],
+  },
+  "high-availability/limit-request.md": {
+    "rate-limit-vs-concurrency.webp": [480, 320],
+  },
   "java/basis/proxy.md": {
     "proxy-types-and-invocation.svg": [564, 282],
+  },
+  "system-design/framework/mybatis/mybatis-interview.md": {
+    "mybatis-orders-batch-details.webp": [524, 349],
+  },
+  "system-design/state-machine-and-workflow.md": {
+    "transactional-outbox-recovery.webp": [480, 270],
+  },
+  "high-performance/message-queue/message-queue.md": {
+    "consumer-group-partition-limit.webp": [532, 355],
+  },
+  "java/basis/generics-and-wildcards.md": {
+    "pecs-producer-consumer.webp": [456, 304],
+  },
+  "java/jvm/classloader.md": {
+    "class-identity-defining-loader.webp": [544, 363],
+  },
+  "java/jvm/jvm-in-action.md": {
+    "screenshot-hotspot-thread-id.webp": [316, 447],
   },
   "full-stack/frontend-stack-selection.md": {
     "selection-reset.svg": [480, 216],
@@ -581,6 +673,7 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "20210512202540785.png": [800, 604],
     "image-20220424113546513.png": [699, 220],
     "open-source-project-springboot-technical-course.png": [800, 240],
+    "timeout-retry-application-id.webp": [480, 320],
   },
   "roadmap/test-development-roadmap.md": {
     "ai-assist-vs-ai-evaluation.webp": [480, 320],
