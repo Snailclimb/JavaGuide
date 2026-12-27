@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="604" height="320" viewBox="0 0 604 320" role="img" lang="zh-CN" aria-labelledby="pool-size-and-queue-title pool-size-and-queue-desc">
+  <title id="pool-size-and-queue-title">工作线程数到达核心值后，下个任务去哪？</title>
+  <desc id="pool-size-and-queue-desc">线程池正常运行时，工作线程数达到核心值 2 后优先入队。队列已满时可以继续增至 4 个工作线程，队满且达到上限后触发拒绝策略。</desc>
+  <rect width="604" height="320" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="pool-size-and-queue-header">
+      <text x="20" y="32" text-anchor="start" font-size="18" font-weight="640" fill="#232A2B">ThreadPoolExecutor · 有界队列示例</text>
+      <path d="M20 48H584" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="pool-size-and-queue-parameters">
+      <text x="20" y="79" text-anchor="start" font-size="15" font-weight="500" fill="#535957">任务持续提交，已有任务尚未结束</text>
+      <text x="293" y="113" text-anchor="middle" font-size="16" font-weight="610" fill="#232A2B">工作线程</text>
+      <text x="501" y="113" text-anchor="middle" font-size="16" font-weight="610" fill="#232A2B">队列中的任务</text>
+      <text x="21" y="148" text-anchor="start" font-size="16" font-weight="500" fill="#232A2B">达到核心值</text>
+      <rect id="pool-size-and-queue-box-1" data-node="true" x="207" y="128" width="39" height="28" rx="7" fill="#E3ECF2"/>
+      <text x="226.5" y="147.6" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">1</text>
+      <rect id="pool-size-and-queue-box-2" data-node="true" x="252" y="128" width="39" height="28" rx="7" fill="#E3ECF2"/>
+      <text x="271.5" y="147.6" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">2</text>
+      <rect data-node="false" x="297" y="128" width="39" height="28" rx="6" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <rect data-node="false" x="342" y="128" width="39" height="28" rx="6" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <rect data-node="false" x="450" y="128" width="48" height="28" rx="6" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <rect data-node="false" x="504" y="128" width="48" height="28" rx="6" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <text x="21" y="186" text-anchor="start" font-size="16" font-weight="500" fill="#232A2B">优先排队</text>
+      <rect id="pool-size-and-queue-box-3" data-node="true" x="207" y="166" width="39" height="28" rx="7" fill="#E3ECF2"/>
+      <text x="226.5" y="185.6" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">1</text>
+      <rect id="pool-size-and-queue-box-4" data-node="true" x="252" y="166" width="39" height="28" rx="7" fill="#E3ECF2"/>
+      <text x="271.5" y="185.6" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">2</text>
+      <rect data-node="false" x="297" y="166" width="39" height="28" rx="6" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <rect data-node="false" x="342" y="166" width="39" height="28" rx="6" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <rect id="pool-size-and-queue-box-5" data-node="true" x="450" y="166" width="48" height="28" rx="7" fill="#F9E8C9"/>
+      <text x="474.0" y="184.9" text-anchor="middle" font-size="14" font-weight="620" fill="#915000">任务</text>
+      <rect id="pool-size-and-queue-box-6" data-node="true" x="504" y="166" width="48" height="28" rx="7" fill="#F9E8C9"/>
+      <text x="528.0" y="184.9" text-anchor="middle" font-size="14" font-weight="620" fill="#915000">任务</text>
+      <text x="21" y="224" text-anchor="start" font-size="16" font-weight="500" fill="#232A2B">队满后增至上限</text>
+      <rect id="pool-size-and-queue-box-7" data-node="true" x="207" y="204" width="39" height="28" rx="7" fill="#E3ECF2"/>
+      <text x="226.5" y="223.6" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">1</text>
+      <rect id="pool-size-and-queue-box-8" data-node="true" x="252" y="204" width="39" height="28" rx="7" fill="#E3ECF2"/>
+      <text x="271.5" y="223.6" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">2</text>
+      <rect id="pool-size-and-queue-box-9" data-node="true" x="297" y="204" width="39" height="28" rx="7" fill="#E3ECF2"/>
+      <text x="316.5" y="223.6" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">3</text>
+      <rect id="pool-size-and-queue-box-10" data-node="true" x="342" y="204" width="39" height="28" rx="7" fill="#E3ECF2"/>
+      <text x="361.5" y="223.6" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">4</text>
+      <rect id="pool-size-and-queue-box-11" data-node="true" x="450" y="204" width="48" height="28" rx="7" fill="#F9E8C9"/>
+      <text x="474.0" y="222.9" text-anchor="middle" font-size="14" font-weight="620" fill="#915000">任务</text>
+      <rect id="pool-size-and-queue-box-12" data-node="true" x="504" y="204" width="48" height="28" rx="7" fill="#F9E8C9"/>
+      <text x="528.0" y="222.9" text-anchor="middle" font-size="14" font-weight="620" fill="#915000">任务</text>
+      <text x="499" y="274" text-anchor="middle" font-size="16" font-weight="620" fill="#A33932" data-text-role="key">再提交触发拒绝策略</text>
+      <text x="500" y="79" text-anchor="middle" font-size="16" font-weight="610" fill="#915000">队列容量 = 2</text>
+    </g>
+    <path d="M20 248H584" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    <text x="21" y="274" text-anchor="start" font-size="16" font-weight="610" fill="#315570">corePoolSize = 2</text>
+    <text x="216" y="274" text-anchor="start" font-size="16" font-weight="610" fill="#315570">maximumPoolSize = 4</text>
+    <text x="21" y="304" text-anchor="start" font-size="15" font-weight="500" fill="#535957">默认情况下，超出核心值的空闲线程等待 keepAliveTime 后可退出。</text>
+  </g>
+  </svg>

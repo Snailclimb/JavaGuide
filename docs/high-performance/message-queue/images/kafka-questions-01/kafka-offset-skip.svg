@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="558" height="269" viewBox="0 0 558 269" lang="zh-CN" role="img" aria-labelledby="kafka-offset-skip-title kafka-offset-skip-desc">
+  <title id="kafka-offset-skip-title">消费者提前提交位点后崩溃，哪几条消息会被跳过？</title>
+  <desc id="kafka-offset-skip-desc">同一消费组已拉取 8 到 11，只处理完 8 和 9。若提前提交下一条位点 12，崩溃重启后将跳过 10 和 11。</desc>
+  <rect width="558" height="269" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="kafka-offset-skip-heading">
+      <text x="20" y="32" font-size="18" font-weight="650" fill="#232A2B" text-anchor="start">Kafka · 消费组 A 的分区 P0</text>
+      <text x="538" y="31" font-size="15" font-weight="500" fill="#535957" text-anchor="end">提前提交后崩溃</text>
+      <path d="M20 48H538" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="kafka-offset-skip-offsets">
+      <text x="19" y="85" font-size="16" font-weight="580" fill="#535957" text-anchor="start" font-family="Menlo, Consolas, monospace">offset</text>
+      <rect x="120" y="61" width="78" height="38" rx="7" fill="#E3ECF2"/>
+      <text x="159.0" y="86.0" font-size="19" font-weight="645" fill="#315570" text-anchor="middle" font-family="Menlo, Consolas, monospace">8</text>
+      <rect x="204" y="61" width="78" height="38" rx="7" fill="#E3ECF2"/>
+      <text x="243.0" y="86.0" font-size="19" font-weight="645" fill="#315570" text-anchor="middle" font-family="Menlo, Consolas, monospace">9</text>
+      <rect x="288" y="61" width="78" height="38" rx="7" fill="#E3ECF2"/>
+      <text x="327.0" y="86.0" font-size="19" font-weight="645" fill="#315570" text-anchor="middle" font-family="Menlo, Consolas, monospace">10</text>
+      <rect x="372" y="61" width="78" height="38" rx="7" fill="#E3ECF2"/>
+      <text x="411.0" y="86.0" font-size="19" font-weight="645" fill="#315570" text-anchor="middle" font-family="Menlo, Consolas, monospace">11</text>
+      <rect x="456" y="61" width="78" height="38" rx="7" fill="#EEEDE7"/>
+      <text x="495.0" y="86.0" font-size="19" font-weight="645" fill="#535957" text-anchor="middle" font-family="Menlo, Consolas, monospace">12</text>
+    </g>
+    <g id="kafka-offset-skip-progress">
+      <text x="19" y="131" font-size="16" font-weight="615" fill="#232A2B" text-anchor="start">已拉取</text>
+      <rect x="120" y="110" width="330" height="32" rx="7" fill="#E3ECF2"/>
+      <text x="285.0" y="131.0" font-size="16" font-weight="600" fill="#315570" text-anchor="middle">8 到 11</text>
+      <text x="19" y="177" font-size="16" font-weight="615" fill="#232A2B" text-anchor="start">业务进度</text>
+      <rect x="120" y="155" width="162" height="34" rx="7" fill="#DEF0E6"/>
+      <text x="201.0" y="177.0" font-size="16" font-weight="600" fill="#196348" text-anchor="middle">处理完毕</text>
+      <rect x="288" y="155" width="162" height="34" rx="7" fill="#F9E8C9"/>
+      <text x="369.0" y="177.0" font-size="16" font-weight="600" fill="#915000" text-anchor="middle">尚未处理</text>
+    </g>
+    <g id="kafka-offset-skip-restart">
+      <path d="M453 106V239" fill="none" stroke="#BDBEB7" stroke-width="1.3" stroke-dasharray="4 5"/>
+      <text x="19" y="229" font-size="16" font-weight="620" fill="#232A2B" text-anchor="start">重启</text>
+      <rect x="288" y="207" width="162" height="38" rx="7" fill="#FBE6DF"/>
+      <text x="369.0" y="232.0" font-size="18" font-weight="640" fill="#A44336" text-anchor="middle" data-text-role="key">跳过 10 和 11</text>
+      <rect x="456" y="207" width="78" height="38" rx="7" fill="#DEF0E6"/>
+      <text x="495.0" y="232.0" font-size="17" font-weight="625" fill="#196348" text-anchor="middle" data-text-role="key">读 12</text>
+      <text x="120" y="230" font-size="16" font-weight="570" fill="#535957" text-anchor="start">已提交的位点为 12</text>
+    </g>
+  </g>
+</svg>

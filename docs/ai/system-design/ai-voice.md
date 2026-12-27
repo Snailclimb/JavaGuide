@@ -377,7 +377,7 @@ AI 播放的声音被麦克风采集后，VAD 或 ASR 可能误判为用户说�
 
 React 页面和 Spring Boot 后端共用一条 WebSocket。提交前，`VoiceInterviewWebSocketHandler` 把音频转给 `QwenAsrService`，把识别结果作为字幕发回页面。提交后，后端把回答和历史交给聊天模型，再调用语音合成服务。下图画的是开启流式回复和分块播放时的一轮对话。
 
-![同一条 WebSocket 上，提交前往返的是音频和预览字幕，提交后才有模型追问和合成音频](./images/ai-voice/voice-turn-sequence.svg)
+![同一条 WebSocket 上，提交前往返的是音频和预览字幕，提交后才有模型追问和合成音频](https://oss.javaguide.cn/github/javaguide/ai/system-design/voice-turn-sequence.svg)
 
 想验证这条分界线，可以在浏览器的 Network 面板里打开 WebSocket 消息。回答一半停几秒，看看 `subtitle` 有没有更新。接着点提交，找到发出的 `control` 消息，核对 `action` 是否为 `submit`、`data.text` 是否和提交时的文字一致。
 
@@ -442,7 +442,7 @@ gainNode.connect(audioContext.destination);
 
 **点提交的时候，最后半句还没识别完怎么办？** 页面会把当时已经显示的非空回答去掉首尾空白，放进 `data.text`。后端收到这段文字后，用它替换暂存的转写内容。已经显示的临时字幕也会随这次提交发出。还没显示的字，页面没法提前带上。
 
-![点击提交时，页面上已确认的前半句和仍在识别的后半句一起进入 data.text](./images/ai-voice/voice-subtitle-submit.svg)
+![点击提交时，页面上已确认的前半句和仍在识别的后半句一起进入 data.text](https://oss.javaguide.cn/github/javaguide/ai/system-design/voice-subtitle-submit.svg)
 
 ### 前端：音频播放
 
@@ -646,7 +646,7 @@ chunkEmitter.awaitCompletion();
 
 **第二句先合成完，能先播吗？** 不能。`OrderedTtsChunkEmitter` 按提交顺序取合成结果。第二句即使先完成，也得等第一句先发出去，或等它失败、超时后再继续。
 
-![两句语音可以并行合成，第二句先完成也要等待，浏览器按原句序播放](./images/ai-voice/voice-tts-playback.svg)
+![两句语音可以并行合成，第二句先完成也要等待，浏览器按原句序播放](https://oss.javaguide.cn/github/javaguide/ai/system-design/voice-tts-playback.svg)
 
 后端用 `max-concurrent-tts-per-session` 控制单会话合成并发数，用 `tts-timeout-seconds` 限制等待时间。如果一个分片也没发出且连接仍在，后端还会尝试合成整段回复。
 

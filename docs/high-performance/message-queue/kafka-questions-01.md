@@ -74,7 +74,7 @@ Kafka 主要有两大应用场景：
 
 Kafka 将生产者发布的消息发送到 **Topic（主题）** 中，需要这些消息的消费者可以订阅这些 **Topic（主题）**，如下图所示：
 
-![](https://oss.javaguide.cn/github/javaguide/high-performance/message-queue20210507200944439.png)
+![Topic 订单有两个分区，各自的 Leader 分布在不同 Broker。消费组 A 由两名消费者分担，组 B 的一名消费者可独立读取这两个分区](https://oss.javaguide.cn/github/javaguide/high-performance/message-queue/kafka-topic-layout.svg)
 
 上面这张图也为我们引出了，Kafka 比较重要的几个概念：
 
@@ -198,7 +198,7 @@ if (sendResult.getRecordMetadata() != null) {
 
 我们知道消息在被追加到 Partition(分区)的时候都会分配一个特定的偏移量（offset）。偏移量（offset)表示 Consumer 当前消费到的 Partition(分区)的所在的位置。Kafka 通过偏移量（offset）可以保证消息在分区内的顺序性。
 
-![kafka offset](https://oss.javaguide.cn/github/javaguide/high-performance/message-queue/kafka-offset.jpg)
+![同一消费组已拉取 8 到 11，只处理完 8 和 9。若提前提交下一条位点 12，崩溃重启后将跳过 10 和 11](https://oss.javaguide.cn/github/javaguide/high-performance/message-queue/kafka-offset-skip.svg)
 
 当消费者拉取到了分区的某个消息之后，消费者会自动提交了 offset。自动提交的话会有一个问题，试想一下，当消费者刚拿到这个消息准备进行真正消费的时候，突然挂掉了，消息实际上并没有被消费，但是 offset 却被自动提交了。
 

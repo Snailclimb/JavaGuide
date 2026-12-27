@@ -35,8 +35,24 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     [encodeURIComponent("确实是学习交流的好地方.jpg")]: [450, 443],
     "1682063464099.png": [650, 633],
   },
+  "ai-coding/practices/claude-md-best-practices.md": {
+    "spec-pipeline.svg": [600, 490],
+    "claude-rule-loading.svg": [600, 344],
+    "rule-maintenance.svg": [600, 496],
+  },
   "ai-coding/practices/claudecode-commands.md": {
     "simplify-parallel-review.svg": [584, 272],
+  },
+  "ai-coding/practices/claudecode-tips.md": {
+    "claude-rule-loading.svg": [600, 344],
+    "subagent-context.svg": [600, 337],
+    "git-worktrees.svg": [600, 340],
+  },
+  "ai-coding/practices/drawio-chart-skill.md": {
+    "rule-maintenance.svg": [600, 496],
+    "agent-handoff.svg": [600, 506],
+    "spec-pipeline.svg": [600, 490],
+    "spec-management.svg": [600, 574],
   },
   "ai-coding/practices/mattpocock-skills.md": {
     "grilling-decision-tree.webp": [576, 384],
@@ -53,7 +69,18 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
   "ai-coding/practices/skill-selection-and-pruning.md": {
     "pdf-skill-loading-dc525e4a73.webp": [480, 320],
   },
+  "ai-coding/practices/spec-coding.md": {
+    "spec-pipeline.svg": [600, 490],
+    "spec-management.svg": [600, 574],
+    "agent-handoff.svg": [600, 506],
+  },
+  "ai-coding/practices/the-cool-tricks-for-vibe-coding.md": {
+    "git-worktrees.svg": [600, 340],
+    "spec-pipeline.svg": [600, 490],
+    "subagent-context.svg": [600, 337],
+  },
   "ai-coding/principles/claude-code-context-management.md": {
+    "subagent-context.svg": [600, 337],
     "agent-harness.svg": [700, 443],
     "return-prompt-context-25b8a420af.webp": [520, 347],
     "context-length-position.svg": [580, 320],
@@ -62,7 +89,13 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "pdf-skill-loading-dc525e4a73.webp": [480, 320],
   },
   "ai-coding/principles/claude-code-memory.md": {
+    "claude-rule-loading.svg": [600, 344],
     "pdf-skill-loading-dc525e4a73.webp": [480, 320],
+  },
+  "ai-coding/principles/claude-code-multi-agent.md": {
+    "subagent-context.svg": [600, 337],
+    "git-worktrees.svg": [600, 340],
+    "agent-handoff.svg": [600, 506],
   },
   "ai-coding/principles/claude-code-skills.md": {
     "pdf-skill-loading-dc525e4a73.webp": [480, 320],
@@ -315,6 +348,9 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
   "distributed-system/distributed-lock.md": {
     "stock-lock-timeline.svg": [604, 310],
   },
+  "distributed-system/distributed-transaction.md": {
+    "two-phase-decision.svg": [580, 321],
+  },
   "distributed-system/protocol/cap-and-base-theorem.md": {
     "cap-partition.svg": [530, 284],
     "pacelc-tradeoffs.svg": [554, 286],
@@ -362,6 +398,9 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
   "java/collection/hashmap-source-code.md": {
     "hashmap-put-flow.svg": [680, 452],
   },
+  "java/concurrent/java-concurrent-questions-01.md": {
+    "thread-monitor-states.svg": [640, 326],
+  },
   "java/jvm/memory-area.md": {
     "thread-program-counter.svg": [528, 294],
     "java-stack-frames.svg": [528, 322],
@@ -396,9 +435,11 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "stamped-lock-modes.svg": [480, 306],
   },
   "java/concurrent/java-concurrent-questions-03.md": {
+    "pool-size-and-queue.svg": [604, 320],
     "ttl-context-transfer.svg": [496, 252],
   },
   "java/concurrent/java-thread-pool-summary.md": {
+    "pool-size-and-queue.svg": [604, 320],
     "executor-task-submission.svg": [560, 286],
     "fixed-thread-pool.svg": [560, 336],
     "single-thread-executor.svg": [560, 296],
@@ -418,6 +459,27 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
   },
   "system-design/framework/spring/spring-transaction.md": {
     "transaction-managers.svg": [552, 338],
+  },
+  "distributed-system/distributed-process-coordination/zookeeper/zookeeper-plus.md":
+    {
+      "two-phase-decision.svg": [580, 321],
+    },
+  "high-performance/message-queue/kafka-questions-01.md": {
+    "kafka-offset-skip.svg": [558, 269],
+    "kafka-topic-layout.svg": [580, 310],
+  },
+  "java/basis/java-basic-questions-03.md": {
+    "proxy-types-and-invocation.svg": [564, 282],
+  },
+  "system-design/framework/spring/ioc-and-aop.md": {
+    "proxy-types-and-invocation.svg": [564, 282],
+  },
+  "system-design/framework/spring/spring-knowledge-and-questions-summary.md": {
+    "proxy-types-and-invocation.svg": [564, 282],
+    "bean-init-callback-order.svg": [590, 300],
+  },
+  "java/basis/proxy.md": {
+    "proxy-types-and-invocation.svg": [564, 282],
   },
   "full-stack/frontend-stack-selection.md": {
     "selection-reset.svg": [480, 216],

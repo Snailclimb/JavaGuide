@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="321" viewBox="0 0 580 321" lang="zh-CN" role="img" aria-labelledby="two-phase-decision-title two-phase-decision-desc">
+  <title id="two-phase-decision-title">2PC 如何决定提交还是回滚？</title>
+  <desc id="two-phase-decision-desc">参与者完成本地准备后投票。协调者只在全票同意时决定提交，有人否决则决定回滚。第二阶段的 ACK 表示执行确认。</desc>
+  <rect width="580" height="321" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="two-phase-decision-heading">
+      <text x="20" y="32" font-size="18" font-weight="650" fill="#232A2B" text-anchor="start">两阶段提交 · 2PC</text>
+      <text x="560" y="31" font-size="15" font-weight="500" fill="#535957" text-anchor="end">时间向下</text>
+      <path d="M20 48H560" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="two-phase-decision-actors">
+      <rect x="34" y="60" width="140" height="32" rx="7" fill="#E3ECF2"/>
+      <text x="104.0" y="81.0" font-size="16" font-weight="600" fill="#315570" text-anchor="middle">参与者 A</text>
+      <path d="M104 93V300" fill="none" stroke="#BDBEB7" stroke-width="1.3" stroke-dasharray="4 5"/>
+      <rect x="220" y="60" width="140" height="32" rx="7" fill="#EEEDE7"/>
+      <text x="290.0" y="81.0" font-size="16" font-weight="600" fill="#232A2B" text-anchor="middle">协调者</text>
+      <path d="M290 93V300" fill="none" stroke="#BDBEB7" stroke-width="1.3" stroke-dasharray="4 5"/>
+      <rect x="406" y="60" width="140" height="32" rx="7" fill="#E3ECF2"/>
+      <text x="476.0" y="81.0" font-size="16" font-weight="600" fill="#315570" text-anchor="middle">参与者 B</text>
+      <path d="M476 93V300" fill="none" stroke="#BDBEB7" stroke-width="1.3" stroke-dasharray="4 5"/>
+    </g>
+    <g id="two-phase-decision-prepare">
+      <path d="M290 120L104 120" fill="none" stroke="#315570" stroke-width="1.8" data-connector="true"/>
+      <path d="M110.6 115.4L104 120 110.6 124.6" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <text x="197.0" y="112" font-size="15" font-weight="600" fill="#315570" text-anchor="middle">Prepare</text>
+      <rect x="26" y="130" width="156" height="31" rx="7" fill="#E3ECF2"/>
+      <text x="104.0" y="150.5" font-size="15" font-weight="550" fill="#315570" text-anchor="middle">本地准备，暂不提交</text>
+      <path d="M104 191L285 191" fill="none" stroke="#535957" stroke-width="1.8" data-connector="true" stroke-dasharray="5 5"/>
+      <path d="M278.4 195.6L285 191 278.4 186.4" fill="none" stroke="#535957" stroke-width="1.8"/>
+      <text x="197.0" y="182" font-size="15" font-weight="500" fill="#535957" text-anchor="middle">投票 Yes / No</text>
+      <path d="M290 120L476 120" fill="none" stroke="#315570" stroke-width="1.8" data-connector="true"/>
+      <path d="M469.4 124.6L476 120 469.4 115.4" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <text x="383.0" y="112" font-size="15" font-weight="600" fill="#315570" text-anchor="middle">Prepare</text>
+      <rect x="398" y="130" width="156" height="31" rx="7" fill="#E3ECF2"/>
+      <text x="476.0" y="150.5" font-size="15" font-weight="550" fill="#315570" text-anchor="middle">本地准备，暂不提交</text>
+      <path d="M476 191L295 191" fill="none" stroke="#535957" stroke-width="1.8" data-connector="true" stroke-dasharray="5 5"/>
+      <path d="M301.6 186.4L295 191 301.6 195.6" fill="none" stroke="#535957" stroke-width="1.8"/>
+      <text x="383.0" y="182" font-size="15" font-weight="500" fill="#535957" text-anchor="middle">投票 Yes / No</text>
+      <circle cx="290" cy="120" r="3.5" fill="#315570"/>
+    </g>
+    <g id="two-phase-decision-decision">
+      <rect x="125" y="203" width="330" height="35" rx="7" fill="#EEEDE7"/>
+      <rect x="125" y="203" width="165" height="35" rx="7" fill="#DEF0E6"/>
+      <text x="207.5" y="226.5" font-size="17" font-weight="630" fill="#196348" text-anchor="middle" data-text-role="key">全票 Yes → 提交</text>
+      <rect x="290" y="203" width="165" height="35" rx="7" fill="#FBE6DF"/>
+      <text x="372.5" y="226.5" font-size="17" font-weight="630" fill="#A44336" text-anchor="middle" data-text-role="key">有 No → 回滚</text>
+      <path d="M290 262L104 262" fill="none" stroke="#315570" stroke-width="1.8" data-connector="true"/>
+      <path d="M110.6 257.4L104 262 110.6 266.6" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <text x="197.0" y="255" font-size="15" font-weight="600" fill="#315570" text-anchor="middle">Commit 或 Rollback</text>
+      <path d="M104 299L285 299" fill="none" stroke="#535957" stroke-width="1.8" data-connector="true" stroke-dasharray="5 5"/>
+      <path d="M278.4 303.6L285 299 278.4 294.4" fill="none" stroke="#535957" stroke-width="1.8"/>
+      <text x="197.0" y="290" font-size="15" font-weight="500" fill="#535957" text-anchor="middle">执行后确认 ACK</text>
+      <path d="M290 262L476 262" fill="none" stroke="#315570" stroke-width="1.8" data-connector="true"/>
+      <path d="M469.4 266.6L476 262 469.4 257.4" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <text x="383.0" y="255" font-size="15" font-weight="600" fill="#315570" text-anchor="middle">Commit 或 Rollback</text>
+      <path d="M476 299L295 299" fill="none" stroke="#535957" stroke-width="1.8" data-connector="true" stroke-dasharray="5 5"/>
+      <path d="M301.6 294.4L295 299 301.6 303.6" fill="none" stroke="#535957" stroke-width="1.8"/>
+      <text x="383.0" y="290" font-size="15" font-weight="500" fill="#535957" text-anchor="middle">执行后确认 ACK</text>
+      <circle cx="290" cy="262" r="3.5" fill="#315570"/>
+    </g>
+  </g>
+</svg>

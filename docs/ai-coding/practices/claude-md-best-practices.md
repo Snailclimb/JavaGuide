@@ -89,7 +89,7 @@ head:
 
 `SPEC.md` 是一些团队在 **Spec Coding** 中使用的文件名，`Specify → Design → Implement → Test` 也是本文采用的一种组织方式。不同工具可能使用 requirements、design、tasks、plan 等文件和阶段，不存在统一强制的四阶段标准。
 
-![Spec Coding 规范驱动编程流水线](https://oss.javaguide.cn/github/javaguide/ai/coding/spec-coding-pipeline-flow.png)
+![Spec Coding 四步示例，从确定邮箱唯一、设计接口、拆分任务到实现，验收首次注册返回 201、重复注册返回 409](https://oss.javaguide.cn/github/javaguide/ai/coding/spec-pipeline.svg)
 
 上图中的 `requirements.md` 是该工作流在 `Specify` 阶段生成的需求文件；其他团队也可能把同类任务规格集中写在 `SPEC.md`，两者不是通用的固定别名。
 
@@ -339,7 +339,7 @@ Claude Code 官方文档给出的执行过程如下：
 
 Claude Code 支持在多个位置放置 `CLAUDE.md`，各自的影响范围如下：
 
-![CLAUDE.md 层级与优先级](https://oss.javaguide.cn/github/javaguide/ai/coding/claudecode/claude-md-best-practices-file-hierarchy.png)
+![在根目录启动时加载基础规则，读取 api/orders.ts 后追加 api/CLAUDE.md，原有规则仍保留](https://oss.javaguide.cn/github/javaguide/ai/coding/claude-rule-loading.svg)
 
 | 位置       | 路径                                                                                                                                                  | 用途                                                                         |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
@@ -415,7 +415,7 @@ paths:
 
 项目结构、命令和工作流变了，顺手看一眼 `CLAUDE.md`，把受影响的规则一起改掉。
 
-![CLAUDE.md 维护决策流程](https://oss.javaguide.cn/github/javaguide/ai/coding/claudecode/claude-md-best-practices-maintenance-flow.png)
+![临时要求留在当前任务，个人偏好可交给 Auto Memory，团队长期约定写进 CLAUDE.md 并定期复查](https://oss.javaguide.cn/github/javaguide/ai/coding/rule-maintenance.svg)
 
 ### 增：什么值得写进来？
 

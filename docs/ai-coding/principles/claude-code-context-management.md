@@ -416,7 +416,7 @@ Reset 的风险也清楚，交接材料是主要桥梁。它不一定只有一�
 
 分析几千行日志、跨文件定位或独立审查时，主会话通常不需要看到全部过程。Sub-agent 在独立窗口完成这些支线后，只回传摘要和必要证据；全文日志与中间试错留在子代理历史中。
 
-![Claude Code Sub-Agent：让主对话保持干净](https://oss.javaguide.cn/github/javaguide/ai/coding/claudecode-sub-agent.png)
+![子代理独立查阅代码、日志和测试结果，只将 OrderDao.ts 查询缺少租户过滤的结论带回主会话](https://oss.javaguide.cn/github/javaguide/ai/coding/subagent-context.svg)
 
 主会话只需根因和证据的日志任务适合拆出。任务小到几步就能完成、子任务频繁相互等待，或边界本身说不清时，调度和摘要反而会带来额外成本。
 

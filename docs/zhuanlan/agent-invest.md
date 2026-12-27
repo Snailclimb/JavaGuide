@@ -105,7 +105,7 @@ head:
 
 项目采用 Vue 前端和 Spring Boot 后端。后端分成五个 Maven 模块，运行时只启动一个 Java 进程。你可以给查询股价的方法打个断点，看看这次是页面在刷新报价，还是研究员在调用工具。
 
-![浏览器访问 Spring Boot 后端，五个模块共用一个进程，PostgreSQL 和 Redis 独立运行](./images/agent-invest/system-overview.svg)
+![浏览器访问 Spring Boot 后端，五个模块共用一个进程，PostgreSQL 和 Redis 独立运行](https://oss.javaguide.cn/github/javaguide/zhuanlan/agent-invest/system-overview.svg)
 
 - **AgentScope Java** 负责单个角色和模型之间的多轮交互。角色之间谁先执行、谁能并行、缺了哪份材料就停止汇总，直接用 Java 代码控制。
 - **SSE** 把工具调用进度和各个角色生成的文字陆续推送给浏览器。分析结束后，报告和工具记录保存在 PostgreSQL 里。

@@ -108,7 +108,7 @@ Subagent 是 Claude Code 里最常用、也最不容易用过头的一种委派�
 
 上图里，主会话只是把登录、鉴权、权限校验相关搜索交给 Explore subagent。搜索过程在后台跑，主线继续保持干净，等子代理结束后再拿整理后的文件列表、调用链和后续关注点。
 
-![Claude Code Sub-Agent：让主对话保持干净](https://oss.javaguide.cn/github/javaguide/ai/coding/claudecode-sub-agent.png)
+![子代理独立查阅代码、日志和测试结果，只将 OrderDao.ts 查询缺少租户过滤的结论带回主会话](https://oss.javaguide.cn/github/javaguide/ai/coding/subagent-context.svg)
 
 什么时候需要自定义 Subagent？
 
@@ -398,7 +398,7 @@ Agent Teams 我会更谨慎一点。它适合那种单靠“查完回来汇报�
 
 如果多个 Agent 都要改代码，最好先把工作区隔开。比较稳的做法是一个 Agent 一个 Git Worktree，一个分支只承载一个清晰任务，最后再由人或 lead 做合并和验收。
 
-![Claude Code Git Worktree](https://oss.javaguide.cn/github/javaguide/ai/coding/claude-code-git-worktree.png)
+![同一仓库中的认证和支付任务各用独立目录和分支，分别审查后合入主分支](https://oss.javaguide.cn/github/javaguide/ai/coding/git-worktrees.svg)
 
 **先拆清任务，再增加 Agent**
 
@@ -406,7 +406,7 @@ Agent Teams 我会更谨慎一点。它适合那种单靠“查完回来汇报�
 
 更具体一点，可以先跑成串行流水线：Plan 只读方案，Code 做单个任务，Test 补验证，Review 只看 diff。等这套流程稳定后，再把其中能独立执行的环节拆给不同 Agent。
 
-![Multi-Agent 三代理协作流水线](https://oss.javaguide.cn/github/javaguide/ai/coding/spec-coding-multi-agent-pipeline.png)
+![三代理可以在同一分支依次提交，也可以从代码提交创建测试分支，再从测试提交创建审查分支](https://oss.javaguide.cn/github/javaguide/ai/coding/agent-handoff.svg)
 
 ## 总结
 

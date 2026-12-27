@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="340" viewBox="0 0 600 340" role="img" lang="zh-CN" aria-labelledby="gwt-title gwt-desc">
+  <title id="gwt-title">Git Worktree 怎样让两个会话并行改代码？</title>
+  <desc id="gwt-desc">同一仓库的两个分支使用不同的工作目录。会话 A 在 ../project-auth 的 feature-auth 分支改认证模块，会话 B 在 ../project-pay 的 bugfix-payment 分支修复支付问题。各自提交并通过审查后，依次合入 main。</desc>
+  <defs>
+    <g id="gwt-folder" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M0 2Q0 0 2 0H9L12 3H22Q24 3 24 5V17Q24 19 22 19H2Q0 19 0 17Z"/>
+      <path d="M1 7H23" fill="none"/>
+    </g>
+    <g id="gwt-branch" fill="none" stroke="currentColor" stroke-width="1.9">
+      <circle cx="5" cy="3.5" r="3"/>
+      <circle cx="19" cy="3.5" r="3"/>
+      <circle cx="5" cy="19.5" r="3"/>
+      <path d="M5 6.5V16.5M19 6.5V8Q19 12 12 12Q5 12 5 16"/>
+    </g>
+    <g id="gwt-approved" stroke-linecap="round" stroke-linejoin="round">
+      <circle r="13" fill="#216A53"/>
+      <path d="M-6 0L-2 4L6 -5" stroke="#FFFEFA" fill="none" stroke-width="2.8"/>
+    </g>
+  </defs>
+  <rect width="600" height="340" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" font-size="18" stroke-linecap="round" stroke-linejoin="round">
+    <text x="20" y="34" font-size="23" font-weight="650">一个仓库，两个工作目录</text>
+    <text x="580" y="33" font-family="Menlo, Consolas, monospace" font-size="18" text-anchor="end" fill="#535957">git worktree</text>
+    <g id="gwt-history">
+      <g fill="none" stroke-width="3">
+        <path d="M23 187H173M417 187H580L570 180M580 187L570 194" stroke="#535957"/>
+        <path d="M64 187C64 140 62 104 104 104H447C502 104 490 160 502 187" stroke="#315570"/>
+        <path d="M64 187C64 234 62 270 104 270H489C544 270 532 214 544 187" stroke="#705184"/>
+      </g>
+      <circle cx="64" cy="187" r="8" fill="#535957" stroke="#FAF9F6" stroke-width="2"/>
+      <circle cx="502" cy="187" r="7" fill="#315570" stroke="#FAF9F6" stroke-width="2"/>
+      <circle cx="544" cy="187" r="7" fill="#705184" stroke="#FAF9F6" stroke-width="2"/>
+      <text x="16" y="173" font-family="Menlo, Consolas, monospace" font-size="17" fill="#535957" font-weight="600">main</text>
+      <text x="295" y="195" text-anchor="middle" font-size="22" font-weight="650" data-text-role="key">分别审查，通过后合入</text>
+    </g>
+    <g id="gwt-auth">
+      <rect x="101" y="49" width="308" height="110" rx="10" fill="#EDF3F7" stroke="#BFCDDA" stroke-width="1.5"/>
+      <text x="121" y="79" fill="#244966" font-size="22" font-weight="650" data-text-role="key">会话 A　改认证模块</text>
+      <use href="#gwt-folder" x="121" y="93" color="#315570" fill="#D5E5F0"/>
+      <use href="#gwt-branch" x="121" y="121" color="#315570"/>
+      <text x="157" y="109" fill="#315570">目录</text>
+      <text x="157" y="139" fill="#315570">分支</text>
+      <g font-family="Menlo, Consolas, monospace" font-size="19">
+        <text x="208" y="109">../project-auth</text>
+        <text x="208" y="139">feature-auth</text>
+      </g>
+      <use href="#gwt-approved" x="445" y="104"/>
+      <text x="445" y="79" text-anchor="middle" fill="#175942" font-weight="600">审查</text>
+    </g>
+    <g id="gwt-payment">
+      <rect x="101" y="215" width="308" height="110" rx="10" fill="#F1EDF5" stroke="#D1C6DD" stroke-width="1.5"/>
+      <text x="121" y="245" fill="#64467A" font-size="22" font-weight="650" data-text-role="key">会话 B　修支付故障</text>
+      <use href="#gwt-folder" x="121" y="259" color="#705184" fill="#E4DCEF"/>
+      <use href="#gwt-branch" x="121" y="287" color="#705184"/>
+      <text x="157" y="275" fill="#64467A">目录</text>
+      <text x="157" y="305" fill="#64467A">分支</text>
+      <g font-family="Menlo, Consolas, monospace" font-size="19">
+        <text x="208" y="275">../project-pay</text>
+        <text x="208" y="305">bugfix-payment</text>
+      </g>
+      <use href="#gwt-approved" x="445" y="270"/>
+      <text x="445" y="245" text-anchor="middle" fill="#175942" font-weight="600">审查</text>
+    </g>
+  </g>
+</svg>

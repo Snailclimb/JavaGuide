@@ -134,7 +134,7 @@ public class ScheduledThreadPoolExecutor
 
 下面这张图可以加深你对线程池中各个参数的相互关系的理解（图片来源：《Java 性能调优实战》）：
 
-![线程池各个参数的关系](https://oss.javaguide.cn/github/javaguide/java/concurrent/relationship-between-thread-pool-parameters.png)
+![线程池正常运行时，工作线程数达到核心值 2 后优先入队。队列已满时可以继续增至 4 个工作线程，队满且达到上限后触发拒绝策略](https://oss.javaguide.cn/github/javaguide/java/concurrent/pool-size-and-queue.svg)
 
 ### 线程池生命周期状态
 

@@ -115,7 +115,7 @@ Vibe Coding 更像是你给 AI 一个大方向，然后让它自由发挥。代�
 
 理解起来其实很简单，核心就是**先写清楚要做什么，再写清楚怎么做，然后拆任务，最后交给 AI 执行**。
 
-![Spec Coding 规范驱动编程流水线](https://oss.javaguide.cn/github/javaguide/ai/coding/spec-coding-pipeline-flow.png)
+![Spec Coding 四步示例，从确定邮箱唯一、设计接口、拆分任务到实现，验收首次注册返回 201、重复注册返回 409](https://oss.javaguide.cn/github/javaguide/ai/coding/spec-pipeline.svg)
 
 ### Specify：先搞清楚做什么
 
@@ -378,7 +378,7 @@ AI 遇到拿不准的操作时，到底该自己决定还是停下来问你？
 
 按规模选策略。
 
-![Spec 管理策略：分层过滤 + 精准召回](https://oss.javaguide.cn/github/javaguide/ai/coding/spec-coding-spec-management-strategy.png)
+![Spec 文件难挑时先建摘要索引，索引频繁漏检时再用真实问题评估 RAG](https://oss.javaguide.cn/github/javaguide/ai/coding/spec-management.svg)
 
 ### 规则不多时：分文件存储
 
@@ -480,7 +480,7 @@ AI 很容易把代码写完当成任务完成。可真实项目里，功能能�
 
 可以，但坑比你想的多。
 
-![Multi-Agent 三代理协作流水线](https://oss.javaguide.cn/github/javaguide/ai/coding/spec-coding-multi-agent-pipeline.png)
+![三代理可以在同一分支依次提交，也可以从代码提交创建测试分支，再从测试提交创建审查分支](https://oss.javaguide.cn/github/javaguide/ai/coding/agent-handoff.svg)
 
 三代理协作的思路是代码、测试、审查各管一段，流水线推进。代码代理接到 Task 写功能，写完交给测试代理出用例跑测试，通过后再交给审查代理看代码质量，最后人类终审合并。
 

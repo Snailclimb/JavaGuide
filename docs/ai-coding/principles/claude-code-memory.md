@@ -73,7 +73,7 @@ Auto Memory 是第二类。它记录的是 Claude 在项目里遇到的模式，
 
 官方文档里这些位置分散在不同段落里看，我更建议直接按五层来记：
 
-![CLAUDE.md 层级与优先级](https://oss.javaguide.cn/github/javaguide/ai/coding/claudecode/claude-md-best-practices-file-hierarchy.png)
+![在根目录启动时加载基础规则，读取 api/orders.ts 后追加 api/CLAUDE.md，原有规则仍保留](https://oss.javaguide.cn/github/javaguide/ai/coding/claude-rule-loading.svg)
 
 | 位置     | 路径                                                                                                                                                  | 适合内容                                                    |
 | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |

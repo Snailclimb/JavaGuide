@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="326" viewBox="0 0 640 326" role="img" lang="zh-CN" aria-labelledby="thread-monitor-states-title thread-monitor-states-desc">
+  <title id="thread-monitor-states-title">wait 被唤醒后能立刻继续执行吗？</title>
+  <desc id="thread-monitor-states-desc">线程启动后进入 RUNNABLE。wait 被唤醒或超时后要重新取得监视器，争锁失败时进入 BLOCKED，取得锁后才能继续执行。</desc>
+  <rect width="640" height="326" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="thread-monitor-states-lifetime">
+      <rect id="thread-monitor-states-box-1" data-node="true" x="20" y="18" width="105" height="42" rx="7" fill="#EEEFEA"/>
+      <text x="72.5" y="44.95" text-anchor="middle" font-size="17" font-weight="620" fill="#535957">NEW</text>
+      <rect id="thread-monitor-states-box-2" data-node="true" x="218" y="18" width="202" height="42" rx="7" fill="#315570"/>
+      <text x="319.0" y="45.65" text-anchor="middle" font-size="19" font-weight="620" fill="#FFFEFA" data-text-role="key">RUNNABLE</text>
+      <rect id="thread-monitor-states-box-3" data-node="true" x="488" y="18" width="132" height="42" rx="7" fill="#EEEFEA"/>
+      <text x="554.0" y="44.6" text-anchor="middle" font-size="16" font-weight="620" fill="#535957">TERMINATED</text>
+      <path id="thread-monitor-states-line-4" data-connector="true" d="M128 39H214" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M214 39m-6 -5 6 5-6 5" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <text x="171" y="29" text-anchor="middle" font-size="15" font-weight="500" fill="#315570">start()</text>
+      <path id="thread-monitor-states-line-5" data-connector="true" d="M423 39H484" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M484 39m-6 -5 6 5-6 5" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <text x="454" y="29" text-anchor="middle" font-size="15" font-weight="500" fill="#315570">结束</text>
+    </g>
+    <g id="thread-monitor-states-wait-and-return">
+      <path id="thread-monitor-states-line-6" data-connector="true" d="M227 62V91H44V184" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M44 184m-5 -6 5 6 5 -6" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path id="thread-monitor-states-line-7" data-connector="true" d="M168 184V118H245V63" fill="none" stroke="#196348" stroke-width="1.7"/>
+      <path d="M245 63m-5 6 5 -6 5 6" fill="none" stroke="#196348" stroke-width="1.7"/>
+      <text x="106" y="111" text-anchor="middle" font-size="14" font-weight="500" fill="#315570">wait / park / join</text>
+      <text x="106" y="144" text-anchor="middle" font-size="14" font-weight="550" fill="#196348">wait 重新获锁</text>
+      <text x="106" y="168" text-anchor="middle" font-size="14" font-weight="550" fill="#196348">或 park/join 返回</text>
+      <path id="thread-monitor-states-line-8" data-connector="true" d="M411 62V91H596V184" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M596 184m-5 -6 5 6 5 -6" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path id="thread-monitor-states-line-9" data-connector="true" d="M470 184V118H393V63" fill="none" stroke="#196348" stroke-width="1.7"/>
+      <path d="M393 63m-5 6 5 -6 5 6" fill="none" stroke="#196348" stroke-width="1.7"/>
+      <text x="527" y="111" text-anchor="middle" font-size="14" font-weight="500" fill="#315570">wait(t) / sleep(t)</text>
+      <text x="533" y="144" text-anchor="middle" font-size="14" font-weight="550" fill="#196348">wait 重新获锁</text>
+      <text x="533" y="168" text-anchor="middle" font-size="14" font-weight="550" fill="#196348">或 sleep 结束</text>
+      <path d="M286 63V98" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path id="thread-monitor-states-line-10" data-connector="true" d="M286 127V184" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M286 184m-5 -6 5 6 5 -6" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M352 184V148" fill="none" stroke="#196348" stroke-width="1.7"/>
+      <path id="thread-monitor-states-line-11" data-connector="true" d="M352 118V63" fill="none" stroke="#196348" stroke-width="1.7"/>
+      <path d="M352 63m-5 6 5 -6 5 6" fill="none" stroke="#196348" stroke-width="1.7"/>
+      <text x="286" y="118" text-anchor="middle" font-size="15" font-weight="500" fill="#315570">争锁失败</text>
+      <text x="352" y="139" text-anchor="middle" font-size="15" font-weight="500" fill="#196348">获得锁</text>
+      <rect id="thread-monitor-states-box-12" data-node="true" x="20" y="188" width="170" height="42" rx="7" fill="#F9E8C9"/>
+      <text x="105.0" y="214.95" text-anchor="middle" font-size="17" font-weight="620" fill="#915000">WAITING</text>
+      <rect id="thread-monitor-states-box-13" data-node="true" x="241" y="188" width="156" height="42" rx="7" fill="#F9E4DE"/>
+      <text x="319.0" y="215.3" text-anchor="middle" font-size="18" font-weight="620" fill="#A33932" data-text-role="key">BLOCKED</text>
+      <rect id="thread-monitor-states-box-14" data-node="true" x="450" y="188" width="170" height="42" rx="7" fill="#F9E8C9"/>
+      <text x="535.0" y="214.95" text-anchor="middle" font-size="17" font-weight="620" fill="#915000">TIMED_WAITING</text>
+    </g>
+    <g id="thread-monitor-states-reentry">
+      <path id="thread-monitor-states-line-15" data-connector="true" d="M105 233V263H270V234" fill="none" stroke="#A33932" stroke-width="1.7"/>
+      <path d="M270 234m-5 6 5 -6 5 6" fill="none" stroke="#A33932" stroke-width="1.7"/>
+      <path id="thread-monitor-states-line-16" data-connector="true" d="M535 233V263H368V234" fill="none" stroke="#A33932" stroke-width="1.7"/>
+      <path d="M368 234m-5 6 5 -6 5 6" fill="none" stroke="#A33932" stroke-width="1.7"/>
+      <text x="188" y="253" text-anchor="middle" font-size="14" font-weight="500" fill="#A33932">唤醒后未获锁</text>
+      <text x="452" y="253" text-anchor="middle" font-size="14" font-weight="500" fill="#A33932">唤醒或超时后未获锁</text>
+      <text x="320" y="302" text-anchor="middle" font-size="16" font-weight="570" fill="#232A2B">wait 被唤醒或超时后，线程要重新获得监视器才能继续执行。</text>
+    </g>
+  </g>
+  </svg>

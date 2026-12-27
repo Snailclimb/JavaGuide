@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="337" viewBox="0 0 600 337" role="img" lang="zh-CN" aria-labelledby="sac-title sac-desc">
+  <title id="sac-title">订单导出权限审查示例，子代理把什么带回主会话？</title>
+  <desc id="sac-desc">主会话委派子代理检查订单导出能否读取其他租户的数据。子代理在独立上下文中查看源码、请求日志和测试输出，回报 OrderDao.ts 的查询缺少租户过滤。主会话据此修复查询并补回归测试，不必接收完整日志和文件。</desc>
+  <defs>
+    <marker id="sac-request" markerWidth="10" markerHeight="12" refX="9" refY="6" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L10 6L0 12Z" fill="#315570"/>
+    </marker>
+    <marker id="sac-reply" markerWidth="12" markerHeight="14" refX="10" refY="7" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M2 1L10 7L2 13" stroke="#535957" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+    </marker>
+  </defs>
+  <rect width="600" height="337" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" font-size="19" stroke-linecap="round" stroke-linejoin="round">
+    <text x="20" y="34" font-weight="650" font-size="23">检查订单导出权限，主会话会收到什么？</text>
+    <g id="sac-main">
+      <path d="M25 56H48Q51 56 51 59V73Q51 76 48 76H34L26 82V76H25Q22 76 22 73V59Q22 56 25 56Z" fill="#DFEAF1" stroke="#315570" stroke-width="1.9"/>
+      <path d="M28 63H44M28 69H39" fill="none" stroke="#315570" stroke-width="1.9"/>
+      <text x="64" y="76" font-size="22" font-weight="650" fill="#244966">主会话</text>
+      <rect id="sac-task" data-node="true" x="18" y="95" width="224" height="86" rx="10" fill="#E5EFF5"/>
+      <text x="34" y="128" fill="#244966" font-size="20" font-weight="600">请检查订单导出接口</text>
+      <text x="34" y="159" fill="#244966" font-size="20" font-weight="600">能否跨租户读数据</text>
+      <rect id="sac-answer" data-node="true" x="18" y="202" width="224" height="78" rx="10" fill="#DDEFE5"/>
+      <text x="34" y="231" fill="#175942" font-family="Menlo, Consolas, monospace" font-size="19">OrderDao.ts</text>
+      <text x="34" y="263" fill="#175942" font-size="22" font-weight="650" data-text-role="key">查询缺少租户过滤</text>
+      <path d="M32 292V313M23 304L32 313L41 304" fill="none" stroke="#216A53" stroke-width="2.3"/>
+      <text x="53" y="314" font-size="18" font-weight="600">修复查询，补回归测试</text>
+    </g>
+    <g id="sac-agent">
+      <g stroke="#705184" stroke-width="2">
+        <circle cx="356" cy="66" r="10" fill="#EDE7F4"/>
+        <path d="M363 73L371 81" stroke-width="3.2"/>
+      </g>
+      <text x="383" y="76" font-size="21" font-weight="650" fill="#64467A">子代理 · 独立上下文</text>
+      <rect id="sac-evidence" data-node="true" x="342" y="95" width="240" height="185" rx="10" fill="#F1EDF5" stroke="#BBA9CB" stroke-width="1.6" stroke-dasharray="5 4"/>
+      <g fill="#FFFEFA" stroke="#705184" stroke-width="1.8">
+        <rect x="361" y="112" width="35" height="27" rx="4"/>
+        <path d="M372 121L367 126L372 131M385 121L390 126L385 131M381 118L376 133" fill="none"/>
+        <path d="M365 154H384L392 162V184H365Z"/>
+        <path d="M384 155V162H391M371 165H379M371 171H386M371 177H383" fill="none"/>
+        <rect x="361" y="200" width="35" height="27" rx="4"/>
+        <path d="M368 207L374 213L368 219M378 219H388" fill="none"/>
+      </g>
+      <g font-size="20">
+        <text x="412" y="133">核对查询源码</text>
+        <text x="412" y="177">查阅请求日志</text>
+        <text x="412" y="221">比对测试输出</text>
+      </g>
+      <path d="M358 239H566" stroke="#D1C6DD" stroke-width="1.5"/>
+      <text x="462" y="266" text-anchor="middle" fill="#64467A" font-weight="600">原始记录留在这里</text>
+    </g>
+    <g id="sac-handoff" text-anchor="middle" font-weight="600" font-size="19">
+      <text x="292" y="125" fill="#244966">委派</text>
+      <path d="M245 141H339" fill="none" stroke="#315570" stroke-width="2.3" marker-end="url(#sac-request)" data-from="sac-task" data-to="sac-evidence"/>
+      <text x="292" y="230" fill="#535957" data-text-role="key" font-size="21">只回结论</text>
+      <path d="M339 246H245" fill="none" stroke="#535957" stroke-width="2.3" stroke-dasharray="6 5" marker-end="url(#sac-reply)" data-from="sac-evidence" data-to="sac-answer"/>
+    </g>
+  </g>
+</svg>

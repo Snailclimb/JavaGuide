@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile>
+  <diagram id="agent-handoff" name="测试代理怎样拿到刚写好的代码？">
+    <mxGraphModel grid="1" gridSize="2" page="1" pageScale="1" pageWidth="600" pageHeight="506" background="#FAF9F6" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="agent-handoff-heading" value="测试代理怎样拿到刚写好的代码？" parent="1" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=25;fontStyle=1;fontColor=#232A2B;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" connectable="0">
+          <mxGeometry x="20" y="14.5" width="560" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="agent-handoff-single" value="" parent="1" vertex="1" style="html=0;spacing=0;fillColor=#FFFEFA;strokeColor=#CBD2CF;strokeWidth=1.4;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontColor=#232A2B;fontSize=21;fontStyle=1;align=center;verticalAlign=middle;rounded=1;absoluteArcSize=1;arcSize=18;container=1;collapsible=0;recursiveResize=0;">
+          <mxGeometry x="20" y="60" width="560" height="154" as="geometry" />
+        </mxCell>
+        <mxCell id="agent-handoff-single-name" value="同一分支" parent="agent-handoff-single" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=22;fontStyle=1;fontColor=#244966;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;part=1;" connectable="0">
+          <mxGeometry x="18" y="11" width="134" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="agent-handoff-single-detail" value="在 feature 分支上依次提交" parent="agent-handoff-single" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=0;fontColor=#536360;align=right;verticalAlign=middle;strokeColor=none;fillColor=none;part=1;" connectable="0">
+          <mxGeometry x="162" y="12.5" width="380" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="agent-handoff-chain" value="" parent="1" vertex="1" style="html=0;spacing=0;fillColor=#FFFEFA;strokeColor=#CBD2CF;strokeWidth=1.4;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontColor=#232A2B;fontSize=21;fontStyle=1;align=center;verticalAlign=middle;rounded=1;absoluteArcSize=1;arcSize=18;container=1;collapsible=0;recursiveResize=0;">
+          <mxGeometry x="20" y="228" width="560" height="218" as="geometry" />
+        </mxCell>
+        <mxCell id="agent-handoff-chain-name" value="链式继承" parent="agent-handoff-chain" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=22;fontStyle=1;fontColor=#244966;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;part=1;" connectable="0">
+          <mxGeometry x="18" y="11" width="134" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="agent-handoff-chain-detail" value="从上一个代理的提交创建分支" parent="agent-handoff-chain" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=0;fontColor=#536360;align=right;verticalAlign=middle;strokeColor=none;fillColor=none;part=1;" connectable="0">
+          <mxGeometry x="162" y="12.5" width="380" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="agent-handoff-single-A" value="A" parent="agent-handoff-single" vertex="1" style="html=0;spacing=0;fillColor=#FFFFFF;strokeColor=#244966;strokeWidth=2.0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontColor=#244966;fontSize=22;fontStyle=1;align=center;verticalAlign=middle;shape=ellipse;perimeter=ellipsePerimeter;">
+          <mxGeometry x="73" y="58" width="42" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="agent-handoff-role-A" value="代码代理写接口" parent="agent-handoff-single" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=1;fontColor=#244966;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;part=1;" connectable="0">
+          <mxGeometry x="6" y="111.5" width="176" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="agent-handoff-chain-A" value="A" parent="agent-handoff-chain" vertex="1" style="html=0;spacing=0;fillColor=#FFFFFF;strokeColor=#244966;strokeWidth=2.0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontColor=#244966;fontSize=22;fontStyle=1;align=center;verticalAlign=middle;shape=ellipse;perimeter=ellipsePerimeter;">
+          <mxGeometry x="73" y="73" width="42" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="agent-handoff-branch-A" value="code 分支" parent="agent-handoff-chain" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=1;fontColor=#244966;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;part=1;" connectable="0">
+          <mxGeometry x="9" y="40.5" width="170" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="agent-handoff-single-B" value="B" parent="agent-handoff-single" vertex="1" style="html=0;spacing=0;fillColor=#E2EFEB;strokeColor=#175942;strokeWidth=2.0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontColor=#175942;fontSize=22;fontStyle=1;align=center;verticalAlign=middle;shape=ellipse;perimeter=ellipsePerimeter;">
+          <mxGeometry x="259" y="58" width="42" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="agent-handoff-role-B" value="测试代理补用例" parent="agent-handoff-single" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=1;fontColor=#175942;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;part=1;" connectable="0">
+          <mxGeometry x="192" y="111.5" width="176" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="agent-handoff-chain-B" value="B" parent="agent-handoff-chain" vertex="1" style="html=0;spacing=0;fillColor=#E2EFEB;strokeColor=#175942;strokeWidth=2.0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontColor=#175942;fontSize=22;fontStyle=1;align=center;verticalAlign=middle;shape=ellipse;perimeter=ellipsePerimeter;">
+          <mxGeometry x="259" y="121" width="42" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="agent-handoff-branch-B" value="test 分支" parent="agent-handoff-chain" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=1;fontColor=#175942;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;part=1;" connectable="0">
+          <mxGeometry x="195" y="88.5" width="170" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="agent-handoff-single-A-to-single-B" value="" parent="agent-handoff-single" edge="1" source="agent-handoff-single-A" target="agent-handoff-single-B" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=8;html=0;spacing=0;strokeColor=#175942;strokeWidth=2.4;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=1;fontColor=#175942;labelBackgroundColor=#FAF9F6;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="agent-handoff-chain-A-to-chain-B" value="" parent="agent-handoff-chain" edge="1" source="agent-handoff-chain-A" target="agent-handoff-chain-B" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=8;html=0;spacing=0;strokeColor=#175942;strokeWidth=2.4;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=1;fontColor=#175942;labelBackgroundColor=#FAF9F6;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="94" y="142" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="agent-handoff-single-C" value="C" parent="agent-handoff-single" vertex="1" style="html=0;spacing=0;fillColor=#FFFFFF;strokeColor=#244966;strokeWidth=2.0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontColor=#244966;fontSize=22;fontStyle=1;align=center;verticalAlign=middle;shape=ellipse;perimeter=ellipsePerimeter;">
+          <mxGeometry x="445" y="58" width="42" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="agent-handoff-role-C" value="审查代理修问题" parent="agent-handoff-single" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=1;fontColor=#244966;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;part=1;" connectable="0">
+          <mxGeometry x="378" y="111.5" width="176" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="agent-handoff-chain-C" value="C" parent="agent-handoff-chain" vertex="1" style="html=0;spacing=0;fillColor=#FFFFFF;strokeColor=#244966;strokeWidth=2.0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontColor=#244966;fontSize=22;fontStyle=1;align=center;verticalAlign=middle;shape=ellipse;perimeter=ellipsePerimeter;">
+          <mxGeometry x="445" y="169" width="42" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="agent-handoff-branch-C" value="review 分支" parent="agent-handoff-chain" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=1;fontColor=#244966;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;part=1;" connectable="0">
+          <mxGeometry x="381" y="136.5" width="170" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="agent-handoff-single-B-to-single-C" value="" parent="agent-handoff-single" edge="1" source="agent-handoff-single-B" target="agent-handoff-single-C" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=8;html=0;spacing=0;strokeColor=#244966;strokeWidth=2.4;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=1;fontColor=#244966;labelBackgroundColor=#FAF9F6;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="agent-handoff-chain-B-to-chain-C" value="" parent="agent-handoff-chain" edge="1" source="agent-handoff-chain-B" target="agent-handoff-chain-C" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=8;html=0;spacing=0;strokeColor=#244966;strokeWidth=2.4;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=1;fontColor=#244966;labelBackgroundColor=#FAF9F6;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="280" y="190" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="agent-handoff-ending" value="两种方式都要经过人工终审，通过后再合并到主线" parent="1" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=20;fontStyle=1;fontColor=#175942;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;" connectable="0">
+          <mxGeometry x="20" y="465" width="560" height="28" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

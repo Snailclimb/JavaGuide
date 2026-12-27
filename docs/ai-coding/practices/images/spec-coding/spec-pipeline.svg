@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="490" viewBox="0 0 600 490" role="img" lang="zh-CN" aria-labelledby="spec-pipeline-title spec-pipeline-desc">
+  <title id="spec-pipeline-title">Spec Coding 的四步示例</title>
+  <desc id="spec-pipeline-desc">以邮箱注册为例。先定邮箱不能重复注册，约定冲突时返回 409，再列出接口任务和验收用例。AI 实现并编写测试后，由人检查首次注册和重复注册的结果。</desc>
+  <defs>
+    <marker id="spec-pipeline-175942" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#175942"/></marker>
+    <marker id="spec-pipeline-244966" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#244966"/></marker>
+  </defs>
+  <rect width="600" height="490" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">
+    <text x="20" y="39.75" font-size="25" fill="#232A2B" text-anchor="start" font-weight="650" data-text-role="key">Spec Coding 的四步示例</text>
+    <text x="580" y="38.65" font-size="19" fill="#536360" text-anchor="end">以邮箱注册为例</text>
+    <rect id="spec-pipeline-specify" data-node="true" fill="#FFFEFA" stroke="#CBD2CF" stroke-width="1.4" x="20" y="60" width="560" height="78" rx="9"/>
+    <circle id="spec-pipeline-specify-number" data-node="true" fill="#244966" stroke="#244966" stroke-width="2.0" cx="56" cy="99" r="20"/>
+    <text x="56" y="106.7" font-size="22" fill="#FFFFFF" text-anchor="middle" font-weight="650" data-text-role="key">1</text>
+    <text x="92" y="91.35" font-size="21" fill="#244966" text-anchor="start" font-weight="650" data-text-role="key">Specify　定义需求</text>
+    <text x="562" y="90.65" font-size="19" fill="#244966" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">requirements.md</text>
+    <text x="92" y="119.65" font-size="19" fill="#232A2B" text-anchor="start">同一邮箱只能注册一次</text>
+    <rect id="spec-pipeline-plan" data-node="true" fill="#FFFEFA" stroke="#CBD2CF" stroke-width="1.4" x="20" y="160" width="560" height="78" rx="9"/>
+    <circle id="spec-pipeline-plan-number" data-node="true" fill="#244966" stroke="#244966" stroke-width="2.0" cx="56" cy="199" r="20"/>
+    <text x="56" y="206.7" font-size="22" fill="#FFFFFF" text-anchor="middle" font-weight="650" data-text-role="key">2</text>
+    <text x="92" y="191.35" font-size="21" fill="#244966" text-anchor="start" font-weight="650" data-text-role="key">Plan　设计方案</text>
+    <text x="562" y="190.65" font-size="19" fill="#244966" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">design.md</text>
+    <text x="92" y="219.65" font-size="19" fill="#232A2B" text-anchor="start">约定邮箱重复时，接口返回 HTTP 409</text>
+    <path d="M56 138L56 160" fill="none" stroke="#244966" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#spec-pipeline-244966)" data-from="spec-pipeline-specify" data-to="spec-pipeline-plan"/>
+    <rect id="spec-pipeline-tasks" data-node="true" fill="#FFFEFA" stroke="#CBD2CF" stroke-width="1.4" x="20" y="260" width="560" height="78" rx="9"/>
+    <circle id="spec-pipeline-tasks-number" data-node="true" fill="#244966" stroke="#244966" stroke-width="2.0" cx="56" cy="299" r="20"/>
+    <text x="56" y="306.7" font-size="22" fill="#FFFFFF" text-anchor="middle" font-weight="650" data-text-role="key">3</text>
+    <text x="92" y="291.35" font-size="21" fill="#244966" text-anchor="start" font-weight="650" data-text-role="key">Tasks　拆分任务</text>
+    <text x="562" y="290.65" font-size="19" fill="#244966" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">tasks.md</text>
+    <text x="92" y="319.65" font-size="19" fill="#232A2B" text-anchor="start">列出注册接口的实现任务和两条验收用例</text>
+    <path d="M56 238L56 260" fill="none" stroke="#244966" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#spec-pipeline-244966)" data-from="spec-pipeline-plan" data-to="spec-pipeline-tasks"/>
+    <rect id="spec-pipeline-implement" data-node="true" fill="#E2EFEB" stroke="#91B9AB" stroke-width="1.4" x="20" y="360" width="560" height="78" rx="9"/>
+    <circle id="spec-pipeline-implement-number" data-node="true" fill="#175942" stroke="#175942" stroke-width="2.0" cx="56" cy="399" r="20"/>
+    <text x="56" y="406.7" font-size="22" fill="#FFFFFF" text-anchor="middle" font-weight="650" data-text-role="key">4</text>
+    <text x="92" y="391.35" font-size="21" fill="#175942" text-anchor="start" font-weight="650" data-text-role="key">Implement　按任务实现</text>
+    <text x="562" y="390.65" font-size="19" fill="#175942" text-anchor="end">代码与测试</text>
+    <text x="92" y="419.65" font-size="19" fill="#232A2B" text-anchor="start">AI 根据前三份文档实现注册接口，补齐测试</text>
+    <path d="M56 338L56 360" fill="none" stroke="#175942" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#spec-pipeline-175942)" data-from="spec-pipeline-tasks" data-to="spec-pipeline-implement"/>
+    <text x="20" y="471" font-size="20" fill="#175942" text-anchor="start" font-weight="650" data-text-role="key">人工验收</text>
+    <text x="116" y="470.65" font-size="19" fill="#232A2B" text-anchor="start">同一邮箱注册两次，先返回 201，再返回 409</text>
+  </g>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="300" viewBox="0 0 590 300" role="img" lang="zh-CN" aria-labelledby="bean-init-callback-order-title bean-init-callback-order-desc">
+  <title id="bean-init-callback-order-title">Spring 在什么时候调用 Bean 的初始化方法？</title>
+  <desc id="bean-init-callback-order-desc">普通单例 Bean 实例化并填充属性后执行感知回调，初始化方法位于 BeanPostProcessor 前后处理之间。单例投入使用后，在容器关闭时执行销毁回调。</desc>
+  <rect width="590" height="300" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="bean-init-callback-order-header">
+      <text x="20" y="32" text-anchor="start" font-size="18" font-weight="640" fill="#232A2B">Spring 单例 Bean · 常规回调顺序</text>
+      <path d="M20 48H570" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="bean-init-callback-order-creation">
+      <rect id="bean-init-callback-order-box-1" data-node="true" x="20" y="63" width="114" height="38" rx="7" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <text x="77.0" y="87.6" text-anchor="middle" font-size="16" font-weight="620" fill="#232A2B">实例化</text>
+      <path id="bean-init-callback-order-line-2" data-connector="true" d="M138 82H173" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M173 82m-6 -5 6 5-6 5" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <rect id="bean-init-callback-order-box-3" data-node="true" x="177" y="63" width="122" height="38" rx="7" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <text x="238.0" y="87.6" text-anchor="middle" font-size="16" font-weight="620" fill="#232A2B">属性填充</text>
+      <path id="bean-init-callback-order-line-4" data-connector="true" d="M303 82H337" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M337 82m-6 -5 6 5-6 5" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <rect id="bean-init-callback-order-box-5" data-node="true" x="341" y="63" width="229" height="38" rx="7" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <text x="455.5" y="87.6" text-anchor="middle" font-size="16" font-weight="620" fill="#232A2B">BeanNameAware 等回调</text>
+    </g>
+    <g id="bean-init-callback-order-initialize">
+      <path id="bean-init-callback-order-line-6" data-connector="true" d="M455 104V119" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M455 119m-5 -6 5 6 5 -6" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <rect data-node="false" x="20" y="123" width="550" height="96" rx="9" fill="#E3ECF2"/>
+      <text x="295" y="148" text-anchor="middle" font-size="16" font-weight="630" fill="#315570">BeanPostProcessor 在初始化方法前后执行</text>
+      <rect id="bean-init-callback-order-box-7" data-node="true" x="32" y="163" width="98" height="42" rx="7" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <text x="81.0" y="189.6" text-anchor="middle" font-size="16" font-weight="620" fill="#232A2B">前置处理</text>
+      <path id="bean-init-callback-order-line-8" data-connector="true" d="M134 184H160" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M160 184m-6 -5 6 5-6 5" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <rect data-node="false" x="164" y="156" width="262" height="56" rx="8" fill="#DEF0E6"/>
+      <text x="295" y="178" text-anchor="middle" font-size="17" font-weight="620" fill="#196348" data-text-role="key">afterPropertiesSet()</text>
+      <text x="295" y="200" text-anchor="middle" font-size="15" font-weight="500" fill="#196348">随后调用自定义 init-method</text>
+      <path id="bean-init-callback-order-line-9" data-connector="true" d="M430 184H456" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M456 184m-6 -5 6 5-6 5" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <rect id="bean-init-callback-order-box-10" data-node="true" x="460" y="163" width="98" height="42" rx="7" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <text x="509.0" y="189.6" text-anchor="middle" font-size="16" font-weight="620" fill="#232A2B">后置处理</text>
+    </g>
+    <g id="bean-init-callback-order-destroy">
+      <path id="bean-init-callback-order-line-11" data-connector="true" d="M507 221V243" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M507 243m-5 -6 5 6 5 -6" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <rect id="bean-init-callback-order-box-12" data-node="true" x="433" y="247" width="137" height="36" rx="7" fill="#DEF0E6"/>
+      <text x="501.5" y="270.6" text-anchor="middle" font-size="16" font-weight="620" fill="#196348">投入使用</text>
+      <path id="bean-init-callback-order-line-13" data-connector="true" d="M429 265H284" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <path d="M284 265m6 -5 -6 5 6 5" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <text x="358" y="253" text-anchor="middle" font-size="15" font-weight="500" fill="#535957">容器关闭</text>
+      <rect id="bean-init-callback-order-box-14" data-node="true" x="20" y="247" width="260" height="36" rx="7" fill="#EEEFEA"/>
+      <text x="150.0" y="270.6" text-anchor="middle" font-size="16" font-weight="620" fill="#535957">destroy() → 自定义销毁方法</text>
+    </g>
+  </g>
+  </svg>

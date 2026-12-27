@@ -76,7 +76,7 @@ head:
 
 而如果在第一阶段并不是所有参与者都返回了准备好了的消息，那么此时协调者将会给所有参与者发送 **回滚事务的 `rollback` 请求**，参与者收到之后将会 **回滚它在第一阶段所做的事务处理** ，然后再将处理情况返回给协调者，最终协调者收到响应后便给事务发起者返回处理失败的结果。
 
-![2PC流程](https://oss.javaguide.cn/p3-juejin/1a7210167f1d4d4fb97afcec19902a59~tplv-k3u1fbpfcp-zoom-1.jpeg)
+![参与者完成本地准备后投票。协调者只在全票同意时决定提交，有人否决则决定回滚。第二阶段的 ACK 表示执行确认](https://oss.javaguide.cn/github/javaguide/distributed-system/two-phase-decision.svg)
 
 个人觉得 2PC 实现得还是比较鸡肋的，因为事实上它只解决了各个事务的原子性问题，随之也带来了很多的问题。
 

@@ -217,7 +217,7 @@ AOP 的常见实现方式有动态代理、字节码操作等方式。
 
 Spring AOP 就是基于动态代理的，如果要代理的对象，实现了某个接口，那么 Spring AOP 会使用 **JDK Proxy**，去创建代理对象，而对于没有实现接口的对象，就无法使用 JDK Proxy 去进行代理了，这时候 Spring AOP 会使用 CGLIB 生成一个被代理对象的子类来作为代理，如下图所示：
 
-![SpringAOPProcess](https://oss.javaguide.cn/github/javaguide/system-design/framework/spring/230ae587a322d6e4d09510161987d346.jpeg)
+![JDK 代理实现业务接口，CGLIB 代理继承目标类。调用经过代理和拦截器链后，可以到达目标对象的方法](https://oss.javaguide.cn/github/javaguide/system-design/framework/spring/proxy-types-and-invocation.svg)
 
 **Spring Boot 和 Spring 的动态代理的策略是不是也是一样的呢？**其实不一样，很多人都理解错了。
 

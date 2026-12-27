@@ -100,7 +100,7 @@ head:
 
 **没提交的改动也会一起审。** `code-review` 会找出当前分支和 `main` 的共同祖先，拿它跟当前工作区做比较。哪怕你刚把 `limit` 改成 40，还没执行 `git add`，这次审查也能看到。还没跟踪、也没被 Git 忽略的新文件，Git 会单独列出来。
 
-![Git 比较共同祖先和工作区的代码，另列未被忽略的新文件](./images/mattpocock-skills/review-worktree.svg)
+![Git 比较共同祖先和工作区的代码，另列未被忽略的新文件](https://oss.javaguide.cn/github/javaguide/ai/coding/review-worktree.svg)
 
 两个子 Agent 的审查结果会分开列。
 

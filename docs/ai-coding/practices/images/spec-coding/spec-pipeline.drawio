@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile>
+  <diagram id="spec-pipeline" name="Spec Coding 的四步示例">
+    <mxGraphModel grid="1" gridSize="2" page="1" pageScale="1" pageWidth="600" pageHeight="490" background="#FAF9F6" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="spec-pipeline-heading" value="Spec Coding 的四步示例" parent="1" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=25;fontStyle=1;fontColor=#232A2B;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" connectable="0">
+          <mxGeometry x="20" y="14.5" width="560" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-pipeline-example" value="以邮箱注册为例" parent="1" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=0;fontColor=#536360;align=right;verticalAlign=middle;strokeColor=none;fillColor=none;" connectable="0">
+          <mxGeometry x="404" y="18.5" width="176" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-pipeline-specify" value="" parent="1" vertex="1" style="html=0;spacing=0;fillColor=#FFFEFA;strokeColor=#CBD2CF;strokeWidth=1.4;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontColor=#232A2B;fontSize=21;fontStyle=1;align=center;verticalAlign=middle;rounded=1;absoluteArcSize=1;arcSize=18;container=1;collapsible=0;recursiveResize=0;">
+          <mxGeometry x="20" y="60" width="560" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-pipeline-specify-number" value="1" parent="spec-pipeline-specify" vertex="1" style="html=0;spacing=0;fillColor=#244966;strokeColor=#244966;strokeWidth=2.0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontColor=#FFFFFF;fontSize=22;fontStyle=1;align=center;verticalAlign=middle;shape=ellipse;perimeter=ellipsePerimeter;">
+          <mxGeometry x="16" y="19" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-pipeline-specify-label" value="Specify　定义需求" parent="spec-pipeline-specify" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=21;fontStyle=1;fontColor=#244966;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;part=1;" connectable="0">
+          <mxGeometry x="72" y="9.5" width="280" height="29" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-pipeline-specify-file" value="requirements.md" parent="spec-pipeline-specify" vertex="1" style="text;html=0;spacing=0;fontFamily=ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;fontSize=19;fontStyle=0;fontColor=#244966;align=right;verticalAlign=middle;strokeColor=none;fillColor=none;part=1;" connectable="0">
+          <mxGeometry x="356" y="10.5" width="186" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-pipeline-specify-sample" value="同一邮箱只能注册一次" parent="spec-pipeline-specify" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=0;fontColor=#232A2B;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;part=1;" connectable="0">
+          <mxGeometry x="72" y="39.5" width="472" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-pipeline-plan" value="" parent="1" vertex="1" style="html=0;spacing=0;fillColor=#FFFEFA;strokeColor=#CBD2CF;strokeWidth=1.4;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontColor=#232A2B;fontSize=21;fontStyle=1;align=center;verticalAlign=middle;rounded=1;absoluteArcSize=1;arcSize=18;container=1;collapsible=0;recursiveResize=0;">
+          <mxGeometry x="20" y="160" width="560" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-pipeline-plan-number" value="2" parent="spec-pipeline-plan" vertex="1" style="html=0;spacing=0;fillColor=#244966;strokeColor=#244966;strokeWidth=2.0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontColor=#FFFFFF;fontSize=22;fontStyle=1;align=center;verticalAlign=middle;shape=ellipse;perimeter=ellipsePerimeter;">
+          <mxGeometry x="16" y="19" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-pipeline-plan-label" value="Plan　设计方案" parent="spec-pipeline-plan" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=21;fontStyle=1;fontColor=#244966;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;part=1;" connectable="0">
+          <mxGeometry x="72" y="9.5" width="280" height="29" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-pipeline-plan-file" value="design.md" parent="spec-pipeline-plan" vertex="1" style="text;html=0;spacing=0;fontFamily=ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;fontSize=19;fontStyle=0;fontColor=#244966;align=right;verticalAlign=middle;strokeColor=none;fillColor=none;part=1;" connectable="0">
+          <mxGeometry x="356" y="10.5" width="186" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-pipeline-plan-sample" value="约定邮箱重复时，接口返回 HTTP 409" parent="spec-pipeline-plan" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=0;fontColor=#232A2B;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;part=1;" connectable="0">
+          <mxGeometry x="72" y="39.5" width="472" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-pipeline-specify-to-plan" value="" parent="1" edge="1" source="spec-pipeline-specify" target="spec-pipeline-plan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=8;html=0;spacing=0;strokeColor=#244966;strokeWidth=2.4;endArrow=block;endFill=1;endSize=8;exitX=0.0643;exitY=1;exitPerimeter=0;entryX=0.0643;entryY=0;entryPerimeter=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=1;fontColor=#244966;labelBackgroundColor=#FAF9F6;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-pipeline-tasks" value="" parent="1" vertex="1" style="html=0;spacing=0;fillColor=#FFFEFA;strokeColor=#CBD2CF;strokeWidth=1.4;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontColor=#232A2B;fontSize=21;fontStyle=1;align=center;verticalAlign=middle;rounded=1;absoluteArcSize=1;arcSize=18;container=1;collapsible=0;recursiveResize=0;">
+          <mxGeometry x="20" y="260" width="560" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-pipeline-tasks-number" value="3" parent="spec-pipeline-tasks" vertex="1" style="html=0;spacing=0;fillColor=#244966;strokeColor=#244966;strokeWidth=2.0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontColor=#FFFFFF;fontSize=22;fontStyle=1;align=center;verticalAlign=middle;shape=ellipse;perimeter=ellipsePerimeter;">
+          <mxGeometry x="16" y="19" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-pipeline-tasks-label" value="Tasks　拆分任务" parent="spec-pipeline-tasks" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=21;fontStyle=1;fontColor=#244966;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;part=1;" connectable="0">
+          <mxGeometry x="72" y="9.5" width="280" height="29" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-pipeline-tasks-file" value="tasks.md" parent="spec-pipeline-tasks" vertex="1" style="text;html=0;spacing=0;fontFamily=ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;fontSize=19;fontStyle=0;fontColor=#244966;align=right;verticalAlign=middle;strokeColor=none;fillColor=none;part=1;" connectable="0">
+          <mxGeometry x="356" y="10.5" width="186" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-pipeline-tasks-sample" value="列出注册接口的实现任务和两条验收用例" parent="spec-pipeline-tasks" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=0;fontColor=#232A2B;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;part=1;" connectable="0">
+          <mxGeometry x="72" y="39.5" width="472" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-pipeline-plan-to-tasks" value="" parent="1" edge="1" source="spec-pipeline-plan" target="spec-pipeline-tasks" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=8;html=0;spacing=0;strokeColor=#244966;strokeWidth=2.4;endArrow=block;endFill=1;endSize=8;exitX=0.0643;exitY=1;exitPerimeter=0;entryX=0.0643;entryY=0;entryPerimeter=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=1;fontColor=#244966;labelBackgroundColor=#FAF9F6;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-pipeline-implement" value="" parent="1" vertex="1" style="html=0;spacing=0;fillColor=#E2EFEB;strokeColor=#91B9AB;strokeWidth=1.4;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontColor=#175942;fontSize=21;fontStyle=1;align=center;verticalAlign=middle;rounded=1;absoluteArcSize=1;arcSize=18;container=1;collapsible=0;recursiveResize=0;">
+          <mxGeometry x="20" y="360" width="560" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-pipeline-implement-number" value="4" parent="spec-pipeline-implement" vertex="1" style="html=0;spacing=0;fillColor=#175942;strokeColor=#175942;strokeWidth=2.0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontColor=#FFFFFF;fontSize=22;fontStyle=1;align=center;verticalAlign=middle;shape=ellipse;perimeter=ellipsePerimeter;">
+          <mxGeometry x="16" y="19" width="40" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-pipeline-implement-label" value="Implement　按任务实现" parent="spec-pipeline-implement" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=21;fontStyle=1;fontColor=#175942;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;part=1;" connectable="0">
+          <mxGeometry x="72" y="9.5" width="280" height="29" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-pipeline-implement-file" value="代码与测试" parent="spec-pipeline-implement" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=0;fontColor=#175942;align=right;verticalAlign=middle;strokeColor=none;fillColor=none;part=1;" connectable="0">
+          <mxGeometry x="356" y="10.5" width="186" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-pipeline-implement-sample" value="AI 根据前三份文档实现注册接口，补齐测试" parent="spec-pipeline-implement" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=0;fontColor=#232A2B;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;part=1;" connectable="0">
+          <mxGeometry x="72" y="39.5" width="472" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-pipeline-tasks-to-implement" value="" parent="1" edge="1" source="spec-pipeline-tasks" target="spec-pipeline-implement" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=8;html=0;spacing=0;strokeColor=#175942;strokeWidth=2.4;endArrow=block;endFill=1;endSize=8;exitX=0.0643;exitY=1;exitPerimeter=0;entryX=0.0643;entryY=0;entryPerimeter=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=1;fontColor=#175942;labelBackgroundColor=#FAF9F6;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-pipeline-verify" value="人工验收" parent="1" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=20;fontStyle=1;fontColor=#175942;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" connectable="0">
+          <mxGeometry x="20" y="450" width="92" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-pipeline-verify-result" value="同一邮箱注册两次，先返回 201，再返回 409" parent="1" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=0;fontColor=#232A2B;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" connectable="0">
+          <mxGeometry x="116" y="450.5" width="464" height="27" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

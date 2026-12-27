@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="564" height="282" viewBox="0 0 564 282" role="img" lang="zh-CN" aria-labelledby="proxy-types-and-invocation-title proxy-types-and-invocation-desc">
+  <title id="proxy-types-and-invocation-title">代理实现了哪个接口，继承了哪个类？</title>
+  <desc id="proxy-types-and-invocation-desc">JDK 代理实现业务接口，CGLIB 代理继承目标类。调用经过代理和拦截器链后，可以到达目标对象的方法。</desc>
+  <rect width="564" height="282" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="proxy-types-and-invocation-header">
+      <text x="20" y="32" text-anchor="start" font-size="18" font-weight="640" fill="#232A2B">Spring AOP · 两种代理的类型关系</text>
+      <path d="M20 48H544" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="proxy-types-and-invocation-contracts">
+      <rect id="proxy-types-and-invocation-box-1" data-node="true" x="20" y="63" width="252" height="35" rx="7" fill="#E3ECF2"/>
+      <text x="146.0" y="86.45" text-anchor="middle" font-size="17" font-weight="620" fill="#315570">UserService 接口</text>
+      <path id="proxy-types-and-invocation-line-2" data-connector="true" d="M120 136V102" fill="none" stroke="#535957" stroke-width="1.7" stroke-dasharray="4 5"/>
+      <path d="M120 102m-5 6 5 -6 5 6" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <text x="136" y="124" text-anchor="start" font-size="15" font-weight="600" fill="#535957">实现</text>
+      <rect id="proxy-types-and-invocation-box-3" data-node="true" x="20" y="140" width="252" height="36" rx="7" fill="#DEF0E6"/>
+      <text x="146.0" y="163.95" text-anchor="middle" font-size="17" font-weight="620" fill="#196348" data-text-role="key">JDK 代理类</text>
+      <rect id="proxy-types-and-invocation-box-4" data-node="true" x="292" y="63" width="252" height="35" rx="7" fill="#E3ECF2"/>
+      <text x="418.0" y="86.45" text-anchor="middle" font-size="17" font-weight="620" fill="#315570">UserServiceImpl 类</text>
+      <path id="proxy-types-and-invocation-line-5" data-connector="true" d="M392 136V102" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <path d="M392 102m-5 6 5 -6 5 6" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <text x="408" y="124" text-anchor="start" font-size="15" font-weight="600" fill="#535957">继承</text>
+      <rect id="proxy-types-and-invocation-box-6" data-node="true" x="292" y="140" width="252" height="36" rx="7" fill="#DEF0E6"/>
+      <text x="418.0" y="163.95" text-anchor="middle" font-size="17" font-weight="620" fill="#196348" data-text-role="key">CGLIB 代理类</text>
+    </g>
+    <path d="M20 193H544" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    <g id="proxy-types-and-invocation-invocation">
+      <text x="21" y="224" text-anchor="start" font-size="15" font-weight="500" fill="#535957">调用示例</text>
+      <rect id="proxy-types-and-invocation-box-7" data-node="true" x="20" y="231" width="90" height="32" rx="7" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <text x="65.0" y="252.6" text-anchor="middle" font-size="16" font-weight="620" fill="#232A2B">调用方</text>
+      <rect id="proxy-types-and-invocation-box-8" data-node="true" x="146" y="231" width="88" height="32" rx="7" fill="#DEF0E6"/>
+      <text x="190.0" y="252.6" text-anchor="middle" font-size="16" font-weight="620" fill="#196348">代理</text>
+      <path id="proxy-types-and-invocation-line-9" data-connector="true" d="M114 247H141" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M141 247m-6 -5 6 5-6 5" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <rect id="proxy-types-and-invocation-box-10" data-node="true" x="270" y="231" width="120" height="32" rx="7" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <text x="330.0" y="252.6" text-anchor="middle" font-size="16" font-weight="620" fill="#232A2B">拦截器链</text>
+      <path id="proxy-types-and-invocation-line-11" data-connector="true" d="M238 247H265" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M265 247m-6 -5 6 5-6 5" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <rect id="proxy-types-and-invocation-box-12" data-node="true" x="426" y="231" width="118" height="32" rx="7" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <text x="485.0" y="252.6" text-anchor="middle" font-size="16" font-weight="620" fill="#232A2B">目标方法</text>
+      <path id="proxy-types-and-invocation-line-13" data-connector="true" d="M394 247H421" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M421 247m-6 -5 6 5-6 5" fill="none" stroke="#315570" stroke-width="1.7"/>
+    </g>
+  </g>
+  </svg>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile>
+  <diagram id="rule-maintenance" name="这条新规则要写进 CLAUDE.md 吗？">
+    <mxGraphModel grid="1" gridSize="2" page="1" pageScale="1" pageWidth="600" pageHeight="496" background="#FAF9F6" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="rule-maintenance-heading" value="这条新规则要写进 CLAUDE.md 吗？" parent="1" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=25;fontStyle=1;fontColor=#232A2B;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" connectable="0">
+          <mxGeometry x="20" y="14.5" width="560" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="rule-maintenance-temporary" value="只用这一次？" parent="1" vertex="1" style="html=0;spacing=0;fillColor=#FFFEFA;strokeColor=#34556C;strokeWidth=2.0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontColor=#244966;fontSize=21;fontStyle=1;align=center;verticalAlign=middle;shape=rhombus;perimeter=rhombusPerimeter;">
+          <mxGeometry x="20" y="60" width="272" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="rule-maintenance-task" value="" parent="1" vertex="1" style="html=0;spacing=0;fillColor=#FFFEFA;strokeColor=#CBD2CF;strokeWidth=1.4;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontColor=#232A2B;fontSize=21;fontStyle=1;align=center;verticalAlign=middle;rounded=1;absoluteArcSize=1;arcSize=18;container=1;collapsible=0;recursiveResize=0;">
+          <mxGeometry x="364" y="74" width="216" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="rule-maintenance-task-label" value="留在当前任务" parent="rule-maintenance-task" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=22;fontStyle=1;fontColor=#232A2B;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;part=1;" connectable="0">
+          <mxGeometry x="5" y="11" width="206" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="rule-maintenance-task-detail" value="如本次只查日志" parent="rule-maintenance-task" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=0;fontColor=#232A2B;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;part=1;" connectable="0">
+          <mxGeometry x="5" y="41.5" width="206" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="rule-maintenance-shared" value="团队都需要？" parent="1" vertex="1" style="html=0;spacing=0;fillColor=#FFFEFA;strokeColor=#34556C;strokeWidth=2.0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontColor=#244966;fontSize=21;fontStyle=1;align=center;verticalAlign=middle;shape=rhombus;perimeter=rhombusPerimeter;">
+          <mxGeometry x="20" y="212" width="272" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="rule-maintenance-personal" value="" parent="1" vertex="1" style="html=0;spacing=0;fillColor=#E2EFEB;strokeColor=#91B9AB;strokeWidth=1.4;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontColor=#175942;fontSize=21;fontStyle=1;align=center;verticalAlign=middle;rounded=1;absoluteArcSize=1;arcSize=18;container=1;collapsible=0;recursiveResize=0;">
+          <mxGeometry x="364" y="226" width="216" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="rule-maintenance-personal-label" value="Auto Memory" parent="rule-maintenance-personal" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=22;fontStyle=1;fontColor=#175942;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;part=1;" connectable="0">
+          <mxGeometry x="5" y="11" width="206" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="rule-maintenance-personal-detail" value="个人偏好、调试心得" parent="rule-maintenance-personal" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=0;fontColor=#232A2B;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;part=1;" connectable="0">
+          <mxGeometry x="5" y="41.5" width="206" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="rule-maintenance-team" value="" parent="1" vertex="1" style="html=0;spacing=0;fillColor=#E7EFF5;strokeColor=#A5BDCF;strokeWidth=1.4;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontColor=#244966;fontSize=21;fontStyle=1;align=center;verticalAlign=middle;rounded=1;absoluteArcSize=1;arcSize=18;container=1;collapsible=0;recursiveResize=0;">
+          <mxGeometry x="20" y="364" width="560" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="rule-maintenance-team-label" value="写进 CLAUDE.md" parent="rule-maintenance-team" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=22;fontStyle=1;fontColor=#244966;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;part=1;" connectable="0">
+          <mxGeometry x="5" y="10" width="550" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="rule-maintenance-team-detail" value="约定接口统一返回 Result&lt;T&gt;，再用测试检查" parent="rule-maintenance-team" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=0;fontColor=#232A2B;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;part=1;" connectable="0">
+          <mxGeometry x="5" y="40.5" width="550" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="rule-maintenance-temporary-to-task" value="是" parent="1" edge="1" source="rule-maintenance-temporary" target="rule-maintenance-task" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=8;html=0;spacing=0;strokeColor=#536360;strokeWidth=2.4;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=1;fontColor=#536360;labelBackgroundColor=#FAF9F6;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rule-maintenance-temporary-to-shared" value="否" parent="1" edge="1" source="rule-maintenance-temporary" target="rule-maintenance-shared" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=8;html=0;spacing=0;strokeColor=#244966;strokeWidth=2.4;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=1;fontColor=#244966;labelBackgroundColor=#FAF9F6;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="21" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rule-maintenance-shared-to-personal" value="否" parent="1" edge="1" source="rule-maintenance-shared" target="rule-maintenance-personal" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=8;html=0;spacing=0;strokeColor=#175942;strokeWidth=2.4;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=1;fontColor=#175942;labelBackgroundColor=#FAF9F6;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rule-maintenance-shared-to-team" value="是" parent="1" edge="1" source="rule-maintenance-shared" target="rule-maintenance-team" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=8;html=0;spacing=0;strokeColor=#244966;strokeWidth=2.4;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.2429;entryY=0;entryPerimeter=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=1;fontColor=#244966;labelBackgroundColor=#FAF9F6;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="21" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rule-maintenance-check" value="定期复查" parent="1" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=20;fontStyle=1;fontColor=#244966;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" connectable="0">
+          <mxGeometry x="20" y="455" width="90" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="rule-maintenance-check-note" value="已过期就删，常被忽略就先查规则是否加载" parent="1" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=0;fontColor=#536360;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" connectable="0">
+          <mxGeometry x="116" y="455.5" width="464" height="27" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

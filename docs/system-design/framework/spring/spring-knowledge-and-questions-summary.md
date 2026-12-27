@@ -588,7 +588,7 @@ public interface InitializingBean {
 
 最后，再分享一张清晰的图解（图源：[如何记忆 Spring Bean 的生命周期](https://chaycao.github.io/2020/02/15/如何记忆Spring-Bean的生命周期.html)）。
 
-![](https://oss.javaguide.cn/github/javaguide/system-design/framework/spring/spring-bean-lifestyle.png)
+![普通单例 Bean 实例化并填充属性后执行感知回调，初始化方法位于 BeanPostProcessor 前后处理之间。单例投入使用后，在容器关闭时执行销毁回调](https://oss.javaguide.cn/github/javaguide/system-design/framework/spring/bean-init-callback-order.svg)
 
 ## Spring AOP
 
@@ -598,7 +598,7 @@ AOP(Aspect-Oriented Programming:面向切面编程)能够将那些与业务无�
 
 Spring AOP 就是基于动态代理的，如果要代理的对象，实现了某个接口，那么 Spring AOP 会使用 **JDK Proxy**，去创建代理对象，而对于没有实现接口的对象，就无法使用 JDK Proxy 去进行代理了，这时候 Spring AOP 会使用 **Cglib** 生成一个被代理对象的子类来作为代理，如下图所示：
 
-![SpringAOPProcess](https://oss.javaguide.cn/github/javaguide/system-design/framework/spring/230ae587a322d6e4d09510161987d346.jpeg)
+![JDK 代理实现业务接口，CGLIB 代理继承目标类。调用经过代理和拦截器链后，可以到达目标对象的方法](https://oss.javaguide.cn/github/javaguide/system-design/framework/spring/proxy-types-and-invocation.svg)
 
 当然你也可以使用 **AspectJ** ！Spring AOP 已经集成了 AspectJ ，AspectJ 应该算的上是 Java 生态系统中最完整的 AOP 框架了。
 

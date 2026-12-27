@@ -172,7 +172,7 @@ CAP 理论和 BASE 理论是理解分布式事务取舍的前置知识。跨服�
 
 ### 2PC（两阶段提交协议）
 
-![](https://oss.javaguide.cn/github/javaguide/distributed-system/distributed-transaction/2pc-work-flow.png)
+![参与者完成本地准备后投票。协调者只在全票同意时决定提交，有人否决则决定回滚。第二阶段的 ACK 表示执行确认](https://oss.javaguide.cn/github/javaguide/distributed-system/two-phase-decision.svg)
 
 2PC（Two-Phase Commit）这三个字母的含义：
 

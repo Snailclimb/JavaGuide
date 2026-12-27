@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="344" viewBox="0 0 600 344" role="img" lang="zh-CN" aria-labelledby="crl-title crl-desc">
+  <title id="crl-title">从项目根目录启动，哪些 CLAUDE.md 会加载？</title>
+  <desc id="crl-desc">示例项目 shop 中，启动时加载已有的组织、用户、项目和本地规则。读取 api/orders.ts 后追加 api/CLAUDE.md，之前的规则仍保留。尚未读取 web 里的文件，web/CLAUDE.md 暂不加载。</desc>
+  <defs>
+    <g id="crl-folder" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M0 2Q0 0 2 0H9L12 3H22Q24 3 24 5V17Q24 19 22 19H2Q0 19 0 17Z"/>
+      <path d="M1 7H23" fill="none"/>
+    </g>
+    <g id="crl-doc" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M0 2Q0 0 2 0H11L17 6V20Q17 22 15 22H2Q0 22 0 20Z"/>
+      <path d="M11 1V6H16M4 11H13M4 16H10" fill="none"/>
+    </g>
+  </defs>
+  <rect width="600" height="344" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B" font-size="19" stroke-linecap="round" stroke-linejoin="round">
+    <text x="20" y="34" font-size="23" font-weight="650">从项目根目录启动，哪些规则会加载？</text>
+    <g id="crl-tree" font-family="Menlo, Consolas, monospace" font-size="18">
+      <path d="M32 85V273H56M32 108H56M32 141H56M32 177H56M68 192V242H88M68 209H88M68 288V310H88" fill="none" stroke="#B8C3C6" stroke-width="1.8"/>
+      <use href="#crl-folder" x="20" y="58" color="#315570" fill="#DFEAF1"/>
+      <text x="56" y="75" font-size="20" font-weight="600">shop/</text>
+      <g fill="#315570">
+        <use href="#crl-doc" x="60" y="97" color="#315570" fill="#DFEAF1"/>
+        <text x="89" y="114">CLAUDE.md</text>
+        <use href="#crl-doc" x="60" y="130" color="#315570" fill="#DFEAF1"/>
+        <text x="89" y="147">CLAUDE.local.md</text>
+      </g>
+      <use href="#crl-folder" x="56" y="166" color="#216A53" fill="#DDEFE5"/>
+      <text x="89" y="182" fill="#175942" font-weight="600">api/</text>
+      <use href="#crl-doc" x="92" y="198" color="#216A53" fill="#DDEFE5"/>
+      <text x="121" y="215" fill="#175942" font-weight="600">CLAUDE.md</text>
+      <path d="M96 235L89 242L96 249M106 235L113 242L106 249M104 232L98 252" fill="none" stroke="#535957" stroke-width="2"/>
+      <text x="121" y="248">orders.ts</text>
+      <g fill="#656B68">
+        <use href="#crl-folder" x="56" y="264" color="#747C78" fill="#EAECE8"/>
+        <text x="89" y="280">web/</text>
+        <use href="#crl-doc" x="92" y="299" color="#747C78" fill="#FFFEFA"/>
+        <text x="121" y="316">CLAUDE.md</text>
+      </g>
+    </g>
+    <g id="crl-sequence">
+      <path d="M293 83V160" fill="none" stroke="#A5B6B9" stroke-width="2.5"/>
+      <circle cx="293" cy="68" r="15" fill="#315570"/>
+      <circle cx="293" cy="176" r="15" fill="#216A53"/>
+      <g text-anchor="middle" font-weight="650" fill="#FFFEFA">
+        <text x="293" y="75">1</text>
+        <text x="293" y="183">2</text>
+      </g>
+      <g id="crl-start">
+        <text x="320" y="76" fill="#244966" font-size="23" font-weight="650" data-text-role="key">启动时一起加载</text>
+        <text x="320" y="113">组织和用户规则（若有）</text>
+        <text x="320" y="146">项目规则和本地规则</text>
+      </g>
+      <g id="crl-read" fill="#175942">
+        <text x="320" y="183" font-size="21" font-weight="600">读取 <tspan font-family="Menlo, Consolas, monospace" font-size="19">api/orders.ts</tspan></text>
+        <rect x="316" y="196" width="266" height="39" rx="7" fill="#DDEFE5"/>
+        <text x="328" y="223" font-size="23" font-weight="650" data-text-role="key">追加 <tspan font-family="Menlo, Consolas, monospace" font-size="21">api/CLAUDE.md</tspan></text>
+        <text x="320" y="264" font-size="21" font-weight="600">原有规则仍保留</text>
+      </g>
+      <path d="M280 284H580" stroke="#D8D9D1" stroke-width="1.4"/>
+      <circle cx="293" cy="310" r="10" fill="none" stroke="#747C78" stroke-width="1.8"/>
+      <path d="M288 310H298" stroke="#747C78" stroke-width="2"/>
+      <text x="320" y="317" fill="#535957"><tspan font-family="Menlo, Consolas, monospace">web/</tspan> 下的规则暂不加载</text>
+    </g>
+  </g>
+</svg>

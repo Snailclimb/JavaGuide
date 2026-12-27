@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="506" viewBox="0 0 600 506" role="img" lang="zh-CN" aria-labelledby="agent-handoff-title agent-handoff-desc">
+  <title id="agent-handoff-title">测试代理怎样拿到刚写好的代码？</title>
+  <desc id="agent-handoff-desc">上图三个代理在同一分支依次提交 A、B、C。下图测试代理从代码提交 A 创建 test 分支，审查代理从测试提交 B 创建 review 分支。两种方式都要经过人工终审再合并。</desc>
+  <defs>
+    <marker id="agent-handoff-175942" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#175942"/></marker>
+    <marker id="agent-handoff-244966" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#244966"/></marker>
+  </defs>
+  <rect width="600" height="506" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">
+    <text x="20" y="39.75" font-size="25" fill="#232A2B" text-anchor="start" font-weight="650" data-text-role="key">测试代理怎样拿到刚写好的代码？</text>
+    <rect id="agent-handoff-single" data-node="true" fill="#FFFEFA" stroke="#CBD2CF" stroke-width="1.4" x="20" y="60" width="560" height="154" rx="9"/>
+    <text x="38" y="93.7" font-size="22" fill="#244966" text-anchor="start" font-weight="650" data-text-role="key">同一分支</text>
+    <text x="562" y="92.65" font-size="19" fill="#536360" text-anchor="end">在 feature 分支上依次提交</text>
+    <rect id="agent-handoff-chain" data-node="true" fill="#FFFEFA" stroke="#CBD2CF" stroke-width="1.4" x="20" y="228" width="560" height="218" rx="9"/>
+    <text x="38" y="261.7" font-size="22" fill="#244966" text-anchor="start" font-weight="650" data-text-role="key">链式继承</text>
+    <text x="562" y="260.65" font-size="19" fill="#536360" text-anchor="end">从上一个代理的提交创建分支</text>
+    <circle id="agent-handoff-single-A" data-node="true" fill="#FFFFFF" stroke="#244966" stroke-width="2.0" cx="114" cy="139" r="21"/>
+    <text x="114" y="146.7" font-size="22" fill="#244966" text-anchor="middle" font-weight="650" data-text-role="key">A</text>
+    <text x="114" y="191.65" font-size="19" fill="#244966" text-anchor="middle" font-weight="650" data-text-role="key">代码代理写接口</text>
+    <circle id="agent-handoff-chain-A" data-node="true" fill="#FFFFFF" stroke="#244966" stroke-width="2.0" cx="114" cy="322" r="21"/>
+    <text x="114" y="329.7" font-size="22" fill="#244966" text-anchor="middle" font-weight="650" data-text-role="key">A</text>
+    <text x="114" y="288.65" font-size="19" fill="#244966" text-anchor="middle" font-weight="650" data-text-role="key">code 分支</text>
+    <circle id="agent-handoff-single-B" data-node="true" fill="#E2EFEB" stroke="#175942" stroke-width="2.0" cx="300" cy="139" r="21"/>
+    <text x="300" y="146.7" font-size="22" fill="#175942" text-anchor="middle" font-weight="650" data-text-role="key">B</text>
+    <text x="300" y="191.65" font-size="19" fill="#175942" text-anchor="middle" font-weight="650" data-text-role="key">测试代理补用例</text>
+    <circle id="agent-handoff-chain-B" data-node="true" fill="#E2EFEB" stroke="#175942" stroke-width="2.0" cx="300" cy="370" r="21"/>
+    <text x="300" y="377.7" font-size="22" fill="#175942" text-anchor="middle" font-weight="650" data-text-role="key">B</text>
+    <text x="300" y="336.65" font-size="19" fill="#175942" text-anchor="middle" font-weight="650" data-text-role="key">test 分支</text>
+    <path d="M135 139L279 139" fill="none" stroke="#175942" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#agent-handoff-175942)" data-from="agent-handoff-single-A" data-to="agent-handoff-single-B"/>
+    <path d="M114 343L114 370L279 370" fill="none" stroke="#175942" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#agent-handoff-175942)" data-from="agent-handoff-chain-A" data-to="agent-handoff-chain-B"/>
+    <circle id="agent-handoff-single-C" data-node="true" fill="#FFFFFF" stroke="#244966" stroke-width="2.0" cx="486" cy="139" r="21"/>
+    <text x="486" y="146.7" font-size="22" fill="#244966" text-anchor="middle" font-weight="650" data-text-role="key">C</text>
+    <text x="486" y="191.65" font-size="19" fill="#244966" text-anchor="middle" font-weight="650" data-text-role="key">审查代理修问题</text>
+    <circle id="agent-handoff-chain-C" data-node="true" fill="#FFFFFF" stroke="#244966" stroke-width="2.0" cx="486" cy="418" r="21"/>
+    <text x="486" y="425.7" font-size="22" fill="#244966" text-anchor="middle" font-weight="650" data-text-role="key">C</text>
+    <text x="486" y="384.65" font-size="19" fill="#244966" text-anchor="middle" font-weight="650" data-text-role="key">review 分支</text>
+    <path d="M321 139L465 139" fill="none" stroke="#244966" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#agent-handoff-244966)" data-from="agent-handoff-single-B" data-to="agent-handoff-single-C"/>
+    <path d="M300 391L300 418L465 418" fill="none" stroke="#244966" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#agent-handoff-244966)" data-from="agent-handoff-chain-B" data-to="agent-handoff-chain-C"/>
+    <text x="300" y="486" font-size="20" fill="#175942" text-anchor="middle" font-weight="650" data-text-role="key">两种方式都要经过人工终审，通过后再合并到主线</text>
+  </g>
+</svg>

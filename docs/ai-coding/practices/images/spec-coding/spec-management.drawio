@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile>
+  <diagram id="spec-management" name="怎样挑出当前任务需要的 Spec？">
+    <mxGraphModel grid="1" gridSize="2" page="1" pageScale="1" pageWidth="600" pageHeight="574" background="#FAF9F6" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="spec-management-heading" value="怎样挑出当前任务需要的 Spec？" parent="1" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=25;fontStyle=1;fontColor=#232A2B;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" connectable="0">
+          <mxGeometry x="20" y="14.5" width="560" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-management-manual" value="手选费力吗？" parent="1" vertex="1" style="html=0;spacing=0;fillColor=#FFFEFA;strokeColor=#34556C;strokeWidth=2.0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontColor=#244966;fontSize=21;fontStyle=1;align=center;verticalAlign=middle;shape=rhombus;perimeter=rhombusPerimeter;">
+          <mxGeometry x="20" y="60" width="272" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-management-files" value="" parent="1" vertex="1" style="html=0;spacing=0;fillColor=#E2EFEB;strokeColor=#91B9AB;strokeWidth=1.4;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontColor=#175942;fontSize=21;fontStyle=1;align=center;verticalAlign=middle;rounded=1;absoluteArcSize=1;arcSize=18;container=1;collapsible=0;recursiveResize=0;">
+          <mxGeometry x="364" y="74" width="216" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-management-files-label" value="手动挑选" parent="spec-management-files" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=22;fontStyle=1;fontColor=#175942;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;part=1;" connectable="0">
+          <mxGeometry x="5" y="11" width="206" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-management-files-detail" value="只读相关的文件" parent="spec-management-files" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=0;fontColor=#232A2B;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;part=1;" connectable="0">
+          <mxGeometry x="5" y="41.5" width="206" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-management-index" value="" parent="1" vertex="1" style="html=0;spacing=0;fillColor=#E7EFF5;strokeColor=#A5BDCF;strokeWidth=1.4;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontColor=#244966;fontSize=21;fontStyle=1;align=center;verticalAlign=middle;rounded=1;absoluteArcSize=1;arcSize=18;container=1;collapsible=0;recursiveResize=0;">
+          <mxGeometry x="20" y="212" width="560" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-management-index-label" value="先建摘要索引" parent="spec-management-index" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=22;fontStyle=1;fontColor=#244966;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;part=1;" connectable="0">
+          <mxGeometry x="5" y="10" width="550" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-management-index-detail" value="列出文件路径和关键词，按任务查找" parent="spec-management-index" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=0;fontColor=#232A2B;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;part=1;" connectable="0">
+          <mxGeometry x="5" y="40.5" width="550" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-management-miss" value="索引常漏检吗？" parent="1" vertex="1" style="html=0;spacing=0;fillColor=#FFFEFA;strokeColor=#34556C;strokeWidth=2.0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontColor=#244966;fontSize=21;fontStyle=1;align=center;verticalAlign=middle;shape=rhombus;perimeter=rhombusPerimeter;">
+          <mxGeometry x="20" y="326" width="272" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-management-keep" value="" parent="1" vertex="1" style="html=0;spacing=0;fillColor=#E2EFEB;strokeColor=#91B9AB;strokeWidth=1.4;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontColor=#175942;fontSize=21;fontStyle=1;align=center;verticalAlign=middle;rounded=1;absoluteArcSize=1;arcSize=18;container=1;collapsible=0;recursiveResize=0;">
+          <mxGeometry x="364" y="340" width="216" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-management-keep-label" value="沿用摘要索引" parent="spec-management-keep" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=22;fontStyle=1;fontColor=#175942;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;part=1;" connectable="0">
+          <mxGeometry x="5" y="11" width="206" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-management-keep-detail" value="需要时再读原文" parent="spec-management-keep" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=0;fontColor=#232A2B;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;part=1;" connectable="0">
+          <mxGeometry x="5" y="41.5" width="206" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-management-evaluate" value="" parent="1" vertex="1" style="html=0;spacing=0;fillColor=#FAECDB;strokeColor=#DAB28A;strokeWidth=1.4;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontColor=#8A4718;fontSize=21;fontStyle=1;align=center;verticalAlign=middle;rounded=1;absoluteArcSize=1;arcSize=18;container=1;collapsible=0;recursiveResize=0;">
+          <mxGeometry x="20" y="476" width="560" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-management-evaluate-label" value="评估 RAG" parent="spec-management-evaluate" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=22;fontStyle=1;fontColor=#8A4718;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;part=1;" connectable="0">
+          <mxGeometry x="5" y="10" width="550" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-management-evaluate-detail" value="用真实问题比较全文检索、向量检索和混合检索" parent="spec-management-evaluate" vertex="1" style="text;html=0;spacing=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=0;fontColor=#232A2B;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;part=1;" connectable="0">
+          <mxGeometry x="5" y="40.5" width="550" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-management-manual-to-files" value="否" parent="1" edge="1" source="spec-management-manual" target="spec-management-files" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=8;html=0;spacing=0;strokeColor=#175942;strokeWidth=2.4;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=1;fontColor=#175942;labelBackgroundColor=#FAF9F6;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="spec-management-manual-to-index" value="是" parent="1" edge="1" source="spec-management-manual" target="spec-management-index" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=8;html=0;spacing=0;strokeColor=#244966;strokeWidth=2.4;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.2429;entryY=0;entryPerimeter=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=1;fontColor=#244966;labelBackgroundColor=#FAF9F6;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="21" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="spec-management-index-to-miss" value="" parent="1" edge="1" source="spec-management-index" target="spec-management-miss" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=8;html=0;spacing=0;strokeColor=#244966;strokeWidth=2.4;endArrow=block;endFill=1;endSize=8;exitX=0.2429;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=1;fontColor=#244966;labelBackgroundColor=#FAF9F6;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="spec-management-miss-to-keep" value="否" parent="1" edge="1" source="spec-management-miss" target="spec-management-keep" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=8;html=0;spacing=0;strokeColor=#175942;strokeWidth=2.4;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=1;fontColor=#175942;labelBackgroundColor=#FAF9F6;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="-17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="spec-management-miss-to-evaluate" value="是" parent="1" edge="1" source="spec-management-miss" target="spec-management-evaluate" style="edgeStyle=orthogonalEdgeStyle;rounded=0;jettySize=8;html=0;spacing=0;strokeColor=#8A4718;strokeWidth=2.4;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.2429;entryY=0;entryPerimeter=0;fontFamily=system-ui, PingFang SC, Microsoft YaHei, sans-serif;fontSize=19;fontStyle=1;fontColor=#8A4718;labelBackgroundColor=#FAF9F6;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="21" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

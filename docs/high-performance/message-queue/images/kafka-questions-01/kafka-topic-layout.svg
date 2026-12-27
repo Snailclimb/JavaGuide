@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="310" viewBox="0 0 580 310" lang="zh-CN" role="img" aria-labelledby="kafka-topic-layout-title kafka-topic-layout-desc">
+  <title id="kafka-topic-layout-title">同一个 Topic 的两个分区如何分布和消费？</title>
+  <desc id="kafka-topic-layout-desc">Topic 订单有两个分区，各自的 Leader 分布在不同 Broker。消费组 A 由两名消费者分担，组 B 的一名消费者可独立读取这两个分区。</desc>
+  <rect width="580" height="310" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="kafka-topic-layout-heading">
+      <text x="20" y="32" font-size="18" font-weight="650" fill="#232A2B" text-anchor="start">Kafka · 订单 Topic</text>
+      <text x="560" y="31" font-size="15" font-weight="500" fill="#535957" text-anchor="end">两个分区，各有两个副本</text>
+      <path d="M20 48H560" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="kafka-topic-layout-producer">
+      <text x="19" y="84" font-size="16" font-weight="640" fill="#232A2B" text-anchor="start">Producer</text>
+      <rect x="151" y="61" width="194" height="35" rx="7" fill="#E3ECF2"/>
+      <text x="248.0" y="83.5" font-size="16" font-weight="600" fill="#315570" text-anchor="middle">发送到 P0</text>
+      <rect x="351" y="61" width="208" height="35" rx="7" fill="#EDE7F5"/>
+      <text x="455.0" y="83.5" font-size="16" font-weight="600" fill="#68568A" text-anchor="middle">发送到 P1</text>
+    </g>
+    <g id="kafka-topic-layout-brokers">
+      <text x="19" y="132" font-size="16" font-weight="615" fill="#232A2B" text-anchor="start">Broker 1</text>
+      <text x="19" y="176" font-size="16" font-weight="615" fill="#232A2B" text-anchor="start">Broker 2</text>
+      <rect x="151" y="109" width="194" height="35" rx="7" fill="#315570"/>
+      <text x="248.0" y="132.5" font-size="17" font-weight="625" fill="#FFFEFA" text-anchor="middle" data-text-role="key">P0 · Leader</text>
+      <rect x="351" y="109" width="208" height="35" rx="7" fill="#EDE7F5"/>
+      <text x="455.0" y="131.5" font-size="16" font-weight="600" fill="#68568A" text-anchor="middle">P1 · Follower</text>
+      <rect x="151" y="153" width="194" height="35" rx="7" fill="#E3ECF2"/>
+      <text x="248.0" y="175.5" font-size="16" font-weight="600" fill="#315570" text-anchor="middle">P0 · Follower</text>
+      <rect x="351" y="153" width="208" height="35" rx="7" fill="#68568A"/>
+      <text x="455.0" y="176.5" font-size="17" font-weight="625" fill="#FFFEFA" text-anchor="middle" data-text-role="key">P1 · Leader</text>
+      <path d="M20 201H560" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="kafka-topic-layout-consumer-groups">
+      <text x="19" y="236" font-size="16" font-weight="615" fill="#232A2B" text-anchor="start">消费组 A</text>
+      <text x="19" y="280" font-size="16" font-weight="615" fill="#232A2B" text-anchor="start">消费组 B</text>
+      <rect x="151" y="213" width="194" height="35" rx="7" fill="#E3ECF2"/>
+      <text x="248.0" y="235.5" font-size="16" font-weight="600" fill="#315570" text-anchor="middle">消费者 1 读 P0</text>
+      <rect x="351" y="213" width="208" height="35" rx="7" fill="#EDE7F5"/>
+      <text x="455.0" y="235.5" font-size="16" font-weight="600" fill="#68568A" text-anchor="middle">消费者 2 读 P1</text>
+      <rect x="151" y="257" width="408" height="35" rx="7" fill="#DEF0E6"/>
+      <text x="355.0" y="279.5" font-size="16" font-weight="625" fill="#196348" text-anchor="middle">消费者 3 同时负责 P0 和 P1</text>
+    </g>
+  </g>
+</svg>

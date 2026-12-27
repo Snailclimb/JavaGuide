@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="496" viewBox="0 0 600 496" role="img" lang="zh-CN" aria-labelledby="rule-maintenance-title rule-maintenance-desc">
+  <title id="rule-maintenance-title">这条新规则要写进 CLAUDE.md 吗？</title>
+  <desc id="rule-maintenance-desc">临时要求留在当前任务，个人偏好可交给 Auto Memory。长期团队约定写入 CLAUDE.md，能自动校验的再用测试或 Hook 检查。过期规则及时删除，规则被忽略时先检查是否加载。</desc>
+  <defs>
+    <marker id="rule-maintenance-175942" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#175942"/></marker>
+    <marker id="rule-maintenance-244966" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#244966"/></marker>
+    <marker id="rule-maintenance-536360" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#536360"/></marker>
+  </defs>
+  <rect width="600" height="496" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">
+    <text x="20" y="39.75" font-size="25" fill="#232A2B" text-anchor="start" font-weight="650" data-text-role="key">这条新规则要写进 CLAUDE.md 吗？</text>
+    <path id="rule-maintenance-temporary" data-node="true" fill="#FFFEFA" stroke="#34556C" stroke-width="2.0" d="M20 114L156 60L292 114L156 168Z"/>
+    <text x="156" y="121.35" font-size="21" fill="#244966" text-anchor="middle" font-weight="650" data-text-role="key">只用这一次？</text>
+    <rect id="rule-maintenance-task" data-node="true" fill="#FFFEFA" stroke="#CBD2CF" stroke-width="1.4" x="364" y="74" width="216" height="80" rx="9"/>
+    <text x="472" y="107.7" font-size="22" fill="#232A2B" text-anchor="middle" font-weight="650" data-text-role="key">留在当前任务</text>
+    <text x="472" y="135.65" font-size="19" fill="#232A2B" text-anchor="middle">如本次只查日志</text>
+    <path id="rule-maintenance-shared" data-node="true" fill="#FFFEFA" stroke="#34556C" stroke-width="2.0" d="M20 266L156 212L292 266L156 320Z"/>
+    <text x="156" y="273.35" font-size="21" fill="#244966" text-anchor="middle" font-weight="650" data-text-role="key">团队都需要？</text>
+    <rect id="rule-maintenance-personal" data-node="true" fill="#E2EFEB" stroke="#91B9AB" stroke-width="1.4" x="364" y="226" width="216" height="80" rx="9"/>
+    <text x="472" y="259.7" font-size="22" fill="#175942" text-anchor="middle" font-weight="650" data-text-role="key">Auto Memory</text>
+    <text x="472" y="287.65" font-size="19" fill="#232A2B" text-anchor="middle">个人偏好、调试心得</text>
+    <rect id="rule-maintenance-team" data-node="true" fill="#E7EFF5" stroke="#A5BDCF" stroke-width="1.4" x="20" y="364" width="560" height="78" rx="9"/>
+    <text x="300" y="396.7" font-size="22" fill="#244966" text-anchor="middle" font-weight="650" data-text-role="key">写进 CLAUDE.md</text>
+    <text x="300" y="424.65" font-size="19" fill="#232A2B" text-anchor="middle">约定接口统一返回 Result&lt;T&gt;，再用测试检查</text>
+    <path d="M292 114L364 114" fill="none" stroke="#536360" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#rule-maintenance-536360)" data-from="rule-maintenance-temporary" data-to="rule-maintenance-task"/>
+    <text x="328" y="103.65" font-size="19" fill="#536360" text-anchor="middle" font-weight="650" data-text-role="key">是</text>
+    <path d="M156 168L156 212" fill="none" stroke="#244966" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#rule-maintenance-244966)" data-from="rule-maintenance-temporary" data-to="rule-maintenance-shared"/>
+    <text x="177" y="196.65" font-size="19" fill="#244966" text-anchor="middle" font-weight="650" data-text-role="key">否</text>
+    <path d="M292 266L364 266" fill="none" stroke="#175942" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#rule-maintenance-175942)" data-from="rule-maintenance-shared" data-to="rule-maintenance-personal"/>
+    <text x="328" y="255.65" font-size="19" fill="#175942" text-anchor="middle" font-weight="650" data-text-role="key">否</text>
+    <path d="M156 320L156 364" fill="none" stroke="#244966" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#rule-maintenance-244966)" data-from="rule-maintenance-shared" data-to="rule-maintenance-team"/>
+    <text x="177" y="348.65" font-size="19" fill="#244966" text-anchor="middle" font-weight="650" data-text-role="key">是</text>
+    <text x="20" y="476" font-size="20" fill="#244966" text-anchor="start" font-weight="650" data-text-role="key">定期复查</text>
+    <text x="116" y="475.65" font-size="19" fill="#536360" text-anchor="start">已过期就删，常被忽略就先查规则是否加载</text>
+  </g>
+</svg>

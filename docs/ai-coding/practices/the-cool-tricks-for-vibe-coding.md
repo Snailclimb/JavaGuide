@@ -89,7 +89,7 @@ git worktree add ../project-refactor-user -b feat/refactor-user
 
 一个 Agent 一个目录、一个分支、一个任务。这样它们即使乱改，也只会乱在自己的工作区里。
 
-![Claude Code Git Worktree](https://oss.javaguide.cn/github/javaguide/ai/coding/claude-code-git-worktree.png)
+![同一仓库中的认证和支付任务各用独立目录和分支，分别审查后合入主分支](https://oss.javaguide.cn/github/javaguide/ai/coding/git-worktrees.svg)
 
 ## 开工前先把范围写窄
 
@@ -126,7 +126,7 @@ git worktree add ../project-refactor-user -b feat/refactor-user
 
 这份东西不用写得像方案评审文档。
 
-![Spec Coding 四步流水线](https://oss.javaguide.cn/github/javaguide/ai/coding/spec-coding-pipeline-flow.png)
+![Spec Coding 四步示例，从确定邮箱唯一、设计接口、拆分任务到实现，验收首次注册返回 201、重复注册返回 409](https://oss.javaguide.cn/github/javaguide/ai/coding/spec-pipeline.svg)
 
 小任务写清楚目标、约束和验收就够了；中等任务再补接口格式、错误码、表结构；大一点的需求，再拆成 `requirements.md`、`design.md`、`tasks.md`。没必要一上来就把流程拉满，不然你会先被文档劝退。
 
@@ -372,7 +372,7 @@ git commit -m "[review] fix tenant permission check"
 
 以 Claude Code 为例，subagent 可以理解成一个“专门干某类活的小助手”。它有自己的上下文、系统提示词和工具权限，适合处理边界比较清楚的任务，比如代码审查、测试补齐、日志分析、文档整理。官方文档里也提到，subagent 可以在独立上下文中运行，减少主会话的上下文压力，并且可以为不同任务配置不同的工具访问权限。
 
-![Claude Code Sub-Agent：让主对话保持干净](https://oss.javaguide.cn/github/javaguide/ai/coding/claudecode-sub-agent.png)
+![子代理独立查阅代码、日志和测试结果，只将 OrderDao.ts 查询缺少租户过滤的结论带回主会话](https://oss.javaguide.cn/github/javaguide/ai/coding/subagent-context.svg)
 
 它和前面说的多 Agent 并行不是一回事。多 Agent 更偏协作方式，subagent 更偏任务委派。比如主会话正在实现订单导出功能，你可以把“检查这次 diff 有没有权限绕过风险”交给 Review subagent，把“根据当前代码补单元测试”交给 Test subagent。它们各自做完后，把结论返回给主会话。
 

@@ -114,19 +114,19 @@ draw.io 没有那么“生成即大片”，但节点、连线、容器、文字
 
 这张 `CLAUDE.md` 维护决策流程图，就是典型的流程判断类配图：
 
-![CLAUDE.md 维护决策流程](https://oss.javaguide.cn/github/javaguide/ai/coding/claudecode/claude-md-best-practices-maintenance-flow.png)
+![临时要求留在当前任务，个人偏好可交给 Auto Memory，团队长期约定写进 CLAUDE.md 并定期复查](https://oss.javaguide.cn/github/javaguide/ai/coding/rule-maintenance.svg)
 
 Multi-Agent 协作这种内容，如果只用文字写，读者很容易看成一堆角色名。画成流水线后，每个 Agent 负责什么、信息怎么流转，会直观很多。
 
-![Multi-Agent 三代理协作流水线](https://oss.javaguide.cn/github/javaguide/ai/coding/spec-coding-multi-agent-pipeline.png)
+![三代理可以在同一分支依次提交，也可以从代码提交创建测试分支，再从测试提交创建审查分支](https://oss.javaguide.cn/github/javaguide/ai/coding/agent-handoff.svg)
 
 Spec Coding 这类文章也类似。它讲的是一套工作流，不是一个孤立概念。图里把需求、Spec、实现、验证串起来，读者就能先抓住整体，再回到正文看细节。
 
-![Spec Coding 规范驱动编程流水线](https://oss.javaguide.cn/github/javaguide/ai/coding/spec-coding-pipeline-flow.png)
+![Spec Coding 四步示例，从确定邮箱唯一、设计接口、拆分任务到实现，验收首次注册返回 201、重复注册返回 409](https://oss.javaguide.cn/github/javaguide/ai/coding/spec-pipeline.svg)
 
 还有 Spec 管理策略这种图，文字解释会比较绕。分层过滤、精准召回、上下文控制这些词放到一张图里，反而更容易理解。
 
-![Spec 管理策略：分层过滤 + 精准召回](https://oss.javaguide.cn/github/javaguide/ai/coding/spec-coding-spec-management-strategy.png)
+![Spec 文件难挑时先建摘要索引，索引频繁漏检时再用真实问题评估 RAG](https://oss.javaguide.cn/github/javaguide/ai/coding/spec-management.svg)
 
 这些图不一定每张都要靠 AI 一次性做完。省时间的地方主要在前半段：Agent 先帮你搭出结构，后续人再按文章语境修。
 

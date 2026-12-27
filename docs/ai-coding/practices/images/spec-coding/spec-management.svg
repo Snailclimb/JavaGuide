@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="574" viewBox="0 0 600 574" role="img" lang="zh-CN" aria-labelledby="spec-management-title spec-management-desc">
+  <title id="spec-management-title">怎样挑出当前任务需要的 Spec？</title>
+  <desc id="spec-management-desc">手选文件不费力时按领域挑选。挑选费力时先建摘要索引，索引仍常漏检时再用真实问题评估检索方案。</desc>
+  <defs>
+    <marker id="spec-management-175942" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#175942"/></marker>
+    <marker id="spec-management-244966" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#244966"/></marker>
+    <marker id="spec-management-8A4718" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#8A4718"/></marker>
+  </defs>
+  <rect width="600" height="574" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">
+    <text x="20" y="39.75" font-size="25" fill="#232A2B" text-anchor="start" font-weight="650" data-text-role="key">怎样挑出当前任务需要的 Spec？</text>
+    <path id="spec-management-manual" data-node="true" fill="#FFFEFA" stroke="#34556C" stroke-width="2.0" d="M20 114L156 60L292 114L156 168Z"/>
+    <text x="156" y="121.35" font-size="21" fill="#244966" text-anchor="middle" font-weight="650" data-text-role="key">手选费力吗？</text>
+    <rect id="spec-management-files" data-node="true" fill="#E2EFEB" stroke="#91B9AB" stroke-width="1.4" x="364" y="74" width="216" height="80" rx="9"/>
+    <text x="472" y="107.7" font-size="22" fill="#175942" text-anchor="middle" font-weight="650" data-text-role="key">手动挑选</text>
+    <text x="472" y="135.65" font-size="19" fill="#232A2B" text-anchor="middle">只读相关的文件</text>
+    <rect id="spec-management-index" data-node="true" fill="#E7EFF5" stroke="#A5BDCF" stroke-width="1.4" x="20" y="212" width="560" height="78" rx="9"/>
+    <text x="300" y="244.7" font-size="22" fill="#244966" text-anchor="middle" font-weight="650" data-text-role="key">先建摘要索引</text>
+    <text x="300" y="272.65" font-size="19" fill="#232A2B" text-anchor="middle">列出文件路径和关键词，按任务查找</text>
+    <path id="spec-management-miss" data-node="true" fill="#FFFEFA" stroke="#34556C" stroke-width="2.0" d="M20 380L156 326L292 380L156 434Z"/>
+    <text x="156" y="387.35" font-size="21" fill="#244966" text-anchor="middle" font-weight="650" data-text-role="key">索引常漏检吗？</text>
+    <rect id="spec-management-keep" data-node="true" fill="#E2EFEB" stroke="#91B9AB" stroke-width="1.4" x="364" y="340" width="216" height="80" rx="9"/>
+    <text x="472" y="373.7" font-size="22" fill="#175942" text-anchor="middle" font-weight="650" data-text-role="key">沿用摘要索引</text>
+    <text x="472" y="401.65" font-size="19" fill="#232A2B" text-anchor="middle">需要时再读原文</text>
+    <rect id="spec-management-evaluate" data-node="true" fill="#FAECDB" stroke="#DAB28A" stroke-width="1.4" x="20" y="476" width="560" height="78" rx="9"/>
+    <text x="300" y="508.7" font-size="22" fill="#8A4718" text-anchor="middle" font-weight="650" data-text-role="key">评估 RAG</text>
+    <text x="300" y="536.65" font-size="19" fill="#232A2B" text-anchor="middle">用真实问题比较全文检索、向量检索和混合检索</text>
+    <path d="M292 114L364 114" fill="none" stroke="#175942" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#spec-management-175942)" data-from="spec-management-manual" data-to="spec-management-files"/>
+    <text x="328" y="103.65" font-size="19" fill="#175942" text-anchor="middle" font-weight="650" data-text-role="key">否</text>
+    <path d="M156 168L156 212" fill="none" stroke="#244966" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#spec-management-244966)" data-from="spec-management-manual" data-to="spec-management-index"/>
+    <text x="177" y="196.65" font-size="19" fill="#244966" text-anchor="middle" font-weight="650" data-text-role="key">是</text>
+    <path d="M156 290L156 326" fill="none" stroke="#244966" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#spec-management-244966)" data-from="spec-management-index" data-to="spec-management-miss"/>
+    <path d="M292 380L364 380" fill="none" stroke="#175942" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#spec-management-175942)" data-from="spec-management-miss" data-to="spec-management-keep"/>
+    <text x="328" y="369.65" font-size="19" fill="#175942" text-anchor="middle" font-weight="650" data-text-role="key">否</text>
+    <path d="M156 434L156 476" fill="none" stroke="#8A4718" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#spec-management-8A4718)" data-from="spec-management-miss" data-to="spec-management-evaluate"/>
+    <text x="177" y="461.65" font-size="19" fill="#8A4718" text-anchor="middle" font-weight="650" data-text-role="key">是</text>
+  </g>
+</svg>

@@ -48,7 +48,7 @@ head:
 
 `CLAUDE.md` 的加载顺序大致是从全局到局部。除了项目根目录那一份，还有几处也能放规则。
 
-![CLAUDE.md 层级与优先级](https://oss.javaguide.cn/github/javaguide/ai/coding/claudecode/claude-md-best-practices-file-hierarchy.png)
+![在根目录启动时加载基础规则，读取 api/orders.ts 后追加 api/CLAUDE.md，原有规则仍保留](https://oss.javaguide.cn/github/javaguide/ai/coding/claude-rule-loading.svg)
 
 | 层级   | 路径                                                                                                                                                      | 用途                                                      |
 | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
@@ -249,7 +249,7 @@ Skill 就是一份按需加载的任务说明。某类任务怎么做、有哪�
 
 Sub-Agent 我用得比较多。
 
-![Claude Code Sub-Agent：让主对话保持干净](https://oss.javaguide.cn/github/javaguide/ai/coding/claudecode-sub-agent.png)
+![子代理独立查阅代码、日志和测试结果，只将 OrderDao.ts 查询缺少租户过滤的结论带回主会话](https://oss.javaguide.cn/github/javaguide/ai/coding/subagent-context.svg)
 
 排查复杂问题时，Claude 经常要读几十个文件、搜一堆代码、跑几条命令。主会话很快被日志、搜索结果和文件内容塞满，后面再继续写代码，就容易飘。
 
@@ -448,7 +448,7 @@ claude
 
 每个 Worktree 有独立目录和分支。一个会话改认证模块，另一个会话修支付 bug，文件不会互相踩。官方桌面应用也会为新会话自动创建 Worktree，这个方向和 CLI 是一致的。
 
-![Claude Code Git Worktree](https://oss.javaguide.cn/github/javaguide/ai/coding/claude-code-git-worktree.png)
+![同一仓库中的认证和支付任务各用独立目录和分支，分别审查后合入主分支](https://oss.javaguide.cn/github/javaguide/ai/coding/git-worktrees.svg)
 
 如果你已经有多个后台会话，可以用：
 
