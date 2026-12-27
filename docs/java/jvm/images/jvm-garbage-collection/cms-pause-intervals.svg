@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="254" viewBox="0 0 600 254" role="img" lang="zh-CN" aria-labelledby="cms-pause-intervals-title cms-pause-intervals-desc">
+  <title id="cms-pause-intervals-title">CMS 回收时，哪些阶段应用线程能继续执行？</title>
+  <desc id="cms-pause-intervals-desc">CMS 初始标记和重新标记时应用暂停，并发标记和并发清除时应用线程可以继续运行。</desc>
+  <rect width="600" height="254" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="cms-pause-intervals-header">
+      <text x="20" y="32" text-anchor="start" font-size="18" font-weight="640" fill="#232A2B">CMS · JDK 8 老年代回收示例</text>
+      <text x="492" y="31" text-anchor="start" font-size="15" font-weight="500" fill="#535957">时间</text>
+      <path id="cms-pause-intervals-line-1" data-connector="true" d="M535 25H579" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <path d="M579 25m-6 -5 6 5-6 5" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <path d="M20 48H580" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="cms-pause-intervals-phases">
+      <rect id="cms-pause-intervals-box-2" data-node="true" x="75" y="72" width="104" height="39" rx="7" fill="#E3ECF2"/>
+      <text x="127.0" y="97.1" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">初始标记</text>
+      <rect id="cms-pause-intervals-box-3" data-node="true" x="75" y="122" width="104" height="39" rx="7" fill="#F9E8C9"/>
+      <text x="127.0" y="147.45" text-anchor="middle" font-size="17" font-weight="620" fill="#915000" data-text-role="key">暂停</text>
+      <path d="M183 62V173" fill="none" stroke="#C2CBC7" stroke-width="1.2" stroke-dasharray="4 5"/>
+      <rect id="cms-pause-intervals-box-4" data-node="true" x="187" y="72" width="145" height="39" rx="7" fill="#E3ECF2"/>
+      <text x="259.5" y="97.1" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">并发标记</text>
+      <rect id="cms-pause-intervals-box-5" data-node="true" x="187" y="122" width="145" height="39" rx="7" fill="#DEF0E6"/>
+      <text x="259.5" y="147.45" text-anchor="middle" font-size="17" font-weight="620" fill="#196348" data-text-role="key">运行</text>
+      <path d="M336 62V173" fill="none" stroke="#C2CBC7" stroke-width="1.2" stroke-dasharray="4 5"/>
+      <rect id="cms-pause-intervals-box-6" data-node="true" x="340" y="72" width="104" height="39" rx="7" fill="#E3ECF2"/>
+      <text x="392.0" y="97.1" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">重新标记</text>
+      <rect id="cms-pause-intervals-box-7" data-node="true" x="340" y="122" width="104" height="39" rx="7" fill="#F9E8C9"/>
+      <text x="392.0" y="147.45" text-anchor="middle" font-size="17" font-weight="620" fill="#915000" data-text-role="key">暂停</text>
+      <path d="M448 62V173" fill="none" stroke="#C2CBC7" stroke-width="1.2" stroke-dasharray="4 5"/>
+      <rect id="cms-pause-intervals-box-8" data-node="true" x="452" y="72" width="128" height="39" rx="7" fill="#E3ECF2"/>
+      <text x="516.0" y="97.1" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">并发清除</text>
+      <rect id="cms-pause-intervals-box-9" data-node="true" x="452" y="122" width="128" height="39" rx="7" fill="#DEF0E6"/>
+      <text x="516.0" y="147.45" text-anchor="middle" font-size="17" font-weight="620" fill="#196348" data-text-role="key">运行</text>
+      <text x="19" y="98" text-anchor="start" font-size="16" font-weight="630" fill="#232A2B">GC</text>
+      <text x="19" y="147" text-anchor="start" font-size="16" font-weight="630" fill="#232A2B">应用</text>
+    </g>
+    <path d="M20 181H580" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    <g id="cms-pause-intervals-remark">
+      <text x="20" y="211" text-anchor="start" font-size="16" font-weight="540" fill="#232A2B">并发标记期间，应用仍可能修改对象引用。</text>
+      <text x="20" y="236" text-anchor="start" font-size="15" font-weight="500" fill="#535957">重新标记时暂停应用，补上这段时间里发生的变化。</text>
+    </g>
+  </g>
+  </svg>

@@ -119,11 +119,11 @@ Dubbo 是由阿里开源，后来加入了 Apache 。正是由于 Dubbo 的出�
 
 ### Dubbo 的工作原理了解么？
 
-下图是 Dubbo 的整体设计，从下至上分为十层，各层均为单向依赖。
+下面以一次 Dubbo RPC 请求为例。消费方先选出服务实例，再把请求发给提供方。箭头表示请求的处理顺序，图中省略了服务注册、订阅和响应返回过程。
 
-> 左边淡蓝背景的为服务消费方使用的接口，右边淡绿色背景的为服务提供方使用的接口，位于中轴线上的为双方都用到的接口。
+完整分层可参考 [Dubbo 框架设计](https://dubbo.apache.org/zh-cn/docsv2.7/dev/design/) 和[原始分层详图](https://oss.javaguide.cn/source-code/dubbo/dubbo-framework.jpg)。
 
-![dubbo-framework](https://oss.javaguide.cn/source-code/dubbo/dubbo-framework.jpg)
+![Dubbo 消费方经过代理、路由和负载均衡选出服务实例，再向提供方发起 RPC 请求](./images/dubbo/dubbo-call.svg)
 
 - **config 配置层**：Dubbo 相关的配置。支持代码配置，同时也支持基于 Spring 来做配置，以 `ServiceConfig`, `ReferenceConfig` 为中心
 - **proxy 服务代理层**：调用远程方法像调用本地的方法一样简单的一个关键，真实调用过程依赖代理类，以 `ServiceProxy` 为中心。

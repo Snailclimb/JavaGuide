@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="302" viewBox="0 0 620 302" lang="zh-CN" role="img" aria-labelledby="structured-scope-cancellation-title structured-scope-cancellation-desc">
+  <title id="structured-scope-cancellation-title">在 JDK 26 的默认结构化并发策略下，join 抛出异常时，其他子任务一定结束了吗？</title>
+  <desc id="structured-scope-cancellation-desc">JDK 26 第六次预览中，默认的 StructuredTaskScope.open() 在子任务全部成功时正常完成 join。若 A 失败时 B 仍在运行，作用域会取消并中断 B 的线程。示例中 join 抛出 FailedException 后，close 还要等待 B 的线程结束。</desc>
+  <defs><marker id="structured-scope-cancellation-tip-315570" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#315570"/></marker></defs>
+  <rect width="620" height="302" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="structured-scope-cancellation-conditions">
+      <text x="18" y="29" font-size="17" fill="#232A2B" font-weight="600" text-anchor="start">StructuredTaskScope.open()</text>
+      <text x="602" y="29" font-size="15" fill="#526362" text-anchor="end">JDK 26 预览 · 默认策略</text>
+      <path d="M18 44L602 44" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+    </g>
+    <g id="structured-scope-cancellation-both-succeed">
+      <text x="18" y="71" font-size="16" fill="#232A2B" font-weight="600" text-anchor="start">分别 fork A 和 B</text>
+      <text x="602" y="71" font-size="15" fill="#176653" font-weight="600" text-anchor="end">两个子任务都成功</text>
+      <rect id="structured-scope-cancellation-both" data-node="true" x="18" y="83" width="132" height="36" rx="6" fill="#D9EFE5" stroke="none"/>
+      <text x="84" y="106.76" font-size="16" fill="#176653" font-weight="600">A、B 均成功</text>
+      <rect id="structured-scope-cancellation-joined" data-node="true" x="177" y="83" width="145" height="36" rx="6" fill="#D9EFE5" stroke="none"/>
+      <text x="249.5" y="106.76" font-size="16" fill="#176653" font-weight="600">join 正常返回</text>
+      <rect id="structured-scope-cancellation-results" data-node="true" x="349" y="83" width="124" height="36" rx="6" fill="#E4EDF3" stroke="none"/>
+      <text x="411" y="106.76" font-size="16" fill="#315570" font-weight="600">读取结果</text>
+      <rect id="structured-scope-cancellation-close" data-node="true" x="500" y="83" width="102" height="36" rx="6" fill="#E4EDF3" stroke="none"/>
+      <text x="551" y="106.76" font-size="16" fill="#315570" font-weight="600">close()</text>
+      <path d="M150 101L177 101" stroke="#315570" stroke-width="1.65" fill="none" marker-end="url(#structured-scope-cancellation-tip-315570)" data-from="structured-scope-cancellation-both" data-to="structured-scope-cancellation-joined"/>
+      <path d="M322 101L349 101" stroke="#315570" stroke-width="1.65" fill="none" marker-end="url(#structured-scope-cancellation-tip-315570)" data-from="structured-scope-cancellation-joined" data-to="structured-scope-cancellation-results"/>
+      <path d="M473 101L500 101" stroke="#315570" stroke-width="1.65" fill="none" marker-end="url(#structured-scope-cancellation-tip-315570)" data-from="structured-scope-cancellation-results" data-to="structured-scope-cancellation-close"/>
+      <path d="M18 136L602 136" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+    </g>
+    <g id="structured-scope-cancellation-failure">
+      <text x="18" y="164" font-size="16" fill="#A34232" font-weight="600" text-anchor="start">A 先失败，B 仍在运行</text>
+      <text x="602" y="164" font-size="15" fill="#A34232" font-weight="600" text-anchor="end">作用域取消，向 B 发出中断请求</text>
+      <text x="18" y="201" font-size="16" fill="#232A2B" font-weight="600" text-anchor="start">父线程</text>
+      <rect x="96" y="178" width="118" height="35" rx="6" fill="#E4EDF3" stroke="none"/>
+      <text x="155" y="201.26" font-size="16" fill="#315570" font-weight="600">join 等待</text>
+      <rect x="218" y="178" width="205" height="35" rx="6" fill="#F7E1D9" stroke="none"/>
+      <text x="320.5" y="201.26" font-size="16" fill="#A34232" font-weight="600" data-text-role="key">抛出 FailedException</text>
+      <rect x="427" y="178" width="175" height="35" rx="6" fill="#F9EDD4" stroke="none"/>
+      <text x="514.5" y="201.26" font-size="16" fill="#8A5010" font-weight="600" data-text-role="key">close 等待线程退出</text>
+      <text x="18" y="245" font-size="16" fill="#232A2B" font-weight="600" text-anchor="start">子任务 B</text>
+      <rect x="96" y="222" width="118" height="35" rx="6" fill="#E4EDF3" stroke="none"/>
+      <text x="155" y="245.26" font-size="16" fill="#315570" font-weight="600">执行中</text>
+      <rect x="218" y="222" width="384" height="35" rx="6" fill="#F9EDD4" stroke="none"/>
+      <text x="410" y="245.26" font-size="16" fill="#8A5010" font-weight="600">收到中断，继续清理资源</text>
+      <path d="M216 176L216 263" stroke="#A34232" stroke-width="1.65" fill="none" stroke-dasharray="3 4"/>
+      <path d="M602 216L602 258" stroke="#176653" stroke-width="2.5" fill="none"/>
+      <text x="216" y="284" font-size="15" fill="#A34232" font-weight="600">A 失败</text>
+      <text x="602" y="284" font-size="15" fill="#176653" font-weight="600" text-anchor="end">B 的线程结束</text>
+    </g>
+  </g>
+</svg>

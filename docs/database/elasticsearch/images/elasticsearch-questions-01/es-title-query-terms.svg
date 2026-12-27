@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="548" height="322" viewBox="0 0 548 322" lang="zh-CN" role="img" aria-labelledby="es-title-query-terms-title es-title-query-terms-desc">
+  <title id="es-title-query-terms-title">搜索“无线鼠标”，为什么也会命中键盘？</title>
+  <desc id="es-title-query-terms-desc">在标准分词的 title 上，match 默认取并集得到商品 1 至 4，改为 AND 后只剩 1、3、4。用完整字符串做 term 查询，title 没有对应词项，keyword 子字段 title.raw 只命中 1。</desc>
+  <rect width="548" height="322" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="es-title-query-terms-query">
+      <text x="19" y="30" fill="#232A2B" font-size="18" font-weight="600" text-anchor="start" font-family="Menlo, Consolas, monospace">Wireless Mouse</text>
+      <text x="527" y="29" fill="#526362" font-size="15" text-anchor="end">商品 ID  ·  2 号是无线键盘</text>
+      <path d="M18 44H530" fill="none" stroke="#CDD8D5" stroke-width="1"/>
+    </g>
+    <g id="es-title-query-terms-wireless">
+      <text x="19" y="73" fill="#315570" font-size="15.5" font-weight="600" text-anchor="start" font-family="Menlo, Consolas, monospace">wireless</text>
+      <text x="192" y="92" fill="#526362" font-size="15" text-anchor="start">title 词项</text>
+      <rect x="302" y="53" width="42" height="30" rx="6" fill="#E7EFF4" stroke="none"/>
+      <text x="323" y="74" fill="#315570" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">1</text>
+      <rect x="355" y="53" width="42" height="30" rx="6" fill="#E7EFF4" stroke="none"/>
+      <text x="376" y="74" fill="#315570" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">2</text>
+      <rect x="408" y="53" width="42" height="30" rx="6" fill="#E7EFF4" stroke="none"/>
+      <text x="429" y="74" fill="#315570" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">3</text>
+      <rect x="461" y="53" width="42" height="30" rx="6" fill="#E7EFF4" stroke="none"/>
+      <text x="482" y="74" fill="#315570" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">4</text>
+    </g>
+    <g id="es-title-query-terms-mouse">
+      <text x="19" y="111" fill="#315570" font-size="15.5" font-weight="600" text-anchor="start" font-family="Menlo, Consolas, monospace">mouse</text>
+      <rect x="302" y="91" width="42" height="30" rx="6" fill="#E7EFF4" stroke="none"/>
+      <text x="323" y="112" fill="#315570" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">1</text>
+      <rect x="355" y="91" width="42" height="30" rx="6" fill="#FFFEFA" stroke="#CDD8D5"/>
+      <text x="376" y="112" fill="#526362" font-size="17" font-family="Menlo, Consolas, monospace">–</text>
+      <rect x="408" y="91" width="42" height="30" rx="6" fill="#E7EFF4" stroke="none"/>
+      <text x="429" y="112" fill="#315570" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">3</text>
+      <rect x="461" y="91" width="42" height="30" rx="6" fill="#E7EFF4" stroke="none"/>
+      <text x="482" y="112" fill="#315570" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">4</text>
+    </g>
+    <g id="es-title-query-terms-union">
+      <path d="M18 132H530" fill="none" stroke="#CDD8D5" stroke-width="1"/>
+      <text x="19" y="164" fill="#176653" font-size="15.5" font-weight="600" text-anchor="start" font-family="Menlo, Consolas, monospace">match · OR</text>
+      <text x="192" y="164" fill="#526362" font-size="15" text-anchor="start">至少一个词</text>
+      <rect x="302" y="144" width="42" height="30" rx="6" fill="#D9EFE5" stroke="none"/>
+      <text x="323" y="165" fill="#176653" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">1</text>
+      <rect x="355" y="144" width="42" height="30" rx="6" fill="#D9EFE5" stroke="none"/>
+      <text x="376" y="165" fill="#176653" font-size="17" font-weight="600" data-text-role="key" font-family="Menlo, Consolas, monospace">2</text>
+      <rect x="408" y="144" width="42" height="30" rx="6" fill="#D9EFE5" stroke="none"/>
+      <text x="429" y="165" fill="#176653" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">3</text>
+      <rect x="461" y="144" width="42" height="30" rx="6" fill="#D9EFE5" stroke="none"/>
+      <text x="482" y="165" fill="#176653" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">4</text>
+    </g>
+    <g id="es-title-query-terms-intersection">
+      <text x="19" y="202" fill="#176653" font-size="15.5" font-weight="600" text-anchor="start" font-family="Menlo, Consolas, monospace">match · AND</text>
+      <text x="192" y="202" fill="#526362" font-size="15" text-anchor="start">两个词都要</text>
+      <rect x="302" y="182" width="42" height="30" rx="6" fill="#D9EFE5" stroke="none"/>
+      <text x="323" y="203" fill="#176653" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">1</text>
+      <rect x="355" y="182" width="42" height="30" rx="6" fill="#FFFEFA" stroke="#CDD8D5"/>
+      <text x="376" y="203" fill="#526362" font-size="17" font-family="Menlo, Consolas, monospace">–</text>
+      <rect x="408" y="182" width="42" height="30" rx="6" fill="#D9EFE5" stroke="none"/>
+      <text x="429" y="203" fill="#176653" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">3</text>
+      <rect x="461" y="182" width="42" height="30" rx="6" fill="#D9EFE5" stroke="none"/>
+      <text x="482" y="203" fill="#176653" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">4</text>
+    </g>
+    <g id="es-title-query-terms-text">
+      <path d="M18 223H530" fill="none" stroke="#CDD8D5" stroke-width="1"/>
+      <text x="19" y="255" fill="#A34232" font-size="15.5" font-weight="600" text-anchor="start" font-family="Menlo, Consolas, monospace">term · title</text>
+      <text x="192" y="255" fill="#526362" font-size="15" text-anchor="start">按完整串查</text>
+      <rect x="302" y="235" width="42" height="30" rx="6" fill="#FFFEFA" stroke="#CDD8D5"/>
+      <text x="323" y="256" fill="#526362" font-size="17" font-family="Menlo, Consolas, monospace">–</text>
+      <rect x="355" y="235" width="42" height="30" rx="6" fill="#FFFEFA" stroke="#CDD8D5"/>
+      <text x="376" y="256" fill="#526362" font-size="17" font-family="Menlo, Consolas, monospace">–</text>
+      <rect x="408" y="235" width="42" height="30" rx="6" fill="#FFFEFA" stroke="#CDD8D5"/>
+      <text x="429" y="256" fill="#526362" font-size="17" font-family="Menlo, Consolas, monospace">–</text>
+      <rect x="461" y="235" width="42" height="30" rx="6" fill="#FFFEFA" stroke="#CDD8D5"/>
+      <text x="482" y="256" fill="#526362" font-size="17" font-family="Menlo, Consolas, monospace">–</text>
+    </g>
+    <g id="es-title-query-terms-keyword">
+      <text x="19" y="293" fill="#176653" font-size="15.5" font-weight="600" text-anchor="start" font-family="Menlo, Consolas, monospace">term · title.raw</text>
+      <text x="192" y="293" fill="#526362" font-size="15" text-anchor="start">按完整串查</text>
+      <rect x="302" y="273" width="42" height="30" rx="6" fill="#D9EFE5" stroke="none"/>
+      <text x="323" y="294" fill="#176653" font-size="17" font-weight="600" data-text-role="key" font-family="Menlo, Consolas, monospace">1</text>
+      <rect x="355" y="273" width="42" height="30" rx="6" fill="#FFFEFA" stroke="#CDD8D5"/>
+      <text x="376" y="294" fill="#526362" font-size="17" font-family="Menlo, Consolas, monospace">–</text>
+      <rect x="408" y="273" width="42" height="30" rx="6" fill="#FFFEFA" stroke="#CDD8D5"/>
+      <text x="429" y="294" fill="#526362" font-size="17" font-family="Menlo, Consolas, monospace">–</text>
+      <rect x="461" y="273" width="42" height="30" rx="6" fill="#FFFEFA" stroke="#CDD8D5"/>
+      <text x="482" y="294" fill="#526362" font-size="17" font-family="Menlo, Consolas, monospace">–</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="574" height="284" viewBox="0 0 574 284" lang="zh-CN" role="img" aria-labelledby="watchdog-lease-clock-title watchdog-lease-clock-desc">
+  <title id="watchdog-lease-clock-title">Watch Dog 为什么能让锁超过 30 秒仍然有效？</title>
+  <desc id="watchdog-lease-clock-desc">按 Redisson 3.17.6 默认配置，未指定租期时约每 10 秒校验持有者并把 TTL 重置为 30 秒。完全解锁或失去所有权后停止续期。</desc>
+  <rect width="574" height="284" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="watchdog-lease-clock-heading">
+      <text x="20" y="32" font-size="18" font-weight="650" fill="#232A2B" text-anchor="start">Redisson 3.17.6 · lock()</text>
+      <text x="554" y="31" font-size="15" font-weight="500" fill="#535957" text-anchor="end">未指定租期，默认 30 秒</text>
+      <path d="M20 48H554" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="watchdog-lease-clock-time">
+      <path d="M115 85V139M115 164V199" fill="none" stroke="#BDBEB7" stroke-width="1.1" stroke-dasharray="4 5"/>
+      <text x="115" y="76" font-size="15" font-weight="550" fill="#535957" text-anchor="middle">0 秒</text>
+      <path d="M238 85V139M238 164V199" fill="none" stroke="#BDBEB7" stroke-width="1.1" stroke-dasharray="4 5"/>
+      <text x="238" y="76" font-size="15" font-weight="550" fill="#535957" text-anchor="middle">约 10 秒</text>
+      <path d="M361 85V139M361 164V199" fill="none" stroke="#BDBEB7" stroke-width="1.1" stroke-dasharray="4 5"/>
+      <text x="361" y="76" font-size="15" font-weight="550" fill="#535957" text-anchor="middle">约 20 秒</text>
+      <path d="M484 85V139M484 164V199" fill="none" stroke="#BDBEB7" stroke-width="1.1" stroke-dasharray="4 5"/>
+      <text x="484" y="76" font-size="15" font-weight="550" fill="#535957" text-anchor="middle">25 秒</text>
+      <text x="19" y="116" font-size="16" font-weight="630" fill="#232A2B" text-anchor="start">业务</text>
+      <rect x="72" y="92" width="100" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="122.0" y="115.0" font-size="16" font-weight="600" fill="#315570" text-anchor="middle">拿到锁</text>
+      <rect x="181" y="92" width="237" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="299.5" y="115.0" font-size="16" font-weight="600" fill="#315570" text-anchor="middle">继续执行业务</text>
+      <rect x="427" y="92" width="114" height="36" rx="7" fill="#EEEDE7"/>
+      <text x="484.0" y="115.0" font-size="16" font-weight="600" fill="#535957" text-anchor="middle">完全解锁</text>
+    </g>
+    <g id="watchdog-lease-clock-watchdog">
+      <text x="19" y="159" font-size="16" font-weight="630" fill="#232A2B" text-anchor="start">续期</text>
+      <text x="19" y="197" font-size="16" font-weight="630" fill="#232A2B" text-anchor="start">TTL</text>
+      <text x="115" y="159" font-size="15" font-weight="500" fill="#535957" text-anchor="middle">启动</text>
+      <rect x="60" y="171" width="110" height="39" rx="7" fill="#DEF0E6"/>
+      <text x="115.0" y="196.5" font-size="17" font-weight="640" fill="#196348" text-anchor="middle">30 秒</text>
+      <text x="238" y="159" font-size="15" font-weight="500" fill="#535957" text-anchor="middle">仍持有</text>
+      <rect x="183" y="171" width="110" height="39" rx="7" fill="#DEF0E6"/>
+      <text x="238.0" y="196.5" font-size="17" font-weight="640" fill="#196348" text-anchor="middle" data-text-role="key">20 → 30 秒</text>
+      <text x="361" y="159" font-size="15" font-weight="500" fill="#535957" text-anchor="middle">仍持有</text>
+      <rect x="306" y="171" width="110" height="39" rx="7" fill="#DEF0E6"/>
+      <text x="361.0" y="196.5" font-size="17" font-weight="640" fill="#196348" text-anchor="middle" data-text-role="key">20 → 30 秒</text>
+      <text x="484" y="159" font-size="15" font-weight="500" fill="#535957" text-anchor="middle">取消</text>
+      <rect x="429" y="171" width="110" height="39" rx="7" fill="#EEEDE7"/>
+      <text x="484.0" y="196.5" font-size="17" font-weight="640" fill="#535957" text-anchor="middle">锁已释放</text>
+    </g>
+    <g id="watchdog-lease-clock-conditions">
+      <path d="M20 222H554" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="20" y="247" font-size="16" font-weight="580" fill="#196348" text-anchor="start">每次续期先核对持有者，校验失败就停止续期。</text>
+      <text x="20" y="271" font-size="15" font-weight="500" fill="#535957" text-anchor="start">若显式指定正的 leaseTime，则按所设租期到期，不自动续期。</text>
+    </g>
+  </g>
+</svg>

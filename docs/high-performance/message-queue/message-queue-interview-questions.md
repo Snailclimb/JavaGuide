@@ -116,6 +116,8 @@ RocketMQ 面试通常更贴近业务消息场景，事务消息、延时消息�
 
 事务消息解决本地事务与消息发送之间的协调，不能替消费者完成幂等和补偿。Broker 回查得到的仍然是生产者本地事务状态，消费者重复执行、下游失败和业务对账需要另行处理。
 
+![Broker 未收到事务结果时向生产者回查，本地事务确认提交后消息才可投递](./images/rocketmq-questions/transaction-message-check.svg)
+
 ## RabbitMQ 高频问题
 
 RabbitMQ 重点考察 AMQP 路由模型、确认机制、死信与延迟队列，以及不同队列类型的可靠性。Exchange、Routing Key、Binding 和 Queue 的关系必须先讲清楚。

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile>
+  <diagram id="workflow-parallel-task-join" name="并行分支按本轮任务 ID 汇聚">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="890" pageHeight="310" background="#FFFFFF" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="notices" value="本轮收到的成功通知" style="rounded=1;arcSize=8;html=0;fontFamily=Helvetica;align=left;verticalAlign=top;spacingTop=10;spacingLeft=14;whiteSpace=nowrap;fontSize=19;fontStyle=1;fillColor=#F5F8FE;strokeColor=#B8CBEB;fontColor=#204882;strokeWidth=1.5;container=1;collapsible=0;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="220" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="g-join" value="锁定本轮汇聚记录，串行检查并推进" style="rounded=1;arcSize=8;html=0;fontFamily=Helvetica;align=left;verticalAlign=top;spacingTop=10;spacingLeft=14;whiteSpace=nowrap;fontSize=19;fontStyle=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1.5;container=1;collapsible=0;recursiveResize=0;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="386" y="20" width="482" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="n-dup" value="检测 D7&#10;检测 D7（重复）" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=20;fontStyle=1;fillColor=#EAF1FC;strokeColor=#3362AE;fontColor=#204882;rounded=1;arcSize=18;strokeWidth=2;" vertex="1" parent="notices">
+          <mxGeometry x="20" y="52" width="180" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="n-both" value="检测 D7&#10;拍照 P7" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=20;fontStyle=1;fillColor=#EAF1FC;strokeColor=#3362AE;fontColor=#204882;rounded=1;arcSize=18;strokeWidth=2;" vertex="1" parent="notices">
+          <mxGeometry x="20" y="168" width="180" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="n-one" value="仅 D7 成功&#10;1 / 2" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=22;fontStyle=1;fillColor=#FFF1DF;strokeColor=#CA5A1B;fontColor=#A8430D;rounded=1;arcSize=18;strokeWidth=2;" vertex="1" parent="g-join">
+          <mxGeometry x="20" y="52" width="156" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="n-two" value="D7、P7 成功&#10;2 / 2" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=22;fontStyle=1;fillColor=#E3F6EF;strokeColor=#087B69;fontColor=#075B4C;rounded=1;arcSize=18;strokeWidth=2;" vertex="1" parent="g-join">
+          <mxGeometry x="20" y="168" width="156" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="n-hold" value="继续等拍照 P7&#10;不建入库任务" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=20;fontStyle=1;fillColor=#FFF1DF;strokeColor=#CA5A1B;fontColor=#A8430D;rounded=1;arcSize=18;strokeWidth=2;" vertex="1" parent="g-join">
+          <mxGeometry x="260" y="52" width="202" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="n-create" value="创建入库任务&#10;用唯一约束防重" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=20;fontStyle=1;fillColor=#E3F6EF;strokeColor=#087B69;fontColor=#075B4C;rounded=1;arcSize=18;strokeWidth=2;" vertex="1" parent="g-join">
+          <mxGeometry x="260" y="168" width="202" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="e-1-n-dup-n-one" value="按任务 ID 去重" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=12;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;endArrow=block;endFill=1;strokeColor=#3362AE;strokeWidth=2.5;fontSize=19;fontStyle=1;fontColor=#3362AE;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="n-dup" target="n-one" parent="1">
+          <mxGeometry relative="1" x="0" as="geometry">
+            <mxPoint as="offset" y="-22" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-2-n-both-n-two" value="按任务 ID 去重" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=12;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;endArrow=block;endFill=1;strokeColor=#3362AE;strokeWidth=2.5;fontSize=19;fontStyle=1;fontColor=#3362AE;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="n-both" target="n-two" parent="1">
+          <mxGeometry relative="1" x="0" as="geometry">
+            <mxPoint as="offset" y="-22" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-3-n-one-n-hold" value="未齐" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=12;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;endArrow=block;endFill=1;strokeColor=#A8430D;strokeWidth=2.5;fontSize=19;fontStyle=1;fontColor=#A8430D;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="n-one" target="n-hold" parent="g-join">
+          <mxGeometry relative="1" x="0" as="geometry">
+            <mxPoint as="offset" y="-22" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-4-n-two-n-create" value="已齐" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=12;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;endArrow=block;endFill=1;strokeColor=#087B69;strokeWidth=2.5;fontSize=19;fontStyle=1;fontColor=#087B69;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="n-two" target="n-create" parent="g-join">
+          <mxGeometry relative="1" x="0" as="geometry">
+            <mxPoint as="offset" y="-22" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

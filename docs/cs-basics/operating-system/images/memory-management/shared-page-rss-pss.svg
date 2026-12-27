@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="606" height="297" viewBox="0 0 606 297" lang="zh-CN" role="img" aria-labelledby="shared-page-rss-pss-title shared-page-rss-pss-desc">
+  <title id="shared-page-rss-pss-title">共享同一驻留页时，为什么多个进程的 RSS 相加会多算？</title>
+  <desc id="shared-page-rss-pss-desc">普通页大小为 4 KiB，4 个进程各映射同一驻留页 A 一次，P1 另有一页 B 尚未驻留。两页对 P1 的 VSZ、RSS、PSS 分别贡献 8、4、1 KiB。只算 A，四个进程的 RSS 合计 16 KiB，PSS 合计 4 KiB。</desc>
+  <defs><marker id="shared-page-rss-pss-tip-176653" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#176653"/></marker></defs>
+  <defs><marker id="shared-page-rss-pss-tip-526362" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#526362"/></marker></defs>
+  <rect width="606" height="297" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="shared-page-rss-pss-conditions">
+      <text x="18" y="29" font-size="17" fill="#232A2B" font-weight="600" text-anchor="start">Linux · 每页 4 KiB</text>
+      <text x="588" y="29" font-size="15" fill="#526362" text-anchor="end">4 个进程各映射同一个驻留页 A 一次</text>
+      <path d="M18 44L588 44" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+    </g>
+    <g id="shared-page-rss-pss-pages">
+      <rect id="shared-page-rss-pss-resident" data-node="true" x="18" y="61" width="223" height="37" rx="6" fill="#D9EFE5" stroke="none"/>
+      <text x="129.5" y="85.26" font-size="16" fill="#176653" font-weight="600">A · 共享驻留页</text>
+      <rect id="shared-page-rss-pss-absent" data-node="true" x="18" y="190" width="223" height="37" rx="7" fill="#EBEDE9" stroke="none"/>
+      <text x="129.5" y="214" font-size="16" fill="#526362" font-weight="600">B · 已映射，尚未驻留</text>
+    </g>
+    <g id="shared-page-rss-pss-mappings">
+      <rect id="shared-page-rss-pss-pid1" data-node="true" x="18" y="127" width="49" height="34" rx="6" fill="#E4EDF3" stroke="none"/>
+      <text x="42.5" y="150.12" font-size="17" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">P1</text>
+      <path d="M42.5 127L42.5 98" stroke="#176653" stroke-width="1.5" fill="none" marker-end="url(#shared-page-rss-pss-tip-176653)" data-from="shared-page-rss-pss-pid1" data-to="shared-page-rss-pss-resident"/>
+      <rect id="shared-page-rss-pss-pid2" data-node="true" x="76" y="127" width="49" height="34" rx="6" fill="#FFFEFA" stroke="none"/>
+      <text x="100.5" y="150.12" font-size="17" fill="#232A2B" font-weight="600" font-family="Menlo, Consolas, monospace">P2</text>
+      <path d="M100.5 127L100.5 98" stroke="#176653" stroke-width="1.5" fill="none" marker-end="url(#shared-page-rss-pss-tip-176653)" data-from="shared-page-rss-pss-pid2" data-to="shared-page-rss-pss-resident"/>
+      <rect id="shared-page-rss-pss-pid3" data-node="true" x="134" y="127" width="49" height="34" rx="6" fill="#FFFEFA" stroke="none"/>
+      <text x="158.5" y="150.12" font-size="17" fill="#232A2B" font-weight="600" font-family="Menlo, Consolas, monospace">P3</text>
+      <path d="M158.5 127L158.5 98" stroke="#176653" stroke-width="1.5" fill="none" marker-end="url(#shared-page-rss-pss-tip-176653)" data-from="shared-page-rss-pss-pid3" data-to="shared-page-rss-pss-resident"/>
+      <rect id="shared-page-rss-pss-pid4" data-node="true" x="192" y="127" width="49" height="34" rx="6" fill="#FFFEFA" stroke="none"/>
+      <text x="216.5" y="150.12" font-size="17" fill="#232A2B" font-weight="600" font-family="Menlo, Consolas, monospace">P4</text>
+      <path d="M216.5 127L216.5 98" stroke="#176653" stroke-width="1.5" fill="none" marker-end="url(#shared-page-rss-pss-tip-176653)" data-from="shared-page-rss-pss-pid4" data-to="shared-page-rss-pss-resident"/>
+      <path d="M42.5 161L42.5 190" stroke="#526362" stroke-width="1.5" fill="none" marker-end="url(#shared-page-rss-pss-tip-526362)" data-from="shared-page-rss-pss-pid1" data-to="shared-page-rss-pss-absent"/>
+    </g>
+    <g id="shared-page-rss-pss-contributions">
+      <path d="M259 60L259 228" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+      <text x="278" y="74" font-size="16" fill="#232A2B" font-weight="600" text-anchor="start">计入 P1 的大小（KiB）</text>
+      <text x="314" y="105" font-size="16" fill="#526362" font-weight="600">映射</text>
+      <text x="394" y="105" font-size="16" fill="#526362" font-weight="600" font-family="Menlo, Consolas, monospace">VSZ</text>
+      <text x="468" y="105" font-size="16" fill="#526362" font-weight="600" font-family="Menlo, Consolas, monospace">RSS</text>
+      <text x="550" y="105" font-size="16" fill="#526362" font-weight="600" font-family="Menlo, Consolas, monospace">PSS</text>
+      <path d="M278 116L588 116" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+    </g>
+    <g id="shared-page-rss-pss-shared">
+      <text x="314" y="142" font-size="16" fill="#176653">页 A</text>
+      <text x="394" y="142" font-size="18" fill="#176653" font-family="Menlo, Consolas, monospace">4</text>
+      <text x="468" y="142" font-size="18" fill="#176653" font-family="Menlo, Consolas, monospace">4</text>
+      <text x="550" y="142" font-size="16" fill="#176653">4 ÷ 4 = 1</text>
+    </g>
+    <g id="shared-page-rss-pss-nonresident">
+      <text x="314" y="181" font-size="16" fill="#526362">页 B</text>
+      <text x="394" y="181" font-size="18" fill="#526362" font-family="Menlo, Consolas, monospace">4</text>
+      <text x="468" y="181" font-size="18" fill="#526362" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="550" y="181" font-size="18" fill="#526362" font-family="Menlo, Consolas, monospace">0</text>
+    </g>
+    <g id="shared-page-rss-pss-total">
+      <rect x="273" y="196" width="318" height="36" rx="7" fill="#E4EDF3" stroke="none"/>
+      <text x="314" y="220" font-size="16" fill="#315570" font-weight="600">两页合计</text>
+      <text x="394" y="220" font-size="18" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">8</text>
+      <text x="468" y="220" font-size="18" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">4</text>
+      <text x="550" y="220" font-size="18" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">1</text>
+    </g>
+    <g id="shared-page-rss-pss-sum">
+      <path d="M18 246L588 246" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+      <text x="18" y="277" font-size="16" fill="#232A2B" font-weight="600" text-anchor="start">仅页 A · 4 个进程</text>
+      <text x="272" y="277" font-size="18" fill="#8A5010" font-weight="600" data-text-role="key">RSS  4 × 4 = 16 KiB</text>
+      <text x="500" y="277" font-size="18" fill="#176653" font-weight="600" data-text-role="key">PSS  4 × 1 = 4 KiB</text>
+    </g>
+  </g>
+</svg>

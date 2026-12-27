@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="596" height="291" viewBox="0 0 596 291" role="img" lang="zh-CN" aria-labelledby="mvc-handler-results-title mvc-handler-results-desc">
+  <title id="mvc-handler-results-title">Spring MVC 会为每次请求解析视图吗？</title>
+  <desc id="mvc-handler-results-desc">DispatcherServlet 通过 HandlerMapping 查找处理器，经 HandlerAdapter 调用控制器。视图解析器根据视图名找到 View，由 View 渲染页面。使用 ResponseBody 时，由消息转换器写出响应体。</desc>
+  <rect width="596" height="291" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="mvc-handler-results-dispatch">
+      <rect id="mvc-handler-results-box-1" data-node="true" x="20" y="20" width="187" height="48" rx="7" fill="#315570"/>
+      <text x="113.5" y="49.95" text-anchor="middle" font-size="17" font-weight="620" fill="#FFFEFA" data-text-role="key">DispatcherServlet</text>
+      <path id="mvc-handler-results-line-2" data-connector="true" d="M211 44H321" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M321 44m-6 -5 6 5-6 5" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <text x="266" y="33" text-anchor="middle" font-size="15" font-weight="500" fill="#315570">查找</text>
+      <rect id="mvc-handler-results-box-3" data-node="true" x="326" y="20" width="250" height="48" rx="7" fill="#E3ECF2"/>
+      <text x="451.0" y="49.95" text-anchor="middle" font-size="17" font-weight="620" fill="#315570">HandlerMapping</text>
+      <path id="mvc-handler-results-line-4" data-connector="true" d="M323 60H211" fill="none" stroke="#535957" stroke-width="1.7" stroke-dasharray="4 5"/>
+      <path d="M211 60m6 -5 -6 5 6 5" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <path id="mvc-handler-results-line-5" data-connector="true" d="M113 71V104" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M113 104m-5 -6 5 6 5 -6" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <text x="130" y="93" text-anchor="start" font-size="15" font-weight="500" fill="#315570">委托</text>
+      <rect id="mvc-handler-results-box-6" data-node="true" x="20" y="108" width="187" height="38" rx="7" fill="#E3ECF2"/>
+      <text x="113.5" y="132.95" text-anchor="middle" font-size="17" font-weight="620" fill="#315570">HandlerAdapter</text>
+      <path id="mvc-handler-results-line-7" data-connector="true" d="M210 127H321" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M321 127m-6 -5 6 5-6 5" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <text x="266" y="116" text-anchor="middle" font-size="15" font-weight="500" fill="#315570">调用</text>
+      <rect id="mvc-handler-results-box-8" data-node="true" x="326" y="108" width="250" height="38" rx="7" fill="#E3ECF2"/>
+      <text x="451.0" y="132.95" text-anchor="middle" font-size="17" font-weight="620" fill="#315570">Controller 方法</text>
+    </g>
+    <g id="mvc-handler-results-response">
+      <path d="M451 149V162H149" fill="none" stroke="#535957" stroke-width="1.6"/>
+      <path id="mvc-handler-results-line-9" data-connector="true" d="M149 164V178" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <path d="M149 178m-5 -6 5 6 5 -6" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <path id="mvc-handler-results-line-10" data-connector="true" d="M451 164V178" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <path d="M451 178m-5 -6 5 6 5 -6" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <rect data-node="false" x="20" y="182" width="269" height="94" rx="7" fill="#DEF0E6"/>
+      <text x="154" y="207" text-anchor="middle" font-size="17" font-weight="620" fill="#196348" data-text-role="key">逻辑视图名 + Model</text>
+      <text x="154" y="236" text-anchor="middle" font-size="16" font-weight="600" fill="#196348">ViewResolver 解析视图名</text>
+      <text x="154" y="259" text-anchor="middle" font-size="15" font-weight="500" fill="#196348">View 根据模型渲染 HTML</text>
+      <rect data-node="false" x="307" y="182" width="269" height="94" rx="7" fill="#ECE7F4"/>
+      <text x="441" y="207" text-anchor="middle" font-size="17" font-weight="620" fill="#624D85" data-text-role="key">@ResponseBody</text>
+      <text x="441" y="236" text-anchor="middle" font-size="16" font-weight="600" fill="#624D85">HttpMessageConverter</text>
+      <text x="441" y="259" text-anchor="middle" font-size="15" font-weight="500" fill="#624D85">写入响应体，如 JSON</text>
+    </g>
+  </g>
+  </svg>

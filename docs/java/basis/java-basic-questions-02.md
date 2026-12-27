@@ -359,10 +359,6 @@ System.out.println(person1.getAddress() == person1Copy.getAddress());
 
 **那什么是引用拷贝呢？** 简单来说，引用拷贝就是两个不同的引用指向同一个对象。
 
-我专门画了一张图来描述浅拷贝、深拷贝和引用拷贝：
-
-![图解浅拷贝、深拷贝和引用拷贝](https://oss.javaguide.cn/github/javaguide/java/basis/shallow&deep-copy.png)
-
 ## ⭐️ Object
 
 ### Object 类的常见方法有哪些？
@@ -545,7 +541,11 @@ public native int hashCode();
 
 如果重写 `equals()` 时没有重写 `hashCode()` 方法的话就可能会导致 `equals` 方法判断是相等的两个对象，`hashCode` 值却不相等。
 
-**思考**：重写 `equals()` 时没有重写 `hashCode()` 方法的话，使用 `HashMap` 可能会出现什么问题。
+假设 `a` 和 `b` 是两个不同的对象，`a.equals(b)` 和 `b.equals(a)` 都为 `true`。向空的 `HashMap` 写入 `map.put(a, v)`，再调用 `map.get(b)`，一定能拿到 `v` 吗？
+
+![两个相等的键若散列到不同桶，存入 a 后用 b 查不到值，修正 hashCode 后能命中同一条记录](./images/java-basic-questions-02/hashmap-equal-key-buckets.svg)
+
+如果两个相等的键被分到不同的桶，`get(b)` 就找不到存放在另一个桶里的 `a`。
 
 **总结**：
 
@@ -713,6 +713,8 @@ String aa = "ab";
 String bb = "ab";
 System.out.println(aa==bb); // true
 ```
+
+![aa 和 bb 都引用字符串池中同一个 ab 对象，因此引用相等](../jvm/images/memory-area/string-intern-table.svg)
 
 更多关于字符串常量池的介绍可以看一下 [Java 内存区域详解](https://javaguide.cn/java/jvm/memory-area.html) 这篇文章。
 

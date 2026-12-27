@@ -167,7 +167,7 @@ HTTP 状态码用于描述 HTTP 请求的结果，比如 2xx 就代表请求被�
 | Pragma              | 与具体的实现相关，这些字段可能在请求/回应链中的任何时候产生多种效果。                                                                                                         | Pragma: no-cache                                                                 |
 | Proxy-Authorization | 用来向代理进行认证的认证信息。                                                                                                                                                | Proxy-Authorization: Basic QWxhZGRpbjpvcGVuIHNlc2FtZQ==                          |
 | Range               | 仅请求某个实体的一部分。字节偏移以 0 开始。参见字节服务。                                                                                                                     | Range: bytes=500-999                                                             |
-| Referer             | 表示浏览器所访问的前一个页面，正是那个页面上的某个链接将浏览器带到了当前所请求的这个页面。                                                                                    | `Referer: https://en.wikipedia.org/wiki/Main_Page`                                |
+| Referer             | 表示浏览器所访问的前一个页面，正是那个页面上的某个链接将浏览器带到了当前所请求的这个页面。                                                                                    | `Referer: https://en.wikipedia.org/wiki/Main_Page`                               |
 | TE                  | 浏览器预期接受的传输编码方式：可使用回应协议头 Transfer-Encoding 字段中的值；                                                                                                 | TE: trailers, deflate                                                            |
 | Upgrade             | 要求服务器升级到另一个协议。                                                                                                                                                  | Upgrade: HTTP/2.0, SHTTP/1.3, IRC/6.9, RTA/x11                                   |
 | User-Agent          | 浏览器的浏览器身份标识字符串                                                                                                                                                  | User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:12.0) Gecko/20100101 Firefox/21.0 |
@@ -220,9 +220,9 @@ HTTP 能调服务，RPC 也能调服务。真正的区别在于，你是想把�
 
 ### HTTP/1.0 和 HTTP/1.1 有什么区别？
 
-![HTTP/1.0 和 HTTP/1.1 对比](https://oss.javaguide.cn/github/javaguide/cs-basics/network/http1.0-vs-http1.1.png)
+![顺序请求同一站点的两个资源，HTTP/1.0 默认新建连接，HTTP/1.1 默认可复用原连接](https://oss.javaguide.cn/github/javaguide/cs-basics/network/http-connection-reuse.svg)
 
-- **连接方式**：HTTP/1.0 为短连接，HTTP/1.1 支持长连接。HTTP 协议的长连接和短连接，实质上是 TCP 协议的长连接和短连接。
+- **连接方式**：对同一站点连续发起请求时，HTTP/1.0 默认在响应结束后关闭连接，也可以协商保持连接。HTTP/1.1 默认使用持久连接，双方仍可通过 `Connection: close` 表示本次响应后关闭连接。
 - **状态响应码**：HTTP/1.1 中新加入了大量的状态码，光是错误响应状态码就新增了 24 种。比如说，`100 (Continue)`——允许客户端在发送较大请求体前确认服务器愿意继续接收，`206 (Partial Content)`——范围请求的标识码，`409 (Conflict)`——请求与当前资源的规定冲突，`410 (Gone)`——目标资源已不再可用，这种状态很可能是永久的，并且服务器不知道可用的转发地址。
 - **缓存机制**：在 HTTP/1.0 中主要使用 Header 里的 If-Modified-Since,Expires 来做为缓存判断的标准，HTTP/1.1 则引入了更多的缓存控制策略例如 Entity tag，If-Unmodified-Since, If-Match, If-None-Match 等更多可供选择的缓存头来控制缓存策略。
 - **带宽**：HTTP/1.0 中，存在一些浪费带宽的现象，例如客户端只是需要某个对象的一部分，而服务器却将整个对象送过来了，并且不支持断点续传功能，HTTP/1.1 则在请求头引入了 range 头域，它允许只请求资源的某个部分，即返回码是 206（Partial Content），这样就方便了开发者自由的选择以便于充分利用带宽和连接。
@@ -248,7 +248,7 @@ HTTP/2.0 多路复用效果图（图源： [HTTP/2 For Web Developers](https://b
 
 ### HTTP/2.0 和 HTTP/3.0 有什么区别？
 
-![HTTP/2.0 和 HTTP/3.0 对比](https://oss.javaguide.cn/github/javaguide/cs-basics/network/http2.0-vs-http3.0.png)
+![同一连接中 A 的数据缺失，TCP 暂缓交付后到的 B 数据，QUIC 可按流独立交付 B](https://oss.javaguide.cn/github/javaguide/cs-basics/network/http-loss-streams.svg)
 
 - **传输协议**：HTTP/2 基于 TCP，HTTP/3 则把 HTTP 语义映射到 QUIC。QUIC 构建在 UDP 之上，在传输层实现可靠交付、拥塞控制、流量控制和 TLS 1.3 安全保护。
 - **连接建立**：HTTP/2 的 HTTPS 连接需要先建立 TCP 连接，再完成 TLS 握手；HTTP/3 把传输参数协商和 TLS 1.3 握手结合在 QUIC 建连过程中。新的 QUIC 连接通常使用 1-RTT；0-RTT 只适用于客户端持有先前连接状态的恢复场景，而且早期数据存在重放风险。比较延迟时还要统一采用“何时可发送首个请求”或“何时收到首字节”等同一个指标。
@@ -304,7 +304,7 @@ HTTP 协议本身是 **无状态的（stateless）**。这意味着服务器默�
 
 **方案一：Session（会话）配合 Cookie（主流方式）：**
 
-![Session 配合 Cookie 保存用户登录状态的流程](https://oss.javaguide.cn/github/javaguide/system-design/security/session-cookie-authentication-process.png)
+![浏览器保存 Session ID，服务端据此查找会话并确认用户身份](https://oss.javaguide.cn/github/javaguide/system-design/security/cookie-session-lookup.svg)
 
 这可以说是最经典也是最常用的方法了。基本流程是这样的：
 
@@ -340,7 +340,7 @@ Session 数据本身存储在服务器端。常见的存储方式有：
 
 这是一种越来越流行的无状态认证方式，尤其适用于前后端分离的架构和微服务。
 
-![JWT 身份验证示意图](https://oss.javaguide.cn/github/javaguide/system-design/jwt/jwt-authentication%20process.png)
+![登录后签发 JWT，后续请求携带令牌，服务端验签并检查声明](https://oss.javaguide.cn/github/javaguide/system-design/security/signed-jwt-check.svg)
 
 以 JWT 为例（普通 Token 方案也可以），简化后的步骤如下：
 

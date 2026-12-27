@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="296" viewBox="0 0 590 296" lang="zh-CN" role="img" aria-labelledby="slow-sql-pool-queue-title slow-sql-pool-queue-desc">
+  <title id="slow-sql-pool-queue-title">一条慢 SQL 为什么会让后续请求等待数据库连接？</title>
+  <desc id="slow-sql-pool-queue-desc">假设池中只有一个连接可供 A、B 使用。原先 A 在 B 到达前归还连接。A 的查询变慢后，B 先等到 A 归还连接，才能执行自己的查询。图中时长仅作示意。</desc>
+  <defs><marker id="slow-sql-pool-queue-tip-526362" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#526362"/></marker></defs>
+  <rect width="590" height="296" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="slow-sql-pool-queue-conditions">
+      <text x="18" y="29" font-size="17" fill="#232A2B" font-weight="600" text-anchor="start">订单查询 · 慢 SQL 与连接等待</text>
+      <text x="572" y="29" font-size="15" fill="#526362" text-anchor="end">共用 1 个可用连接 · 时长示意</text>
+      <path d="M18 44L572 44" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+    </g>
+    <g id="slow-sql-pool-queue-time">
+      <text x="18" y="72" font-size="15" fill="#526362" font-weight="600" text-anchor="start">时间</text>
+      <path d="M66 67L102 67" stroke="#526362" stroke-width="1.4" fill="none" marker-end="url(#slow-sql-pool-queue-tip-526362)"/>
+      <text x="141" y="72" font-size="15" fill="#232A2B" font-weight="600">A 到达</text>
+      <text x="295" y="72" font-size="15" fill="#232A2B" font-weight="600">B 到达</text>
+      <path d="M141 80L141 277" stroke="#B5C2C0" stroke-width="1.15" fill="none" stroke-dasharray="3 5"/>
+      <path d="M295 80L295 277" stroke="#B5C2C0" stroke-width="1.15" fill="none" stroke-dasharray="3 5"/>
+      <path d="M83 87L83 275" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+      <path d="M18 181L572 181" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+    </g>
+    <g id="slow-sql-pool-queue-short-query">
+      <text x="47" y="133" font-size="16" fill="#232A2B" font-weight="600">原先</text>
+      <text x="112" y="112" font-size="17" fill="#232A2B" font-weight="600" font-family="Menlo, Consolas, monospace">A</text>
+      <text x="112" y="154" font-size="17" fill="#232A2B" font-weight="600" font-family="Menlo, Consolas, monospace">B</text>
+      <rect x="141" y="89" width="109" height="34" rx="6" fill="#E4EDF3" stroke="none"/>
+      <text x="195.5" y="111.76" font-size="16" fill="#315570" font-weight="600">执行 SQL</text>
+      <text x="258" y="112" font-size="15" fill="#176653" font-weight="600" text-anchor="start">归还</text>
+      <path d="M250 91L250 121" stroke="#176653" stroke-width="2.7" fill="none"/>
+      <text x="449" y="154" font-size="15" fill="#176653" font-weight="600" text-anchor="start">直接拿到连接</text>
+      <rect x="295" y="131" width="127" height="34" rx="6" fill="#E4EDF3" stroke="none"/>
+      <text x="358.5" y="153.76" font-size="16" fill="#315570" font-weight="600">执行 SQL</text>
+    </g>
+    <g id="slow-sql-pool-queue-long-query">
+      <text x="47" y="234" font-size="16" fill="#A34232" font-weight="600">变慢后</text>
+      <text x="112" y="213" font-size="17" fill="#232A2B" font-weight="600" font-family="Menlo, Consolas, monospace">A</text>
+      <text x="112" y="255" font-size="17" fill="#232A2B" font-weight="600" font-family="Menlo, Consolas, monospace">B</text>
+      <rect x="141" y="190" width="291" height="34" rx="6" fill="#F7E1D9" stroke="none"/>
+      <text x="286.5" y="212.76" font-size="16" fill="#A34232" font-weight="600">执行慢 SQL，持续占用连接</text>
+      <text x="440" y="213" font-size="15" fill="#176653" font-weight="600" text-anchor="start">归还连接</text>
+      <path d="M432 192L432 222" stroke="#176653" stroke-width="2.7" fill="none"/>
+      <rect x="295" y="232" width="137" height="34" rx="6" fill="#F9EDD4" stroke="none"/>
+      <text x="363.5" y="255.12" font-size="17" fill="#8A5010" font-weight="600" data-text-role="key">等待连接</text>
+      <path d="M432 225L432 232" stroke="#176653" stroke-width="1.6" fill="none"/>
+      <rect x="432" y="232" width="127" height="34" rx="6" fill="#E4EDF3" stroke="none"/>
+      <text x="495.5" y="254.76" font-size="16" fill="#315570" font-weight="600">执行 SQL</text>
+    </g>
+  </g>
+</svg>

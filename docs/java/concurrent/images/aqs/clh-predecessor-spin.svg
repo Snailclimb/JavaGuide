@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="546" height="233" viewBox="0 0 546 233" role="img" lang="zh-CN" aria-labelledby="clh-predecessor-spin-title clh-predecessor-spin-desc">
+  <title id="clh-predecessor-spin-title">CLH 队列中的等待线程在观察谁？</title>
+  <desc id="clh-predecessor-spin-desc">CLH 锁中，C 入队后成为队尾，C 自旋读取 B 的状态。A 释放锁时，直接观察到这个变化的是 B。</desc>
+  <rect width="546" height="233" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="clh-predecessor-spin-header">
+      <text x="20" y="32" text-anchor="start" font-size="18" font-weight="640" fill="#232A2B">CLH 锁 · C 刚刚入队</text>
+      <path d="M20 48H526" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="clh-predecessor-spin-tail">
+      <text x="275" y="79" text-anchor="middle" font-size="15" font-weight="500" fill="#535957">原队尾</text>
+      <path id="clh-predecessor-spin-line-1" data-connector="true" d="M312 73H414" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <path d="M414 73m-6 -5 6 5-6 5" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <text x="470" y="80" text-anchor="middle" font-size="17" font-weight="630" fill="#315570">tail</text>
+      <path id="clh-predecessor-spin-line-2" data-connector="true" d="M470 87V102" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M470 102m-5 -6 5 6 5 -6" fill="none" stroke="#315570" stroke-width="1.7"/>
+    </g>
+    <g id="clh-predecessor-spin-spin">
+      <rect data-node="false" x="20" y="106" width="114" height="64" rx="7" fill="#DEF0E6"/>
+      <text x="77" y="132" text-anchor="middle" font-size="17" font-weight="620" fill="#196348">A 持锁</text>
+      <text x="77" y="156" text-anchor="middle" font-size="14" font-weight="500" fill="#196348">locked = true</text>
+      <rect data-node="false" x="216" y="106" width="114" height="64" rx="7" fill="#F9E8C9"/>
+      <text x="273" y="132" text-anchor="middle" font-size="17" font-weight="620" fill="#915000" data-text-role="key">B 等待</text>
+      <text x="273" y="156" text-anchor="middle" font-size="14" font-weight="500" fill="#915000">locked = true</text>
+      <path id="clh-predecessor-spin-line-3" data-connector="true" d="M213 139H138" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M138 139m6 -5 -6 5 6 5" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <text x="175" y="126" text-anchor="middle" font-size="15" font-weight="500" fill="#315570">自旋读</text>
+      <rect data-node="false" x="412" y="106" width="114" height="64" rx="7" fill="#F9E8C9"/>
+      <text x="469" y="132" text-anchor="middle" font-size="17" font-weight="620" fill="#915000">C 等待</text>
+      <text x="469" y="156" text-anchor="middle" font-size="14" font-weight="500" fill="#915000">locked = true</text>
+      <path id="clh-predecessor-spin-line-4" data-connector="true" d="M409 139H334" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M334 139m6 -5 -6 5 6 5" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <text x="371" y="126" text-anchor="middle" font-size="15" font-weight="500" fill="#315570">自旋读</text>
+    </g>
+    <text x="273" y="210" text-anchor="middle" font-size="16" font-weight="540" fill="#232A2B">A 把 locked 改为 false，B 先读到这个变化，C 仍在等 B。</text>
+  </g>
+  </svg>

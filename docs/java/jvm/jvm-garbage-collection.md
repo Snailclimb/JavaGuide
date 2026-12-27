@@ -36,19 +36,11 @@ Java 的自动内存管理主要是针对对象内存的回收和对象内存的
 
 Java 堆是垃圾收集器管理的主要区域，因此也被称作 **GC 堆（Garbage Collected Heap）**。
 
-从垃圾回收的角度来说，由于现在收集器基本都采用分代垃圾收集算法，所以 Java 堆被划分为了几个不同的区域，这样我们就可以根据各个区域的特点选择合适的垃圾收集算法。
+许多对象很快就会变得不可达，少数对象则能存活很久。分代收集器利用这一特点，把堆划分为新生代和老年代，对不同区域采用不同的回收策略。
 
-在 JDK 7 及更早版本的 HotSpot 中，GC 通常按下面三部分介绍，其中永久代是方法区的实现，并不属于 Java 堆：
+![典型分代堆中 Eden 和两个 Survivor 区属于新生代，满足晋升条件的对象进入老年代](https://oss.javaguide.cn/github/javaguide/java/jvm/heap-generations.svg)
 
-1. 新生代内存(Young Generation)
-2. 老生代(Old Generation)
-3. 永久代(Permanent Generation)
-
-下图所示的 Eden 区、两个 Survivor 区 S0 和 S1 都属于新生代，中间一层属于老年代，最下面一层属于永久代。
-
-![堆内存结构](https://oss.javaguide.cn/github/javaguide/java/jvm/hotspot-heap-structure.png)
-
-**JDK 8 移除了 PermGen（永久代），类元数据改为存放在使用本地内存的 Metaspace（元空间）中**。
+上图是典型的分代布局，各收集器的具体实现有所不同。旧版 HotSpot 的永久代用于实现方法区，不属于 Java 堆。JDK 8 移除了永久代，类元数据主要存放在使用本地内存的元空间中。
 
 关于堆空间结构更详细的介绍，可以回过头看看 [Java 内存区域详解](./memory-area.md) 这篇文章。
 
@@ -503,7 +495,7 @@ JDK1.8 默认使用的是 Parallel Scavenge + Parallel Old，如果指定了-XX:
 - **重新标记：** 重新标记阶段就是为了修正并发标记期间因为用户程序继续运行而导致标记产生变动的那一部分对象的标记记录，这个阶段的停顿时间一般会比初始标记阶段的时间稍长，远远比并发标记阶段时间短
 - **并发清除：** 开启用户线程，同时 GC 线程开始对未标记的区域做清扫。
 
-![CMS 收集器](https://oss.javaguide.cn/github/javaguide/java/jvm/cms-garbage-collector.png)
+![CMS 初始标记和重新标记时应用暂停，并发标记和并发清除时应用线程可以继续运行](./images/jvm-garbage-collection/cms-pause-intervals.svg)
 
 从它的名字就可以看出它是一款优秀的垃圾收集器，主要优点：**并发收集、低停顿**。但是它有下面三个明显的缺点：
 
@@ -531,7 +523,7 @@ G1 收集器的运作大致分为以下几个步骤：
 - **最终标记**： 短暂停顿（STW），处理并发标记阶段结束后残留的少量未处理的引用变更。
 - **筛选回收**：根据标记结果，选择回收价值高的区域，复制存活对象到新区域，回收旧区域内存。这一阶段包含一个或多个停顿（STW），具体取决于回收的复杂度。
 
-![G1 收集器](https://oss.javaguide.cn/github/javaguide/java/jvm/g1-garbage-collector.png)
+![G1 并发标记时应用可以运行，混合回收时暂停应用，转移年轻代及选中老年代分区的存活对象，回收这些源分区](https://oss.javaguide.cn/github/javaguide/java/jvm/g1-mixed-regions.svg)
 
 **G1 收集器在后台维护了一个优先列表，每次根据允许的收集时间，优先选择回收价值最大的 Region（这也就是它的名字 Garbage-First 的由来）**。这种使用 Region 划分内存空间以及有优先级的区域回收方式，保证了 G1 收集器在有限时间内可以尽可能高的收集效率（把内存化整为零）。
 

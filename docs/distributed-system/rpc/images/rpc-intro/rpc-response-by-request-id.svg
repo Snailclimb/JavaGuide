@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="573" height="306" viewBox="0 0 573 306" role="img" lang="zh-CN" aria-labelledby="rpc-response-by-request-id-title rpc-response-by-request-id-desc">
+  <title id="rpc-response-by-request-id-title">同一条连接上，先返回的响应交给谁？</title>
+  <desc id="rpc-response-by-request-id-desc">客户端把请求编号和 Future 配对保存。B 先返回，只取出并完成 B 的 Future。A 超时后移除 A 的记录，迟到的响应再也匹配不到等待项。</desc>
+  <rect width="573" height="306" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="rpc-response-by-request-id-context">
+      <text x="18" y="30" text-anchor="start" font-size="17" font-weight="625" fill="#232A2B">RPC · 同一条连接先发 A 再发 B</text>
+      <text x="555" y="30" text-anchor="end" font-size="15" font-weight="480" fill="#535957">A 查订单，B 查库存</text>
+      <path d="M18 46H555" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+    </g>
+    <g id="rpc-response-by-request-id-columns">
+      <text x="18" y="74" text-anchor="start" font-size="15" font-weight="570" fill="#535957">事件顺序</text>
+      <text x="278" y="74" text-anchor="middle" font-size="15" font-weight="570" fill="#535957">处理后的等待表</text>
+      <text x="464" y="74" text-anchor="middle" font-size="15" font-weight="570" fill="#535957">客户端动作</text>
+      <path d="M184 59V289M373 59V289" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+      <path d="M30 98V276" stroke="#9CB0AC" stroke-width="1.6" fill="none"/>
+    </g>
+    <g id="rpc-response-by-request-id-event-1">
+      <rect id="rpc-response-by-request-id-step-1" data-node="true" x="18" y="88" width="24" height="24" rx="6" fill="#E3ECF2"/>
+      <text x="30" y="105.25" text-anchor="middle" font-size="15" font-weight="530" fill="#315570">1</text>
+      <text x="53" y="105" text-anchor="start" font-size="15" font-weight="540" fill="#232A2B">登记 A 后发送</text>
+      <rect id="rpc-response-by-request-id-pending-1A" data-node="true" x="195" y="85" width="79" height="30" rx="6" fill="#E3ECF2"/>
+      <text x="234.5" y="105.25" text-anchor="middle" font-size="15" font-weight="530" fill="#315570">Future A</text>
+      <rect id="rpc-response-by-request-id-action-1" data-node="true" x="385" y="84" width="170" height="32" rx="6" fill="#E3ECF2"/>
+      <text x="470" y="105.6" text-anchor="middle" font-size="16" font-weight="530" fill="#315570">等待 A</text>
+    </g>
+    <g id="rpc-response-by-request-id-event-2">
+      <rect id="rpc-response-by-request-id-step-2" data-node="true" x="18" y="132" width="24" height="24" rx="6" fill="#E3ECF2"/>
+      <text x="30" y="149.25" text-anchor="middle" font-size="15" font-weight="530" fill="#315570">2</text>
+      <text x="53" y="149" text-anchor="start" font-size="15" font-weight="540" fill="#232A2B">登记 B 后发送</text>
+      <rect id="rpc-response-by-request-id-pending-2A" data-node="true" x="195" y="129" width="79" height="30" rx="6" fill="#E3ECF2"/>
+      <text x="234.5" y="149.25" text-anchor="middle" font-size="15" font-weight="530" fill="#315570">Future A</text>
+      <rect id="rpc-response-by-request-id-pending-2B" data-node="true" x="283" y="129" width="79" height="30" rx="6" fill="#E3ECF2"/>
+      <text x="322.5" y="149.25" text-anchor="middle" font-size="15" font-weight="530" fill="#315570">Future B</text>
+      <rect id="rpc-response-by-request-id-action-2" data-node="true" x="385" y="128" width="170" height="32" rx="6" fill="#E3ECF2"/>
+      <text x="470" y="149.6" text-anchor="middle" font-size="16" font-weight="530" fill="#315570">同时等待 A、B</text>
+    </g>
+    <g id="rpc-response-by-request-id-event-3">
+      <rect id="rpc-response-by-request-id-step-3" data-node="true" x="18" y="176" width="24" height="24" rx="6" fill="#DDEFE5"/>
+      <text x="30" y="193.25" text-anchor="middle" font-size="15" font-weight="530" fill="#176648">3</text>
+      <text x="53" y="193" text-anchor="start" font-size="15" font-weight="540" fill="#232A2B">响应 B 先到</text>
+      <rect id="rpc-response-by-request-id-pending-3A" data-node="true" x="195" y="173" width="79" height="30" rx="6" fill="#E3ECF2"/>
+      <text x="234.5" y="193.25" text-anchor="middle" font-size="15" font-weight="530" fill="#315570">Future A</text>
+      <rect id="rpc-response-by-request-id-action-3" data-node="true" x="385" y="172" width="170" height="32" rx="6" fill="#DDEFE5"/>
+      <text x="470" y="193.6" text-anchor="middle" font-size="16" font-weight="600" fill="#176648" data-text-role="key">取出并完成 B</text>
+    </g>
+    <g id="rpc-response-by-request-id-event-4">
+      <rect id="rpc-response-by-request-id-step-4" data-node="true" x="18" y="220" width="24" height="24" rx="6" fill="#F6E8CF"/>
+      <text x="30" y="237.25" text-anchor="middle" font-size="15" font-weight="530" fill="#8A4C0D">4</text>
+      <text x="53" y="237" text-anchor="start" font-size="15" font-weight="540" fill="#232A2B">A 超时</text>
+      <text x="278" y="237" text-anchor="middle" font-size="15" font-weight="520" fill="#535957">空</text>
+      <rect id="rpc-response-by-request-id-action-4" data-node="true" x="385" y="216" width="170" height="32" rx="6" fill="#F6E8CF"/>
+      <text x="470" y="237.6" text-anchor="middle" font-size="16" font-weight="530" fill="#8A4C0D">移除 A 的记录</text>
+    </g>
+    <g id="rpc-response-by-request-id-event-5">
+      <rect id="rpc-response-by-request-id-step-5" data-node="true" x="18" y="264" width="24" height="24" rx="6" fill="#F8E3DB"/>
+      <text x="30" y="281.25" text-anchor="middle" font-size="15" font-weight="530" fill="#A6351D">5</text>
+      <text x="53" y="281" text-anchor="start" font-size="15" font-weight="540" fill="#232A2B">响应 A 迟到</text>
+      <text x="278" y="281" text-anchor="middle" font-size="15" font-weight="520" fill="#535957">空</text>
+      <rect id="rpc-response-by-request-id-action-5" data-node="true" x="385" y="260" width="170" height="32" rx="6" fill="#F8E3DB"/>
+      <text x="470" y="281.6" text-anchor="middle" font-size="16" font-weight="600" fill="#A6351D" data-text-role="key">找不到 A，丢弃</text>
+    </g>
+  </g>
+</svg>

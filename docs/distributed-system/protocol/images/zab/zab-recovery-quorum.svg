@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="507" viewBox="0 0 590 507" role="img" lang="zh-CN" aria-labelledby="zab-recovery-quorum-title zab-recovery-quorum-desc">
+  <title id="zab-recovery-quorum-title">选出 Leader 后，还要等什么？</title>
+  <desc id="zab-recovery-quorum-desc">新 Leader 确认新纪元并同步历史，达到法定人数确认后才恢复广播。确认按投票节点统计。少数节点暂未跟上时，集群也能恢复广播。</desc>
+  <rect width="590" height="507" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="zab-recovery-quorum-participants">
+      <rect x="16" y="15" width="124" height="37" rx="7" fill="#E3ECF2"/>
+      <text x="78" y="39" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">其他投票节点</text>
+      <path d="M78 53V443" fill="none" stroke="#BDBEB7" stroke-width="1.3" stroke-dasharray="4 5"/>
+      <rect x="233" y="15" width="124" height="37" rx="7" fill="#E3ECF2"/>
+      <text x="295" y="39" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">新 Leader</text>
+      <path d="M295 53V443" fill="none" stroke="#BDBEB7" stroke-width="1.3" stroke-dasharray="4 5"/>
+      <rect x="450" y="15" width="124" height="37" rx="7" fill="#DEF0E6"/>
+      <text x="512" y="39" text-anchor="middle" font-size="16" font-weight="620" fill="#196348">Follower 示例</text>
+      <path d="M512 53V443" fill="none" stroke="#BDBEB7" stroke-width="1.3" stroke-dasharray="4 5"/>
+    </g>
+    <g id="zab-recovery-quorum-step-1">
+      <path d="M78 89H295" fill="none" stroke="#315570" stroke-width="1.6"/>
+      <path d="M288 84L295 89l-7 5" fill="none" stroke="#315570" stroke-width="1.9"/>
+      <text x="186" y="81" text-anchor="middle" font-size="15" font-weight="500" fill="#315570">多数票选出 Leader</text>
+    </g>
+    <g id="zab-recovery-quorum-step-2">
+      <path d="M512 127H295" fill="none" stroke="#315570" stroke-width="1.6"/>
+      <path d="M302 122L295 127l7 5" fill="none" stroke="#315570" stroke-width="1.9"/>
+      <text x="403" y="119" text-anchor="middle" font-size="15" font-weight="500" fill="#315570">报告已接受的纪元</text>
+    </g>
+    <g id="zab-recovery-quorum-step-3">
+      <path d="M295 165H512" fill="none" stroke="#315570" stroke-width="1.6"/>
+      <path d="M505 160L512 165l-7 5" fill="none" stroke="#315570" stroke-width="1.9"/>
+      <text x="403" y="157" text-anchor="middle" font-size="15" font-weight="500" fill="#315570">提出新纪元</text>
+    </g>
+    <g id="zab-recovery-quorum-step-4">
+      <path d="M512 203H295" fill="none" stroke="#535957" stroke-width="1.6" stroke-dasharray="4 5"/>
+      <path d="M302 198L295 203l7 5" fill="none" stroke="#535957" stroke-width="1.9"/>
+      <text x="403" y="195" text-anchor="middle" font-size="15" font-weight="500" fill="#535957">ACKEPOCH 和 lastZxid</text>
+    </g>
+    <g id="zab-recovery-quorum-step-5">
+      <rect x="194" y="215" width="202" height="31" rx="7" fill="#DEF0E6"/>
+      <text x="295" y="236" text-anchor="middle" font-size="16" font-weight="620" fill="#196348" data-text-role="key">新纪元获法定人数确认</text>
+    </g>
+    <g id="zab-recovery-quorum-step-6">
+      <path d="M295 279H512" fill="none" stroke="#315570" stroke-width="1.6"/>
+      <path d="M505 274L512 279l-7 5" fill="none" stroke="#315570" stroke-width="1.9"/>
+      <text x="403" y="271" text-anchor="middle" font-size="15" font-weight="500" fill="#315570">DIFF / TRUNC / SNAP</text>
+    </g>
+    <g id="zab-recovery-quorum-step-7">
+      <path d="M295 317H512" fill="none" stroke="#315570" stroke-width="1.6"/>
+      <path d="M505 312L512 317l-7 5" fill="none" stroke="#315570" stroke-width="1.9"/>
+      <text x="403" y="309" text-anchor="middle" font-size="15" font-weight="500" fill="#315570">发送 NEWLEADER</text>
+    </g>
+    <g id="zab-recovery-quorum-step-8">
+      <path d="M512 355H295" fill="none" stroke="#535957" stroke-width="1.6" stroke-dasharray="4 5"/>
+      <path d="M302 350L295 355l7 5" fill="none" stroke="#535957" stroke-width="1.9"/>
+      <text x="403" y="347" text-anchor="middle" font-size="15" font-weight="500" fill="#535957">同步完成后回复 ACK</text>
+    </g>
+    <g id="zab-recovery-quorum-step-9">
+      <rect x="194" y="367" width="202" height="31" rx="7" fill="#DEF0E6"/>
+      <text x="295" y="388" text-anchor="middle" font-size="16" font-weight="620" fill="#196348" data-text-role="key">确认达到法定人数</text>
+    </g>
+    <g id="zab-recovery-quorum-step-10">
+      <path d="M295 431H512" fill="none" stroke="#315570" stroke-width="1.6"/>
+      <path d="M505 426L512 431l-7 5" fill="none" stroke="#315570" stroke-width="1.9"/>
+      <text x="403" y="423" text-anchor="middle" font-size="15" font-weight="500" fill="#315570">UPTODATE，恢复广播</text>
+    </g>
+    <g id="zab-recovery-quorum-result">
+      <path d="M20 455H570" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="20" y="487" text-anchor="start" font-size="16" font-weight="570" fill="#535957">确认按投票节点统计。少数节点暂未跟上时，集群也能恢复广播。</text>
+    </g>
+  </g>
+  </svg>

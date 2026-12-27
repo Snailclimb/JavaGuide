@@ -35,6 +35,8 @@ JavaGuide 是一份系统化的 **Java 面试指南** 和**后端通用面试复
 - [Java 学习路线（最新版，4w+ 字）](./interview-preparation/java-roadmap.md)
 - [程序员简历编写指南](./interview-preparation/resume-guide.md)
 - [项目经验指南](./interview-preparation/project-experience-guide.md)
+- [常见面试题自测](./interview-preparation/self-test-of-common-interview-questions.md)
+- [优质面经汇总](./interview-preparation/interview-experience.md)
 - [面试太紧张怎么办？](./interview-preparation/how-to-handle-interview-nerves.md)
 - [校招没有实习经历怎么办？实习经历怎么写？](./interview-preparation/internship-experience.md)
 
@@ -78,7 +80,7 @@ JavaGuide 是一份系统化的 **Java 面试指南** 和**后端通用面试复
 - [CopyOnWriteArrayList 核心源码分析](./java/collection/copyonwritearraylist-source-code.md)
 - [ArrayBlockingQueue 核心源码分析](./java/collection/arrayblockingqueue-source-code.md)
 - [PriorityQueue 核心源码分析](./java/collection/priorityqueue-source-code.md)
-- [DelayQueue 核心源码分析](./java/collection/priorityqueue-source-code.md)
+- [DelayQueue 核心源码分析](./java/collection/delayqueue-source-code.md)
 
 ### IO
 
@@ -215,7 +217,7 @@ JVM 这部分内容主要参考 [JVM 虚拟机规范-Java8](https://docs.oracle.
 
 ## 搜索引擎
 
-[Elasticsearch 常见面试题（专栏预览）](./database/elasticsearch/elasticsearch-questions-01.md)
+[Elasticsearch 常见面试题总结](./database/elasticsearch/elasticsearch-questions-01.md)
 
 ![JavaGuide 官方公众号](https://oss.javaguide.cn/github/javaguide/gongzhonghaoxuanchuan.png)
 
@@ -256,7 +258,7 @@ JVM 这部分内容主要参考 [JVM 虚拟机规范-Java8](https://docs.oracle.
 ## 系统设计
 
 - [⭐系统设计常见面试题总结](./system-design/system-design-questions.md)
-- [⭐设计模式常见面试题总结](https://interview.javaguide.cn/system-design/design-pattern.html)
+- [⭐设计模式常见面试题总结](./system-design/design-pattern.md)
 
 ### 基础
 

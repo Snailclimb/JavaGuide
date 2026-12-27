@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="292" viewBox="0 0 600 292" lang="zh-CN" role="img" aria-labelledby="fork-private-page-copy-title fork-private-page-copy-desc">
+  <title id="fork-private-page-copy-title">fork 后父进程写入一页，会多出几页？</title>
+  <desc id="fork-private-page-copy-desc">以两个私有映射页为例，fork 后父子进程共享 A 和 B。父进程修改 A 时获得新页，子进程仍映射原页，B 继续共享，两个物理页变为三个。</desc>
+  <defs><marker id="fork-private-page-copy-tip-8A5010" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#8A5010"/></marker></defs>
+  <defs><marker id="fork-private-page-copy-tip-526362" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#526362"/></marker></defs>
+  <defs><marker id="fork-private-page-copy-tip-176653" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#176653"/></marker></defs>
+  <rect width="600" height="292" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="fork-private-page-copy-conditions">
+      <text x="18" y="29" font-size="17" fill="#232A2B" font-weight="600" text-anchor="start">fork 后的写时复制</text>
+      <text x="582" y="29" font-size="15" fill="#526362" text-anchor="end">箭头由进程指向物理页</text>
+      <path d="M18 44L582 44" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+      <path d="M300 59L300 272" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+    </g>
+    <g id="fork-private-page-copy-after-fork">
+      <text x="150" y="72" font-size="17" fill="#232A2B" font-weight="600">刚执行 fork</text>
+      <text x="60" y="105" font-size="16" fill="#315570" font-weight="600">父进程</text>
+      <rect id="fork-private-page-copy-pre-0A" data-node="true" x="39" y="121" width="42" height="35" rx="6" fill="#E4EDF3" stroke="none"/>
+      <text x="60" y="144" font-size="17" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">A</text>
+      <rect id="fork-private-page-copy-pre-0B" data-node="true" x="39" y="190" width="42" height="35" rx="6" fill="#E4EDF3" stroke="none"/>
+      <text x="60" y="213" font-size="17" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">B</text>
+      <text x="240" y="105" font-size="16" fill="#315570" font-weight="600">子进程</text>
+      <rect id="fork-private-page-copy-pre-1A" data-node="true" x="219" y="121" width="42" height="35" rx="6" fill="#E4EDF3" stroke="none"/>
+      <text x="240" y="144" font-size="17" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">A</text>
+      <rect id="fork-private-page-copy-pre-1B" data-node="true" x="219" y="190" width="42" height="35" rx="6" fill="#E4EDF3" stroke="none"/>
+      <text x="240" y="213" font-size="17" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">B</text>
+      <rect id="fork-private-page-copy-pre-old" data-node="true" x="103" y="120" width="94" height="36" rx="6" fill="#F9EDD4" stroke="none"/>
+      <text x="150" y="144" font-size="16" fill="#8A5010" font-weight="600" data-text-role="key">A · 旧值</text>
+      <path d="M81 138L103 138" stroke="#8A5010" stroke-width="1.8" fill="none" marker-end="url(#fork-private-page-copy-tip-8A5010)" data-from="fork-private-page-copy-pre-0A" data-to="fork-private-page-copy-pre-old"/>
+      <path d="M219 138L197 138" stroke="#8A5010" stroke-width="1.8" fill="none" marker-end="url(#fork-private-page-copy-tip-8A5010)" data-from="fork-private-page-copy-pre-1A" data-to="fork-private-page-copy-pre-old"/>
+      <rect id="fork-private-page-copy-pre-shared" data-node="true" x="103" y="189" width="94" height="36" rx="6" fill="#EBEDE9" stroke="none"/>
+      <text x="150" y="213" font-size="16" fill="#526362" font-weight="600">B · 共享</text>
+      <path d="M81 207L103 207" stroke="#526362" stroke-width="1.8" fill="none" marker-end="url(#fork-private-page-copy-tip-526362)" data-from="fork-private-page-copy-pre-0B" data-to="fork-private-page-copy-pre-shared"/>
+      <path d="M219 207L197 207" stroke="#526362" stroke-width="1.8" fill="none" marker-end="url(#fork-private-page-copy-tip-526362)" data-from="fork-private-page-copy-pre-1B" data-to="fork-private-page-copy-pre-shared"/>
+      <text x="150" y="264" font-size="18" fill="#315570" font-weight="600" data-text-role="key">2 个物理页</text>
+    </g>
+    <g id="fork-private-page-copy-after-write">
+      <text x="450" y="72" font-size="17" fill="#232A2B" font-weight="600">父进程只修改 A</text>
+      <text x="360" y="105" font-size="16" fill="#315570" font-weight="600">父进程</text>
+      <rect id="fork-private-page-copy-post-0A" data-node="true" x="339" y="121" width="42" height="35" rx="6" fill="#E4EDF3" stroke="none"/>
+      <text x="360" y="144" font-size="17" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">A</text>
+      <rect id="fork-private-page-copy-post-0B" data-node="true" x="339" y="190" width="42" height="35" rx="6" fill="#E4EDF3" stroke="none"/>
+      <text x="360" y="213" font-size="17" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">B</text>
+      <text x="540" y="105" font-size="16" fill="#315570" font-weight="600">子进程</text>
+      <rect id="fork-private-page-copy-post-1A" data-node="true" x="519" y="121" width="42" height="35" rx="6" fill="#E4EDF3" stroke="none"/>
+      <text x="540" y="144" font-size="17" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">A</text>
+      <rect id="fork-private-page-copy-post-1B" data-node="true" x="519" y="190" width="42" height="35" rx="6" fill="#E4EDF3" stroke="none"/>
+      <text x="540" y="213" font-size="17" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">B</text>
+      <rect id="fork-private-page-copy-post-copy" data-node="true" x="403" y="96" width="94" height="36" rx="6" fill="#D9EFE5" stroke="none"/>
+      <text x="450" y="120" font-size="16" fill="#176653" font-weight="600" data-text-role="key">A′ · 新值</text>
+      <rect id="fork-private-page-copy-post-old" data-node="true" x="403" y="142" width="94" height="36" rx="6" fill="#F9EDD4" stroke="none"/>
+      <text x="450" y="166" font-size="16" fill="#8A5010" font-weight="600" data-text-role="key">A · 旧值</text>
+      <path d="M381 138L403 114" stroke="#176653" stroke-width="1.8" fill="none" marker-end="url(#fork-private-page-copy-tip-176653)" data-from="fork-private-page-copy-post-0A" data-to="fork-private-page-copy-post-copy"/>
+      <path d="M519 138L497 160" stroke="#8A5010" stroke-width="1.8" fill="none" marker-end="url(#fork-private-page-copy-tip-8A5010)" data-from="fork-private-page-copy-post-1A" data-to="fork-private-page-copy-post-old"/>
+      <rect id="fork-private-page-copy-post-shared" data-node="true" x="403" y="189" width="94" height="36" rx="6" fill="#EBEDE9" stroke="none"/>
+      <text x="450" y="213" font-size="16" fill="#526362" font-weight="600">B · 共享</text>
+      <path d="M381 207L403 207" stroke="#526362" stroke-width="1.8" fill="none" marker-end="url(#fork-private-page-copy-tip-526362)" data-from="fork-private-page-copy-post-0B" data-to="fork-private-page-copy-post-shared"/>
+      <path d="M519 207L497 207" stroke="#526362" stroke-width="1.8" fill="none" marker-end="url(#fork-private-page-copy-tip-526362)" data-from="fork-private-page-copy-post-1B" data-to="fork-private-page-copy-post-shared"/>
+      <text x="450" y="264" font-size="18" fill="#176653" font-weight="600" data-text-role="key">3 个物理页</text>
+    </g>
+  </g>
+</svg>

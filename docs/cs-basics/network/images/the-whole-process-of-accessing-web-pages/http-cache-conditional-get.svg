@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="588" height="281" viewBox="0 0 588 281" lang="zh-CN" role="img" aria-labelledby="http-cache-conditional-get-title http-cache-conditional-get-desc">
+  <title id="http-cache-conditional-get-title">浏览器什么时候直接读缓存，什么时候收到 304 或 200？</title>
+  <desc id="http-cache-conditional-get-desc">已有可复用的 GET 缓存时，新鲜副本可直接使用。过期后携带 ETag 验证，304 复用原正文，200 使用服务器返回的新正文。</desc>
+  <rect width="588" height="281" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+    <g id="http-cache-conditional-get-heading">
+      <text x="18" y="29" text-anchor="start" font-size="18" font-weight="650" fill="#232A2B">HTTP 缓存 · GET</text>
+      <text x="570" y="28" text-anchor="end" font-size="15" font-weight="500" fill="#535957">已有副本，ETag 为 &quot;v1&quot;</text>
+      <path d="M18 43 L570 43" stroke="#D8D9D1" fill="none" stroke-width="1.2"/>
+    </g>
+    <g id="http-cache-conditional-get-columns">
+      <text x="69" y="73" text-anchor="middle" font-size="15" font-weight="550" fill="#535957">缓存</text>
+      <text x="213" y="73" text-anchor="middle" font-size="15" font-weight="550" fill="#535957">请求</text>
+      <text x="378" y="73" text-anchor="middle" font-size="15" font-weight="550" fill="#535957">响应</text>
+      <text x="517" y="73" text-anchor="middle" font-size="15" font-weight="550" fill="#535957">正文来源</text>
+    </g>
+    <g id="http-cache-conditional-get-fresh">
+      <rect x="17" y="87" width="101" height="46" rx="7" fill="#DBEEE6" stroke="none" stroke-width="1.2"/>
+      <text x="67.5" y="115.6" text-anchor="middle" font-size="16" font-weight="600" fill="#11664F">仍新鲜</text>
+      <text x="213" y="115" text-anchor="middle" font-size="15" font-weight="500" fill="#535957">不发请求</text>
+      <text x="378" y="115" text-anchor="middle" font-size="15" font-weight="400" fill="#535957">无响应报文</text>
+      <rect x="461" y="87" width="111" height="46" rx="7" fill="#E3ECF2" stroke="none" stroke-width="1.2"/>
+      <text x="516.5" y="115.95" text-anchor="middle" font-size="17" font-weight="600" fill="#315570" data-text-role="key">本地 v1</text>
+    </g>
+    <g id="http-cache-conditional-get-unchanged">
+      <rect x="17" y="145" width="101" height="46" rx="7" fill="#FCEBC9" stroke="none" stroke-width="1.2"/>
+      <text x="67.5" y="173.6" text-anchor="middle" font-size="16" font-weight="600" fill="#8B4B07">已过期</text>
+      <text x="213" y="173" text-anchor="middle" font-size="14" font-weight="500" fill="#315570" font-family="Menlo, Consolas, monospace">If-None-Match: &quot;v1&quot;</text>
+      <path data-connector="true" d="M304 168 L332 168" stroke="#315570" fill="none" stroke-width="1.7"/>
+      <path d="M326 164 L332 168 L326 172" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <rect x="342" y="145" width="72" height="46" rx="7" fill="#E3ECF2" stroke="none" stroke-width="1.2"/>
+      <text x="378.0" y="174.65" text-anchor="middle" font-size="19" font-weight="600" fill="#315570" data-text-role="key" font-family="Menlo, Consolas, monospace">304</text>
+      <rect x="461" y="145" width="111" height="46" rx="7" fill="#E3ECF2" stroke="none" stroke-width="1.2"/>
+      <text x="516.5" y="173.95" text-anchor="middle" font-size="17" font-weight="600" fill="#315570" data-text-role="key">本地 v1</text>
+    </g>
+    <g id="http-cache-conditional-get-changed">
+      <rect x="17" y="203" width="101" height="46" rx="7" fill="#FCEBC9" stroke="none" stroke-width="1.2"/>
+      <text x="67.5" y="231.6" text-anchor="middle" font-size="16" font-weight="600" fill="#8B4B07">已过期</text>
+      <text x="213" y="231" text-anchor="middle" font-size="14" font-weight="500" fill="#315570" font-family="Menlo, Consolas, monospace">If-None-Match: &quot;v1&quot;</text>
+      <path data-connector="true" d="M304 226 L332 226" stroke="#315570" fill="none" stroke-width="1.7"/>
+      <path d="M326 222 L332 226 L326 230" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <rect x="342" y="203" width="72" height="46" rx="7" fill="#DBEEE6" stroke="none" stroke-width="1.2"/>
+      <text x="378.0" y="232.65" text-anchor="middle" font-size="19" font-weight="600" fill="#11664F" data-text-role="key" font-family="Menlo, Consolas, monospace">200</text>
+      <rect x="461" y="203" width="111" height="46" rx="7" fill="#DBEEE6" stroke="none" stroke-width="1.2"/>
+      <text x="516.5" y="231.95" text-anchor="middle" font-size="17" font-weight="600" fill="#11664F" data-text-role="key">网络 v2</text>
+    </g>
+    <g id="http-cache-conditional-get-legend">
+      <text x="294" y="270" text-anchor="middle" font-size="15" font-weight="500" fill="#535957">服务端 ETag 仍为 &quot;v1&quot; 时返回 304，变为 &quot;v2&quot; 时返回 200</text>
+    </g>
+  </g>
+</svg>

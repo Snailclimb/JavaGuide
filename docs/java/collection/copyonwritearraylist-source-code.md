@@ -34,6 +34,8 @@ JDK1.5 引入了 `Java.util.concurrent`（JUC）包，其中提供了很多线�
 
 这里再以 `CopyOnWriteArrayList` 为例介绍：当需要修改（`add`，`set`、`remove` 等操作） `CopyOnWriteArrayList` 的内容时，不会直接修改原数组，而是会先创建底层数组的副本，对副本数组进行修改，修改完之后再将修改后的数组赋值回去，这样就可以保证写操作不会影响读操作了。
 
+![写入 C 后列表指向新数组，旧迭代器仍然读取只含 A 和 B 的数组](https://oss.javaguide.cn/github/javaguide/java/collection/cow-iterator-snapshots.svg)
+
 可以看出，写时复制机制非常适合读多写少的并发场景，能够极大地提高系统的并发性能。
 
 不过，写时复制机制并不是银弹，其依然存在一些缺点，下面列举几点：

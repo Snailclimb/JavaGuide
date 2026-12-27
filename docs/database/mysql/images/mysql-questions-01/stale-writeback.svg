@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="232" viewBox="0 0 560 232" role="img" lang="zh-CN" aria-labelledby="stale-writeback-title stale-writeback-desc">
+  <title id="stale-writeback-title">两次减 1，为什么只少了 1？</title>
+  <desc id="stale-writeback-desc">两个事务都读到 20，应用各自计算出 19。事务 1 写回 19 并提交，事务 2 仍写回 19 并提交，最终只减了 1。</desc>
+  <rect width="560" height="232" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="stale-writeback-header">
+      <text x="20" y="32" text-anchor="start" font-size="18" font-weight="640" fill="#232A2B">应用先读再算 · 初始值 A = 20</text>
+      <text x="452" y="31" text-anchor="start" font-size="15" font-weight="500" fill="#535957">时间</text>
+      <path d="M495 25H539m-6 -5 6 5-6 5" fill="none" stroke="#535957" stroke-width="1.8"/>
+      <path d="M20 48H540" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="stale-writeback-timeline">
+      <path d="M132 60V167" fill="none" stroke="#C9CCC4" stroke-width="1.2" stroke-dasharray="4 5"/>
+      <path d="M252 60V167" fill="none" stroke="#C9CCC4" stroke-width="1.2" stroke-dasharray="4 5"/>
+      <path d="M372 60V167" fill="none" stroke="#C9CCC4" stroke-width="1.2" stroke-dasharray="4 5"/>
+      <path d="M492 60V167" fill="none" stroke="#C9CCC4" stroke-width="1.2" stroke-dasharray="4 5"/>
+      <text x="21" y="93" text-anchor="start" font-size="16" font-weight="610" fill="#232A2B">事务 1</text>
+      <path d="M85 87H540" fill="none" stroke="#BDC6C3" stroke-width="1.5"/>
+      <text x="21" y="148" text-anchor="start" font-size="16" font-weight="610" fill="#232A2B">事务 2</text>
+      <path d="M85 142H540" fill="none" stroke="#BDC6C3" stroke-width="1.5"/>
+    </g>
+    <g id="stale-writeback-event-1">
+      <rect x="78" y="67" width="108" height="40" rx="7" fill="#E3ECF2"/>
+      <text x="132" y="93" text-anchor="middle" font-size="17" font-weight="620" fill="#315570" data-text-role="key">读到 20</text>
+    </g>
+    <g id="stale-writeback-event-2">
+      <rect x="198" y="122" width="108" height="40" rx="7" fill="#E3ECF2"/>
+      <text x="252" y="148" text-anchor="middle" font-size="17" font-weight="620" fill="#315570" data-text-role="key">读到 20</text>
+    </g>
+    <g id="stale-writeback-event-3">
+      <rect x="318" y="67" width="108" height="40" rx="7" fill="#DEF0E6"/>
+      <text x="372" y="93" text-anchor="middle" font-size="17" font-weight="620" fill="#196348" data-text-role="key">提交 A = 19</text>
+    </g>
+    <g id="stale-writeback-event-4">
+      <rect x="438" y="122" width="108" height="40" rx="7" fill="#F9E4DE"/>
+      <text x="492" y="148" text-anchor="middle" font-size="17" font-weight="620" fill="#A33932" data-text-role="key">写回 19</text>
+    </g>
+    <g id="stale-writeback-result">
+      <path d="M20 180H540" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="20" y="212" text-anchor="start" font-size="16" font-weight="570" fill="#535957">两个事务都按 20 减 1，最终写入的都是 19。</text>
+    </g>
+  </g>
+</svg>

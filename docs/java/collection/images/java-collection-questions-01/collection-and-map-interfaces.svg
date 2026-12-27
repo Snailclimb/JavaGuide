@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="612" height="319" viewBox="0 0 612 319" role="img" lang="zh-CN" aria-labelledby="collection-and-map-interfaces-title collection-and-map-interfaces-desc">
+  <title id="collection-and-map-interfaces-title">LinkedList 为什么既能当列表又能当队列？</title>
+  <desc id="collection-and-map-interfaces-desc">List、Queue 和 Set 属于 Collection 体系，Deque 继承 Queue，LinkedList 同时实现 List 和 Deque。Map 独立管理键值对。</desc>
+  <rect width="612" height="319" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="collection-and-map-interfaces-interfaces">
+      <rect id="collection-and-map-interfaces-box-1" data-node="true" x="20" y="18" width="407" height="42" rx="7" fill="#315570"/>
+      <text x="223.5" y="45.3" text-anchor="middle" font-size="18" font-weight="620" fill="#FFFEFA" data-text-role="key">Collection  ·  单个元素</text>
+      <rect id="collection-and-map-interfaces-box-2" data-node="true" x="459" y="18" width="133" height="42" rx="7" fill="#196348"/>
+      <text x="525.5" y="44.6" text-anchor="middle" font-size="16" font-weight="620" fill="#FFFEFA" data-text-role="key">Map  ·  键值对</text>
+      <path id="collection-and-map-interfaces-line-3" data-connector="true" d="M82 63V82" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M82 82m-5 -6 5 6 5 -6" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <rect id="collection-and-map-interfaces-box-4" data-node="true" x="20" y="86" width="125" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="82.5" y="109.95" text-anchor="middle" font-size="17" font-weight="620" fill="#315570">List</text>
+      <path id="collection-and-map-interfaces-line-5" data-connector="true" d="M223 63V82" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M223 82m-5 -6 5 6 5 -6" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <rect id="collection-and-map-interfaces-box-6" data-node="true" x="161" y="86" width="125" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="223.5" y="109.95" text-anchor="middle" font-size="17" font-weight="620" fill="#315570">Queue</text>
+      <path id="collection-and-map-interfaces-line-7" data-connector="true" d="M364 63V82" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M364 82m-5 -6 5 6 5 -6" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <rect id="collection-and-map-interfaces-box-8" data-node="true" x="302" y="86" width="125" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="364.5" y="109.95" text-anchor="middle" font-size="17" font-weight="620" fill="#315570">Set</text>
+      <path id="collection-and-map-interfaces-line-9" data-connector="true" d="M223 125V142" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M223 142m-5 -6 5 6 5 -6" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <rect id="collection-and-map-interfaces-box-10" data-node="true" x="161" y="146" width="125" height="32" rx="7" fill="#E3ECF2"/>
+      <text x="223.5" y="167.6" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">Deque</text>
+    </g>
+    <g id="collection-and-map-interfaces-implementations">
+      <path d="M20 195H592" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <rect data-node="false" x="257" y="182" width="100" height="24" rx="3" fill="#FAF9F6"/>
+      <text x="307" y="200" text-anchor="middle" font-size="15" font-weight="550" fill="#535957">常见实现类</text>
+      <text x="82" y="227" text-anchor="middle" font-size="15" font-weight="520" fill="#232A2B">ArrayList</text>
+      <text x="223" y="227" text-anchor="middle" font-size="15" font-weight="520" fill="#232A2B">ArrayDeque</text>
+      <text x="364" y="221" text-anchor="middle" font-size="15" font-weight="520" fill="#232A2B">HashSet</text>
+      <text x="364" y="246" text-anchor="middle" font-size="15" font-weight="520" fill="#232A2B">TreeSet</text>
+      <text x="364" y="271" text-anchor="middle" font-size="15" font-weight="520" fill="#232A2B">LinkedHashSet</text>
+      <text x="525" y="221" text-anchor="middle" font-size="15" font-weight="520" fill="#232A2B">HashMap</text>
+      <text x="525" y="246" text-anchor="middle" font-size="15" font-weight="520" fill="#232A2B">TreeMap</text>
+      <text x="525" y="271" text-anchor="middle" font-size="15" font-weight="520" fill="#232A2B">LinkedHashMap</text>
+      <text x="525" y="296" text-anchor="middle" font-size="15" font-weight="520" fill="#232A2B">Hashtable</text>
+      <path d="M443 16V299" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <path d="M293 208V299" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <rect data-node="false" x="20" y="241" width="266" height="60" rx="8" fill="#F9E8C9"/>
+      <text x="153" y="265" text-anchor="middle" font-size="18" font-weight="630" fill="#915000" data-text-role="key">LinkedList</text>
+      <text x="153" y="288" text-anchor="middle" font-size="15" font-weight="550" fill="#915000">同时实现 List 和 Deque</text>
+      <text x="526" y="108" text-anchor="middle" font-size="16" font-weight="500" fill="#196348">按键访问</text>
+      <text x="526" y="136" text-anchor="middle" font-size="15" font-weight="500" fill="#535957">一个键对应</text>
+      <text x="526" y="159" text-anchor="middle" font-size="15" font-weight="500" fill="#535957">一个值</text>
+      <text x="82" y="160" text-anchor="middle" font-size="15" font-weight="500" fill="#535957">有序可重复</text>
+      <text x="364" y="160" text-anchor="middle" font-size="15" font-weight="500" fill="#535957">元素不重复</text>
+    </g>
+  </g>
+  </svg>

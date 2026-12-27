@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="431" viewBox="0 0 590 431" role="img" lang="zh-CN" aria-labelledby="parent-cookie-login-title parent-cookie-login-desc">
+  <title id="parent-cookie-login-title">旧方案如何让子域共享登录标识？</title>
+  <desc id="parent-cookie-login-desc">旧方案由认证中心设置父域 Cookie，浏览器访问匹配子域时带上同一标识。旧方案依赖共享父域 Cookie，所有匹配的子域都会收到同一凭据。</desc>
+  <rect width="590" height="431" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="parent-cookie-login-participants">
+      <rect x="16" y="15" width="124" height="37" rx="7" fill="#E3ECF2"/>
+      <text x="78" y="39" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">浏览器</text>
+      <path d="M78 53V367" fill="none" stroke="#BDBEB7" stroke-width="1.3" stroke-dasharray="4 5"/>
+      <rect x="233" y="15" width="124" height="37" rx="7" fill="#E3ECF2"/>
+      <text x="295" y="39" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">业务子域</text>
+      <path d="M295 53V367" fill="none" stroke="#BDBEB7" stroke-width="1.3" stroke-dasharray="4 5"/>
+      <rect x="450" y="15" width="124" height="37" rx="7" fill="#DEF0E6"/>
+      <text x="512" y="39" text-anchor="middle" font-size="16" font-weight="620" fill="#196348">认证中心</text>
+      <path d="M512 53V367" fill="none" stroke="#BDBEB7" stroke-width="1.3" stroke-dasharray="4 5"/>
+    </g>
+    <g id="parent-cookie-login-step-1">
+      <path d="M78 89H295" fill="none" stroke="#315570" stroke-width="1.6"/>
+      <path d="M288 84L295 89l-7 5" fill="none" stroke="#315570" stroke-width="1.9"/>
+      <text x="186" y="81" text-anchor="middle" font-size="15" font-weight="500" fill="#315570">首次访问，无登录标识</text>
+    </g>
+    <g id="parent-cookie-login-step-2">
+      <path d="M295 127H78" fill="none" stroke="#535957" stroke-width="1.6" stroke-dasharray="4 5"/>
+      <path d="M85 122L78 127l7 5" fill="none" stroke="#535957" stroke-width="1.9"/>
+      <text x="186" y="119" text-anchor="middle" font-size="15" font-weight="500" fill="#535957">跳转到认证中心</text>
+    </g>
+    <g id="parent-cookie-login-step-3">
+      <rect x="148" y="140" width="294" height="22" rx="0" fill="#FAF9F6"/>
+      <path d="M78 165H512" fill="none" stroke="#315570" stroke-width="1.6"/>
+      <path d="M505 160L512 165l-7 5" fill="none" stroke="#315570" stroke-width="1.9"/>
+      <text x="295" y="157" text-anchor="middle" font-size="15" font-weight="500" fill="#315570">用户登录</text>
+    </g>
+    <g id="parent-cookie-login-step-4">
+      <rect x="445" y="177" width="134" height="31" rx="7" fill="#E3ECF2"/>
+      <text x="512" y="198" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">保存登录信息</text>
+    </g>
+    <g id="parent-cookie-login-step-5">
+      <rect x="148" y="216" width="294" height="22" rx="0" fill="#FAF9F6"/>
+      <path d="M512 241H78" fill="none" stroke="#535957" stroke-width="1.6" stroke-dasharray="4 5"/>
+      <path d="M85 236L78 241l7 5" fill="none" stroke="#535957" stroke-width="1.9"/>
+      <text x="295" y="233" text-anchor="middle" font-size="15" font-weight="500" fill="#535957">设置父域 Cookie，返回业务站</text>
+    </g>
+    <g id="parent-cookie-login-step-6">
+      <path d="M78 279H295" fill="none" stroke="#315570" stroke-width="1.6"/>
+      <path d="M288 274L295 279l-7 5" fill="none" stroke="#315570" stroke-width="1.9"/>
+      <text x="186" y="271" text-anchor="middle" font-size="15" font-weight="500" fill="#315570">自动带上 AuthToken</text>
+    </g>
+    <g id="parent-cookie-login-step-7">
+      <path d="M295 317H512" fill="none" stroke="#315570" stroke-width="1.6"/>
+      <path d="M505 312L512 317l-7 5" fill="none" stroke="#315570" stroke-width="1.9"/>
+      <text x="403" y="309" text-anchor="middle" font-size="15" font-weight="500" fill="#315570">查询登录状态</text>
+    </g>
+    <g id="parent-cookie-login-step-8">
+      <path d="M512 355H295" fill="none" stroke="#535957" stroke-width="1.6" stroke-dasharray="4 5"/>
+      <path d="M302 350L295 355l7 5" fill="none" stroke="#535957" stroke-width="1.9"/>
+      <text x="403" y="347" text-anchor="middle" font-size="15" font-weight="500" fill="#535957">返回用户信息</text>
+    </g>
+    <g id="parent-cookie-login-result">
+      <path d="M20 379H570" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="20" y="411" text-anchor="start" font-size="16" font-weight="570" fill="#535957">旧方案依赖共享父域 Cookie，所有匹配的子域都会收到同一凭据。</text>
+    </g>
+  </g>
+  </svg>

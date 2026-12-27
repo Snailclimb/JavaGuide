@@ -62,11 +62,11 @@ head:
 
 - [2026 最新版 Java 后端面试重点总结](./key-points-of-interview.md)：梳理 Java 基础、集合、并发、MySQL、Redis、Spring、JVM 和项目经验等高频重点。
 - [2026 最新 Java 面试 + 后端面试 PDF 资料](./pdf-interview-javaguide.md)：整理 JavaGuide 后端面试 PDF 资料，适合集中复习和离线查阅。
-- [常见面试题自测](./self-test-of-common-interview-questions.md)：按面试提问方式整理高频问题，适合面前自查掌握程度。
+- [常见面试题自测](./self-test-of-common-interview-questions.md) 提供 7 道带追问的练习题。先自己回答，再展开参考答案。
 
 ### 面经复盘与临场状态
 
-- [优质面经汇总](./interview-experience.md)：通过真实面经理解不同公司、不同轮次的提问方式和复盘方法。
+- [优质面经汇总](./interview-experience.md) 收录实习、校招和社招经验，用缓存一致性问题示范面试后怎么复盘。
 - [面试太紧张怎么办？](./how-to-handle-interview-nerves.md)：从心态调整、准备方式、模拟面试和面后复盘降低临场焦虑。
 
 ## 高频问题

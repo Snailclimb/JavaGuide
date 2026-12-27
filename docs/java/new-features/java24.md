@@ -133,7 +133,9 @@ ScopedValue.where(V, <value>)
 
 优化了虚拟线程与 `synchronized` 的工作机制。 虚拟线程在 `synchronized` 方法和代码块中阻塞时，通常能够释放其占用的操作系统线程（平台线程），避免了对平台线程的长时间占用，从而提升应用程序的并发能力。 这种机制避免了“固定 (Pinning)”——即虚拟线程长时间占用平台线程，阻止其服务于其他虚拟线程的情况。
 
-现有的使用 `synchronized` 的 Java 代码无需修改即可受益于虚拟线程的扩展能力。 例如，一个 I/O 密集型的应用程序，如果使用传统的平台线程，可能会因为线程阻塞而导致并发能力下降。 而使用虚拟线程，即使在 `synchronized` 块中发生阻塞，也不会固定平台线程，从而允许平台线程继续服务于其他虚拟线程，提高整体的并发性能。
+例如，虚拟线程 A 持有 `synchronized` 锁，正在等待支持卸载的网络读取。从 JDK 24 起，单纯持有这把锁不会再固定载体线程。A 可以卸载并继续持有锁，载体线程可以去运行不需要这把锁的 B。调用本地方法等情况仍可能导致固定。
+
+![在 synchronized 内等待网络读取时，JDK 21 至 23 的虚拟线程 A 可能固定载体，JDK 24 起 A 通常可卸载，载体可运行不争用该锁的 B](../concurrent/images/virtual-thread/virtual-thread-unmount.svg)
 
 ## JEP 493: Linking Run-Time Images Without JMOD Files（在没有 JMOD 文件的情况下链接运行时镜像）
 

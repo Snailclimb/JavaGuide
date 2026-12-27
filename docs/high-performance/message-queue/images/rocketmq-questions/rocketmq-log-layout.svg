@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="586" height="312" viewBox="0 0 586 312" lang="zh-CN" role="img" aria-labelledby="rocketmq-log-layout-title rocketmq-log-layout-desc">
+  <title id="rocketmq-log-layout-title">不同队列的消息分别存在哪里？</title>
+  <desc id="rocketmq-log-layout-desc">订单与支付队列各自维护 ConsumeQueue 索引，在同一 Broker 中按物理偏移量定位共享 CommitLog 内交错存放的消息。</desc>
+  <rect width="586" height="312" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="rocketmq-log-layout-heading">
+      <text x="20" y="32" font-size="18" font-weight="650" fill="#232A2B" text-anchor="start">RocketMQ · 一个 Broker</text>
+      <text x="566" y="31" font-size="15" font-weight="500" fill="#535957" text-anchor="end">两个 Topic 各有一个队列</text>
+      <path d="M20 48H566" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="rocketmq-log-layout-shared-log">
+      <text x="17" y="170" font-size="16" font-weight="650" fill="#232A2B" text-anchor="start">CommitLog</text>
+      <text x="17" y="195" font-size="15" font-weight="500" fill="#535957" text-anchor="start">物理偏移量</text>
+      <rect x="122" y="151" width="110" height="55" rx="3" fill="#E3ECF2"/>
+      <text x="177" y="172" font-size="16" font-weight="640" fill="#315570" text-anchor="middle">订单 A</text>
+      <text x="177" y="195" font-size="16" font-weight="570" fill="#315570" text-anchor="middle" font-family="Menlo, Consolas, monospace">0 B</text>
+      <rect x="236" y="151" width="110" height="55" rx="3" fill="#EDE7F5"/>
+      <text x="291" y="172" font-size="16" font-weight="640" fill="#68568A" text-anchor="middle">支付 B</text>
+      <text x="291" y="195" font-size="16" font-weight="570" fill="#68568A" text-anchor="middle" font-family="Menlo, Consolas, monospace">200 B</text>
+      <rect x="350" y="151" width="110" height="55" rx="3" fill="#E3ECF2"/>
+      <text x="405" y="172" font-size="16" font-weight="640" fill="#315570" text-anchor="middle" data-text-role="key">订单 C</text>
+      <text x="405" y="195" font-size="16" font-weight="570" fill="#315570" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">400 B</text>
+      <rect x="464" y="151" width="110" height="55" rx="3" fill="#EDE7F5"/>
+      <text x="519" y="172" font-size="16" font-weight="640" fill="#68568A" text-anchor="middle">支付 D</text>
+      <text x="519" y="195" font-size="16" font-weight="570" fill="#68568A" text-anchor="middle" font-family="Menlo, Consolas, monospace">560 B</text>
+    </g>
+    <g id="rocketmq-log-layout-order-index">
+      <text x="20" y="77" font-size="16" font-weight="620" fill="#315570" text-anchor="start">ConsumeQueue · 订单 Q0</text>
+      <rect x="83" y="89" width="188" height="35" rx="7" fill="#E3ECF2"/>
+      <text x="177.0" y="111.5" font-size="16" font-weight="600" fill="#315570" text-anchor="middle">序号 0  ·  offset 0</text>
+      <path d="M177 127L177 148" fill="none" stroke="#315570" stroke-width="1.8" data-connector="true"/>
+      <path d="M172.4 141.4L177 148 181.6 141.4" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <rect x="311" y="89" width="188" height="35" rx="7" fill="#E3ECF2"/>
+      <text x="405.0" y="111.5" font-size="16" font-weight="600" fill="#315570" text-anchor="middle">序号 1  ·  offset 400</text>
+      <path d="M405 127L405 148" fill="none" stroke="#315570" stroke-width="1.8" data-connector="true"/>
+      <path d="M400.4 141.4L405 148 409.6 141.4" fill="none" stroke="#315570" stroke-width="1.8"/>
+    </g>
+    <g id="rocketmq-log-layout-payment-index">
+      <rect x="168" y="233" width="178" height="35" rx="7" fill="#EDE7F5"/>
+      <text x="257.0" y="255.5" font-size="16" font-weight="600" fill="#68568A" text-anchor="middle">序号 0  ·  offset 200</text>
+      <path d="M291 230L291 209" fill="none" stroke="#68568A" stroke-width="1.8" data-connector="true"/>
+      <path d="M295.6 215.6L291 209 286.4 215.6" fill="none" stroke="#68568A" stroke-width="1.8"/>
+      <rect x="396" y="233" width="178" height="35" rx="7" fill="#EDE7F5"/>
+      <text x="485.0" y="255.5" font-size="16" font-weight="600" fill="#68568A" text-anchor="middle">序号 1  ·  offset 560</text>
+      <path d="M519 230L519 209" fill="none" stroke="#68568A" stroke-width="1.8" data-connector="true"/>
+      <path d="M523.6 215.6L519 209 514.4 215.6" fill="none" stroke="#68568A" stroke-width="1.8"/>
+      <text x="565" y="295" font-size="16" font-weight="620" fill="#68568A" text-anchor="end">ConsumeQueue · 支付 Q0</text>
+    </g>
+  </g>
+</svg>

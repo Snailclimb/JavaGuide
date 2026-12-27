@@ -56,9 +56,9 @@ MySQL binlog（binary log，即二进制日志文件）主要记录了 MySQL 数
 
 下面为了中文阅读仍然使用“主库/从库”。MySQL 8.0 起官方逐步用 Source/Replica 替代 master/slave：8.0.22 开始推荐 `START REPLICA` 等别名，8.0.23 开始推荐 `CHANGE REPLICATION SOURCE TO` 等新命令；MySQL 8.4 已移除 `START SLAVE`、`CHANGE MASTER TO` 等旧 SQL 语句。新脚本和监控项应尽量使用新命名，例如 `SHOW REPLICA STATUS`、`replica_parallel_workers`、`rpl_semi_sync_source_wait_point`。
 
-更具体和详细的过程是这个样子的（图片来自于：[《MySQL Master-Slave Replication on the Same Machine》](https://www.toptal.com/mysql/mysql-master-slave-replication-tutorial)）：
+从库发起请求，主库向从库发送日志事件（参考 [《MySQL Master-Slave Replication on the Same Machine》](https://www.toptal.com/mysql/mysql-master-slave-replication-tutorial)）。
 
-![MySQL主从复制](https://oss.javaguide.cn/java-guide-blog/78816271d3ab52424bfd5ad3086c1a0f.png)
+![从库请求主库的 binlog 事件，主库的 dump 线程发送事件。从库接收线程写入 relay log，再由回放线程应用到本地](./images/read-and-write-separation-and-library-subtable/mysql-replica-events.svg)
 
 1. 主库将数据库中数据的变化写入到 binlog。
 2. 从库连接主库，请求 binlog 中的更新事件。
@@ -114,6 +114,10 @@ try (HintManager hintManager = HintManager.getInstance()) {
 如果使用 GTID，也可以在写成功后拿到本次事务对应的 GTID，再在从库上调用 `WAIT_FOR_EXECUTED_GTID_SET(gtid_set, timeout)` 等待从库应用到该位点后再读。类似地，`SOURCE_POS_WAIT()` 可以等待副本读并应用到指定 binlog 位置。
 
 这种方式可以实现“读指定从库前先等它追上”，但会增加读延迟和实现复杂度，不适合所有高频请求。高并发核心链路更常见的做法仍然是：写后短时间内读主库，或者按 session/user 做 read-your-writes 路由。
+
+以支付成功后查询订单为例。从库收到日志时，订单状态可能还没变。要等从库执行完这笔事务，再发起新的快照读，才能看到这次更新。
+
+![从库收到日志但尚未应用时，主库的订单已支付，从库仍显示未支付，等目标 GTID 执行成功后再查才能看到这次更新](./images/read-and-write-separation-and-library-subtable/replica-read-window.svg)
 
 #### 总结
 
@@ -289,6 +293,10 @@ table_index = slot % table_count
 这里容易写错的是 `db_index`：`slot` 先除以每个库里的表数量，才能得到库编号；再对表数量取模，得到表编号。
 
 只按 `buyer_id` 分片还不够。通过 `order_id` 查询时，常见做法有两种：维护一张 `order_id -> buyer_route` 的路由表，或者把 `buyer_route` 写入订单 ID 的固定位置。前者多一次查询和一份存储，后者要求订单 ID 生成规则提前设计好位数。
+
+换成前面提到的逻辑分片方案，假设共有 512 个逻辑分片，分片 `037` 当前映射到物理库 `DB 2`。如果 `hash(buyer_id) = 549`，那么 `549 % 512 = 37`。生成订单号 `A-037-826` 时把分片号写在中间三位。以后即使只有订单号，也能提取 `037`，再查映射找到 `DB 2`。
+
+![买家 ID 的哈希值对 512 取模，或从订单号提取 buyer_route，都得到逻辑分片 037，再查映射定位到物理库 DB 2](./images/read-and-write-separation-and-library-subtable/order-buyer-shard-routing.svg)
 
 商家维度也要单独处理。B2C 场景下，商家和买家通常是多对多关系，不能靠把买家路由写进订单 ID 来解决商家查询。商家后台如果是低频查询，可以限制时间范围并交给 Elasticsearch、ClickHouse 或宽表；如果是高频核心链路，通常要建一张按 `seller_id` 分片的商家订单索引表，或者冗余一份商家订单读模型。
 

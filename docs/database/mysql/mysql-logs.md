@@ -119,20 +119,18 @@ MySQL 中数据是以页为单位，你查询一条记录，会从硬盘把一�
 
 在这个**日志文件组**中还有两个重要的属性，分别是 `write pos、checkpoint`
 
-- **write pos** 是当前记录的位置，一边写一边后移
-- **checkpoint** 是当前要擦除的位置，也是往后推移
+- **write pos** 指向下一次写入的位置。
+- **checkpoint** 标记崩溃恢复仍需保留的最早日志位置。
 
-每次刷盘 redo log 记录到**日志文件组**中，`write pos` 位置就会后移更新。
+写入 redo log 时，`write pos` 向前移动。随着相关脏页写回磁盘，InnoDB 可以推进 `checkpoint`，让旧日志占用的空间重新可用。
 
-每次 MySQL 加载**日志文件组**恢复数据时，会清空加载过的 redo log 记录，并把 `checkpoint` 后移更新。
+沿写入方向，从 `write pos` 到 `checkpoint` 的空闲区可以写入新日志。
 
-`write pos` 和 `checkpoint` 之间的还空着的部分可以用来写入新的 redo log 记录。
+![沿顺时针方向，从 write pos 到 checkpoint 是可复用空间，从 checkpoint 到 write pos 的日志仍需保留](./images/mysql-logs/redo-ring-free-space.svg)
 
-![](https://oss.javaguide.cn/github/javaguide/11.png)
+如果 `write pos` 追上 `checkpoint`，说明可用空间已经耗尽。此时需要等待相关脏页落盘、检查点向前推进，才能继续写入。
 
-如果 `write pos` 追上 `checkpoint` ，表示**日志文件组**满了，这时候不能再写入新的 redo log 记录，MySQL 得停下来，清空一些记录，把 `checkpoint` 推进一下。
-
-![](https://oss.javaguide.cn/github/javaguide/12.png)
+![脏页落盘后 checkpoint 向前推进，原检查点与新检查点之间的日志区间可以复用，write pos 才能继续写入](./images/mysql-logs/redo-checkpoint-advance.svg)
 
 注意从 MySQL 8.0.30 开始，日志文件组有了些许变化：
 
@@ -311,15 +309,15 @@ binlog（归档日志）保证了 MySQL 集群架构的数据一致性。
 
 ![](https://oss.javaguide.cn/github/javaguide/04-20220305234956774.png)
 
-使用**两阶段提交**后，写入 binlog 时发生异常也不会有影响，因为 MySQL 根据 redo log 日志恢复数据时，发现 redo log 还处于`prepare`阶段，并且没有对应 binlog 日志，就会回滚该事务。
+如果写 binlog 时宕机，恢复时发现事务仍处于 `prepare` 阶段，且在 binlog 中找不到对应的完整事务记录，MySQL 就会回滚该事务。
 
-![](https://oss.javaguide.cn/github/javaguide/05-20220305234937243.png)
+![事务 42 在崩溃后仍处于 prepare 状态，binlog 中找不到完整的对应事务记录，恢复时回滚](./images/mysql-logs/recover-rollback.svg)
 
-再看一个场景，redo log 设置`commit`阶段发生异常，那会不会回滚事务呢？
+如果 binlog 已经写完整，redo log 还没记下 `commit` 就宕机，恢复时也会回滚吗？
 
-![](https://oss.javaguide.cn/github/javaguide/06-20220305234907651.png)
+![事务 42 在崩溃后仍处于 prepare 状态，binlog 中有完整的对应事务记录，恢复时提交](./images/mysql-logs/recover-commit.svg)
 
-并不会回滚事务，它会执行上图框住的逻辑，虽然 redo log 是处于`prepare`阶段，但是能通过事务`id`找到对应的 binlog 日志，所以 MySQL 认为是完整的，就会提交事务恢复数据。
+这种情况下会提交事务。虽然 redo log 仍处于 `prepare` 阶段，但恢复时可以通过 XID 在 binlog 中找到对应的完整事务记录。
 
 ## undo log
 

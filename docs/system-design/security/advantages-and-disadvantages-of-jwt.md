@@ -145,6 +145,10 @@ JWT 认证的话，我们应该如何解决续签问题呢？查阅了很多资�
 
 客户端登录后，每次访问携带 access token。access token 过期后，客户端通过受保护的 refresh token 换取新的 access token。浏览器应用不应默认把 refresh token 放进 `localStorage`，可以通过 BFF 或受保护的 Cookie 降低令牌被脚本直接读取的风险。
 
+以 OAuth 2.0 为例，假设访问令牌已过期，刷新令牌仍然有效。客户端把刷新令牌发给授权服务的令牌端点，拿到新的访问令牌后再重试资源请求。
+
+![客户端将刷新令牌发往授权服务的令牌端点，得到新访问令牌后再请求资源服务](./images/advantages-and-disadvantages-of-jwt/access-refresh-token-routing.svg)
+
 这种方案的不足是：
 
 - 需要客户端来配合；

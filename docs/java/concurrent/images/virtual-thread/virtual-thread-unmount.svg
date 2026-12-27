@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="588" height="265" viewBox="0 0 588 265" role="img" lang="zh-CN" aria-labelledby="virtual-thread-unmount-title virtual-thread-unmount-desc">
+  <title id="virtual-thread-unmount-title">synchronized 内的阻塞网络读取会占住载体线程吗？</title>
+  <desc id="virtual-thread-unmount-desc">虚拟线程 A 在 synchronized 内持锁等待支持卸载的网络读取。JDK 21 至 23 中，A 会固定载体。JDK 24 起，仅持有监视器通常不再阻止卸载，载体可以运行不争用此锁的 B。</desc>
+  <rect width="588" height="265" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="virtual-thread-unmount-context">
+      <text x="18" y="31" font-size="17" text-anchor="start" font-weight="620" fill="#232A2B">虚拟线程 A 在 synchronized 内等待读取</text>
+      <text x="570" y="31" font-size="15" text-anchor="end" font-weight="470" fill="#535957">B 不争用这把锁</text>
+      <path d="M18 47H570" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+    </g>
+    <g id="virtual-thread-unmount-window">
+      <text x="18" y="79" font-size="15" text-anchor="start" font-weight="540" fill="#535957">网络读取</text>
+      <path d="M126 74H564m-6 -4 6 4-6 4" stroke="#535957" stroke-width="1.4" fill="none"/>
+      <circle cx="203" cy="74" r="4.2" fill="#315570"/>
+      <path d="M203 79V220" stroke="#D8D9D1" stroke-width="1.3" fill="none" stroke-dasharray="4 4"/>
+      <text x="203" y="99" font-size="15" text-anchor="middle" font-weight="560" fill="#315570">开始阻塞</text>
+      <circle cx="450" cy="74" r="4.2" fill="#315570"/>
+      <path d="M450 79V220" stroke="#D8D9D1" stroke-width="1.3" fill="none" stroke-dasharray="4 4"/>
+      <text x="450" y="99" font-size="15" text-anchor="middle" font-weight="560" fill="#315570">数据就绪</text>
+    </g>
+    <g id="virtual-thread-unmount-before">
+      <text x="18" y="133" font-size="16" text-anchor="start" font-weight="620" fill="#232A2B">JDK 21–23</text>
+      <text x="18" y="154" font-size="15" text-anchor="start" font-weight="470" fill="#535957">载体线程</text>
+      <rect id="virtual-thread-unmount-start-137" data-node="true" x="121" y="113" width="80" height="48" rx="7" fill="#E3ECF2"/>
+      <text x="161" y="143" font-size="16" text-anchor="middle" font-weight="590" fill="#315570">运行 A</text>
+      <rect id="virtual-thread-unmount-wait-137" data-node="true" x="204" y="113" width="245" height="48" rx="7" fill="#F8E8C8"/>
+      <text x="326" y="133" font-size="15" text-anchor="middle" font-weight="530" fill="#88500C">A 固定在载体上</text>
+      <text x="326" y="155" font-size="17" text-anchor="middle" font-weight="640" fill="#88500C" data-text-role="key">该载体无法运行 B</text>
+      <rect id="virtual-thread-unmount-after-137" data-node="true" x="452" y="113" width="117" height="48" rx="7" fill="#E3ECF2"/>
+      <text x="510" y="143" font-size="16" text-anchor="middle" font-weight="550" fill="#315570">A 继续执行</text>
+    </g>
+    <g id="virtual-thread-unmount-after">
+      <text x="18" y="194" font-size="16" text-anchor="start" font-weight="620" fill="#232A2B">JDK 24 起</text>
+      <text x="18" y="215" font-size="15" text-anchor="start" font-weight="470" fill="#535957">载体线程</text>
+      <rect id="virtual-thread-unmount-start-198" data-node="true" x="121" y="174" width="80" height="48" rx="7" fill="#E3ECF2"/>
+      <text x="161" y="204" font-size="16" text-anchor="middle" font-weight="590" fill="#315570">运行 A</text>
+      <rect id="virtual-thread-unmount-wait-198" data-node="true" x="204" y="174" width="245" height="48" rx="7" fill="#DEF0E6"/>
+      <text x="326" y="194" font-size="15" text-anchor="middle" font-weight="530" fill="#196348">A 可卸载，仍持锁</text>
+      <text x="326" y="216" font-size="17" text-anchor="middle" font-weight="640" fill="#196348" data-text-role="key">该载体可运行 B</text>
+      <rect id="virtual-thread-unmount-after-198" data-node="true" x="452" y="174" width="117" height="48" rx="7" fill="#E3ECF2"/>
+      <text x="510" y="204" font-size="16" text-anchor="middle" font-weight="550" fill="#315570">A 可重新挂载</text>
+    </g>
+    <g id="virtual-thread-unmount-limit">
+      <text x="18" y="249" font-size="15" text-anchor="start" font-weight="480" fill="#535957">假设网络 I/O 支持卸载，且没有 native 调用等其他固定原因。</text>
+    </g>
+  </g>
+</svg>

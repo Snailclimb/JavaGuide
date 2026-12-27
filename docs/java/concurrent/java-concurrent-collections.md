@@ -28,11 +28,11 @@ JDK 提供的这些容器大部分在 `java.util.concurrent` 包中。
 
 ![Java7 ConcurrentHashMap 存储结构](https://oss.javaguide.cn/github/javaguide/java/collection/java7_concurrenthashmap.png)
 
-到了 JDK1.8 的时候，`ConcurrentHashMap` 取消了 `Segment` 分段锁，采用 `Node + CAS + synchronized` 来保证并发安全。数据结构跟 `HashMap` 1.8 的结构类似，数组+链表/红黑二叉树。Java 8 在链表长度超过一定阈值（8）时将链表（寻址时间复杂度为 O(N)）转换为红黑树（寻址时间复杂度为 O(log(N))）。
+JDK 8 的 `ConcurrentHashMap` 取消了 `Segment` 分段锁，采用 `Node + CAS + synchronized` 保证并发安全。插入新键时，如果桶内已有至少 8 个链表节点，就会尝试树化。此时若数组长度小于 64，优先尝试扩容。
 
 Java 8 中，更新操作的锁粒度更细：需要加锁时，`synchronized` 锁定的是对应桶的首节点，不同桶上的更新通常可以并发进行。读取操作一般不需要加锁，也可以与更新操作并发进行。
 
-![Java8 ConcurrentHashMap 存储结构](https://oss.javaguide.cn/github/javaguide/java/collection/java8_concurrenthashmap.png)
+![未扩容时，空桶用 CAS 安装首节点，非空桶锁住桶头并复核，再更新链表或由 TreeBin 操作红黑树](https://oss.javaguide.cn/github/javaguide/java/collection/concurrent-map-write-bins.svg)
 
 关于 `ConcurrentHashMap` 的详细介绍，请看我写的这篇文章：[`ConcurrentHashMap` 源码分析](./../collection/concurrent-hash-map-source-code.md)。
 
@@ -49,6 +49,8 @@ JDK1.5 引入了 `Java.util.concurrent`（JUC）包，其中提供了很多线�
 `CopyOnWriteArrayList` 线程安全的核心在于其采用了 **写时复制（Copy-On-Write）** 的策略，从 `CopyOnWriteArrayList` 的名字就能看出了。
 
 当需要修改（`add`，`set`、`remove` 等操作） `CopyOnWriteArrayList` 的内容时，不会直接修改原数组，而是会先创建底层数组的副本，对副本数组进行修改，修改完之后再将修改后的数组赋值回去，这样就可以保证写操作不会影响读操作了。
+
+![写入 C 后列表指向新数组，旧迭代器仍然读取只含 A 和 B 的数组](https://oss.javaguide.cn/github/javaguide/java/collection/cow-iterator-snapshots.svg)
 
 关于 `CopyOnWriteArrayList` 的详细介绍，请看我写的这篇文章：[`CopyOnWriteArrayList` 源码分析](./../collection/copyonwritearraylist-source-code.md)。
 

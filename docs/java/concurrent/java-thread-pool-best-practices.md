@@ -100,6 +100,10 @@ $$
 
 队列主要用来吸收短时间的流量波动，不适合长期保存来不及处理的任务。队列过小，轻微抖动就可能触发拒绝；队列过大，任务虽然被接收了，却可能在真正执行前已经超过业务超时时间，还会占用大量堆内存。
 
+假设始终只有两个工作线程。把队列容量从 2 调到 4，队列就能多容纳两个等待中的任务，但同时执行的任务仍然只有两个。
+
+![队列容量从 2 增加到 4，工作线程仍然只能同时执行两个任务](https://oss.javaguide.cn/projects/shared/worker-count-vs-queue-length.webp)
+
 可以先用突发流量估算需要的缓冲量。$\lambda_{in}$ 表示任务进入速率，$\lambda_{out}$ 表示完成速率，$\Delta t$ 表示突发持续时间：
 
 $$
@@ -123,7 +127,11 @@ $$
 
 不少 I/O 任务最终会访问数据库、Redis 或外部接口。线程池可以让更多任务同时发起调用，却不会增加下游的处理能力。
 
-假设订单服务部署了 4 个实例，每个实例给某项数据库任务配置 40 个线程，理论上可能同时产生 160 个数据库请求。数据库连接池每个实例只有 20 个连接时，大量线程会阻塞在获取连接的位置；数据库本身只能稳定承受 80 个并发查询时，即便继续扩大连接池，也可能把压力转移到数据库。
+假设订单服务部署了 4 个实例，每个实例有 40 个工作线程，连接池上限为 20。高峰时，40 个线程同时申请连接，每个任务需要一个连接。即使连接池只供这批任务使用，每个实例也有 20 个线程要等其他任务归还连接。
+
+![每个实例的 40 个线程争用 20 个数据库连接，满载时 20 个线程等待，4 个实例共用最多 80 个连接](https://oss.javaguide.cn/github/javaguide/java/concurrent/thread-pool-database-connections.webp)
+
+4 个实例加起来最多占用 80 个连接。如果数据库只能稳定承受 80 个并发查询，调大连接池就可能把压力转移到数据库。
 
 配置时要从整条调用链分配并发预算：
 
@@ -195,6 +203,8 @@ try {
 }
 ```
 
+![等待 200 毫秒超时后，即使调用 cancel 尝试中断，工作线程仍可能在等待远程响应](./images/java-thread-pool-best-practices/future-timeout-interrupt.svg)
+
 这段代码还不够替代网络超时。HTTP、数据库和 Redis 客户端仍要配置连接、读取和总调用超时，否则线程可能一直卡在不响应中断的底层操作里。
 
 任务代码收到 `InterruptedException` 后，一般要结束当前工作；如果无法在当前层结束，应恢复中断标记，让上层继续处理：
@@ -212,7 +222,9 @@ try {
 
 ## 异步任务的异常为什么容易丢？
 
-通过 `execute()` 提交的 `Runnable` 抛出未捕获异常时，工作线程会异常结束，可以由线程的 `UncaughtExceptionHandler` 记录。通过 `submit()` 提交时，任务通常被包装成 `FutureTask`，异常保存在返回的 `Future` 中；调用方既不保存 `Future`，也不调用 `get()`，异常就可能没有业务日志。
+在 `ThreadPoolExecutor` 中，通过 `execute()` 提交的普通 `Runnable` 抛出未捕获异常时，JVM 会在工作线程因异常退出前调用该线程的 `UncaughtExceptionHandler`。通过 `submit()` 提交时，任务通常被包装成 `FutureTask`，异常保存在返回的 `Future` 中。工作线程可以继续执行其他任务，无需等待调用方执行 `get()`。如果调用方既不保存 `Future`，也不调用 `get()`，业务日志里就可能看不到这次异常。
+
+![普通任务抛出未捕获异常，execute 的工作线程退出，submit 让调用方通过 Future.get 获知异常](https://oss.javaguide.cn/github/javaguide/java/concurrent/thread-pool-task-exceptions.webp)
 
 `ThreadPoolExecutor.afterExecute()` 也有同样的区别。使用 `submit()` 时，传给 `afterExecute()` 的 `Throwable` 通常是 `null`，需要判断任务是否为已经完成的 `Future`，再通过 `get()` 取得异常。
 

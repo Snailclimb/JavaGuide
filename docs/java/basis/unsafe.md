@@ -219,6 +219,8 @@ Value at newAddr (full 8 bytes): 144680345659310337
 
 `DirectByteBuffer` 是 Java 用于实现堆外内存的一个重要类，通常用在通信过程中做缓冲池，如在 Netty、MINA 等 NIO 框架中应用广泛。`DirectByteBuffer` 对于堆外内存的创建、使用、销毁等逻辑均由 Unsafe 提供的堆外内存 API 来实现。
 
+![DirectByteBuffer 对象位于 Java 堆中，缓冲区数据存放在堆外内存](../jvm/images/memory-area/direct-byte-buffer.svg)
+
 **为什么要使用堆外内存？**
 
 - 对垃圾回收停顿的改善。由于堆外内存是直接受操作系统管理而不是 JVM，所以当我们使用堆外内存时，即可保持较小的堆内内存规模。从而在 GC 时减少回收停顿对于应用的影响。

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="594" height="299" viewBox="0 0 594 299" lang="zh-CN" role="img" aria-labelledby="selector-key-lifecycle-title selector-key-lifecycle-desc">
+  <title id="selector-key-lifecycle-title">从已选择集合中移除一个键，通道会被注销吗？</title>
+  <desc id="selector-key-lifecycle-desc">跟踪同一个 SelectionKey。先从已选择集合移除，再调用 cancel，此时键立即失效，但还在注册集合中。下一次选择操作处理取消请求，三个集合都不再包含这个键。</desc>
+  <rect width="594" height="299" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="selector-key-lifecycle-conditions">
+      <text x="18" y="29" font-size="17" fill="#232A2B" font-weight="600" text-anchor="start">Java NIO · 同一个 SelectionKey</text>
+      <text x="576" y="29" font-size="15" fill="#526362" text-anchor="end">按行依次操作</text>
+      <path d="M18 44L576 44" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+    </g>
+    <g id="selector-key-lifecycle-column-heads">
+      <text x="18" y="72" font-size="15" fill="#526362" font-weight="600" text-anchor="start">操作完成后</text>
+      <text x="235" y="72" font-size="15" fill="#526362" font-weight="600" font-family="Menlo, Consolas, monospace">keys()</text>
+      <text x="350" y="72" font-size="15" fill="#526362" font-weight="600" font-family="Menlo, Consolas, monospace">selectedKeys()</text>
+      <text x="466" y="72" font-size="15" fill="#526362" font-weight="600">待取消集合</text>
+      <text x="548" y="72" font-size="15" fill="#526362" font-weight="600">键状态</text>
+    </g>
+    <g id="selector-key-lifecycle-step-1">
+      <text x="18" y="106" font-size="16" fill="#232A2B" font-weight="600" text-anchor="start">注册通道</text>
+      <rect x="198" y="84" width="74" height="33" rx="6" fill="#D9EFE5" stroke="none"/>
+      <text x="235" y="106.26" font-size="16" fill="#176653" font-weight="600">在</text>
+      <text x="350" y="106" font-size="15" fill="#526362">不在</text>
+      <text x="466" y="106" font-size="15" fill="#526362">不在</text>
+      <rect x="517" y="84" width="62" height="33" rx="6" fill="#D9EFE5" stroke="none"/>
+      <text x="548" y="106.26" font-size="16" fill="#176653" font-weight="600">有效</text>
+      <path d="M18 120.5L576 120.5" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+    </g>
+    <g id="selector-key-lifecycle-step-2">
+      <text x="18" y="146" font-size="16" fill="#232A2B" font-weight="600" text-anchor="start">select() 选中该键</text>
+      <rect x="198" y="124" width="74" height="33" rx="6" fill="#D9EFE5" stroke="none"/>
+      <text x="235" y="146.26" font-size="16" fill="#176653" font-weight="600">在</text>
+      <rect x="294" y="124" width="112" height="33" rx="6" fill="#D9EFE5" stroke="none"/>
+      <text x="350" y="146.26" font-size="16" fill="#176653" font-weight="600">在</text>
+      <text x="466" y="146" font-size="15" fill="#526362">不在</text>
+      <rect x="517" y="124" width="62" height="33" rx="6" fill="#D9EFE5" stroke="none"/>
+      <text x="548" y="146.26" font-size="16" fill="#176653" font-weight="600">有效</text>
+      <path d="M18 160.5L576 160.5" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+    </g>
+    <g id="selector-key-lifecycle-step-3">
+      <text x="18" y="186" font-size="16" fill="#232A2B" font-weight="600" text-anchor="start">迭代器 remove()</text>
+      <rect x="198" y="164" width="74" height="33" rx="6" fill="#D9EFE5" stroke="none"/>
+      <text x="235" y="186.26" font-size="16" fill="#176653" font-weight="600" data-text-role="key">在</text>
+      <text x="350" y="186" font-size="15" fill="#526362">不在</text>
+      <text x="466" y="186" font-size="15" fill="#526362">不在</text>
+      <rect x="517" y="164" width="62" height="33" rx="6" fill="#D9EFE5" stroke="none"/>
+      <text x="548" y="186.26" font-size="16" fill="#176653" font-weight="600" data-text-role="key">有效</text>
+      <path d="M18 200.5L576 200.5" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+    </g>
+    <g id="selector-key-lifecycle-step-4">
+      <text x="18" y="226" font-size="16" fill="#232A2B" font-weight="600" text-anchor="start" font-family="Menlo, Consolas, monospace">key.cancel()</text>
+      <rect x="198" y="204" width="74" height="33" rx="6" fill="#D9EFE5" stroke="none"/>
+      <text x="235" y="226.26" font-size="16" fill="#176653" font-weight="600" data-text-role="key">在</text>
+      <text x="350" y="226" font-size="15" fill="#526362">不在</text>
+      <rect x="422" y="204" width="88" height="33" rx="6" fill="#F9EDD4" stroke="none"/>
+      <text x="466" y="226.26" font-size="16" fill="#8A5010" font-weight="600">在</text>
+      <rect x="517" y="204" width="62" height="33" rx="6" fill="#F7E1D9" stroke="none"/>
+      <text x="548" y="226.26" font-size="16" fill="#A34232" font-weight="600" data-text-role="key">无效</text>
+      <path d="M18 240.5L576 240.5" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+    </g>
+    <g id="selector-key-lifecycle-step-5">
+      <text x="18" y="266" font-size="16" fill="#232A2B" font-weight="600" text-anchor="start">下一次 selectNow()</text>
+      <text x="235" y="266" font-size="15" fill="#526362">不在</text>
+      <text x="350" y="266" font-size="15" fill="#526362">不在</text>
+      <text x="466" y="266" font-size="15" fill="#526362">不在</text>
+      <rect x="517" y="244" width="62" height="33" rx="6" fill="#F7E1D9" stroke="none"/>
+      <text x="548" y="266.26" font-size="16" fill="#A34232" font-weight="600">无效</text>
+    </g>
+  </g>
+</svg>

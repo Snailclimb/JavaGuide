@@ -36,6 +36,10 @@ head:
 - **RPO（Recovery Point Objective）**：最多能接受丢多久的数据？
 - **RTO（Recovery Time Objective）**：最多能接受多久恢复服务？
 
+RPO 和 RTO 都是业务设定的目标。图中假设上次备份是最后可恢复点。故障前可能丢失多长时间的数据，要对照 RPO。故障后实际用了多久恢复服务，要对照 RTO。如果可以继续回放 binlog，数据丢失窗口就从最近可恢复的时刻算起。
+
+![RPO 衡量故障前可容忍的数据丢失，RTO 衡量故障后可容忍的恢复时间](https://oss.javaguide.cn/github/javaguide/high-availability/redundancy-optimized-rto-rpo-timeline.png)
+
 如果业务能接受丢 1 天数据，每天一次全量备份也许够用。如果订单、支付、库存这类数据最多只能丢几分钟，只有全量备份不够，还要保留 binlog 做增量恢复。如果数据库有几百 GB，恢复 SQL 文件可能跑很久，RTO 又要求在 30 分钟内恢复，那就要认真考虑物理备份、备库预热、恢复演练和切换流程。
 
 一套常见组合是：
@@ -212,21 +216,22 @@ binlog 记录了会修改数据的事件，也是 MySQL 主从复制和按时间
 1. 凌晨 02:00 做了一次全量备份，dump 文件里记录了 `binlog.000120` 和位置 `154`。
 2. 上午 10:21 有人误删了 `order_item` 表的一批数据。
 3. 恢复时先导入 02:00 的全量备份。
-4. 再用 `mysqlbinlog` 回放 `binlog.000120` 及之后的日志，停止在误删语句之前。
+4. 从备份记录的位点开始，用 `mysqlbinlog` 按顺序回放完整事务，在包含误删操作的事务开始前停止。
 
-按时间恢复可以这样写：
+![导入全量备份，从 binlog.000120 的位置 154 回放，在误删事务开始前停止](./images/mysql-backup-and-restore/binlog-replay-boundary.svg)
+
+先按时间查看 10:21 前后的日志，找到误删操作所属的事务。下面的命令只用于检查日志。
 
 ```bash
-mysqlbinlog \
-  --start-position=154 \
-  --stop-datetime="2026-06-25 10:20:59" \
-  binlog.000120 binlog.000121 \
-  | mysql --binary-mode --host=127.0.0.1 --user=root --password
+mysqlbinlog --base64-output=DECODE-ROWS -vv \
+  --start-datetime="2026-06-25 10:20:00" \
+  --stop-datetime="2026-06-25 10:22:00" \
+  binlog.000120 binlog.000121
 ```
 
-按时间停止适合快速缩小范围，但不能把它当成绝对精确的业务时间。`mysqlbinlog` 会按执行命令机器的本地时区解释 `--stop-datetime`，并在遇到第一个时间戳大于或等于目标值的事件时停止。生产恢复时，更稳的做法通常是先用时间范围导出一段 binlog 做检查，找到误操作对应的 event 或事务边界，再用 `--stop-position` 做最终回放。
+`mysqlbinlog` 按运行命令时的本地时区解释时间，遇到时间戳大于或等于 `--stop-datetime` 的第一个事件就停止。时间窗口只用来定位事件。如果没看到完整的事务边界，就扩大窗口继续查。
 
-如果已经精确找到了事件位置，用位置比时间更可靠：
+假设查到误删事务从 `binlog.000120` 的位置 `987654` 开始。在已经导入全量备份的恢复实例上，从备份位点 `154` 开始回放，用 `--stop-position=987654` 排除整笔误删事务。
 
 ```bash
 mysqlbinlog \

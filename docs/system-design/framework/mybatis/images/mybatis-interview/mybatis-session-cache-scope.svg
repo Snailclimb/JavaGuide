@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="273" viewBox="0 0 590 273" lang="zh-CN" role="img" aria-labelledby="mybatis-session-cache-scope-title mybatis-session-cache-scope-desc">
+  <title id="mybatis-session-cache-scope-title">同一个 Mapper 连查两次，什么时候只执行一条 SQL？</title>
+  <desc id="mybatis-session-cache-scope-desc">在 MyBatis-Spring 中，一级缓存作用域为 SESSION，初始为空，期间不清缓存且关闭二级缓存。相同查询在同一事务中复用同一个 SqlSession 时查库一次，分属两个新会话时查库两次。</desc>
+  <defs><marker id="mybatis-session-cache-scope-tip-176653" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#176653"/></marker></defs>
+  <rect width="590" height="273" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="mybatis-session-cache-scope-conditions">
+      <text x="18" y="29" font-size="17" fill="#232A2B" font-weight="600" text-anchor="start">MyBatis-Spring · 一级缓存</text>
+      <text x="572" y="29" font-size="15" fill="#526362" text-anchor="end">作用域 SESSION，二级缓存关闭</text>
+      <path d="M18 44L572 44" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+    </g>
+    <g id="mybatis-session-cache-scope-calls">
+      <text x="195" y="70" font-size="15" fill="#526362" font-weight="600">第一次查询</text>
+      <text x="367" y="70" font-size="15" fill="#526362" font-weight="600">第二次查询</text>
+      <text x="520" y="70" font-size="15" fill="#526362" font-weight="600">查库次数</text>
+    </g>
+    <g id="mybatis-session-cache-scope-transaction">
+      <text x="18" y="111" font-size="16" fill="#232A2B" font-weight="600" text-anchor="start">同一事务</text>
+      <text x="18" y="133" font-size="15" fill="#526362" text-anchor="start">共用会话</text>
+      <rect x="111" y="81" width="340" height="66" rx="7" fill="#FFFEFA" stroke="#B5C2C0"/>
+      <text x="281" y="103" font-size="16" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">SqlSession A</text>
+      <rect x="120" y="110" width="150" height="30" rx="7" fill="#E4EDF3" stroke="none"/>
+      <text x="195" y="130.68" font-size="16" fill="#315570" font-weight="600">查库并缓存</text>
+      <rect x="292" y="110" width="150" height="30" rx="7" fill="#D9EFE5" stroke="none"/>
+      <text x="367" y="130.68" font-size="16" fill="#176653" font-weight="600">命中一级缓存</text>
+      <path d="M271 125L291 125" stroke="#176653" stroke-width="1.7" fill="none" marker-end="url(#mybatis-session-cache-scope-tip-176653)"/>
+      <rect x="470" y="91" width="100" height="46" rx="7" fill="#D9EFE5" stroke="none"/>
+      <text x="520" y="120.745" font-size="19" fill="#176653" font-weight="600" data-text-role="key">1 次</text>
+    </g>
+    <g id="mybatis-session-cache-scope-independent">
+      <text x="18" y="188" font-size="16" fill="#232A2B" font-weight="600" text-anchor="start">没有事务</text>
+      <text x="18" y="210" font-size="15" fill="#526362" text-anchor="start">会话不同</text>
+      <rect x="111" y="158" width="168" height="66" rx="7" fill="#FFFEFA" stroke="#B5C2C0"/>
+      <text x="195" y="180" font-size="16" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">SqlSession B</text>
+      <rect x="120" y="187" width="150" height="30" rx="7" fill="#E4EDF3" stroke="none"/>
+      <text x="195" y="207.325" font-size="15" fill="#315570" font-weight="600">查库，关闭会话</text>
+      <rect x="283" y="158" width="168" height="66" rx="7" fill="#FFFEFA" stroke="#B5C2C0"/>
+      <text x="367" y="180" font-size="16" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">SqlSession C</text>
+      <rect x="292" y="187" width="150" height="30" rx="7" fill="#E4EDF3" stroke="none"/>
+      <text x="367" y="207.325" font-size="15" fill="#315570" font-weight="600">查库，关闭会话</text>
+      <rect x="470" y="168" width="100" height="46" rx="7" fill="#F9EDD4" stroke="none"/>
+      <text x="520" y="197.745" font-size="19" fill="#8A5010" font-weight="600" data-text-role="key">2 次</text>
+    </g>
+    <g id="mybatis-session-cache-scope-note">
+      <path d="M18 234L572 234" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+      <text x="295" y="257" font-size="15" fill="#526362">查询键相同，初始缓存为空，两次查询之间没有更新或主动清理。</text>
+    </g>
+  </g>
+</svg>

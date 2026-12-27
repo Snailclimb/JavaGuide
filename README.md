@@ -38,6 +38,8 @@
 - [Java 学习路线（最新版，4w+ 字）](./docs/interview-preparation/java-roadmap.md)
 - [程序员简历编写指南](./docs/interview-preparation/resume-guide.md)
 - [项目经验指南](./docs/interview-preparation/project-experience-guide.md)
+- [常见面试题自测](./docs/interview-preparation/self-test-of-common-interview-questions.md)
+- [优质面经汇总](./docs/interview-preparation/interview-experience.md)
 - [面试太紧张怎么办？](./docs/interview-preparation/how-to-handle-interview-nerves.md)
 - [校招没有实习经历怎么办？实习经历怎么写？](./docs/interview-preparation/internship-experience.md)
 
@@ -288,7 +290,7 @@ JVM 这部分内容主要参考 [JVM 虚拟机规范-Java8](https://docs.oracle.
 
 ## 搜索引擎
 
-[Elasticsearch 常见面试题（专栏预览）](./docs/database/elasticsearch/elasticsearch-questions-01.md)
+[Elasticsearch 常见面试题总结](./docs/database/elasticsearch/elasticsearch-questions-01.md)
 
 ![JavaGuide 官方公众号](https://oss.javaguide.cn/github/javaguide/gongzhonghaoxuanchuan.png)
 
@@ -323,7 +325,7 @@ JVM 这部分内容主要参考 [JVM 虚拟机规范-Java8](https://docs.oracle.
 ## 系统设计
 
 - [⭐系统设计常见面试题总结](./docs/system-design/system-design-questions.md)
-- [⭐设计模式常见面试题总结](https://interview.javaguide.cn/system-design/design-pattern.html)
+- [⭐设计模式常见面试题总结](./docs/system-design/design-pattern.md)
 
 ### 基础
 

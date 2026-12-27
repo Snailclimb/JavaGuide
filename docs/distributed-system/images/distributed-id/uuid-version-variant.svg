@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="516" height="234" viewBox="0 0 516 234" lang="zh-CN" role="img" aria-labelledby="uuid-version-variant-title uuid-version-variant-desc">
+  <title id="uuid-version-variant-title">UUID 的版本与变体分别看哪里？</title>
+  <desc id="uuid-version-variant-desc">第三组首位 4、7 分别标识 UUID v4、v7。第四组首位 b 和 9 的最高两位均为二进制 10，属于同一变体。</desc>
+  <rect width="516" height="234" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="uuid-version-variant-heading">
+      <text x="20" y="32" font-size="18" font-weight="650" fill="#232A2B" text-anchor="start">UUID · 版本和变体</text>
+      <text x="496" y="31" font-size="15" font-weight="500" fill="#535957" text-anchor="end">RFC 9562</text>
+      <path d="M20 48H496" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="uuid-version-variant-fields">
+      <text x="35" y="93" font-size="18" font-weight="660" fill="#315570" text-anchor="middle" font-family="Menlo, Consolas, monospace">v4</text>
+      <text x="69.0" y="93" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">c</text>
+      <text x="80.8" y="93" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">b</text>
+      <text x="92.6" y="93" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">4</text>
+      <text x="104.4" y="93" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">a</text>
+      <text x="116.2" y="93" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">9</text>
+      <text x="128.0" y="93" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">e</text>
+      <text x="139.8" y="93" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">d</text>
+      <text x="151.6" y="93" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">e</text>
+      <text x="163.4" y="93" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">-</text>
+      <text x="175.2" y="93" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">f</text>
+      <text x="187.0" y="93" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">a</text>
+      <text x="198.8" y="93" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">5</text>
+      <text x="210.6" y="93" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">e</text>
+      <text x="222.4" y="93" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">-</text>
+      <rect x="227.2" y="72" width="14" height="29" rx="3" fill="#DEF0E6"/>
+      <text x="234.2" y="93" font-size="18" font-weight="680" fill="#196348" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">4</text>
+      <text x="246.0" y="93" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">5</text>
+      <text x="257.8" y="93" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">8</text>
+      <text x="269.6" y="93" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">5</text>
+      <text x="281.4" y="93" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">-</text>
+      <rect x="286.2" y="72" width="14" height="29" rx="3" fill="#F9E8C9"/>
+      <text x="293.2" y="93" font-size="18" font-weight="680" fill="#915000" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">b</text>
+      <text x="305.0" y="93" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">9</text>
+      <text x="316.8" y="93" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">b</text>
+      <text x="328.6" y="93" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">b</text>
+      <text x="340.4" y="93" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">-</text>
+      <text x="352.2" y="93" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">d</text>
+      <text x="364.0" y="93" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">6</text>
+      <text x="375.8" y="93" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="387.6" y="93" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">b</text>
+      <text x="399.4" y="93" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">c</text>
+      <text x="411.2" y="93" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">e</text>
+      <text x="423.0" y="93" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">9</text>
+      <text x="434.8" y="93" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">8</text>
+      <text x="446.6" y="93" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">6</text>
+      <text x="458.4" y="93" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">e</text>
+      <text x="470.2" y="93" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">a</text>
+      <text x="482.0" y="93" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">a</text>
+      <text x="35" y="142" font-size="18" font-weight="660" fill="#315570" text-anchor="middle" font-family="Menlo, Consolas, monospace">v7</text>
+      <text x="69.0" y="142" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="80.8" y="142" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="92.6" y="142" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">7</text>
+      <text x="104.4" y="142" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">f</text>
+      <text x="116.2" y="142" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">2</text>
+      <text x="128.0" y="142" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">2</text>
+      <text x="139.8" y="142" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">e</text>
+      <text x="151.6" y="142" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">2</text>
+      <text x="163.4" y="142" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">-</text>
+      <text x="175.2" y="142" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">7</text>
+      <text x="187.0" y="142" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">9</text>
+      <text x="198.8" y="142" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">b</text>
+      <text x="210.6" y="142" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="222.4" y="142" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">-</text>
+      <rect x="227.2" y="121" width="14" height="29" rx="3" fill="#DEF0E6"/>
+      <text x="234.2" y="142" font-size="18" font-weight="680" fill="#196348" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">7</text>
+      <text x="246.0" y="142" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">c</text>
+      <text x="257.8" y="142" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">c</text>
+      <text x="269.6" y="142" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">3</text>
+      <text x="281.4" y="142" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">-</text>
+      <rect x="286.2" y="121" width="14" height="29" rx="3" fill="#F9E8C9"/>
+      <text x="293.2" y="142" font-size="18" font-weight="680" fill="#915000" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">9</text>
+      <text x="305.0" y="142" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">8</text>
+      <text x="316.8" y="142" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">c</text>
+      <text x="328.6" y="142" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">4</text>
+      <text x="340.4" y="142" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">-</text>
+      <text x="352.2" y="142" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">d</text>
+      <text x="364.0" y="142" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">c</text>
+      <text x="375.8" y="142" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="387.6" y="142" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">c</text>
+      <text x="399.4" y="142" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="411.2" y="142" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">c</text>
+      <text x="423.0" y="142" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="434.8" y="142" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">7</text>
+      <text x="446.6" y="142" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">3</text>
+      <text x="458.4" y="142" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">9</text>
+      <text x="470.2" y="142" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">8</text>
+      <text x="482.0" y="142" font-size="18" font-weight="480" fill="#232A2B" text-anchor="middle" font-family="Menlo, Consolas, monospace">f</text>
+    </g>
+    <g id="uuid-version-variant-leaders">
+      <path d="M234 155V171H119V183" fill="none" stroke="#196348" stroke-width="1.7"/>
+      <path d="M293 155V171H380V183" fill="none" stroke="#915000" stroke-width="1.7"/>
+      <text x="119" y="206" font-size="17" font-weight="640" fill="#196348" text-anchor="middle">版本位 · 4 或 7</text>
+      <text x="380" y="206" font-size="16" font-weight="625" fill="#915000" text-anchor="middle">变体前两位 · 10（二进制）</text>
+    </g>
+  </g>
+</svg>

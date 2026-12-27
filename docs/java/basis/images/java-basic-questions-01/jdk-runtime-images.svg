@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="552" height="262" viewBox="0 0 552 262" role="img" lang="zh-CN" aria-labelledby="jdk-runtime-images-title jdk-runtime-images-desc">
+  <title id="jdk-runtime-images-title">JDK 8 的 jre 目录到 JDK 9 去了哪里？</title>
+  <desc id="jdk-runtime-images-desc">JDK 8 典型布局包含 jre 目录。JDK 9 起采用模块化布局，可用 jlink 把 JVM 和所需模块打包成定制运行时。</desc>
+  <rect width="552" height="262" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="jdk-runtime-images-legacy">
+      <text x="130" y="35" text-anchor="middle" font-size="18" font-weight="630" fill="#232A2B">JDK 8 · 典型布局</text>
+      <rect data-node="false" x="18" y="54" width="225" height="188" rx="9" fill="#E3ECF2"/>
+      <text x="34" y="83" text-anchor="start" font-size="18" font-weight="630" fill="#315570">JDK</text>
+      <text x="34" y="111" text-anchor="start" font-size="15" font-weight="500" fill="#315570">开发工具   javac、javadoc</text>
+      <rect data-node="false" x="32" y="131" width="197" height="94" rx="8" fill="#FFFEFA"/>
+      <text x="47" y="160" text-anchor="start" font-size="17" font-weight="620" fill="#196348">jre/  运行环境（JRE）</text>
+      <rect id="jdk-runtime-images-box-1" data-node="true" x="46" y="176" width="66" height="34" rx="7" fill="#DEF0E6"/>
+      <text x="79.0" y="198.6" text-anchor="middle" font-size="16" font-weight="620" fill="#196348">JVM</text>
+      <rect id="jdk-runtime-images-box-2" data-node="true" x="120" y="176" width="94" height="34" rx="7" fill="#DEF0E6"/>
+      <text x="167.0" y="198.6" text-anchor="middle" font-size="16" font-weight="620" fill="#196348">运行类库</text>
+    </g>
+    <g id="jdk-runtime-images-modular">
+      <path d="M259 18V241" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="404" y="35" text-anchor="middle" font-size="18" font-weight="630" fill="#232A2B">JDK 9+ · 模块化布局</text>
+      <rect data-node="false" x="275" y="54" width="259" height="74" rx="7" fill="#E3ECF2"/>
+      <text x="405" y="83" text-anchor="middle" font-size="17" font-weight="620" fill="#315570">JDK 自带运行环境</text>
+      <text x="405" y="111" text-anchor="middle" font-size="15" font-weight="500" fill="#315570">开发工具与运行时共用模块</text>
+      <path id="jdk-runtime-images-line-3" data-connector="true" d="M314 131V174" fill="none" stroke="#196348" stroke-width="1.7"/>
+      <path d="M314 174m-5 -6 5 6 5 -6" fill="none" stroke="#196348" stroke-width="1.7"/>
+      <text x="333" y="159" text-anchor="start" font-size="15" font-weight="500" fill="#196348">jlink 选取应用所需模块</text>
+      <rect data-node="false" x="275" y="178" width="259" height="64" rx="7" fill="#DEF0E6"/>
+      <text x="405" y="203" text-anchor="middle" font-size="17" font-weight="620" fill="#196348" data-text-role="key">定制运行时</text>
+      <text x="405" y="226" text-anchor="middle" font-size="15" font-weight="500" fill="#196348">JVM + 所选模块及其依赖</text>
+    </g>
+  </g>
+  </svg>

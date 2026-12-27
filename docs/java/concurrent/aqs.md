@@ -85,7 +85,7 @@ AQS 核心思想是，如果被请求的共享资源空闲，则将当前请求�
 
 **CLH 锁** 对自旋锁进行了改进，是基于单链表的自旋锁。在多线程场景下，会将请求获取锁的线程组织成一个单向队列，每个等待的线程会通过自旋访问前一个线程节点的状态，前一个节点释放锁之后，当前节点才可以获取锁。**CLH 锁** 的队列结构如下图所示。
 
-![CLH 锁的队列结构](https://oss.javaguide.cn/github/javaguide/open-source-project/clh-lock-queue-structure.png)
+![CLH 锁中，C 入队后成为队尾，C 自旋读取 B 的状态。A 释放锁时，直接观察到这个变化的是 B](https://oss.javaguide.cn/github/javaguide/java/concurrent/clh-predecessor-spin.svg)
 
 AQS 中使用的 **等待队列** 是 CLH 锁队列的变体（接下来简称为 CLH 变体队列）。
 
@@ -98,13 +98,13 @@ AQS 将每条请求共享资源的线程封装成一个 CLH 变体队列的一�
 
 AQS 中的 CLH 变体队列结构如下图所示：
 
-![CLH 变体队列结构](https://oss.javaguide.cn/github/javaguide/java/concurrent/clh-queue-structure-bianti.png)
+![JDK 8 的 AQS 同步队列用 prev 指向前驱，用 next 指向后继。示例中 B 和 C 均已挂起，前驱节点的 SIGNAL 表示释放时需要唤醒后继](./images/aqs/aqs-node-links.svg)
 
 关于 AQS 核心数据结构-CLH 锁的详细解读，强烈推荐阅读 [Java AQS 核心数据结构-CLH 锁 - Qunar 技术沙龙](https://mp.weixin.qq.com/s/jEx-4XhNGOFdCo4Nou5tqg) 这篇文章。
 
 AQS(`AbstractQueuedSynchronizer`)的核心原理图：
 
-![CLH 变体队列](https://oss.javaguide.cn/github/javaguide/java/concurrent/clh-queue-state.png)
+![以 JDK 8 的 ReentrantLock 为例，A 释放锁后唤醒 B。B 重新尝试获取，成功后才更新头节点，C 继续等待](https://oss.javaguide.cn/github/javaguide/java/concurrent/aqs-retry-after-wakeup.svg)
 
 AQS 使用 **int 成员变量 `state` 表示同步状态**，通过内置的 **FIFO 线程等待/等待队列** 来完成获取资源线程的排队工作。
 
@@ -132,11 +132,11 @@ protected final boolean compareAndSetState(int expect, int update) {
 }
 ```
 
-以可重入的互斥锁 `ReentrantLock` 为例，它的内部维护了一个 `state` 变量，用来表示锁的占用状态。`state` 的初始值为 0，表示锁处于未锁定状态。当线程 A 调用 `lock()` 方法时，会尝试通过 `tryAcquire()` 方法独占该锁，并让 `state` 的值加 1。如果成功了，那么线程 A 就获取到了锁。如果失败了，那么线程 A 就会被加入到一个等待队列（CLH 变体队列）中，直到其他线程释放该锁。假设线程 A 获取锁成功了，释放锁之前，A 线程自己是可以重复获取此锁的（`state` 会累加）。这就是可重入性的体现：一个线程可以多次获取同一个锁而不会被阻塞。但是，这也意味着，一个线程必须释放与获取的次数相同的锁，才能让 `state` 的值回到 0，也就是让锁恢复到未锁定状态。只有这样，其他等待的线程才能有机会获取该锁。
+以 [ReentrantLock](./reentrantlock.md) 为例，`state` 表示同一线程对这把锁的持有次数，初始值为 0。线程 A 第一次加锁成功后，`state` 变为 1。A 再次调用 `lock()` 就是重入，`state` 增加到 2。此时线程 B 调用 `lock()`，获取失败后进入同步队列等待。
 
-线程 A 尝试获取锁的过程如下图所示（图源[从 ReentrantLock 的实现看 AQS 的原理及应用 - 美团技术团队](./reentrantlock.md)）：
+![线程 A 重入后 state 为 2，连续两次解锁才降到 0，随后线程 B 成功获取锁](./images/aqs/lock-hold-count.svg)
 
-![AQS 独占模式获取锁](https://oss.javaguide.cn/github/javaguide/java/concurrent/aqs-exclusive-mode-acquire-lock.png)
+A 第一次调用 `unlock()` 后，`state` 仍为 1，B 还拿不到锁。第二次调用后，`state` 降为 0，A 才完全释放锁。图中 B 被唤醒后重新尝试获取锁，成功后 `state` 回到 1，此时持有者是 B。
 
 再以倒计时器 `CountDownLatch` 为例，可以将 `state` 初始化为 N，表示需要等待 N 次 `countDown()` 调用。N 表示事件数或计数次数，不要求与线程数一致；同一个线程可以调用多次 `countDown()`，也可以由多个线程分别调用。当 `state` 变为 0 时，AQS 会唤醒等待队列中因调用 `await()` 而阻塞的线程，这些线程随后可以继续执行。
 
@@ -1055,8 +1055,8 @@ AQS 的内部类 `ConditionObject` 实现了 `Condition` 接口，其核心方�
 
 1. 将当前线程封装为 `Node` 节点（`waitStatus` 设置为 `CONDITION`），加入到条件队列的尾部。
 2. 完全释放当前线程持有的锁（即将 `state` 值置为 0），并保存释放前的 `state` 值。
-3. 阻塞当前线程，等待被 `signal()` 唤醒或被中断。
-4. 被唤醒后，重新通过 `acquireQueued()` 进入同步队列竞争锁，并恢复之前保存的 `state` 值（重入次数）。
+3. 阻塞当前线程，等待通知或中断。
+4. 正常收到 `signal()` 通知时，节点已由通知线程转入同步队列。等待线程通过 `acquireQueued()` 重新获取锁，恢复之前保存的 `state` 值（重入次数）后，`await()` 才正常返回。
 
 **`signal()` 方法的工作流程：**
 
@@ -1066,6 +1066,10 @@ AQS 的内部类 `ConditionObject` 实现了 `Condition` 接口，其核心方�
 4. 如果同步队列中前驱节点的状态异常（`CANCELLED`）或者 CAS 设置前驱节点状态为 `SIGNAL` 失败，则直接唤醒该线程。
 
 `signalAll()` 方法与 `signal()` 类似，区别在于它会将条件队列中的 **所有** 节点都转移到同步队列中。
+
+以 JDK 8 的 `ReentrantLock` 为例，线程 A 加了两次锁。线程 B 调用 `signal()` 后仍持有锁，A 还要等 B 解锁，再重新获得锁。
+
+![signal() 将 A 的节点从条件队列移到同步队列，B 仍然持锁，A 重新获得锁并恢复原持有次数后 await() 才正常返回](./images/aqs/condition-signal-transfer.svg)
 
 下面的代码示例展示了 `Condition` 的典型用法——实现一个简单的有界阻塞队列：
 

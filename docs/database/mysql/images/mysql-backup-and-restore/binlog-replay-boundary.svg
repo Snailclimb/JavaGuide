@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="616" height="240" viewBox="0 0 616 240" lang="zh-CN" role="img" aria-labelledby="binlog-replay-boundary-title binlog-replay-boundary-desc">
+  <title id="binlog-replay-boundary-title">误删数据后，binlog 回放应该停在哪里？</title>
+  <desc id="binlog-replay-boundary-desc">先恢复 02:00 的全量备份，从 binlog.000120 的位点 154 顺序回放。用 10:21 定位误删事务，将该事务的起始位置作为不包含的停止边界。</desc>
+  <defs><marker id="binlog-replay-boundary-tip-526362" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#526362"/></marker></defs>
+  <rect width="616" height="240" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="binlog-replay-boundary-conditions">
+      <text x="18" y="29" font-size="17" fill="#232A2B" font-weight="600" text-anchor="start">MySQL · 误删恢复</text>
+      <text x="598" y="29" font-size="15" fill="#526362" text-anchor="end">10:21 误删 order_item 中的记录</text>
+      <path d="M18 44L598 44" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+    </g>
+    <g id="binlog-replay-boundary-checkpoints">
+      <text x="18" y="77" font-size="16" fill="#315570" font-weight="600" text-anchor="start">02:00 全量备份</text>
+      <text x="167" y="77" font-size="16" fill="#176653" font-weight="600" text-anchor="start" font-family="Menlo, Consolas, monospace" data-text-role="key">binlog.000120:154</text>
+      <text x="595" y="77" font-size="16" fill="#A34232" font-weight="600" text-anchor="end">10:21 误删事务</text>
+      <path d="M18 96L597 96" stroke="#526362" stroke-width="1.5" fill="none" marker-end="url(#binlog-replay-boundary-tip-526362)"/>
+      <path d="M160 93L160 183" stroke="#176653" stroke-width="1.8" fill="none" stroke-dasharray="3 4"/>
+      <circle cx="160" cy="96" r="5" fill="#176653" stroke="none" stroke-width="1"/>
+      <path d="M445 93L445 183" stroke="#A34232" stroke-width="1.8" fill="none" stroke-dasharray="3 4"/>
+      <circle cx="445" cy="96" r="5" fill="#A34232" stroke="none" stroke-width="1"/>
+    </g>
+    <g id="binlog-replay-boundary-actions">
+      <rect x="18" y="114" width="131" height="58" rx="7" fill="#E4EDF3" stroke="none"/>
+      <text x="83" y="149" font-size="17" fill="#315570" font-weight="600">先导入备份</text>
+      <rect x="171" y="114" width="82" height="58" rx="7" fill="#D9EFE5" stroke="none"/>
+      <text x="212" y="149" font-size="17" fill="#176653" font-weight="600">事务 1</text>
+      <rect x="262" y="114" width="82" height="58" rx="7" fill="#D9EFE5" stroke="none"/>
+      <text x="303" y="149" font-size="17" fill="#176653" font-weight="600">…</text>
+      <rect x="350" y="114" width="82" height="58" rx="7" fill="#D9EFE5" stroke="none"/>
+      <text x="391" y="149" font-size="17" fill="#176653" font-weight="600">事务 N</text>
+      <rect x="457" y="114" width="141" height="58" rx="7" fill="#F7E1D9" stroke="none"/>
+      <text x="527" y="138" font-size="16" fill="#A34232" font-weight="600">误删事务</text>
+      <text x="527" y="161" font-size="17" fill="#A34232" font-weight="600" data-text-role="key">不回放</text>
+    </g>
+    <g id="binlog-replay-boundary-range">
+      <path d="M160 189L445 189" stroke="#176653" stroke-width="2" fill="none"/>
+      <path d="M160 184L160 194" stroke="#176653" stroke-width="2" fill="none"/>
+      <path d="M445 184L445 194" stroke="#176653" stroke-width="2" fill="none"/>
+      <text x="302" y="214" font-size="16" fill="#176653" font-weight="600">按顺序回放完整事务</text>
+      <text x="445" y="214" font-size="15" fill="#A34232" font-weight="600" text-anchor="start">在事务起点停止</text>
+    </g>
+  </g>
+</svg>

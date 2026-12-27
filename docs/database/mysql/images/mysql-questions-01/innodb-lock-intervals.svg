@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="502" height="255" viewBox="0 0 502 255" lang="zh-CN" role="img" aria-labelledby="innodb-lock-intervals-title innodb-lock-intervals-desc">
+  <title id="innodb-lock-intervals-title">记录锁、间隙锁和临键锁分别锁住哪里？</title>
+  <desc id="innodb-lock-intervals-desc">以相邻索引记录 10、20、30 为例，记录锁只锁定记录 20，间隙锁只锁定 10 与 20 之间的间隙。临键锁同时锁定该间隙和右端记录 20。</desc>
+  <rect width="502" height="255" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="innodb-lock-intervals-scale">
+      <text x="20" y="31" fill="#526362" font-size="15" text-anchor="start">索引记录</text>
+      <text x="147" y="32" fill="#315570" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">10</text>
+      <path d="M147 46V194" fill="none" stroke="#CDD8D5" stroke-width="1" stroke-dasharray="3 5"/>
+      <text x="245" y="32" fill="#315570" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">20</text>
+      <path d="M245 46V194" fill="none" stroke="#CDD8D5" stroke-width="1" stroke-dasharray="3 5"/>
+      <text x="343" y="32" fill="#315570" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">30</text>
+      <path d="M343 46V194" fill="none" stroke="#CDD8D5" stroke-width="1" stroke-dasharray="3 5"/>
+      <text x="442" y="31" fill="#526362" font-size="15">锁定范围</text>
+    </g>
+    <g id="innodb-lock-intervals-record">
+      <text x="20" y="80" fill="#315570" font-size="17" font-weight="600" text-anchor="start">记录锁</text>
+      <path d="M115 74H374" fill="none" stroke="#BDC9C7" stroke-width="1.7"/>
+      <circle cx="147" cy="74" r="3.3" fill="#9DAFAB" stroke="none" stroke-width="1"/>
+      <circle cx="245" cy="74" r="8" fill="#315570" stroke="none" stroke-width="1"/>
+      <circle cx="343" cy="74" r="3.3" fill="#9DAFAB" stroke="none" stroke-width="1"/>
+      <text x="442" y="80" fill="#315570" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">{20}</text>
+    </g>
+    <g id="innodb-lock-intervals-gap">
+      <text x="20" y="131" fill="#8A5A18" font-size="17" font-weight="600" text-anchor="start">间隙锁</text>
+      <path d="M115 125H374" fill="none" stroke="#BDC9C7" stroke-width="1.7"/>
+      <path d="M147 125H245" fill="none" stroke="#8A5A18" stroke-width="5"/>
+      <circle cx="147" cy="125" r="7" fill="#FFFEFA" stroke="#8A5A18" stroke-width="2.6"/>
+      <circle cx="245" cy="125" r="7" fill="#FFFEFA" stroke="#8A5A18" stroke-width="2.6"/>
+      <circle cx="343" cy="125" r="3.3" fill="#9DAFAB" stroke="none" stroke-width="1"/>
+      <text x="442" y="131" fill="#8A5A18" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">(10, 20)</text>
+    </g>
+    <g id="innodb-lock-intervals-next-key">
+      <text x="20" y="182" fill="#176653" font-size="17" font-weight="600" text-anchor="start">临键锁</text>
+      <path d="M115 176H374" fill="none" stroke="#BDC9C7" stroke-width="1.7"/>
+      <path d="M147 176H245" fill="none" stroke="#176653" stroke-width="5"/>
+      <circle cx="147" cy="176" r="7" fill="#FFFEFA" stroke="#176653" stroke-width="2.6"/>
+      <circle cx="245" cy="176" r="8" fill="#176653" stroke="none" stroke-width="1"/>
+      <circle cx="343" cy="176" r="3.3" fill="#9DAFAB" stroke="none" stroke-width="1"/>
+      <text x="442" y="182" fill="#176653" font-size="17" font-weight="600" data-text-role="key" font-family="Menlo, Consolas, monospace">(10, 20]</text>
+    </g>
+    <g id="innodb-lock-intervals-legend">
+      <path d="M18 206H484" fill="none" stroke="#CDD8D5" stroke-width="1"/>
+      <circle cx="103" cy="230" r="6" fill="#FFFEFA" stroke="#315570" stroke-width="2"/>
+      <text x="118" y="235" fill="#526362" font-size="14" text-anchor="start">不含端点</text>
+      <circle cx="218" cy="230" r="7" fill="#315570" stroke="none" stroke-width="1"/>
+      <text x="233" y="235" fill="#526362" font-size="14" text-anchor="start">包含记录</text>
+      <path d="M324 230H347" fill="none" stroke="#176653" stroke-width="4"/>
+      <text x="358" y="235" fill="#526362" font-size="14" text-anchor="start">锁住间隙</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="562" height="258" viewBox="0 0 562 258" role="img" lang="zh-CN" aria-labelledby="cow-iterator-snapshots-title cow-iterator-snapshots-desc">
+  <title id="cow-iterator-snapshots-title">为什么旧迭代器读不到新增的 C？</title>
+  <desc id="cow-iterator-snapshots-desc">CopyOnWriteArrayList 添加 C 时复制并发布新数组，旧迭代器仍引用只含 A、B 的原数组，之后创建的迭代器可以读到 C。</desc>
+  <rect width="562" height="258" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="cow-iterator-snapshots-header">
+      <text x="20" y="32" text-anchor="start" font-size="18" font-weight="640" fill="#232A2B">CopyOnWriteArrayList · 两次迭代</text>
+      <text x="454" y="31" text-anchor="start" font-size="15" font-weight="500" fill="#535957">时间</text>
+      <path id="cow-iterator-snapshots-line-1" data-connector="true" d="M497 25H541" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <path d="M541 25m-6 -5 6 5-6 5" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <path d="M20 48H542" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="cow-iterator-snapshots-before">
+      <text x="101" y="82" text-anchor="middle" font-size="16" font-weight="500" fill="#232A2B">创建迭代器 1</text>
+      <rect id="cow-iterator-snapshots-box-2" data-node="true" x="28" y="113" width="147" height="38" rx="7" fill="#E3ECF2"/>
+      <text x="101.5" y="137.95" text-anchor="middle" font-size="17" font-weight="620" fill="#315570">迭代器 1</text>
+      <path id="cow-iterator-snapshots-line-3" data-connector="true" d="M178 132H222" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M222 132m-6 -5 6 5-6 5" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <rect id="cow-iterator-snapshots-box-4" data-node="true" x="226" y="113" width="39" height="38" rx="7" fill="#E3ECF2"/>
+      <text x="245.5" y="138.3" text-anchor="middle" font-size="18" font-weight="620" fill="#315570">A</text>
+      <rect id="cow-iterator-snapshots-box-5" data-node="true" x="269" y="113" width="39" height="38" rx="7" fill="#E3ECF2"/>
+      <text x="288.5" y="138.3" text-anchor="middle" font-size="18" font-weight="620" fill="#315570">B</text>
+    </g>
+    <g id="cow-iterator-snapshots-copy">
+      <text x="267" y="82" text-anchor="middle" font-size="17" font-weight="630" fill="#915000">add(C)</text>
+      <path id="cow-iterator-snapshots-line-6" data-connector="true" d="M267 155V198" fill="none" stroke="#915000" stroke-width="1.7"/>
+      <path d="M267 198m-5 -6 5 6 5 -6" fill="none" stroke="#915000" stroke-width="1.7"/>
+      <text x="286" y="182" text-anchor="start" font-size="15" font-weight="500" fill="#915000">复制</text>
+      <rect id="cow-iterator-snapshots-box-7" data-node="true" x="226" y="202" width="39" height="38" rx="7" fill="#DEF0E6"/>
+      <text x="245.5" y="227.3" text-anchor="middle" font-size="18" font-weight="620" fill="#196348">A</text>
+      <rect id="cow-iterator-snapshots-box-8" data-node="true" x="269" y="202" width="39" height="38" rx="7" fill="#DEF0E6"/>
+      <text x="288.5" y="227.3" text-anchor="middle" font-size="18" font-weight="620" fill="#196348">B</text>
+      <rect id="cow-iterator-snapshots-box-9" data-node="true" x="312" y="202" width="39" height="38" rx="7" fill="#196348"/>
+      <text x="331.5" y="227.3" text-anchor="middle" font-size="18" font-weight="620" fill="#FFFEFA" data-text-role="key">C</text>
+      <text x="27" y="227" text-anchor="start" font-size="16" font-weight="610" fill="#196348">列表指向新数组</text>
+      <path id="cow-iterator-snapshots-line-10" data-connector="true" d="M166 221H222" fill="none" stroke="#196348" stroke-width="1.7"/>
+      <path d="M222 221m-6 -5 6 5-6 5" fill="none" stroke="#196348" stroke-width="1.7"/>
+    </g>
+    <g id="cow-iterator-snapshots-after">
+      <text x="469" y="82" text-anchor="middle" font-size="16" font-weight="500" fill="#232A2B">创建迭代器 2</text>
+      <rect id="cow-iterator-snapshots-box-11" data-node="true" x="396" y="202" width="146" height="38" rx="7" fill="#DEF0E6"/>
+      <text x="469.0" y="226.95" text-anchor="middle" font-size="17" font-weight="620" fill="#196348">迭代器 2</text>
+      <path id="cow-iterator-snapshots-line-12" data-connector="true" d="M393 221H355" fill="none" stroke="#196348" stroke-width="1.7"/>
+      <path d="M355 221m6 -5 -6 5 6 5" fill="none" stroke="#196348" stroke-width="1.7"/>
+      <text x="333" y="138" text-anchor="start" font-size="16" font-weight="500" fill="#315570">原数组仍然可读</text>
+    </g>
+  </g>
+  </svg>

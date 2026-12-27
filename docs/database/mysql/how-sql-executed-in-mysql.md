@@ -124,8 +124,10 @@ update tb_student A set A.age='19' where A.name=' 张三 ';
 那么问题来了，有没有一个极端的情况呢？假设 redo log 处于 prepare 状态，binlog 也已经写完了，这个时候发生了异常重启会怎么样呢？
 这个就要依赖于 MySQL 的处理机制了，MySQL 的处理过程如下：
 
-- 判断 redo log 是否为 commit 状态，如果是，说明 binlog 一定已完成刷盘，就立即提交。
-- 如果 redo log 只是 prepare 状态但不是 commit 状态，这个时候就会拿着事物的XID，去 binlog 判断该事物是否完成刷盘，如果是就提交 redo log, 否则就回滚事务。
+- 如果事务已经处于 commit 状态，就按已提交的事务恢复。
+- 如果事务只处于 prepare 状态，恢复时会根据事务的 XID 检查 binlog 中是否有该事务的完整记录。有就提交该事务，否则回滚。
+
+![崩溃恢复时，若处于 prepare 的事务在 binlog 中有完整记录，InnoDB 会提交该事务](./images/mysql-logs/recover-commit.svg)
 
 这样就解决了数据一致性的问题。
 

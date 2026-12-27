@@ -28,9 +28,9 @@ JDK 21 共有 15 个新特性，这篇文章会挑选其中较为重要的一些
 
 如果主要关注生产升级，可以先看 Sequenced Collections、分代 ZGC 和虚拟线程。String Templates 只在 JDK 21、22 中提供过预览实现，后续提案已经撤回，当前 JDK 不再提供这套 API 和语法。
 
-下图是从 JDK 8 到 JDK 24 每个版本的更新带来的新特性数量和更新时间：
+下图对比了 JDK 8 到 JDK 25 各版本的发布时间和新特性数量。
 
-![](https://oss.javaguide.cn/github/javaguide/java/new-features/jdk8~jdk24.png)
+![JDK 8 至 JDK 25 的发布时间和新特性数量](https://oss.javaguide.cn/github/javaguide/java/new-features/jdk8~jdk24.png)
 
 ## JEP 430: String Templates（字符串模板，预览）
 

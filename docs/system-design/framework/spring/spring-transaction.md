@@ -425,23 +425,23 @@ class B {
 
 **3.`TransactionDefinition.PROPAGATION_NESTED`**:
 
-如果当前存在事务，则创建一个事务作为当前事务的嵌套事务执行； 如果当前没有事务，就执行与`TransactionDefinition.PROPAGATION_REQUIRED`类似的操作。也就是说：
+以支持 JDBC 保存点的 `DataSourceTransactionManager` 为例，`PROPAGATION_NESTED` 的行为取决于调用时有没有事务。
 
-- 在外部方法开启事务的情况下，在内部开启一个新的事务，作为嵌套事务存在。
-- 如果外部方法无事务，则单独开启一个事务，与 `PROPAGATION_REQUIRED` 类似。
+- 已有事务时，Spring 在同一个物理事务中创建保存点。内部方法可以回滚到保存点，保留外层在此之前的修改。即使内部方法正常返回，外层事务一旦回滚，内部的写入也会一起撤销。
+- 没有事务时，行为与 `PROPAGATION_REQUIRED` 相同，Spring 会开启一个事务。
 
-`TransactionDefinition.PROPAGATION_NESTED`代表的嵌套事务以父子关系呈现，其核心理念是子事务不会独立提交，依赖于父事务，在父事务中运行；当父事务提交时，子事务也会随着提交，理所当然的，当父事务回滚时，子事务也会回滚；
+`PROPAGATION_REQUIRES_NEW` 则会挂起已有事务，开启独立的物理事务。内部事务一旦提交，外层事务回滚也不会撤销这次提交。
 
-> 与`TransactionDefinition.PROPAGATION_REQUIRES_NEW`区别于：`PROPAGATION_REQUIRES_NEW`是独立事务，不依赖于外部事务，以平级关系呈现，执行完就会立即提交，与外部事务无关；
+假设 A 已经开启事务，通过代理调用 B。B 正常返回后，A 回滚了。B 的写入还能保留吗？
 
-子事务也有自己的特性，可以独立进行回滚，不会引发父事务的回滚，但是前提是需要处理子事务的异常，避免异常被父事务感知导致外部事务回滚；
+![A 经代理调用 B 后回滚，REQUIRED 和 NESTED 的写入一起回滚，REQUIRES_NEW 已独立提交的 B 写入保留](./images/spring-transaction/spring-inner-commit.svg)
 
-举个例子：
+再看 `NESTED` 的异常处理。假设 `aMethod()` 通过代理调用 `bMethod()`，两个方法都使用默认回滚规则。
 
-- 如果 `aMethod()` 回滚的话，作为嵌套事务的`bMethod()`会回滚。
-- 如果 `bMethod()` 回滚的话，`aMethod()`是否回滚，要看`bMethod()`的异常是否被处理：
+- 如果 `aMethod()` 回滚，`bMethod()` 的写入也会回滚。
+- 如果 `bMethod()` 抛出 `RuntimeException`，异常传到 B 的事务拦截器时，Spring 会先回滚到保存点。接下来要看 A 怎么处理这个异常。
 
-  - `bMethod()`的异常没有被处理，即`bMethod()`内部没有处理异常，且`aMethod()`也没有处理异常，那么`aMethod()`将感知异常致使整体回滚。
+  - 如果 `aMethod()` 没有捕获异常，异常就会传到 A 的事务拦截器，触发整个事务回滚。
 
     ```java
     @Service
@@ -464,7 +464,7 @@ class B {
     }
     ```
 
-  - `bMethod()`处理异常或`aMethod()`处理异常，`aMethod()`不会回滚。
+  - `aMethod()` 捕获异常后可以继续执行，正常结束时可提交其余修改。如果 `bMethod()` 自己吞掉异常，事务拦截器就看不到这个异常，也不会因此自动回滚到保存点。
 
     ```java
     @Service
@@ -699,11 +699,9 @@ public class DefaultAopProxyFactory implements AopProxyFactory, Serializable {
 
 #### Spring AOP 自调用问题
 
-当一个方法被标记了`@Transactional` 注解的时候，Spring 事务管理器只会在被其他类方法调用的时候生效，而不会在一个类中方法调用生效。
+在 Spring 默认的代理模式下，判断 `@Transactional` 是否生效，先看这次调用有没有经过[代理对象](https://docs.spring.io/spring-framework/reference/core/aop/proxying.html)。
 
-这是因为 Spring AOP 工作原理决定的。因为 Spring AOP 使用动态代理来实现事务的管理，它会在运行的时候为带有 `@Transactional` 注解的方法生成代理对象，并在方法调用的前后应用事物逻辑。如果该方法被其他类调用我们的代理对象就会拦截方法调用并处理事务。但是在一个类中的其他方法内部调用的时候，我们代理对象就无法拦截到这个内部调用，因此事务也就失效了。
-
-`MyService` 类中的`method1()`调用`method2()`就会导致`method2()`的事务失效。
+下面的 `method1()` 在同一个 `MyService` 对象上直接调用 `method2()`，相当于 `this.method2()`。调用绕过了代理，事务拦截器就不会应用 `method2()` 上的事务配置。
 
 ```java
 @Service
@@ -719,6 +717,10 @@ private void method1() {
   }
 }
 ```
+
+![Spring 代理会拦截外部对 method2() 的调用，MyService 内部直接调用则绕过代理](https://oss.javaguide.cn/github/javaguide/system-design/framework/spring/spring-proxy-self-invocation.webp)
+
+这里绕过的是 `method2()` 的事务拦截。如果调用方已经开启了事务，`method2()` 中的数据库操作仍可能参与外层事务。
 
 解决办法就是避免同一类中自调用或者使用 AspectJ 取代 Spring AOP 代理。
 

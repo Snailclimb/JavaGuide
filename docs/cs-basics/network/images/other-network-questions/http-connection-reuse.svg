@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="584" height="250" viewBox="0 0 584 250" role="img" lang="zh-CN" aria-labelledby="http-connection-reuse-title http-connection-reuse-desc">
+  <title id="http-connection-reuse-title">同一站点的两次请求，要建立几条连接？</title>
+  <desc id="http-connection-reuse-desc">HTTP/1.0 默认短连接，HTTP/1.1 默认持久连接。示例假设服务器未提前关闭连接，客户端顺序请求两个资源。</desc>
+  <rect width="584" height="250" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="http-connection-reuse-header">
+      <text x="20" y="32" text-anchor="start" font-size="18" font-weight="640" fill="#232A2B">同一站点，先取页面，再取图片</text>
+      <text x="476" y="31" text-anchor="start" font-size="15" font-weight="500" fill="#535957">时间</text>
+      <path d="M519 25H563m-6 -5 6 5-6 5" fill="none" stroke="#535957" stroke-width="1.8"/>
+      <path d="M20 48H564" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="http-connection-reuse-http10">
+      <text x="69" y="85" text-anchor="middle" font-size="17" font-weight="640" fill="#232A2B">HTTP/1.0</text>
+      <text x="69" y="109" text-anchor="middle" font-size="15" font-weight="500" fill="#535957">默认关闭</text>
+      <rect x="135" y="66" width="188" height="55" rx="7" fill="#E3ECF2"/>
+      <rect x="374" y="66" width="188" height="55" rx="7" fill="#E3ECF2"/>
+      <text x="229" y="88" text-anchor="middle" font-size="17" font-weight="670" fill="#315570" data-text-role="key">TCP A</text>
+      <text x="229" y="110" text-anchor="middle" font-size="15" font-weight="500" fill="#232A2B" font-family="Menlo, Consolas, monospace">GET /</text>
+      <text x="468" y="88" text-anchor="middle" font-size="17" font-weight="670" fill="#315570" data-text-role="key">TCP B</text>
+      <text x="468" y="110" text-anchor="middle" font-size="15" font-weight="500" fill="#232A2B" font-family="Menlo, Consolas, monospace">GET /a.png</text>
+      <text x="348" y="99" text-anchor="middle" font-size="15" font-weight="600" fill="#A33932">断开</text>
+    </g>
+    <g id="http-connection-reuse-http11">
+      <text x="69" y="155" text-anchor="middle" font-size="17" font-weight="640" fill="#232A2B">HTTP/1.1</text>
+      <text x="69" y="179" text-anchor="middle" font-size="15" font-weight="500" fill="#535957">默认复用</text>
+      <rect x="135" y="136" width="427" height="55" rx="7" fill="#DEF0E6"/>
+      <text x="229" y="158" text-anchor="middle" font-size="17" font-weight="670" fill="#196348" data-text-role="key">TCP A</text>
+      <text x="229" y="180" text-anchor="middle" font-size="15" font-weight="500" fill="#232A2B" font-family="Menlo, Consolas, monospace">GET /</text>
+      <text x="468" y="158" text-anchor="middle" font-size="17" font-weight="670" fill="#196348" data-text-role="key">TCP A</text>
+      <text x="468" y="180" text-anchor="middle" font-size="15" font-weight="500" fill="#232A2B" font-family="Menlo, Consolas, monospace">GET /a.png</text>
+      <path d="M288 164H406m-6 -5 6 5-6 5" fill="none" stroke="#196348" stroke-width="1.8"/>
+    </g>
+    <g id="http-connection-reuse-result">
+      <path d="M20 198H564" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="20" y="230" text-anchor="start" font-size="16" font-weight="570" fill="#535957">这里按默认行为比较。1.0 可协商保持连接，1.1 也可以显式关闭。</text>
+    </g>
+  </g>
+  </svg>

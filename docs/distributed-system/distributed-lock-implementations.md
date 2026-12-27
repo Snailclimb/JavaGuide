@@ -85,9 +85,9 @@ OK
 
 Redisson 是一个开源的 Java 语言 Redis 客户端，提供了很多开箱即用的功能，不仅仅包括多种分布式锁的实现。并且，Redisson 还支持 Redis 单机、Redis Sentinel、Redis Cluster 等多种部署架构。
 
-Redisson 中的分布式锁自带自动续期机制，使用起来非常简单，原理也比较简单，其提供了一个专门用来监控和续期锁的 **Watch Dog（看门狗）**，如果操作共享资源的线程还未执行完成的话，Watch Dog 会不断地延长锁的过期时间，进而保证锁不会因为超时而被释放。
+以 Redisson 3.17.6 的 `lock()` 为例，未显式指定租期时，**Watch Dog（看门狗）** 会定期检查锁的归属。续期成功后，剩余租期重新计时。完全解锁或不再持有锁时，停止续期。
 
-![Redisson 看门狗自动续期](https://oss.javaguide.cn/github/javaguide/distributed-system/distributed-lock/distributed-lock-redisson-renew-expiration.png)
+![按 Redisson 3.17.6 默认配置，未指定租期时约每 10 秒校验持有者并把 TTL 重置为 30 秒。完全解锁或失去所有权后停止续期](https://oss.javaguide.cn/github/javaguide/distributed-system/watchdog-lease-clock.svg)
 
 看门狗名字的由来于 `getLockWatchdogTimeout()` 方法，这个方法返回的是看门狗给锁续期的过期时间，默认为 30 秒（基于 [redisson-3.17.6](https://github.com/redisson/redisson/releases/tag/redisson-3.17.6)）。Redisson 当前已进入 4.x 版本，具体配置语义建议以项目实际使用版本的 `Config#getLockWatchdogTimeout` 和 `RedissonBaseLock#renewExpiration` 源码为准。
 
@@ -391,6 +391,8 @@ private static class LockData
 ## Fencing Token 的工程落地
 
 Fencing Token（隔离令牌）本身只是一个单调递增的版本号，只有资源端配合校验才能发挥作用。客户端访问数据库、对象存储或外部资源时必须携带 token；资源端需要保存已见过的最大 token，并拒绝任何更小 token 的写入。否则，单独生成 token 没有意义。
+
+![B 持有令牌 42 并写入后，资源端拒绝恢复运行的 A 携带旧令牌 41 发来的写入](./images/distributed-lock-implementations/fencing-token-writes.svg)
 
 常见落地方式如下：
 

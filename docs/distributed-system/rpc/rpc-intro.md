@@ -139,7 +139,19 @@ Dubbo 也是 Spring Cloud Alibaba 里面的一个组件。
 
 ![手写 Java RPC 框架的调用流程](https://oss.javaguide.cn/github/javaguide/distributed-system/rpc/guide-rpc-framework-architecture.webp)
 
-试着在同一条连接上连续发两个请求，让第二个请求先返回。客户端怎么把结果交给正确的调用方？可以跟着响应里的请求编号，看看客户端如何找到对应的 `CompletableFuture`。
+假设调用方执行了 `orderService.getOrder(1001L)`，订单服务跑在另一台机器上。要让这行代码拿到远程查询结果，至少得解决三个问题。
+
+1. **往哪儿发？** 客户端代理拿到接口名、方法名、参数类型和参数值，把它们组装成请求。第一版可以直接指定服务端地址。有多个服务实例时，再引入服务发现和负载均衡。
+2. **服务端怎么读？** 双方约定好消息头和正文的格式。消息头写明消息长度、序列化方式等信息，服务端收齐一帧以后再反序列化，根据服务名找到注册的实现对象，调用对应的方法。半条消息怎么处理，可以看 [Netty 的拆包示例](../../system-design/framework/netty.md)。
+3. **结果交给谁？** 请求里带一个唯一的 `requestId`，服务端在响应里原样带回。客户端在发送前就把请求编号和等待结果的 `CompletableFuture` 存到同一张表里。
+
+为什么要在发送前记录？如果服务端返回得非常快，客户端收到响应时还没把编号放进表里，就找不到等待结果的调用方了。
+
+再假设同一条连接上先后发出两个请求，A 查订单，B 查库存。A 还在查数据库，B 已经命中缓存并返回。在项目的 `UnprocessedRequests.complete()` 里，客户端用 B 的请求编号从表中取出并移除对应的 Future，再调用 `complete()` 填入结果。A 的记录仍在表里，继续等自己的响应。
+
+如果 A 超时，客户端还要清理它的记录。即使旧响应迟到了，也不能把结果交给另一个请求。要是 A 调用的是创建订单接口，超时后更不能直接断定订单没创建成功，重试要另外考虑[业务幂等性](../../high-availability/idempotency.md)。
+
+![客户端发送前登记请求 ID，B 先返回只完成 B 的 Future，A 超时清理后丢弃迟到的 A 响应](./images/rpc-intro/rpc-response-by-request-id.svg)
 
 ## 既然有了 HTTP 协议，为什么还要有 RPC ？
 

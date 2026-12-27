@@ -62,7 +62,7 @@ ZAB 协议的运作可以精简为两种基本模式的交替：**消息广播**
 
 当系统刚启动，或者 Leader 服务器崩溃、与过半 Follower 失去联系时，整个集群就会暂停对外服务，进入 `LOOKING` 状态，触发崩溃恢复模式。崩溃恢复主要包含两个阶段：**Leader 选举**和**数据恢复**。
 
-![zab-crash-recovery-flow](https://oss.javaguide.cn/github/javaguide/distributed-system/protocol/zab-crash-recovery-flow.png)
+![新 Leader 确认新纪元并同步历史，达到法定人数确认后才恢复广播](https://oss.javaguide.cn/github/javaguide/distributed-system/protocol/zab-recovery-quorum.svg)
 
 #### 阶段一：Leader 选举
 

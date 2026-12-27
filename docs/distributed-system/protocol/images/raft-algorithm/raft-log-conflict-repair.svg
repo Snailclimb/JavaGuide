@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="594" height="308" viewBox="0 0 594 308" lang="zh-CN" role="img" aria-labelledby="raft-log-conflict-repair-title raft-log-conflict-repair-desc">
+  <title id="raft-log-conflict-repair-title">Raft 日志不一致，从哪一条开始替换？</title>
+  <desc id="raft-log-conflict-repair-desc">Leader 逐步回退 nextIndex，在索引 3 匹配前一条日志。从索引 4 收到冲突的新条目时，Follower 删除原冲突后缀并追加新日志。</desc>
+  <rect width="594" height="308" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+    <g id="raft-log-conflict-repair-heading">
+      <text x="18" y="29" text-anchor="start" font-size="18" font-weight="650" fill="#232A2B">Raft · 逐条回退</text>
+      <text x="576" y="28" text-anchor="end" font-size="15" font-weight="500" fill="#535957">每格数字表示任期 term</text>
+      <path d="M18 43 L576 43" stroke="#D8D9D1" fill="none" stroke-width="1.2"/>
+    </g>
+    <g id="raft-log-conflict-repair-prefix">
+      <text x="18" y="73" text-anchor="start" font-size="15" font-weight="500" fill="#535957">索引 index</text>
+      <text x="176" y="73" text-anchor="middle" font-size="16" font-weight="600" fill="#535957" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="263" y="73" text-anchor="middle" font-size="16" font-weight="600" fill="#535957" font-family="Menlo, Consolas, monospace">2</text>
+      <text x="350" y="73" text-anchor="middle" font-size="16" font-weight="600" fill="#535957" font-family="Menlo, Consolas, monospace">3</text>
+      <text x="437" y="73" text-anchor="middle" font-size="16" font-weight="600" fill="#535957" font-family="Menlo, Consolas, monospace">4</text>
+      <text x="524" y="73" text-anchor="middle" font-size="16" font-weight="600" fill="#535957" font-family="Menlo, Consolas, monospace">5</text>
+      <path d="M393 54 L393 181" stroke="#A88661" fill="none" stroke-width="1.4" stroke-dasharray="4 4"/>
+      <path d="M393 245 L393 292" stroke="#A88661" fill="none" stroke-width="1.4" stroke-dasharray="4 4"/>
+    </g>
+    <g id="raft-log-conflict-repair-leader">
+      <text x="16" y="111" text-anchor="start" font-size="15" font-weight="600" fill="#232A2B">Leader</text>
+      <rect x="137" y="85" width="78" height="39" rx="7" fill="#E3ECF2" stroke="none" stroke-width="1.2"/>
+      <text x="176.0" y="111.15" text-anchor="middle" font-size="19" font-weight="600" fill="#315570" font-family="Menlo, Consolas, monospace">1</text>
+      <rect x="224" y="85" width="78" height="39" rx="7" fill="#E3ECF2" stroke="none" stroke-width="1.2"/>
+      <text x="263.0" y="111.15" text-anchor="middle" font-size="19" font-weight="600" fill="#315570" font-family="Menlo, Consolas, monospace">1</text>
+      <rect x="311" y="85" width="78" height="39" rx="7" fill="#E3ECF2" stroke="none" stroke-width="1.2"/>
+      <text x="350.0" y="111.15" text-anchor="middle" font-size="19" font-weight="600" fill="#315570" font-family="Menlo, Consolas, monospace">2</text>
+      <rect x="398" y="85" width="78" height="39" rx="7" fill="#DBEEE6" stroke="none" stroke-width="1.2"/>
+      <text x="437.0" y="111.15" text-anchor="middle" font-size="19" font-weight="600" fill="#11664F" data-text-role="key" font-family="Menlo, Consolas, monospace">4</text>
+      <rect x="485" y="85" width="78" height="39" rx="7" fill="#DBEEE6" stroke="none" stroke-width="1.2"/>
+      <text x="524.0" y="111.15" text-anchor="middle" font-size="19" font-weight="600" fill="#11664F" font-family="Menlo, Consolas, monospace">4</text>
+    </g>
+    <g id="raft-log-conflict-repair-old">
+      <text x="16" y="159" text-anchor="start" font-size="15" font-weight="600" fill="#232A2B">Follower 原有</text>
+      <rect x="137" y="133" width="78" height="39" rx="7" fill="#E3ECF2" stroke="none" stroke-width="1.2"/>
+      <text x="176.0" y="159.15" text-anchor="middle" font-size="19" font-weight="600" fill="#315570" font-family="Menlo, Consolas, monospace">1</text>
+      <rect x="224" y="133" width="78" height="39" rx="7" fill="#E3ECF2" stroke="none" stroke-width="1.2"/>
+      <text x="263.0" y="159.15" text-anchor="middle" font-size="19" font-weight="600" fill="#315570" font-family="Menlo, Consolas, monospace">1</text>
+      <rect x="311" y="133" width="78" height="39" rx="7" fill="#E3ECF2" stroke="none" stroke-width="1.2"/>
+      <text x="350.0" y="159.15" text-anchor="middle" font-size="19" font-weight="600" fill="#315570" font-family="Menlo, Consolas, monospace">2</text>
+      <rect x="398" y="133" width="78" height="39" rx="7" fill="#F9E2DB" stroke="none" stroke-width="1.2"/>
+      <text x="437.0" y="159.15" text-anchor="middle" font-size="19" font-weight="600" fill="#A33925" data-text-role="key" font-family="Menlo, Consolas, monospace">3</text>
+      <rect x="485" y="133" width="78" height="39" rx="7" fill="#F9E2DB" stroke="none" stroke-width="1.2"/>
+      <text x="524.0" y="159.15" text-anchor="middle" font-size="19" font-weight="600" fill="#A33925" font-family="Menlo, Consolas, monospace">3</text>
+    </g>
+    <g id="raft-log-conflict-repair-new">
+      <text x="16" y="277" text-anchor="start" font-size="15" font-weight="600" fill="#232A2B">Follower 修复后</text>
+      <rect x="137" y="251" width="78" height="39" rx="7" fill="#E3ECF2" stroke="none" stroke-width="1.2"/>
+      <text x="176.0" y="277.15" text-anchor="middle" font-size="19" font-weight="600" fill="#315570" font-family="Menlo, Consolas, monospace">1</text>
+      <rect x="224" y="251" width="78" height="39" rx="7" fill="#E3ECF2" stroke="none" stroke-width="1.2"/>
+      <text x="263.0" y="277.15" text-anchor="middle" font-size="19" font-weight="600" fill="#315570" font-family="Menlo, Consolas, monospace">1</text>
+      <rect x="311" y="251" width="78" height="39" rx="7" fill="#E3ECF2" stroke="none" stroke-width="1.2"/>
+      <text x="350.0" y="277.15" text-anchor="middle" font-size="19" font-weight="600" fill="#315570" font-family="Menlo, Consolas, monospace">2</text>
+      <rect x="398" y="251" width="78" height="39" rx="7" fill="#DBEEE6" stroke="none" stroke-width="1.2"/>
+      <text x="437.0" y="277.15" text-anchor="middle" font-size="19" font-weight="600" fill="#11664F" data-text-role="key" font-family="Menlo, Consolas, monospace">4</text>
+      <rect x="485" y="251" width="78" height="39" rx="7" fill="#DBEEE6" stroke="none" stroke-width="1.2"/>
+      <text x="524.0" y="277.15" text-anchor="middle" font-size="19" font-weight="600" fill="#11664F" font-family="Menlo, Consolas, monospace">4</text>
+    </g>
+    <g id="raft-log-conflict-repair-probe">
+      <rect x="17" y="186" width="560" height="52" rx="7" fill="#FFFEFA" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="31" y="207" text-anchor="start" font-size="15" font-weight="600" fill="#315570" font-family="Menlo, Consolas, monospace">nextIndex</text>
+      <text x="31" y="228" text-anchor="start" font-size="16" font-weight="600" fill="#315570">6 → 5 → 4</text>
+      <text x="266" y="207" text-anchor="middle" font-size="15" font-weight="500" fill="#535957">前一条匹配</text>
+      <text x="266" y="228" text-anchor="middle" font-size="16" font-weight="600" fill="#232A2B">索引 3 · 任期 2</text>
+      <path data-connector="true" d="M145 212 L180 212" stroke="#315570" fill="none" stroke-width="1.7"/>
+      <path d="M174 208 L180 212 L174 216" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <path data-connector="true" d="M352 212 L384 212" stroke="#315570" fill="none" stroke-width="1.7"/>
+      <path d="M378 208 L384 212 L378 216" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <text x="484" y="207" text-anchor="middle" font-size="15" font-weight="500" fill="#535957">收到冲突条目</text>
+      <text x="484" y="228" text-anchor="middle" font-size="16" font-weight="650" fill="#11664F" data-text-role="key">从索引 4 替换</text>
+    </g>
+  </g>
+</svg>

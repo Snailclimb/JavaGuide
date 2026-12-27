@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="610" height="298" viewBox="0 0 610 298" lang="zh-CN" role="img" aria-labelledby="offset-cursor-page-shift-title offset-cursor-page-shift-desc">
+  <title id="offset-cursor-page-shift-title">首屏读完 5 和 4，增删记录会如何影响第二页？</title>
+  <desc id="offset-cursor-page-shift-desc">按 id 降序每页取两条，第二次查询能看到新提交。首屏以 4 结尾，新增 6 后 OFFSET 2 重复读到 4，删除 4 后则漏读 3。这两种情况下使用 id &lt; 4 都返回 3、2。</desc>
+  <rect width="610" height="298" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="offset-cursor-page-shift-conditions">
+      <text x="18" y="29" font-size="17" fill="#232A2B" font-weight="600" text-anchor="start">按 id 降序，每页 2 条</text>
+      <text x="592" y="29" font-size="15" fill="#526362" text-anchor="end">第二次查询能看到新提交</text>
+      <path d="M18 44L592 44" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+    </g>
+    <g id="offset-cursor-page-shift-original">
+      <text x="18" y="87" font-size="16" fill="#232A2B" font-weight="600" text-anchor="start">首屏</text>
+      <rect x="122" y="64" width="34" height="34" rx="5" fill="#E4EDF3" stroke="none"/>
+      <text x="139" y="87" font-size="17" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">5</text>
+      <rect x="159" y="64" width="34" height="34" rx="5" fill="#E4EDF3" stroke="none"/>
+      <text x="176" y="87" font-size="17" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">4</text>
+      <rect x="196" y="64" width="34" height="34" rx="5" fill="#EBEDE9" stroke="none"/>
+      <text x="213" y="87" font-size="17" fill="#526362" font-weight="600" font-family="Menlo, Consolas, monospace">3</text>
+      <rect x="233" y="64" width="34" height="34" rx="5" fill="#EBEDE9" stroke="none"/>
+      <text x="250" y="87" font-size="17" fill="#526362" font-weight="600" font-family="Menlo, Consolas, monospace">2</text>
+      <rect x="270" y="64" width="34" height="34" rx="5" fill="#EBEDE9" stroke="none"/>
+      <text x="287" y="87" font-size="17" fill="#526362" font-weight="600" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="589" y="87" font-size="15" fill="#315570" font-weight="600" text-anchor="end">末条 id = 4，下一页从哪里开始？</text>
+      <path d="M18 115L592 115" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+    </g>
+    <g id="offset-cursor-page-shift-columns">
+      <text x="18" y="141" font-size="15" fill="#526362" font-weight="600" text-anchor="start">独立场景</text>
+      <text x="226" y="141" font-size="15" fill="#526362" font-weight="600">变化后的记录</text>
+      <text x="406" y="141" font-size="16" fill="#232A2B" font-weight="600" font-family="Menlo, Consolas, monospace">OFFSET 2</text>
+      <text x="542" y="141" font-size="16" fill="#232A2B" font-weight="600" font-family="Menlo, Consolas, monospace">id &lt; 4</text>
+    </g>
+    <g id="offset-cursor-page-shift-insert">
+      <text x="18" y="183" font-size="16" fill="#232A2B" font-weight="600" text-anchor="start">新增 6</text>
+      <rect x="122" y="158" width="34" height="36" rx="5" fill="#EBEDE9" stroke="none"/>
+      <text x="139" y="182" font-size="17" fill="#526362" font-weight="600" font-family="Menlo, Consolas, monospace">6</text>
+      <rect x="159" y="158" width="34" height="36" rx="5" fill="#EBEDE9" stroke="none"/>
+      <text x="176" y="182" font-size="17" fill="#526362" font-weight="600" font-family="Menlo, Consolas, monospace">5</text>
+      <rect x="196" y="158" width="34" height="36" rx="5" fill="#F9EDD4" stroke="none"/>
+      <text x="213" y="182" font-size="17" fill="#8A5010" font-weight="600" font-family="Menlo, Consolas, monospace">4</text>
+      <rect x="233" y="158" width="34" height="36" rx="5" fill="#F9EDD4" stroke="none"/>
+      <text x="250" y="182" font-size="17" fill="#8A5010" font-weight="600" font-family="Menlo, Consolas, monospace">3</text>
+      <rect x="270" y="158" width="34" height="36" rx="5" fill="#FFFEFA" stroke="none"/>
+      <text x="287" y="182" font-size="17" fill="#232A2B" font-weight="600" font-family="Menlo, Consolas, monospace">2</text>
+      <rect x="307" y="158" width="34" height="36" rx="5" fill="#FFFEFA" stroke="none"/>
+      <text x="324" y="182" font-size="17" fill="#232A2B" font-weight="600" font-family="Menlo, Consolas, monospace">1</text>
+      <path d="M194.5 155L194.5 196" stroke="#8A5010" stroke-width="1.5" fill="none"/>
+      <text x="156" y="211" font-size="14" fill="#526362" data-text-role="aux">跳过两条</text>
+      <rect x="356" y="158" width="100" height="36" rx="5" fill="#F9EDD4" stroke="none"/>
+      <text x="406" y="183" font-size="18" fill="#8A5010" font-weight="600" data-text-role="key">4、3</text>
+      <text x="406" y="213" font-size="15" fill="#A34232" font-weight="600">重复读 4</text>
+      <rect x="492" y="158" width="100" height="36" rx="5" fill="#D9EFE5" stroke="none"/>
+      <text x="542" y="183" font-size="18" fill="#176653" font-weight="600" data-text-role="key">3、2</text>
+    </g>
+    <g id="offset-cursor-page-shift-delete">
+      <text x="18" y="251" font-size="16" fill="#232A2B" font-weight="600" text-anchor="start">删除 4</text>
+      <rect x="122" y="226" width="34" height="36" rx="5" fill="#EBEDE9" stroke="none"/>
+      <text x="139" y="250" font-size="17" fill="#526362" font-weight="600" font-family="Menlo, Consolas, monospace">5</text>
+      <rect x="159" y="226" width="34" height="36" rx="5" fill="#EBEDE9" stroke="none"/>
+      <text x="176" y="250" font-size="17" fill="#526362" font-weight="600" font-family="Menlo, Consolas, monospace">3</text>
+      <rect x="196" y="226" width="34" height="36" rx="5" fill="#F9EDD4" stroke="none"/>
+      <text x="213" y="250" font-size="17" fill="#8A5010" font-weight="600" font-family="Menlo, Consolas, monospace">2</text>
+      <rect x="233" y="226" width="34" height="36" rx="5" fill="#F9EDD4" stroke="none"/>
+      <text x="250" y="250" font-size="17" fill="#8A5010" font-weight="600" font-family="Menlo, Consolas, monospace">1</text>
+      <path d="M194.5 223L194.5 264" stroke="#8A5010" stroke-width="1.5" fill="none"/>
+      <text x="156" y="279" font-size="14" fill="#526362" data-text-role="aux">跳过两条</text>
+      <rect x="356" y="226" width="100" height="36" rx="5" fill="#F9EDD4" stroke="none"/>
+      <text x="406" y="251" font-size="18" fill="#8A5010" font-weight="600" data-text-role="key">2、1</text>
+      <text x="406" y="281" font-size="15" fill="#A34232" font-weight="600">漏读 3</text>
+      <rect x="492" y="226" width="100" height="36" rx="5" fill="#D9EFE5" stroke="none"/>
+      <text x="542" y="251" font-size="18" fill="#176653" font-weight="600" data-text-role="key">3、2</text>
+    </g>
+  </g>
+</svg>

@@ -43,9 +43,9 @@ redis-cli INFO server | grep redis_version
 # 输出示例：redis_version:7.0.12
 ```
 
-下面这张图展示了 Redis 持久化机制的完整流程，包含了本文的核心内容：
+下图对照了 Redis 7.0 及以上版本的 RDB 后台快照、AOF 日常追加和重写过程。
 
-![Redis 持久化机制完整流程](https://oss.javaguide.cn/github/javaguide/database/redis/redis-persistence-flow.png)
+![RDB 将内存快照写入文件。开启 AOF 后写命令追加到 INCR，重写时子进程生成新 BASE，父进程向新 INCR 追加后续写入，最后原子切换清单](./images/redis-persistence/redis-persistence-paths.svg)
 
 ## RDB 持久化
 
@@ -97,6 +97,12 @@ Redis 提供了两个命令来生成 RDB 快照文件：
 - fork 后，子进程共享父进程的内存页（标准页 4KB）
 - 当父进程或子进程修改内存页时，内核复制该页（Copy-on-Write）
 - 大数据集 + 高写负载时，会导致大量页面复制，影响性能
+
+假设父进程只修改了 A 页，子进程仍在读取原来的数据。
+
+![父进程修改 A 页后得到新页，子进程仍读到旧值，双方继续共享 B 页](./images/redis-persistence/fork-private-page-copy.svg)
+
+在 Redis 生成 RDB 快照的过程中，子进程仍能从原来的 A 页读到旧值。B 页没有被修改，父子进程继续共享它。
 
 #### THP（透明大页）导致的内存雪崩问题
 
@@ -241,20 +247,20 @@ Multi Part AOF 不是重点，了解即可，详细介绍可以看看阿里开�
 
 ### AOF 重写了解吗？
 
-当 AOF 变得太大时，Redis 能够在后台自动重写 AOF 产生一个新的 AOF 文件，这个新的 AOF 文件和原有的 AOF 文件所保存的数据库状态一样，但体积更小。
+同一个计数器从 0 开始连续加了 100 次，恢复时直接把它设为 100 就行。AOF 重写利用的就是这一点。子进程根据 `fork` 时的内存数据生成一份能恢复当前状态的文件，无须逐条分析旧日志。
 
-![AOF 重写](https://oss.javaguide.cn/github/javaguide/database/redis/aof-rewrite.png)
+**重写期间，新的写命令放在哪里？** 从 Redis 7.0 开始，AOF 采用多文件结构（Multi-Part AOF）。子进程生成新的基础文件（BASE），父进程同时把后续写命令追加到新的增量文件（INCR）。
 
-> AOF 重写（rewrite） 是一个有歧义的名字，该功能是通过读取数据库中的键值对来实现的，程序无须对现有 AOF 文件进行任何读入、分析或者写入操作。
+![Redis 7 及以上版本的 AOF 重写，子进程生成 BASE，父进程追加 INCR，最后切换文件清单](./images/redis-persistence/aof-manifest-switch.svg)
 
-由于 AOF 重写会进行大量的写入操作，为了避免对 Redis 正常处理命令请求造成影响，Redis 将 AOF 重写程序放到子进程里执行。
+新 BASE 写好后，父进程原子替换清单（manifest），让它指向新 BASE 和重写期间生成的 INCR，再清理不再使用的旧文件。如果子进程重写失败，原有文件和新增的 INCR 仍能用于恢复。
 
-AOF 文件重写期间，Redis 还会维护一个 **AOF 重写缓冲区**，该缓冲区会在子进程创建新 AOF 文件期间，记录服务器执行的所有写命令。当子进程完成创建新 AOF 文件的工作之后，服务器会将重写缓冲区中的所有内容追加到新 AOF 文件的末尾，使得新的 AOF 文件保存的数据库状态与现有的数据库状态一致。最后，服务器用新的 AOF 文件替换旧的 AOF 文件，以此来完成 AOF 文件重写操作。
+Redis 7.0 之前使用单文件 AOF。重写期间，父进程除了向旧 AOF 追加命令，还要把增量命令存入重写缓冲区，待子进程完成后再追加到新文件末尾，最后替换旧文件。
 
-开启 AOF 重写功能，可以调用 `BGREWRITEAOF` 命令手动执行，也可以设置下面两个配置项，让程序自动决定触发时机：
+可以执行 `BGREWRITEAOF` 手动触发重写。自动重写需要同时满足大小和增长比例两个条件。
 
-- `auto-aof-rewrite-min-size`：如果 AOF 文件大小小于该值，则不会触发 AOF 重写。默认值为 64 MB;
-- `auto-aof-rewrite-percentage`：执行 AOF 重写时，当前 AOF 大小（aof_current_size）和上一次重写时 AOF 大小（aof_base_size）的比值。如果当前 AOF 文件大小增加了这个百分比值，将触发 AOF 重写。将此值设置为 0 将禁用自动 AOF 重写。默认值为 100。
+- `auto-aof-rewrite-min-size` 指定自动重写的最小大小，默认值为 64 MB。
+- `auto-aof-rewrite-percentage` 指定相对于基准大小的增长百分比，默认值为 100，即当前大小至少是基准的两倍。设为 0 可禁用自动重写。
 
 **AOF rewrite 的失败边界与风险场景**：
 
@@ -405,9 +411,9 @@ auto-aof-rewrite-min-size 64mb    # AOF 文件至少达到 64MB 才触发重写
 
 #### 工作原理
 
-如果把混合持久化打开，AOF 重写的时候就直接把 RDB 的内容写到 AOF 文件开头。这样做的好处是可以结合 RDB 和 AOF 的优点, 快速加载同时避免丢失过多的数据。
+开启混合持久化后，Redis 用 RDB 格式保存基础数据，用 AOF 命令记录后续变更。Redis 7.0 及以上版本将这两部分分别放在 BASE 和 INCR 文件中，恢复时按清单顺序加载。
 
-**混合持久化文件结构**：
+下面的文件结构和流程以 **Redis 4.0～6.x 的单文件 AOF** 为例。
 
 ```
 ┌───────────────────┐
@@ -432,8 +438,7 @@ auto-aof-rewrite-min-size 64mb    # AOF 文件至少达到 64MB 才触发重写
 
 2. **持久化触发阶段**：
 
-   - AOF 文件大小达到阈值（默认 64MB）或增长 100%
-   - 触发 AOF 重写（`BGREWRITEAOF`）
+   - AOF 大小和增长比例同时达到自动重写阈值，或手动执行 `BGREWRITEAOF`
 
 3. **文件构建阶段**：
 
@@ -543,9 +548,9 @@ no-appendfsync-on-rewrite no        # 重写期间仍执行 fsync，可能阻塞
 
 ### Redis 7.0 对于持久化机制做了什么优化？
 
-由于 AOF 重写过程中存在内存缓冲增量数据和磁盘双写的问题，于是，Redis 7.0 开始支持 Multi-Part AOF（默认启用，可以通过配置项 `appenddirname` 指定目录）。
+Redis 7.0 引入 Multi-Part AOF，减少了重写期间额外缓存和重复写入增量命令的开销。启用 AOF 后，可以用 `appenddirname` 指定存放这些文件的目录。
 
-如果把 Multi-Part AOF 启用，AOF 文件将被拆分为 base 文件（最多一个，初始全量快照，可为 RDB 或 AOF 格式）和多个 incr 文件（增量命令日志），重写期间新增命令直接写入新的 incr 文件，由 manifest 文件跟踪所有部分。这样做的好处是可以消除重写时的内存缓冲开销和双重 I/O 写入，提高性能并减少潜在的 fsync 阻塞。由于文件结构分离，INCR 文件在重写前保持只读，单文件拷贝相对安全；但跨文件的一致性备份仍需暂停重写，整体备份流程比单文件 AOF 更复杂，且在极大数据集下仍可能需监控资源。
+每份有效清单最多包含一个 BASE 文件（RDB 或 AOF 格式），还可以包含多个 INCR 文件。最新的 INCR 文件仍在追加写入。备份时要保证清单和它引用的文件属于同一组，避免重写切换清单时只复制了部分文件。
 
 > **核心单点故障风险：manifest 文件损坏**
 >

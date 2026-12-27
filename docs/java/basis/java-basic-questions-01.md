@@ -69,11 +69,11 @@ JRE 是运行已编译 Java 程序所需的环境，主要包含以下两个部�
 
 如果需要编写、编译 Java 程序或使用 JDK 附带的开发工具，就需要安装 JDK。某些会在运行时编译 Java 源码的应用程序（如 JSP 转换为 Servlet）也可能需要 JDK。Java 核心反射 API 属于运行时类库，使用反射本身并不要求安装完整 JDK。
 
-下图清晰展示了 JDK、JRE 和 JVM 的关系。
+下图对照了 JDK 8 的目录布局和模块化之后的运行环境。
 
-![jdk-include-jre](https://oss.javaguide.cn/github/javaguide/java/basis/jdk-include-jre.png)
+![JDK 8 典型布局包含 jre 目录。JDK 9 起采用模块化布局，可用 jlink 把 JVM 和所需模块打包成定制运行时](https://oss.javaguide.cn/github/javaguide/java/basis/jdk-runtime-images.svg)
 
-不过，从 JDK 9 开始，就不需要区分 JDK 和 JRE 的关系了，取而代之的是模块系统（JDK 被重新组织成 94 个模块）+ [jlink](http://openjdk.java.net/jeps/282) 工具（随 Java 9 一起发布的新命令行工具，用于生成自定义 Java 运行时映像，该映像仅包含给定应用程序所需的模块）。并且，从 JDK 11 开始，Oracle 不再提供单独的 JRE 下载。
+JDK 9 引入了模块系统，可以用 [jlink](https://openjdk.org/jeps/282) 把应用需要的模块打包成自定义运行时映像。从 JDK 11 开始，Oracle 不再单独提供 JRE 下载。
 
 在 [Java 9 新特性概览](https://javaguide.cn/java/new-features/java9.html)这篇文章中，我在介绍模块化系统的时候提到：
 

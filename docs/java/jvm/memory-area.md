@@ -129,25 +129,15 @@ Java 虚拟机规范对于运行时数据区域的规定是相当宽松的。以
 
 ### 堆
 
-![在典型分代堆中，对象通常在 Eden 分配，在两个 Survivor 区之间复制，满足条件后晋升老年代](./images/memory-area/heap-generations.svg)
+![在典型分代堆中，对象通常在 Eden 分配，在两个 Survivor 区之间复制，满足条件后晋升老年代](https://oss.javaguide.cn/github/javaguide/java/jvm/heap-generations.svg)
 
 Java 虚拟机所管理的内存中最大的一块，Java 堆是所有线程共享的一块内存区域，在虚拟机启动时创建。**此内存区域的唯一目的就是存放对象实例，几乎所有的对象实例以及数组都在这里分配内存。**
 
 Java 世界中“几乎”所有的对象都在堆中分配。不过，JIT 编译器可以基于逃逸分析进行标量替换，从而消除部分对象的实际分配。HotSpot 的这类优化不能简单表述为“对象直接在 Java 虚拟机栈上分配”。
 
-Java 堆是垃圾收集器管理的主要区域，因此也被称作 **GC 堆（Garbage Collected Heap）**。从垃圾回收的角度，由于现在收集器基本都采用分代垃圾收集算法，所以 Java 堆还可以细分为：新生代和老年代；再细致一点有：Eden、Survivor、Old 等空间。进一步划分的目的是更好地回收内存，或者更快地分配内存。
+Java 堆是垃圾收集器管理的主要区域，也称为 **GC 堆（Garbage Collected Heap）**。上图展示了典型的分代布局。Eden 和两个 Survivor 区（S0、S1）组成新生代，存活较久的对象可以晋升到老年代。不同收集器的具体布局会有差异。
 
-在 JDK 7 及更早版本的 HotSpot 中，GC 通常按下面三部分介绍，其中永久代是方法区的实现，并不属于 Java 堆：
-
-1. 新生代内存(Young Generation)
-2. 老生代(Old Generation)
-3. 永久代(Permanent Generation)
-
-下图所示的 Eden 区、两个 Survivor 区 S0 和 S1 都属于新生代，中间一层属于老年代，最下面一层属于永久代。
-
-![堆内存结构](https://oss.javaguide.cn/github/javaguide/java/jvm/hotspot-heap-structure.png)
-
-**JDK 8 版本之后 PermGen（永久代） 已被 Metaspace（元空间） 取代，元空间使用的是本地内存。**（我会在方法区这部分内容详细介绍到）。
+这里还要区分方法区和 Java 堆。JDK 7 及更早版本的 HotSpot 用永久代（PermGen）实现方法区。**从 JDK 8 开始，HotSpot 移除了永久代，类元数据主要存放在使用本地内存的元空间（Metaspace）中。** 两者都不属于 Java 堆的分代。
 
 大部分情况，对象都会首先在 Eden 区域分配，在一次新生代垃圾回收后，如果对象还存活，则会进入 S0 或者 S1，并且对象的年龄还会加 1（Eden 区->Survivor 区后对象的初始年龄变为 1）。对象达到晋升年龄阈值后会进入老年代，该阈值受收集器、自适应策略和 `-XX:MaxTenuringThreshold` 参数共同影响，并非所有收集器的默认值都是 15。对于采用 4 位年龄字段的经典分代收集器，该参数的上限是 15。
 

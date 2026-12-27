@@ -63,6 +63,8 @@ HTTP/1.1 的缓存机制在 HTTP/1.0 的基础上，大大增加了灵活性和�
 
 **实现长连接需要客户端和服务端都支持长连接。**
 
+![同一站点的两次顺序请求，HTTP/1.0 默认分别建连，HTTP/1.1 默认复用连接](https://oss.javaguide.cn/github/javaguide/cs-basics/network/http-connection-reuse.svg)
+
 ## Host 头处理
 
 域名系统（DNS）允许多个主机名绑定到同一个 IP 地址上，但是 HTTP/1.0 并没有考虑这个问题。假设我们有一个资源 URL 是 `http://example1.org/home.html`，HTTP/1.0 的请求报文中，将会请求的是 `GET /home.html HTTP/1.0`，也就是不会加入主机名。这样的报文送到服务器端，服务器是理解不了客户端想请求的真正网址。

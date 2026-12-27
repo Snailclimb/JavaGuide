@@ -701,11 +701,15 @@ PushConsumer 消费时，不允许使用以下方式处理消息：
 
 ### SimpleConsumer
 
-SimpleConsumer 是一种接口原子型的消费者类型，消息的获取、消费状态提交以及消费重试都是通过消费者业务逻辑主动发起调用完成。
+使用 SimpleConsumer 时，业务代码主动调用 `receive()` 获取消息，处理成功后调用 `ack()` 确认。若不可见时间到期时消息仍未确认，服务端会按重试策略处理，业务代码无须单独发起重试。
 
 **消息不可见时间（Invisible Time）：**
 
-SimpleConsumer 的核心机制是 **消息不可见时间**。当消费者获取消息后，该消息在指定的不可见时间内对其他消费者不可见。如果在不可见时间内完成消费并提交 ACK，消息被标记为已消费；如果超时未提交 ACK，消息会重新变为可见状态，可被其他消费者获取。这与 PushConsumer 的定时重试队列机制不同，SimpleConsumer 通过动态修改不可见时间来实现更灵活的重试控制。
+假设 A、B 属于同一个消费组。A 调用 `receive(10, Duration.ofSeconds(30))` 获取普通消息，一次最多取 10 条，每条消息的不可见时间为 30 秒。以其中一条为例，假设 A 没有延长不可见时间，消息也还没达到重试上限。
+
+![A 在第 15 秒确认成功就不会触发超时重试。若第 30 秒到期仍未确认，同组的 B 可能取到消息，此时 A 仍可能在处理](./images/rocketmq-questions/simple-consumer-ack-timeout.svg)
+
+如果 A 在第 15 秒成功提交 ACK，这条消息就不会因为本次超时而重试。如果 30 秒到期仍未确认，B 就有机会取到同一条消息。此时 A 的业务代码可能还在执行，所以消费逻辑需要保证幂等。处理时间较长时，可以在到期前调用 `changeInvisibleDuration()` 延长不可见时间。
 
 一个来自官网的例子：
 
@@ -1401,7 +1405,7 @@ RocketMQ 快不只是因为 mmap。更关键的是 CommitLog 顺序追加写、P
 
 总结来说，整个消息存储的结构，最主要的就是 `CommitLog` 和 ConsumeQueue。MessageQueue 是 Topic 下的逻辑队列，ConsumeQueue 是这个逻辑队列对应的物理索引文件，不要把两者完全等同。
 
-![](https://oss.javaguide.cn/github/javaguide/high-performance/message-queue/16ef3884c02acc72.png)
+![订单与支付队列各自维护 ConsumeQueue 索引，在同一 Broker 中按物理偏移量定位共享 CommitLog 内交错存放的消息](./images/rocketmq-questions/rocketmq-log-layout.svg)
 
 RocketMQ 采用的是 **混合型的存储结构** ，即 Broker 单个实例下所有的队列共用一个日志数据文件（CommitLog）来存储消息。而 Kafka 会为每个分区（Partition）分配一个独立的存储文件。
 
@@ -1409,19 +1413,15 @@ RocketMQ 这么做的原因是 **提高数据的写入效率** ，不分 Topic �
 
 所以，RocketMQ 使用 ConsumeQueue 作为每个队列的索引文件来 **提升读取消息的效率**。可以直接根据队列的消息序号，计算出索引的全局位置（索引序号 × 索引固定长度 20），然后直接读取这条索引，再根据索引中记录的消息的全局位置找到消息。
 
-下面结合架构图来理解存储结构：
+以订单队列 Q0 中序号为 1 的消息为例，看看怎样从索引找到消息正文。
 
-![](https://oss.javaguide.cn/github/javaguide/high-performance/message-queue/16ef388763c25c62.jpg)
+![定位到 ConsumeQueue 中字节偏移量为 20 的索引项，再根据 offset 400 B 和 size 160 B 从 CommitLog 中读出订单 C](./images/rocketmq-questions/rocketmq-offset-lookup.svg)
 
-> 如果上面没看懂的读者一定要认真看下面的流程分析！
+1. 队列序号从 0 开始。每个索引项占 20 字节，所以序号 1 对应的索引项从字节偏移量 20 开始。
+2. 从该索引项中读出 `offset = 400`、`size = 160`，单位都是字节。
+3. 从 CommitLog 的物理偏移量 400 开始读取 160 字节，就能取得订单 C。
 
-首先，在图的最上面可以把 `ConsumeQueue` 理解为某个 MessageQueue 的索引文件，而不是消息主体本身。
-
-在图中最左边说明了红色方块代表被写入的消息，虚线方块代表等待被写入的消息。左边的生产者发送消息会指定 Topic、`QueueId` 和具体消息内容，而在 Broker 中不区分消息类型，直接 **全部顺序存储到 CommitLog**。根据生产者指定的 Topic 和 `QueueId`，将这条消息在 CommitLog 中的偏移量（offset）、消息大小和 tag 的 hash 值存入对应的 ConsumeQueue 索引文件中。
-
-在每个队列中都保存了 `ConsumeOffset` 即每个消费者组的消费位置，消费者拉取消息进行消费时只需要根据 `ConsumeOffset` 获取下一个未被消费的消息即可。
-
-以上就是 RocketMQ 存储架构的核心原理。
+消费组为每个队列维护消费进度（ConsumeOffset）。这里的队列序号和 CommitLog 中的物理偏移量是两种不同的位置。
 
 最后留一个思考题：**为什么 CommitLog 文件要设计成固定大小的长度呢？** 提示：与 **内存映射机制（mmap）** 有关。
 

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="512" viewBox="0 0 590 512" role="img" lang="zh-CN" aria-labelledby="oidc-existing-session-title oidc-existing-session-desc">
+  <title id="oidc-existing-session-title">已有中心会话，还要再登录吗？</title>
+  <desc id="oidc-existing-session-desc">认证中心复用已有会话，业务站后端用授权码换取令牌并建立本站会话。授权码只用一次。浏览器分别保存两个站点的会话 Cookie。</desc>
+  <rect width="590" height="512" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="oidc-existing-session-participants">
+      <rect x="16" y="15" width="124" height="37" rx="7" fill="#E3ECF2"/>
+      <text x="78" y="39" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">浏览器</text>
+      <path d="M78 53V448" fill="none" stroke="#BDBEB7" stroke-width="1.3" stroke-dasharray="4 5"/>
+      <rect x="233" y="15" width="124" height="37" rx="7" fill="#E3ECF2"/>
+      <text x="295" y="39" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">业务站后端</text>
+      <path d="M295 53V448" fill="none" stroke="#BDBEB7" stroke-width="1.3" stroke-dasharray="4 5"/>
+      <rect x="450" y="15" width="124" height="37" rx="7" fill="#DEF0E6"/>
+      <text x="512" y="39" text-anchor="middle" font-size="16" font-weight="620" fill="#196348">认证中心</text>
+      <path d="M512 53V448" fill="none" stroke="#BDBEB7" stroke-width="1.3" stroke-dasharray="4 5"/>
+    </g>
+    <g id="oidc-existing-session-step-1">
+      <path d="M78 86H295" fill="none" stroke="#315570" stroke-width="1.6"/>
+      <path d="M288 81L295 86l-7 5" fill="none" stroke="#315570" stroke-width="1.9"/>
+      <text x="186" y="78" text-anchor="middle" font-size="15" font-weight="500" fill="#315570">访问受保护的页面</text>
+    </g>
+    <g id="oidc-existing-session-step-2">
+      <path d="M295 121H78" fill="none" stroke="#535957" stroke-width="1.6" stroke-dasharray="4 5"/>
+      <path d="M85 116L78 121l7 5" fill="none" stroke="#535957" stroke-width="1.9"/>
+      <text x="186" y="113" text-anchor="middle" font-size="15" font-weight="500" fill="#535957">重定向到认证中心</text>
+    </g>
+    <g id="oidc-existing-session-step-3">
+      <rect x="148" y="131" width="294" height="22" rx="0" fill="#FAF9F6"/>
+      <path d="M78 156H512" fill="none" stroke="#315570" stroke-width="1.6"/>
+      <path d="M505 151L512 156l-7 5" fill="none" stroke="#315570" stroke-width="1.9"/>
+      <text x="295" y="148" text-anchor="middle" font-size="15" font-weight="500" fill="#315570">发起授权请求，携带 state 和 PKCE 挑战值</text>
+    </g>
+    <g id="oidc-existing-session-step-4">
+      <rect x="445" y="165" width="134" height="31" rx="7" fill="#DEF0E6"/>
+      <text x="512" y="186" text-anchor="middle" font-size="16" font-weight="620" fill="#196348" data-text-role="key">已有中心会话</text>
+    </g>
+    <g id="oidc-existing-session-step-5">
+      <rect x="148" y="201" width="294" height="22" rx="0" fill="#FAF9F6"/>
+      <path d="M512 226H78" fill="none" stroke="#535957" stroke-width="1.6" stroke-dasharray="4 5"/>
+      <path d="M85 221L78 226l7 5" fill="none" stroke="#535957" stroke-width="1.9"/>
+      <text x="295" y="218" text-anchor="middle" font-size="15" font-weight="500" fill="#535957">重定向到已登记的回调地址</text>
+    </g>
+    <g id="oidc-existing-session-step-6">
+      <path d="M78 261H295" fill="none" stroke="#315570" stroke-width="1.6"/>
+      <path d="M288 256L295 261l-7 5" fill="none" stroke="#315570" stroke-width="1.9"/>
+      <text x="186" y="253" text-anchor="middle" font-size="15" font-weight="500" fill="#315570">回调携带 code 和 state</text>
+    </g>
+    <g id="oidc-existing-session-step-7">
+      <rect x="194" y="270" width="202" height="31" rx="7" fill="#E3ECF2"/>
+      <text x="295" y="291" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">校验 state</text>
+    </g>
+    <g id="oidc-existing-session-step-8">
+      <path d="M295 331H512" fill="none" stroke="#315570" stroke-width="1.6"/>
+      <path d="M505 326L512 331l-7 5" fill="none" stroke="#315570" stroke-width="1.9"/>
+      <text x="403" y="323" text-anchor="middle" font-size="15" font-weight="500" fill="#315570">提交 code 和 PKCE 验证值</text>
+    </g>
+    <g id="oidc-existing-session-step-9">
+      <path d="M512 366H295" fill="none" stroke="#535957" stroke-width="1.6" stroke-dasharray="4 5"/>
+      <path d="M302 361L295 366l7 5" fill="none" stroke="#535957" stroke-width="1.9"/>
+      <text x="403" y="358" text-anchor="middle" font-size="15" font-weight="500" fill="#535957">返回 ID Token 等</text>
+    </g>
+    <g id="oidc-existing-session-step-10">
+      <rect x="194" y="375" width="202" height="31" rx="7" fill="#DEF0E6"/>
+      <text x="295" y="396" text-anchor="middle" font-size="16" font-weight="620" fill="#196348" data-text-role="key">验证令牌，建立本站会话</text>
+    </g>
+    <g id="oidc-existing-session-step-11">
+      <path d="M295 436H78" fill="none" stroke="#535957" stroke-width="1.6" stroke-dasharray="4 5"/>
+      <path d="M85 431L78 436l7 5" fill="none" stroke="#535957" stroke-width="1.9"/>
+      <text x="186" y="428" text-anchor="middle" font-size="15" font-weight="500" fill="#535957">设置本站会话 Cookie</text>
+    </g>
+    <g id="oidc-existing-session-result">
+      <path d="M20 460H570" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="20" y="492" text-anchor="start" font-size="16" font-weight="570" fill="#535957">授权码只用一次。浏览器分别保存两个站点的会话 Cookie。</text>
+    </g>
+  </g>
+  </svg>

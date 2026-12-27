@@ -84,14 +84,16 @@ Java 允许在 Mapper 接口中声明重载方法，但 MyBatis 查找映射语�
 2. 解析 Mapper XML 或注解，把 SQL、参数映射、结果映射等注册为 `MappedStatement`、`ResultMap` 和 `SqlSource`。
 3. 创建 `SqlSessionFactory`，Spring 项目再注册 Mapper 代理。
 
-运行期：
+运行期以未启用二级缓存、一级缓存未命中的普通查询为例。
 
-1. 调用 Mapper 代理，根据接口名和方法名找到 `MappedStatement`。
-2. `SqlSource` 根据实参生成 `BoundSql`。
-3. `Executor` 先按规则检查一级缓存，未命中时继续访问数据库。
+1. Mapper 代理调用 `SqlSession`，后者按语句 ID 找到 `MappedStatement`。
+2. `Executor` 调用 `MappedStatement.getBoundSql()`，由 `SqlSource` 根据实参生成 `BoundSql`。
+3. `Executor` 构造缓存键并检查一级缓存。未命中时，继续访问数据库。
 4. `StatementHandler` 创建 JDBC Statement，`ParameterHandler` 设置参数。
 5. JDBC 执行 SQL，`ResultSetHandler` 将结果映射为对象。
-6. 结果按规则写入缓存并返回；事务结束后提交或回滚。
+6. `Executor` 按规则缓存并返回结果。
+
+![MyBatis 启动时注册映射，执行查询时按参数生成 BoundSql，缓存未命中后绑定参数、执行 SQL 并映射结果](./images/mybatis-interview/mybatis-query-execution.svg)
 
 插件可能包裹 `Executor`、`StatementHandler`、`ParameterHandler` 和 `ResultSetHandler`，因此分页、审计和 SQL 改写可能插入这条链路。
 
@@ -232,6 +234,10 @@ MyBatis 解析动态 SQL 时，会把 XML 节点构造成一棵 `SqlNode` 组合
 - GraphQL/DataLoader 一类场景对同一批请求做批量合并。
 - 只在确实会访问少量关联属性时使用延迟加载，并通过 SQL 监控确认查询次数。
 
+例如，先用一条 SQL 查出 3 笔订单。要拿到每笔订单的明细，可以逐单查，也可以把 3 个订单 ID 放进同一个 `IN` 条件里批量查。
+
+![查 3 笔订单，逐单查明细共需 4 条 SQL，用 IN 批量查明细共需 2 条](https://oss.javaguide.cn/github/javaguide/system-design/framework/mybatis/mybatis-orders-batch-details.webp)
+
 Join 也不是越多越好。一对多层级较深时，笛卡尔积会让结果集急剧增大，分两次批量查询往往更容易控制。
 
 ### MyBatis 支持延迟加载吗？原理是什么？
@@ -288,6 +294,10 @@ MyBatis 默认使用 `EnumTypeHandler` 按枚举名称存储，例如 `ACTIVE`�
 ### Spring 项目中为什么感觉一级缓存没有生效？
 
 一级缓存跟随真实 `SqlSession`。在 Spring 中，`SqlSessionTemplate` 会复用绑定到当前事务的 `SqlSession`；如果没有事务，每次 Mapper 调用完成后会关闭本次创建的 Session，下一次调用可能已经是新的 Session。
+
+假设同一个 Mapper 连续两次按 ID 查询同一位用户，期间没有更新数据或清空缓存。下面比较两次调用共用一个 `SqlSession` 和各用一个新 `SqlSession` 的情况。
+
+![使用 MyBatis 默认一级缓存时，两次相同查询共用会话只查库一次，分属两个新会话则查库两次](./images/mybatis-interview/mybatis-session-cache-scope.svg)
 
 因此，同一个 Service 方法中连续调用两次 Mapper，如果没有进入 Spring 事务，不能假设它们一定共享一级缓存。也不应为了“命中缓存”随意扩大事务范围，事务长度仍应由业务一致性决定。
 

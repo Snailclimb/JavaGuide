@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="568" height="293" viewBox="0 0 568 293" lang="zh-CN" role="img" aria-labelledby="fencing-token-writes-title fencing-token-writes-desc">
+  <title id="fencing-token-writes-title">锁过期后，如何挡住旧持有者的写入？</title>
+  <desc id="fencing-token-writes-desc">A 取得令牌 41 后暂停，租约过期，B 取得 42 并成功写入。资源端把最大已接受令牌更新为 42，随后在写入时拒绝 A 的旧令牌 41。</desc>
+  <defs><marker id="fencing-token-writes-arrow-315570" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#315570"/></marker></defs>
+  <rect width="568" height="293" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="fencing-token-writes-participants">
+      <rect id="fencing-token-writes-a" data-node="true" x="18" y="14" width="108" height="34" rx="7" fill="#E7EFF4" stroke="none"/>
+      <text x="72" y="37" fill="#315570" font-size="16" font-weight="600">客户端 A</text>
+      <path d="M72 48V271" fill="none" stroke="#BAC8C4" stroke-width="1.4" stroke-dasharray="4 5"/>
+      <rect id="fencing-token-writes-b" data-node="true" x="210" y="14" width="108" height="34" rx="7" fill="#E7EFF4" stroke="none"/>
+      <text x="264" y="37" fill="#315570" font-size="16" font-weight="600">客户端 B</text>
+      <path d="M264 48V271" fill="none" stroke="#BAC8C4" stroke-width="1.4" stroke-dasharray="4 5"/>
+      <rect id="fencing-token-writes-resource" data-node="true" x="418" y="14" width="108" height="34" rx="7" fill="#D9EFE5" stroke="none"/>
+      <text x="472" y="37" fill="#176653" font-size="16" font-weight="600">资源端</text>
+      <path d="M472 48V271" fill="none" stroke="#BAC8C4" stroke-width="1.4" stroke-dasharray="4 5"/>
+    </g>
+    <g id="fencing-token-writes-pause">
+      <rect x="17" y="62" width="110" height="32" rx="7" fill="#E7EFF4" stroke="none"/>
+      <text x="72" y="84" fill="#315570" font-size="16" font-weight="600">取得 41</text>
+      <rect x="42" y="102" width="60" height="85" rx="7" fill="#F9EDD4" stroke="none"/>
+      <text x="72" y="150" fill="#8A5A18" font-size="16">暂停</text>
+      <path d="M105 115H206" fill="none" stroke="#8A5A18" stroke-width="1.4" stroke-dasharray="4 4"/>
+      <text x="155" y="105" fill="#8A5A18" font-size="15">租约到期</text>
+    </g>
+    <g id="fencing-token-writes-accepted">
+      <rect x="209" y="99" width="110" height="32" rx="7" fill="#E7EFF4" stroke="none"/>
+      <text x="264" y="121" fill="#315570" font-size="16" font-weight="600">取得 42</text>
+      <path d="M264 165H472" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#fencing-token-writes-arrow-315570)"/>
+      <text x="368" y="154" fill="#315570" font-size="15">写入，令牌 42</text>
+      <rect x="389" y="174" width="166" height="31" rx="7" fill="#D9EFE5" stroke="none"/>
+      <text x="472" y="196" fill="#176653" font-size="16" font-weight="600">接受，最大值 42</text>
+    </g>
+    <g id="fencing-token-writes-stale">
+      <rect x="17" y="199" width="110" height="31" rx="7" fill="#E7EFF4" stroke="none"/>
+      <text x="72" y="220" fill="#315570" font-size="15">恢复运行</text>
+      <path d="M72 245H472" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#fencing-token-writes-arrow-315570)"/>
+      <rect x="186" y="210" width="156" height="29" rx="0" fill="#FAF9F6" stroke="none"/>
+      <text x="264" y="231" fill="#315570" font-size="15">迟到的写入，令牌 41</text>
+      <rect x="389" y="252" width="166" height="31" rx="7" fill="#F8E4DC" stroke="none"/>
+      <text x="472" y="274" fill="#A34232" font-size="17" font-weight="600" data-text-role="key">41 &lt; 42，拒绝</text>
+    </g>
+  </g>
+</svg>

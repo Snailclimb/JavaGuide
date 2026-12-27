@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="316" viewBox="0 0 560 316" role="img" lang="zh-CN" aria-labelledby="pq-sift-title pq-sift-desc">
+  <title id="pq-sift-title">offer(2) 和 poll() 分别挪动了哪些元素？</title>
+  <desc id="pq-sift-desc">插入 2 时，5 从下标 2 搬到 6，4 从下标 0 搬到 2，2 填入堆顶。取走 2 时，4 回到下标 0，5 回到下标 2。两次操作中 7 一直留在下标 1。</desc>
+  <defs>
+    <marker id="pq-sift-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L10 5L0 10L2 5Z" fill="#315570"/>
+    </marker>
+    <g id="pq-sift-static" font-family="Menlo, Consolas, monospace" font-size="21" font-weight="600" text-anchor="middle" data-text-role="key">
+      <rect x="120" y="0" width="420" height="38" rx="7" fill="#FFFEFA"/>
+      <path d="M180 0H240V38H180Z" fill="#DFEBF3"/>
+      <text x="210" y="26" fill="#315570">7</text>
+      <text x="330" y="26">9</text>
+      <text x="390" y="26">8</text>
+      <text x="450" y="26">6</text>
+    </g>
+    <g id="pq-sift-grid" stroke="#BDC7C4" stroke-width="1.2" fill="none">
+      <rect x="120" y="0" width="420" height="38" rx="7"/>
+      <path d="M180 0V38M240 0V38M300 0V38M360 0V38M420 0V38M480 0V38"/>
+    </g>
+  </defs>
+  <rect width="560" height="316" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#232A2B">
+    <g id="pq-sift-labels" font-size="17" font-weight="550">
+      <text x="21" y="29" fill="#535957" font-size="16" data-text-role="aux">下标</text>
+      <text x="21" y="64">入队前</text>
+      <text x="21" y="159">offer(2) 后</text>
+      <text x="21" y="254">poll() 后</text>
+    </g>
+    <g id="pq-sift-indices" font-family="Menlo, Consolas, monospace" font-size="15" text-anchor="middle" fill="#535957" data-text-role="aux">
+      <text x="150" y="29">[0]</text>
+      <text x="210" y="29">[1]</text>
+      <text x="270" y="29">[2]</text>
+      <text x="330" y="29">[3]</text>
+      <text x="390" y="29">[4]</text>
+      <text x="450" y="29">[5]</text>
+      <text x="510" y="29">[6]</text>
+    </g>
+    <g id="pq-sift-moves" fill="none" stroke="#315570" stroke-width="2.3" stroke-linecap="round">
+      <path id="pq-sift-offer-5" d="M270 81L510 130" marker-end="url(#pq-sift-arrow)"/>
+      <path id="pq-sift-offer-4" d="M150 81L270 130" marker-end="url(#pq-sift-arrow)"/>
+      <path id="pq-sift-poll-4" d="M270 176L150 225" marker-end="url(#pq-sift-arrow)"/>
+      <path id="pq-sift-poll-5" d="M510 176L270 225" marker-end="url(#pq-sift-arrow)"/>
+    </g>
+    <g font-family="Menlo, Consolas, monospace" font-size="21" font-weight="600" text-anchor="middle" data-text-role="key">
+      <g id="pq-sift-before" transform="translate(0 39)">
+        <use href="#pq-sift-static"/>
+        <path d="M127 0H180V38H127Q120 38 120 31V7Q120 0 127 0ZM240 0H300V38H240Z" fill="#EDF1F3"/>
+        <use href="#pq-sift-grid"/>
+        <text x="150" y="26" fill="#315570">4</text>
+        <text x="270" y="26" fill="#315570">5</text>
+        <text x="510" y="25" fill="#858D89" font-weight="400" data-text-role="aux">—</text>
+      </g>
+      <g id="pq-sift-offered" transform="translate(0 134)">
+        <use href="#pq-sift-static"/>
+        <path d="M127 0H180V38H127Q120 38 120 31V7Q120 0 127 0Z" fill="#DDEFE5"/>
+        <path d="M240 0H300V38H240ZM480 0H533Q540 0 540 7V31Q540 38 533 38H480Z" fill="#EDF1F3"/>
+        <use href="#pq-sift-grid"/>
+        <text x="150" y="26" fill="#216A53">2</text>
+        <text x="270" y="26" fill="#315570">4</text>
+        <text x="510" y="26" fill="#315570">5</text>
+      </g>
+      <g id="pq-sift-polled" transform="translate(0 229)">
+        <use href="#pq-sift-static"/>
+        <path d="M127 0H180V38H127Q120 38 120 31V7Q120 0 127 0ZM240 0H300V38H240Z" fill="#EDF1F3"/>
+        <use href="#pq-sift-grid"/>
+        <text x="150" y="26" fill="#315570">4</text>
+        <text x="270" y="26" fill="#315570">5</text>
+        <text x="510" y="25" fill="#858D89" font-weight="400" data-text-role="aux">—</text>
+      </g>
+    </g>
+    <text x="280" y="298" text-anchor="middle" font-size="18" fill="#315570" font-weight="600">两次操作中，7 都留在下标 1</text>
+  </g>
+</svg>

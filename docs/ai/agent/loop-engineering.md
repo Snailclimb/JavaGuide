@@ -84,7 +84,7 @@ CI triage（失败分拣与排查）需要读取日志、运行测试，这些�
 
 仓库的测试命令、定位失败用例的步骤可以跨轮次复用，用 Skill 保存下来。每次失败的日志只和当次运行有关，留在任务记录里就行。
 
-![Agent 执行链路](https://oss.javaguide.cn/github/javaguide/ai/skills/skills-agent-execution-link.png)
+![Agent 用 Skill 名称和描述匹配任务，未命中则跳过，命中后读 SKILL.md 并按需查资料](https://oss.javaguide.cn/github/javaguide/ai/coding/skills/skill-loading-e9af18573f.webp)
 
 把命令和排查步骤写进 `SKILL.md`，用 `description` 说明何时适用。后续任务命中这个 Skill，再读取正文中的目录限制、格式要求和 PR 模板。涉及数据库迁移时需要谁确认，也可以写在相关步骤旁边。
 

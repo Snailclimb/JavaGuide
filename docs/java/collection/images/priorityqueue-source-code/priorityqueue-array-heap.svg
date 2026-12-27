@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="304" viewBox="0 0 560 304" role="img" lang="zh-CN" aria-labelledby="pq-heap-title pq-heap-desc">
+  <title id="pq-heap-title">小顶堆的数组里，为什么 7 能排在 4 前面？</title>
+  <desc id="pq-heap-desc">数组下标 0 到 6 依次存放 2、7、4、9、8、6、5。按层展开，7 和 4 分别是根节点 2 的左右孩子，彼此没有大小顺序要求。</desc>
+  <rect width="560" height="304" rx="14" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle" fill="#232A2B">
+    <g id="pq-heap-labels" font-size="16" font-weight="550" text-anchor="start">
+      <text x="22" y="29" fill="#535957" data-text-role="aux">下标</text>
+      <text x="22" y="64">数组</text>
+      <text x="22" y="130">小顶堆</text>
+    </g>
+    <g id="pq-heap-array" font-family="Menlo, Consolas, monospace">
+      <g font-size="15" fill="#535957" data-text-role="aux">
+        <text x="104" y="29">[0]</text>
+        <text x="168" y="29">[1]</text>
+        <text x="232" y="29">[2]</text>
+        <text x="296" y="29">[3]</text>
+        <text x="360" y="29">[4]</text>
+        <text x="424" y="29">[5]</text>
+        <text x="488" y="29">[6]</text>
+      </g>
+      <rect x="72" y="39" width="448" height="39" rx="7" fill="#FFFEFA"/>
+      <path d="M79 39H136V78H79Q72 78 72 71V46Q72 39 79 39Z" fill="#DDEFE5"/>
+      <path d="M136 39H264V78H136Z" fill="#DFEBF3"/>
+      <g fill="none" stroke="#BDC7C4" stroke-width="1.2">
+        <rect x="72" y="39" width="448" height="39" rx="7"/>
+        <path d="M136 39V78M200 39V78M264 39V78M328 39V78M392 39V78M456 39V78"/>
+      </g>
+      <g font-size="21" font-weight="600" data-text-role="key">
+        <text x="104" y="66" fill="#216A53">2</text>
+        <text x="168" y="66" fill="#315570">7</text>
+        <text x="232" y="66" fill="#315570">4</text>
+        <text x="296" y="66">9</text>
+        <text x="360" y="66">8</text>
+        <text x="424" y="66">6</text>
+        <text x="488" y="66">5</text>
+      </g>
+    </g>
+    <g id="pq-heap-tree" font-family="Menlo, Consolas, monospace">
+      <path d="M168 194L296 124L424 194" fill="none" stroke="#63839B" stroke-width="2.2"/>
+      <path d="M104 263L168 194L232 263M360 263L424 194L488 263" fill="none" stroke="#9EADA9" stroke-width="1.8"/>
+      <g stroke-width="1.5">
+        <circle cx="296" cy="124" r="21" fill="#DDEFE5" stroke="#83AF9E"/>
+        <g fill="#DFEBF3" stroke="#83A4B9">
+          <circle cx="168" cy="194" r="21"/>
+          <circle cx="424" cy="194" r="21"/>
+        </g>
+        <g fill="#FFFEFA" stroke="#BDC7C4">
+          <circle cx="104" cy="263" r="21"/>
+          <circle cx="232" cy="263" r="21"/>
+          <circle cx="360" cy="263" r="21"/>
+          <circle cx="488" cy="263" r="21"/>
+        </g>
+      </g>
+      <g font-size="21" font-weight="600" data-text-role="key">
+        <text x="296" y="131" fill="#216A53">2</text>
+        <text x="168" y="201" fill="#315570">7</text>
+        <text x="424" y="201" fill="#315570">4</text>
+        <text x="104" y="270">9</text>
+        <text x="232" y="270">8</text>
+        <text x="360" y="270">6</text>
+        <text x="488" y="270">5</text>
+      </g>
+      <g font-size="15" fill="#535957" data-text-role="aux">
+        <text x="339" y="129">[0]</text>
+        <text x="125" y="199">[1]</text>
+        <text x="467" y="199">[2]</text>
+        <text x="61" y="268">[3]</text>
+        <text x="189" y="268">[4]</text>
+        <text x="403" y="268">[5]</text>
+        <text x="531" y="268">[6]</text>
+      </g>
+    </g>
+    <text x="296" y="200" fill="#315570" font-size="18" font-weight="600">兄弟节点无须排序</text>
+  </g>
+</svg>

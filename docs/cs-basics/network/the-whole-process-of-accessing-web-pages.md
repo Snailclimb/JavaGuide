@@ -66,10 +66,12 @@ URL（Uniform Resource Locator，统一资源定位符）是互联网上资源�
 
 解析完 URL 之后，浏览器会先检查 HTTP 缓存，看是否已经有该资源的有效副本：
 
-1. **强缓存**：检查 `Cache-Control`（如 `max-age`）或 `Expires` 头，判断缓存是否仍在有效期内。如果有效，直接使用缓存，跳过后续所有网络请求。
-2. **协商缓存**：强缓存未命中时，浏览器向服务器发送验证请求（携带 `If-Modified-Since` 或 `If-None-Match`），服务器判断资源是否变化。如果未变化，返回 `304 Not Modified`，浏览器继续使用本地缓存；如果已变化，返回 `200 OK` 和新资源。
+1. **强缓存**。浏览器根据 `Cache-Control` 的 `max-age` 或 `Expires` 等信息判断副本是否仍然新鲜。副本新鲜且允许直接复用时，浏览器可以省去对这个资源的网络请求。
+2. **协商缓存**。需要验证时，如果缓存中有 `ETag` 或 `Last-Modified`，浏览器可以发起带 `If-None-Match` 或 `If-Modified-Since` 的条件请求。对于普通 GET 请求，资源未变时服务器可以返回不带正文的 `304 Not Modified`，浏览器复用本地正文。资源已变时，服务器通常返回 `200 OK` 和新正文。
 
-HTTP 缓存命中时，整个访问过程在此结束，无需发起网络请求。
+![同一缓存副本仍新鲜时直接使用，过期后携带 ETag 验证，收到 304 用本地正文，收到 200 用新正文](./images/the-whole-process-of-accessing-web-pages/http-cache-conditional-get.svg)
+
+如果没有可用的缓存副本，浏览器通常会直接请求资源。即使 HTML 命中缓存，页面引用的脚本、样式和图片也要分别判断能否复用。
 
 ### 域名解析准备
 

@@ -291,6 +291,10 @@ protected Class<?> loadClass(String name, boolean resolve)
 
 JVM 区分运行时类型的依据包括类或接口的二进制名称以及定义它的类加载器。双亲委派会让平台类优先由相应的内置类加载器定义，但并非所有核心或平台 API 都由启动类加载器加载：JDK 9 以后还有平台类加载器负责定义平台类。
 
+假设加载器 A 和 B 都收到了加载 `demo.User` 的请求。要判断两边拿到的是不是同一个 `Class` 对象，关键在于最终由谁定义这个类。
+
+![同名类由同一父加载器定义时是同一类型，由两个加载器分别定义时是不同类型](https://oss.javaguide.cn/github/javaguide/java/jvm/class-identity-defining-loader.webp)
+
 例如，JVM 会优先将 `java.lang.Object` 这类核心类的加载请求交给 `BootstrapClassLoader` 处理；但实际上，`ClassLoader#preDefineClass` 还会在定义阶段校验类名，任何以 `java.` 开头的类名都会被拒绝，因此不能通过自定义加载器去伪造核心类。
 
 有很多小伙伴就要说了：“那我绕过双亲委派模型不就可以了么？”。

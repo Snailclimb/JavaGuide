@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="566" height="257" viewBox="0 0 566 257" lang="zh-CN" role="img" aria-labelledby="tcc-cancel-before-try-title tcc-cancel-before-try-desc">
+  <title id="tcc-cancel-before-try-title">同一 TCC 分支先收到 Cancel，迟到的 Try 能否预留资源？</title>
+  <desc id="tcc-cancel-before-try-desc">同一分支先收到 Cancel 时记录已取消。迟来的 Try 被拒绝，重复 Cancel 返回成功，全程没有预留或释放资源。</desc>
+  <rect width="566" height="257" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+    <g id="tcc-cancel-before-try-heading">
+      <text x="18" y="29" text-anchor="start" font-size="18" font-weight="650" fill="#232A2B">TCC · 同一分支</text>
+      <text x="548" y="28" text-anchor="end" font-size="15" font-weight="500" fill="#535957">按请求到达顺序</text>
+      <path d="M18 43 L548 43" stroke="#D8D9D1" fill="none" stroke-width="1.2"/>
+    </g>
+    <g id="tcc-cancel-before-try-arrival">
+      <text x="17" y="81" text-anchor="start" font-size="15" font-weight="500" fill="#535957">到达</text>
+      <rect x="85" y="57" width="120" height="35" rx="7" fill="#E3ECF2" stroke="none" stroke-width="1.2"/>
+      <text x="145.0" y="80.8" text-anchor="middle" font-size="18" font-weight="600" fill="#315570" font-family="Menlo, Consolas, monospace">Cancel</text>
+      <rect x="242" y="57" width="120" height="35" rx="7" fill="#E3ECF2" stroke="none" stroke-width="1.2"/>
+      <text x="302.0" y="80.8" text-anchor="middle" font-size="18" font-weight="600" fill="#315570" font-family="Menlo, Consolas, monospace">Try</text>
+      <rect x="404" y="57" width="120" height="35" rx="7" fill="#E3ECF2" stroke="none" stroke-width="1.2"/>
+      <text x="464.0" y="80.8" text-anchor="middle" font-size="18" font-weight="600" fill="#315570" font-family="Menlo, Consolas, monospace">Cancel</text>
+      <path data-connector="true" d="M209 74 L238 74" stroke="#315570" fill="none" stroke-width="1.7"/>
+      <path d="M232 70 L238 74 L232 78" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <path data-connector="true" d="M366 74 L400 74" stroke="#315570" fill="none" stroke-width="1.7"/>
+      <path d="M394 70 L400 74 L394 78" fill="none" stroke="#315570" stroke-width="1.8"/>
+    </g>
+    <g id="tcc-cancel-before-try-state">
+      <path d="M224 107 L224 240" stroke="#D8D9D1" fill="none" stroke-width="1.1" stroke-dasharray="4 5"/>
+      <path d="M382 107 L382 240" stroke="#D8D9D1" fill="none" stroke-width="1.1" stroke-dasharray="4 5"/>
+      <text x="17" y="122" text-anchor="start" font-size="15" font-weight="500" fill="#535957">查记录</text>
+      <text x="17" y="162" text-anchor="start" font-size="15" font-weight="500" fill="#535957">处理</text>
+      <text x="17" y="201" text-anchor="start" font-size="15" font-weight="500" fill="#535957">资源</text>
+      <text x="17" y="233" text-anchor="start" font-size="15" font-weight="500" fill="#535957">结果</text>
+      <text x="145" y="122" text-anchor="middle" font-size="16" font-weight="500" fill="#232A2B">无记录</text>
+      <rect x="79" y="139" width="132" height="34" rx="7" fill="#FCEBC9" stroke="none" stroke-width="1.2"/>
+      <text x="145.0" y="161.95" text-anchor="middle" font-size="17" font-weight="600" fill="#8B4B07" data-text-role="key">记为已取消</text>
+      <text x="145" y="201" text-anchor="middle" font-size="15" font-weight="400" fill="#232A2B">没有资源可释放</text>
+      <text x="145" y="233" text-anchor="middle" font-size="16" font-weight="600" fill="#8B4B07">空回滚</text>
+      <text x="302" y="122" text-anchor="middle" font-size="16" font-weight="500" fill="#232A2B">已取消</text>
+      <rect x="236" y="139" width="132" height="34" rx="7" fill="#F9E2DB" stroke="none" stroke-width="1.2"/>
+      <text x="302.0" y="161.95" text-anchor="middle" font-size="17" font-weight="600" fill="#A33925" data-text-role="key">拒绝 Try</text>
+      <text x="302" y="201" text-anchor="middle" font-size="15" font-weight="400" fill="#232A2B">不再预留</text>
+      <text x="302" y="233" text-anchor="middle" font-size="16" font-weight="600" fill="#A33925">防止悬挂</text>
+      <text x="464" y="122" text-anchor="middle" font-size="16" font-weight="500" fill="#232A2B">已取消</text>
+      <rect x="398" y="139" width="132" height="34" rx="7" fill="#DBEEE6" stroke="none" stroke-width="1.2"/>
+      <text x="464.0" y="161.95" text-anchor="middle" font-size="17" font-weight="600" fill="#11664F">返回成功</text>
+      <text x="464" y="201" text-anchor="middle" font-size="15" font-weight="400" fill="#232A2B">不重复释放</text>
+      <text x="464" y="233" text-anchor="middle" font-size="16" font-weight="600" fill="#11664F">幂等返回</text>
+    </g>
+  </g>
+</svg>

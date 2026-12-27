@@ -91,8 +91,8 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "subagent-context.svg": [600, 337],
   },
   "ai-coding/principles/claude-code-context-management.md": {
-    "subagent-context.svg": [600, 337],
     "agent-harness.svg": [700, 443],
+    "subagent-context.svg": [600, 337],
     "return-prompt-context-25b8a420af.webp": [520, 347],
     "context-length-position.svg": [580, 320],
   },
@@ -334,6 +334,7 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "model-vs-provider-failover.webp": [480, 320],
   },
   "database/basis.md": {
+    "second-normal-form.svg": [592, 314],
     "dbms-functions.svg": [560, 280],
     "relational-keys.svg": [540, 310],
     "student-enrollment.svg": [696, 360],
@@ -351,19 +352,41 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "rr-t9.svg": [544, 271],
   },
   "database/mysql/mysql-index.md": {
+    "red-black-search.svg": [478, 309],
     "innodb-leaf-pages.svg": [640, 344],
     "innodb-covering-index.svg": [600, 264],
     "innodb-composite-order.svg": [640, 232],
+    "btree-range-scan.svg": [620, 276],
   },
   "database/mysql/mysql-index-invalidation.md": {
     "skip-scan-boundary.svg": [520, 322],
   },
+  "database/mysql/mysql-questions-01.md": {
+    "read-uncommitted-rollback.svg": [560, 232],
+    "stale-writeback.svg": [560, 232],
+    "concurrency-consistency-issues-unrepeatable-read.png": [560, 129],
+    "range-new-row.svg": [560, 232],
+    "innodb-covering-index.svg": [600, 264],
+    "innodb-lock-intervals.svg": [502, 255],
+    "innodb-snapshot-locking-read.svg": [610, 266],
+  },
   "database/mysql/mysql-to-elasticsearch-sync.md": {
+    "mysql-es-full-incremental-sync.webp": [640, 427],
+    "mysql-es-consistency-guardrails.webp": [600, 400],
     "transactional-outbox-recovery.webp": [480, 270],
+    "index-alias-swap.svg": [536, 268],
     "brand-change-es-documents.webp": [548, 365],
   },
+  "database/redis/redis-persistence.md": {
+    "redis-persistence-paths.svg": [608, 304],
+    "aof-manifest-switch.svg": [588, 258],
+    "fork-private-page-copy.svg": [600, 292],
+  },
   "database/redis/redis-questions-02.md": {
+    "pipeline-exec-order.svg": [540, 253],
     "cache-expiry-batch-jitter.webp": [440, 293],
+    "cache-aside-stale-refill.svg": [600, 280],
+    "redis-slot-redirects.svg": [606, 313],
   },
   "database/redis/redis-stream-mq.md": {
     "stream-pending-claim.svg": [574, 438],
@@ -372,9 +395,14 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
   "distributed-system/distributed-lock.md": {
     "stock-lock-timeline.svg": [604, 310],
   },
+  "distributed-system/distributed-system-intro.md": {
+    "remote-call-uncertainty.webp": [620, 349],
+  },
   "distributed-system/distributed-transaction.md": {
     "two-phase-decision.svg": [580, 321],
     "transactional-outbox-recovery.webp": [480, 270],
+    "tcc-cancel-before-try.svg": [566, 257],
+    "seata-at-undo-images.svg": [590, 294],
   },
   "distributed-system/protocol/cap-and-base-theorem.md": {
     "cap-partition.svg": [530, 284],
@@ -391,10 +419,15 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "leader-value-recovery.svg": [574, 366],
     "leader-gap-recovery.svg": [550, 366],
   },
+  "database/sql/sql-questions-04.md": {
+    "window-function-ties.svg": [590, 273],
+  },
   "high-performance/cdn.md": {
     "dns-edge-routing.svg": [608, 448],
   },
   "high-performance/message-queue/rocketmq-questions.md": {
+    "rocketmq-log-layout.svg": [586, 312],
+    "rocketmq-offset-lookup.svg": [586, 297],
     "mq-benefits.svg": [540, 280],
     "queue-competing-consumers.svg": [480, 212],
     "topic-independent-groups.svg": [520, 258],
@@ -408,18 +441,31 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
     "message-group-order.svg": [546, 254],
     "transaction-message-check.svg": [580, 378],
     "cluster-and-broadcast.svg": [506, 260],
+    "simple-consumer-ack-timeout.svg": [624, 304],
+  },
+  "high-availability/fallback-and-circuit-breaker.md": {
+    "sentinel-slow-call-window.svg": [640, 300],
   },
   "high-availability/high-availability-system-design.md": {
     "rate-limit-vs-concurrency.webp": [480, 320],
   },
+  "high-availability/high-availability-system-interview-questions.md": {
+    "redundancy-optimized-rto-rpo-timeline.png": [640, 265],
+  },
   "high-availability/idempotency.md": {
+    "token-getdel.svg": [540, 240],
     "timeout-retry-application-id.webp": [480, 320],
     "payment-callback-idempotency.webp": [600, 400],
+  },
+  "high-availability/redundancy.md": {
+    "redundancy-optimized-rto-rpo-timeline.png": [640, 265],
   },
   "high-availability/timeout-and-retry.md": {
     "rpc-timeout-lost-response.webp": [420, 280],
   },
   "java/basis/java-basic-questions-01.md": {
+    "jdk-runtime-images.svg": [552, 262],
+    "java-basis-variables-static-variable.png": [620, 483],
     "prefix-postfix.svg": [480, 260],
     "int-bit-shifts.svg": [564, 288],
     "loop-control.svg": [526, 328],
@@ -429,17 +475,44 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
   "java/basis/java-basic-questions-02.md": {
     "object-oriented-features.svg": [536, 306],
     "person-copy.svg": [594, 290],
+    "string-intern-table.svg": [548, 324],
+    "hashmap-equal-key-buckets.svg": [574, 277],
+  },
+  "java/basis/spi.md": {
+    "jdk8-spi-lazy-iteration.svg": [650, 307],
   },
   "java/collection/hashmap-source-code.md": {
     "hashmap-put-flow.svg": [680, 452],
+    "hashmap-resize-split.svg": [556, 232],
+  },
+  "java/concurrent/aqs.md": {
+    "aqs-retry-after-wakeup.svg": [584, 308],
+    "clh-predecessor-spin.svg": [546, 233],
+    "aqs-node-links.svg": [564, 246],
+    "lock-hold-count.svg": [588, 266],
+    "condition-signal-transfer.svg": [604, 277],
   },
   "java/concurrent/java-concurrent-questions-01.md": {
     "thread-monitor-states.svg": [640, 326],
+    "dead-lock-deadlock-scenario.png": [580, 396],
   },
   "java/concurrent/java-thread-pool-best-practices.md": {
     "worker-count-vs-queue-length.webp": [440, 293],
     "thread-pool-database-connections.webp": [488, 325],
+    "future-timeout-interrupt.svg": [590, 263],
     "thread-pool-task-exceptions.webp": [480, 320],
+  },
+  "java/io/nio-basis.md": {
+    "JavaNIOBuffer.png": [500, 310],
+    "NIOBufferClassAttributes.png": [544, 431],
+    "NIOBufferClassAttributesDataChanges.png": [440, 722],
+    "zero-copy-sendfile-sg-dma.png": [640, 324],
+    "selector-key-lifecycle.svg": [594, 299],
+  },
+  "java/jvm/jvm-garbage-collection.md": {
+    "cms-pause-intervals.svg": [600, 254],
+    "g1-mixed-regions.svg": [600, 310],
+    "heap-generations.svg": [528, 290],
   },
   "java/jvm/memory-area.md": {
     "thread-program-counter.svg": [528, 294],
@@ -465,20 +538,34 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
   "cs-basics/network/tcp-time-wait.md": {
     "time-wait-retry.svg": [480, 310],
   },
+  "cs-basics/operating-system/dead-lock.md": {
+    "dead-lock-deadlock-scenario.png": [580, 396],
+  },
   "cs-basics/operating-system/linux-intro.md": {
     "linux-file-permissions.svg": [504, 236],
     "file-hardlink-symlink.webp": [720, 405],
   },
   "cs-basics/operating-system/operating-system-basic-questions-01.md": {
+    "dead-lock-deadlock-scenario.png": [580, 396],
     "macos-desktop.png": [620, 403],
   },
   "java/concurrent/java-concurrent-questions-02.md": {
+    "jmm.png": [440, 432],
+    "jmm2.png": [520, 392],
     "stamped-lock-modes.svg": [480, 306],
+    "cas-stamp-check.svg": [566, 236],
+    "read-write-lock-downgrade.svg": [572, 310],
   },
   "java/concurrent/java-concurrent-questions-03.md": {
+    "aqs-retry-after-wakeup.svg": [584, 308],
     "pool-size-and-queue.svg": [604, 320],
+    "clh-predecessor-spin.svg": [546, 233],
+    "aqs-node-links.svg": [564, 246],
+    "threadlocal-overview.svg": [568, 334],
     "ttl-context-transfer.svg": [496, 252],
+    "threadlocal-pool-reuse.svg": [562, 230],
     "thread-pool-task-exceptions.webp": [480, 320],
+    "completablefuture-allof-join.svg": [606, 272],
   },
   "java/concurrent/java-thread-pool-summary.md": {
     "pool-size-and-queue.svg": [604, 320],
@@ -495,55 +582,201 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
   },
   "system-design/framework/spring/async.md": {
     "async-proxy.svg": [584, 314],
+    "spring-async-transaction-boundary.svg": [576, 264],
   },
   "system-design/framework/spring/Async.md": {
     "async-proxy.svg": [584, 314],
+    "spring-async-transaction-boundary.svg": [576, 264],
   },
   "system-design/framework/spring/spring-transaction.md": {
     "transaction-managers.svg": [552, 338],
+    "spring-inner-commit.svg": [614, 298],
     "spring-proxy-self-invocation.webp": [504, 336],
+  },
+  "database/redis/redis-cluster.md": {
+    "redundancy-optimized-redis-sentinel.png": [520, 417],
+    "mianshizhibei-database.png": [640, 398],
+    "sentinel-quorum-majority.svg": [566, 239],
   },
   "database/elasticsearch/elasticsearch-questions-01.md": {
     "elasticsearch-shard-top-k.webp": [480, 320],
+    "elasticsearch-questions.png": [640, 471],
+    "es-title-query-terms.svg": [548, 322],
   },
   "system-design/framework/netty.md": {
+    "tcp-udp-byte-stream-tcp-message-boundary-solutions.png": [720, 268],
     "netty-eventloop-blocking.webp": [480, 320],
+    "netty-questisons.png": [660, 307],
   },
   "system-design/framework/spring/springboot-knowledge-and-questions-summary.md":
     {
       "jdbc-template-backoff.webp": [510, 340],
+      "springboot-questions.png": [580, 674],
     },
+  "system-design/framework/spring/springboot-source-code.md": {
+    "jdbc-template-registration.svg": [624, 260],
+    "springboot-source-code.png": [460, 402],
+  },
+  "java/collection/priorityqueue-source-code.md": {
+    "priorityqueue-array-heap.svg": [560, 304],
+    "priorityqueue-sift-paths.svg": [560, 316],
+    "image-20230727084055593.png": [560, 493],
+  },
   "system-design/design-pattern.md": {
     "freight-decorator-order.webp": [420, 280],
+    "design-pattern-pdf.png": [580, 566],
+    "gongzhonghaoxuanchuan.png": [480, 254],
+  },
+  "interview-preparation/interview-experience.md": {
+    "cache-aside-stale-refill.svg": [600, 280],
+    "thinkimage-20220612185810480.png": [640, 356],
   },
   "interview-preparation/self-test-of-common-interview-questions.md": {
     "worker-count-vs-queue-length.webp": [440, 293],
     "cache-expiry-batch-jitter.webp": [440, 293],
+    "self-test.png": [360, 390],
+    "self-test-key-points.png": [640, 385],
   },
   "interview-preparation/java-roadmap.md": {
     "mock-vs-concurrent-db-test.webp": [480, 320],
+    "java-road-map.png": [540, 879],
+    "java-road-map-pdf.png": [580, 581],
+    "java-road-map-pdf-dark.png": [580, 592],
+    "gongzhonghaoxuanchuan.png": [480, 254],
   },
   "system-design/system-design-questions.md": {
     "expired-code-poster.webp": [480, 320],
     "tutorial-overview.webp": [504, 601, "scroll"],
+    "order-claim-zero-rows.svg": [608, 276],
+  },
+  "cs-basics/network/osi-and-tcp-ip-model.md": {
+    "osi-tcpip-layer-map.svg": [566, 344],
+  },
+  "cs-basics/network/other-network-questions.md": {
+    "cookie-session-lookup.svg": [564, 266],
+    "signed-jwt-check.svg": [564, 266],
+    "http-connection-reuse.svg": [584, 250],
+    "http-loss-streams.svg": [598, 258],
+  },
+  "cs-basics/network/tcp-reliability-guarantee.md": {
+    "reno-loss-response.svg": [622, 324],
+    "tcp-sack-byte-gap.svg": [558, 237],
+  },
+  "database/mongodb/mongodb-questions-02.md": {
+    "shard-range-migration.svg": [524, 266],
+  },
+  "database/mysql/mysql-logs.md": {
+    "redo-ring-free-space.svg": [532, 285],
+    "redo-checkpoint-advance.svg": [548, 306],
+    "recover-rollback.svg": [566, 243],
+    "recover-commit.svg": [566, 243],
+  },
+  "distributed-system/distributed-id.md": {
+    "uuid-version-variant.svg": [516, 234],
+  },
+  "distributed-system/distributed-lock-implementations.md": {
+    "watchdog-lease-clock.svg": [574, 284],
+    "fencing-token-writes.svg": [568, 293],
   },
   "distributed-system/distributed-process-coordination/zookeeper/zookeeper-plus.md":
     {
       "two-phase-decision.svg": [580, 321],
     },
+  "distributed-system/protocol/zab.md": {
+    "zab-recovery-quorum.svg": [590, 507],
+  },
+  "distributed-system/rpc/dubbo.md": {
+    "dubbo-call.svg": [565, 330],
+  },
   "high-performance/message-queue/kafka-questions-01.md": {
     "kafka-offset-skip.svg": [558, 269],
     "kafka-topic-layout.svg": [580, 310],
+    "kafka-acks-isr.svg": [582, 279],
+    "kafka-rebalance-replay.svg": [606, 274],
+  },
+  "high-performance/read-and-write-separation-and-library-subtable.md": {
+    "mysql-replica-events.svg": [580, 286],
+    "replica-read-window.svg": [606, 274],
+    "order-buyer-shard-routing.svg": [652, 241],
   },
   "java/basis/java-basic-questions-03.md": {
     "proxy-types-and-invocation.svg": [564, 282],
   },
+  "java/collection/concurrent-hash-map-source-code.md": {
+    "concurrent-map-write-bins.svg": [578, 296],
+  },
+  "java/collection/java-collection-questions-01.md": {
+    "cow-iterator-snapshots.svg": [562, 258],
+    "collection-and-map-interfaces.svg": [612, 319],
+    "priorityqueue-array-heap.svg": [560, 304],
+    "arraylist-size-capacity.svg": [636, 272],
+  },
+  "java/collection/java-collection-questions-02.md": {
+    "concurrent-map-write-bins.svg": [578, 296],
+    "hashmap-put-flow.svg": [680, 452],
+    "hashmap-resize-split.svg": [556, 232],
+    "concurrent-map-check-then-put.svg": [596, 277],
+  },
+  "java/concurrent/java-concurrent-collections.md": {
+    "concurrent-map-write-bins.svg": [578, 296],
+    "cow-iterator-snapshots.svg": [562, 258],
+  },
   "system-design/framework/spring/ioc-and-aop.md": {
     "proxy-types-and-invocation.svg": [564, 282],
+    "advice-return-and-throw.svg": [584, 270],
+  },
+  "system-design/framework/spring/spring-boot-auto-assembly-principles.md": {
+    "auto-configuration-candidates.svg": [582, 295],
   },
   "system-design/framework/spring/spring-knowledge-and-questions-summary.md": {
     "proxy-types-and-invocation.svg": [564, 282],
+    "advice-return-and-throw.svg": [584, 270],
     "bean-init-callback-order.svg": [590, 300],
+    "mvc-handler-results.svg": [596, 291],
+    "spring-early-reference.svg": [620, 296],
+    "spring-inner-commit.svg": [614, 298],
+  },
+  "system-design/schedule-task.md": {
+    "wheel-cascade.svg": [610, 297],
+  },
+  "system-design/security/basis-of-authority-certification.md": {
+    "cookie-session-lookup.svg": [564, 266],
+  },
+  "system-design/security/jwt-intro.md": {
+    "signed-jwt-check.svg": [564, 266],
+  },
+  "system-design/security/sso-intro.md": {
+    "oidc-existing-session.svg": [590, 512],
+    "oidc-first-login.svg": [590, 582],
+    "oidc-backchannel-logout.svg": [590, 469],
+    "parent-cookie-login.svg": [590, 431],
+    "parent-cookie-check.svg": [590, 373],
+    "parent-cookie-logout.svg": [590, 393],
+  },
+  "cs-basics/network/http1.0-vs-http1.1.md": {
+    "http-connection-reuse.svg": [584, 250],
+  },
+  "cs-basics/operating-system/memory-management.md": {
+    "virtual-memory-page-fault.png": [550, 741],
+    "fork-private-page-copy.svg": [600, 292],
+    "shared-page-rss-pss.svg": [606, 297],
+  },
+  "database/mysql/how-sql-executed-in-mysql.md": {
+    "recover-commit.svg": [566, 243],
+  },
+  "database/mysql/mysql-backup-and-restore.md": {
+    "redundancy-optimized-rto-rpo-timeline.png": [720, 299],
+    "binlog-replay-boundary.svg": [616, 240],
+  },
+  "database/mysql/mysql-high-performance-optimization-specification-recommendations.md":
+    {
+      "innodb-covering-index.svg": [600, 264],
+    },
+  "database/redis/3-commonly-used-cache-read-and-write-strategies.md": {
+    "cache-aside-stale-refill.svg": [600, 280],
+  },
+  "database/redis/cache-basics.md": {
+    "cache-invalidation-broadcast.svg": [684, 289],
   },
   "database/redis/redis-questions-01.md": {
     "cache-expiry-batch-jitter.webp": [440, 293],
@@ -552,14 +785,65 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
   "high-availability/limit-request.md": {
     "rate-limit-vs-concurrency.webp": [480, 320],
   },
+  "high-performance/message-queue/message-queue-interview-questions.md": {
+    "transaction-message-check.svg": [580, 378],
+  },
   "java/basis/proxy.md": {
     "proxy-types-and-invocation.svg": [564, 282],
   },
+  "java/basis/syntactic-sugar.md": {
+    "integer-boxing.svg": [496, 234],
+  },
+  "java/basis/unsafe.md": {
+    "direct-byte-buffer.svg": [532, 290],
+  },
+  "java/collection/copyonwritearraylist-source-code.md": {
+    "cow-iterator-snapshots.svg": [562, 258],
+  },
+  "java/concurrent/cas.md": {
+    "cas-stamp-check.svg": [566, 236],
+  },
+  "java/concurrent/reentrantlock.md": {
+    "lock-hold-count.svg": [588, 266],
+  },
+  "java/concurrent/virtual-thread.md": {
+    "virtual-thread-unmount.svg": [588, 265],
+  },
+  "java/jvm/class-file-structure.md": {
+    "runtime-constant-pool.svg": [516, 254],
+  },
+  "java/jvm/jvm-intro.md": {
+    "java-stack-frames.svg": [528, 322],
+  },
+  "java/new-features/java24.md": {
+    "virtual-thread-unmount.svg": [588, 265],
+  },
   "system-design/framework/mybatis/mybatis-interview.md": {
+    "mybatis-query-execution.svg": [662, 380],
     "mybatis-orders-batch-details.webp": [524, 349],
+    "mybatis-session-cache-scope.svg": [590, 273],
   },
   "system-design/state-machine-and-workflow.md": {
     "transactional-outbox-recovery.webp": [480, 270],
+    "workflow-parallel-task-join.svg": [668, 214],
+  },
+  "cs-basics/data-structure/hash-table.md": {
+    "hashmap-equal-key-buckets.svg": [574, 277],
+  },
+  "cs-basics/data-structure/tree.md": {
+    "btree-range-scan.svg": [620, 276],
+  },
+  "cs-basics/network/the-whole-process-of-accessing-web-pages.md": {
+    "http-cache-conditional-get.svg": [588, 281],
+  },
+  "distributed-system/protocol/raft-algorithm.md": {
+    "raft-log-conflict-repair.svg": [594, 308],
+  },
+  "distributed-system/rpc/rpc-intro.md": {
+    "rpc-response-by-request-id.svg": [573, 306],
+  },
+  "high-performance/deep-pagination-optimization.md": {
+    "offset-cursor-page-shift.svg": [610, 298],
   },
   "high-performance/message-queue/message-queue.md": {
     "consumer-group-partition-limit.webp": [532, 355],
@@ -570,8 +854,33 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
   "java/jvm/classloader.md": {
     "class-identity-defining-loader.webp": [544, 363],
   },
+  "cs-basics/algorithms/dynamic-programming.md": {
+    "knapsack-capacity-direction.svg": [614, 279],
+  },
+  "database/mysql/mysql-query-execution-plan.md": {
+    "explain-rows-filtered.svg": [546, 248],
+  },
+  "high-performance/message-queue/rabbitmq-questions.md": {
+    "rabbitmq-ttl-head-of-line.svg": [644, 254],
+  },
+  "java/collection/arraylist-source-code.md": {
+    "arraylist-size-capacity.svg": [636, 272],
+  },
+  "java/concurrent/completablefuture-intro.md": {
+    "completablefuture-allof-join.svg": [606, 272],
+  },
   "java/jvm/jvm-in-action.md": {
     "screenshot-hotspot-thread-id.webp": [316, 447],
+    "slow-sql-pool-queue.svg": [590, 296],
+  },
+  "java/new-features/java25.md": {
+    "scoped-value-rebinding.svg": [556, 318],
+  },
+  "java/new-features/java26.md": {
+    "structured-scope-cancellation.svg": [620, 302],
+  },
+  "system-design/security/advantages-and-disadvantages-of-jwt.md": {
+    "access-refresh-token-routing.svg": [580, 310],
   },
   "full-stack/frontend-stack-selection.md": {
     "selection-reset.svg": [480, 216],

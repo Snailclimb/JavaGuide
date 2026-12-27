@@ -34,20 +34,28 @@ JDK 25 共有 18 个新特性，这篇文章会挑选其中较为重要的一些
 
 ### JEP 506: 作用域值
 
-作用域值（Scoped Values）可以在线程内和线程间共享不可变的数据，优于线程局部变量 `ThreadLocal`，尤其是在使用大量虚拟线程时。
+JDK 25 将作用域值（`ScopedValue`）转为正式 API。它可以让调用链中的方法共享上下文。与需要手动清理的 `ThreadLocal` 用法相比，`ScopedValue` 的绑定会在离开作用域时自动恢复。
 
 ```java
-final static ScopedValue<...> V = ScopedValue.newInstance();
+private static final ScopedValue<Integer> V = ScopedValue.newInstance();
 
-// In some method
-ScopedValue.where(V, <value>)
-           .run(() -> { ... V.get() ... call methods ... });
-
-// In a method called directly or indirectly from the lambda expression
-... V.get() ...
+static void example() {
+    ScopedValue.where(V, 10).run(() -> {
+        System.out.println(V.get()); // 10
+        ScopedValue.where(V, 20).run(() -> {
+            System.out.println(V.get()); // 20
+        });
+        System.out.println(V.get()); // 10
+    });
+    System.out.println(V.isBound()); // false
+}
 ```
 
-作用域值提供从调用者到被调用者的单向不可变数据传递。通过结构化并发创建的子线程可以继承父线程中的绑定，而且这种继承无需复制绑定，从而减少大量线程共享上下文时的时间和空间开销。
+外层把 `V` 绑定到 10。内层把同一个 `V` 临时绑定到 20，退出内层后，外层调用 `V.get()` 看到的仍然是 10。最外层结束后，`V` 回到最初未绑定的状态。
+
+![内层把 V 从 10 临时重绑到 20，退出内层恢复为 10，退出外层后 V 又未绑定](./images/java25/scoped-value-rebinding.svg)
+
+如果在内层调用 `StructuredTaskScope.open()`，任务作用域会捕获当时的绑定。在相同绑定下调用 `fork()`，子任务也能读到 20。这里的结构化并发 API 在 JDK 25 中仍处于预览阶段。
 
 ### JEP 512: 紧凑源文件与实例主方法
 

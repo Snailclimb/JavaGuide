@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="276" viewBox="0 0 620 276" lang="zh-CN" role="img" aria-labelledby="btree-range-scan-title btree-range-scan-desc">
+  <title id="btree-range-scan-title">范围查询 20 到 50 时，哪些节点提供记录？</title>
+  <desc id="btree-range-scan-desc">两棵树都保存键 10 至 60 的六条记录。查询闭区间 [20, 50] 时，B 树依次从左叶、根、右叶取记录。B+ 树的根只保存分隔键，定位到 20 后沿叶子链表读到 50。</desc>
+  <defs><marker id="btree-range-scan-tip-315570" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#315570"/></marker></defs>
+  <defs><marker id="btree-range-scan-tip-176653" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#176653"/></marker></defs>
+  <rect width="620" height="276" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="btree-range-scan-conditions">
+      <text x="18" y="29" font-size="17" fill="#232A2B" font-weight="600" text-anchor="start">范围查询  20 ≤ key ≤ 50</text>
+      <text x="602" y="29" font-size="15" fill="#526362" text-anchor="end">绿色格子为命中的记录</text>
+      <path d="M18 44L602 44" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+      <path d="M310 59L310 257" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+    </g>
+    <g id="btree-range-scan-btree">
+      <text x="18" y="73" font-size="17" fill="#232A2B" font-weight="600" text-anchor="start">B 树</text>
+      <text x="292" y="73" font-size="15" fill="#526362" text-anchor="end">根中也有记录</text>
+      <rect x="137" y="89" width="36" height="34" rx="5" fill="#D9EFE5" stroke="none"/>
+      <text x="155" y="112" font-size="18" fill="#176653" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">30</text>
+      <rect id="btree-range-scan-btroot" data-node="true" x="136" y="88" width="38" height="36" rx="6" fill="none" stroke="#B5C2C0"/>
+      <rect x="51" y="175" width="36" height="34" rx="5" fill="#FFFEFA" stroke="none"/>
+      <text x="69" y="198" font-size="18" fill="#526362" font-weight="600" font-family="Menlo, Consolas, monospace">10</text>
+      <rect x="89" y="175" width="36" height="34" rx="5" fill="#D9EFE5" stroke="none"/>
+      <text x="107" y="198" font-size="18" fill="#176653" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">20</text>
+      <rect id="btree-range-scan-btleft" data-node="true" x="50" y="174" width="76" height="36" rx="6" fill="none" stroke="#B5C2C0"/>
+      <rect x="178" y="175" width="36" height="34" rx="5" fill="#D9EFE5" stroke="none"/>
+      <text x="196" y="198" font-size="18" fill="#176653" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">40</text>
+      <rect x="216" y="175" width="36" height="34" rx="5" fill="#D9EFE5" stroke="none"/>
+      <text x="234" y="198" font-size="18" fill="#176653" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">50</text>
+      <rect x="254" y="175" width="36" height="34" rx="5" fill="#FFFEFA" stroke="none"/>
+      <text x="272" y="198" font-size="18" fill="#526362" font-weight="600" font-family="Menlo, Consolas, monospace">60</text>
+      <rect id="btree-range-scan-btright" data-node="true" x="177" y="174" width="114" height="36" rx="6" fill="none" stroke="#B5C2C0"/>
+      <path d="M145 124L100 174" stroke="#315570" stroke-width="1.9" fill="none" marker-end="url(#btree-range-scan-tip-315570)" data-from="btree-range-scan-btroot" data-to="btree-range-scan-btleft"/>
+      <path d="M113 174L157 124" stroke="#176653" stroke-width="1.9" fill="none" marker-end="url(#btree-range-scan-tip-176653)" data-from="btree-range-scan-btleft" data-to="btree-range-scan-btroot"/>
+      <path d="M169 124L196 174" stroke="#176653" stroke-width="1.9" fill="none" marker-end="url(#btree-range-scan-tip-176653)" data-from="btree-range-scan-btroot" data-to="btree-range-scan-btright"/>
+      <text x="155" y="246" font-size="16" fill="#176653" font-weight="600">左叶 20 → 根 30 → 右叶 40、50</text>
+    </g>
+    <g id="btree-range-scan-bplus">
+      <text x="328" y="73" font-size="17" fill="#232A2B" font-weight="600" text-anchor="start">B+ 树</text>
+      <text x="602" y="73" font-size="15" fill="#526362" text-anchor="end">根中只存分隔键</text>
+      <rect x="447" y="89" width="36" height="34" rx="5" fill="#E4EDF3" stroke="none"/>
+      <text x="465" y="112" font-size="18" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">40</text>
+      <rect id="btree-range-scan-bproot" data-node="true" x="446" y="88" width="38" height="36" rx="6" fill="none" stroke="#B5C2C0"/>
+      <rect x="329" y="175" width="36" height="34" rx="5" fill="#FFFEFA" stroke="none"/>
+      <text x="347" y="198" font-size="18" fill="#526362" font-weight="600" font-family="Menlo, Consolas, monospace">10</text>
+      <rect x="367" y="175" width="36" height="34" rx="5" fill="#D9EFE5" stroke="none"/>
+      <text x="385" y="198" font-size="18" fill="#176653" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">20</text>
+      <rect x="405" y="175" width="36" height="34" rx="5" fill="#D9EFE5" stroke="none"/>
+      <text x="423" y="198" font-size="18" fill="#176653" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">30</text>
+      <rect id="btree-range-scan-bpleft" data-node="true" x="328" y="174" width="114" height="36" rx="6" fill="none" stroke="#B5C2C0"/>
+      <rect x="488" y="175" width="36" height="34" rx="5" fill="#D9EFE5" stroke="none"/>
+      <text x="506" y="198" font-size="18" fill="#176653" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">40</text>
+      <rect x="526" y="175" width="36" height="34" rx="5" fill="#D9EFE5" stroke="none"/>
+      <text x="544" y="198" font-size="18" fill="#176653" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">50</text>
+      <rect x="564" y="175" width="36" height="34" rx="5" fill="#FFFEFA" stroke="none"/>
+      <text x="582" y="198" font-size="18" fill="#526362" font-weight="600" font-family="Menlo, Consolas, monospace">60</text>
+      <rect id="btree-range-scan-bpright" data-node="true" x="487" y="174" width="114" height="36" rx="6" fill="none" stroke="#B5C2C0"/>
+      <path d="M455 124L385 174" stroke="#315570" stroke-width="1.9" fill="none" marker-end="url(#btree-range-scan-tip-315570)" data-from="btree-range-scan-bproot" data-to="btree-range-scan-bpleft"/>
+      <path d="M475 124L544 174" stroke="#B5C2C0" stroke-width="1.5" fill="none"/>
+      <path d="M442 192L487 192" stroke="#176653" stroke-width="2.6" fill="none" marker-end="url(#btree-range-scan-tip-176653)" data-from="btree-range-scan-bpleft" data-to="btree-range-scan-bpright"/>
+      <text x="465" y="246" font-size="16" fill="#176653" font-weight="600">左叶 20、30 → 右叶 40、50</text>
+    </g>
+  </g>
+</svg>

@@ -137,11 +137,11 @@ Java 线程在运行的生命周期中的指定时刻只可能处于下面 6 种
 
 线程在生命周期中并不是固定处于某一个状态而是随着代码的执行在不同状态之间切换。
 
-Java 线程状态变迁图(图源：[挑错 |《Java 并发编程的艺术》中关于线程状态的三处错误](https://mp.weixin.qq.com/s/0UTyrJpRKaKhkhHcQtXAiA))：
+Java 线程状态变迁图（参考 [挑错 |《Java 并发编程的艺术》中关于线程状态的三处错误](https://mp.weixin.qq.com/s/0UTyrJpRKaKhkhHcQtXAiA)）。
 
 ![线程启动后进入 RUNNABLE。wait 被唤醒或超时后要重新取得监视器，争锁失败时进入 BLOCKED，取得锁后才能继续执行](https://oss.javaguide.cn/github/javaguide/java/concurrent/thread-monitor-states.svg)
 
-由上图可以看出：线程创建之后它将处于 **NEW（新建）** 状态，调用 `start()` 方法后开始运行，线程这时候处于 **READY（可运行）** 状态。可运行状态的线程获得了 CPU 时间片（timeslice）后就处于 **RUNNING（运行）** 状态。
+线程创建后处于 **NEW（新建）** 状态。调用 `start()` 后，它进入 **RUNNABLE（可运行）** 状态。等待 CPU 调度和正在执行都属于这个状态。
 
 > 在操作系统层面，线程有 READY 和 RUNNING 状态；而在 JVM 层面，只能看到 RUNNABLE 状态（图源：[HowToDoInJava](https://howtodoinJava.com/ "HowToDoInJava")：[Java Thread Life Cycle and Thread States](https://howtodoinJava.com/Java/multi-threading/Java-thread-life-cycle-and-thread-states/ "Java Thread Life Cycle and Thread States")），所以 Java 系统一般将这两个状态统称为 **RUNNABLE（运行中）** 状态。
 >
@@ -149,9 +149,9 @@ Java 线程状态变迁图(图源：[挑错 |《Java 并发编程的艺术》中
 
 ![RUNNABLE-VS-RUNNING](https://oss.javaguide.cn/github/javaguide/java/RUNNABLE-VS-RUNNING.png)
 
-- 当线程执行 `wait()` 方法之后，线程进入 **WAITING（等待）** 状态。进入等待状态的线程需要依靠其他线程的通知才能够返回到运行状态。
-- **TIMED_WAITING（超时等待）** 状态相当于在等待状态的基础上增加了超时限制，比如通过 `sleep（long millis）` 方法或 `wait（long millis）` 方法可以将线程置于 TIMED_WAITING 状态。当超时时间结束后，线程将会返回到 RUNNABLE 状态。
-- 当线程进入 `synchronized` 方法/块或者调用 `wait` 后（被 `notify`）重新进入 `synchronized` 方法/块，但是锁被其它线程占有，这个时候线程就会进入 **BLOCKED（阻塞）** 状态。
+- 调用不带超时参数的 `Object.wait()` 时，线程释放对应的监视器，进入 **WAITING（等待）** 状态。
+- `Thread.sleep(millis)` 和带正超时时间的 `Object.wait(millis)` 都可能让线程进入 **TIMED_WAITING（限时等待）** 状态。
+- 线程进入 `synchronized` 代码或从 `wait` 返回前都要取得对应的监视器。如果此时锁仍被其他线程占用，线程就会进入 **BLOCKED（阻塞）** 状态。因此，收到通知或等待超时后，线程也可能还要等锁。
 - 线程在执行完了 `run()` 方法之后将会进入到 **TERMINATED（终止）** 状态。
 
 ### 什么是线程上下文切换？

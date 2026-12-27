@@ -348,7 +348,7 @@ codex mcp add context7 -- npx -y @upstash/context7-mcp
 
 项目的启动命令和错误码约定写进 `AGENTS.md`。像审查 Java 服务层、按 TDD 写功能、核对技术文章的来源和配图，这类只在特定任务里用得上的步骤，可以写成 [Agent Skill](https://javaguide.cn/ai/agent/skills.html)。Codex 先看名称和描述来决定要不要用，选中后才读 `SKILL.md`，需要时再去翻参考文件。
 
-![Agent 执行链路](https://oss.javaguide.cn/github/javaguide/ai/skills/skills-agent-execution-link.png)
+![Agent 用 Skill 名称和描述匹配任务，未命中则跳过，命中后读 SKILL.md 并按需查资料](https://oss.javaguide.cn/github/javaguide/ai/coding/skills/skill-loading-e9af18573f.webp)
 
 比如审服务层改动时，你每次都要查事务、空值和回归测试，就可以把下面这份 `SKILL.md` 放在项目的 `.agents/skills/java-service-review/` 目录下。
 

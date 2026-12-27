@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="608" height="304" viewBox="0 0 608 304" lang="zh-CN" role="img" aria-labelledby="redis-persistence-paths-title redis-persistence-paths-desc">
+  <title id="redis-persistence-paths-title">Redis 7.0+ 如何持久化内存数据和写命令？</title>
+  <desc id="redis-persistence-paths-desc">RDB 将内存快照写入文件。开启 AOF 后写命令追加到 INCR，重写时子进程生成新 BASE，父进程向新 INCR 追加后续写入，最后原子切换清单。</desc>
+  <rect width="608" height="304" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="redis-persistence-paths-heading">
+      <text x="20" y="32" font-size="18" font-weight="650" fill="#232A2B" text-anchor="start">Redis 7.0+ · 持久化</text>
+      <text x="588" y="31" font-size="15" font-weight="500" fill="#535957" text-anchor="end">RDB 和 AOF 可分别启用</text>
+      <path d="M20 48H588" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="redis-persistence-paths-rdb">
+      <text x="20" y="85" font-size="17" font-weight="640" fill="#315570" text-anchor="start">RDB</text>
+      <text x="20" y="106" font-size="15" font-weight="500" fill="#535957" text-anchor="start">后台快照</text>
+      <rect x="107" y="63" width="122" height="58" rx="7" fill="#E3ECF2"/>
+      <text x="168.0" y="88.0" font-size="17" font-weight="635" fill="#315570" text-anchor="middle">内存数据</text>
+      <text x="168.0" y="111.0" font-size="15" font-weight="490" fill="#315570" text-anchor="middle">某一时刻</text>
+      <path d="M233 92L263 92" fill="none" stroke="#315570" stroke-width="1.8" data-connector="true"/>
+      <path d="M256.4 96.6L263 92 256.4 87.4" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <rect x="267" y="72" width="138" height="40" rx="7" fill="#E3ECF2"/>
+      <text x="336.0" y="97.0" font-size="16" font-weight="600" fill="#315570" text-anchor="middle">子进程写快照</text>
+      <path d="M409 92L441 92" fill="none" stroke="#315570" stroke-width="1.8" data-connector="true"/>
+      <path d="M434.4 96.6L441 92 434.4 87.4" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <rect x="445" y="72" width="143" height="40" rx="7" fill="#DEF0E6"/>
+      <text x="516.5" y="98.0" font-size="17" font-weight="610" fill="#196348" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">dump.rdb</text>
+      <path d="M20 134H588" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="redis-persistence-paths-aof">
+      <text x="20" y="172" font-size="17" font-weight="640" fill="#315570" text-anchor="start">AOF</text>
+      <text x="20" y="193" font-size="15" font-weight="500" fill="#535957" text-anchor="start">日常追加</text>
+      <rect x="107" y="150" width="122" height="58" rx="7" fill="#E3ECF2"/>
+      <text x="168.0" y="175.0" font-size="17" font-weight="635" fill="#315570" text-anchor="middle">写命令</text>
+      <text x="168.0" y="198.0" font-size="15" font-weight="490" fill="#315570" text-anchor="middle">AOF 缓冲区</text>
+      <path d="M233 179L263 179" fill="none" stroke="#315570" stroke-width="1.8" data-connector="true"/>
+      <path d="M256.4 183.6L263 179 256.4 174.4" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <rect x="267" y="150" width="138" height="58" rx="7" fill="#E3ECF2"/>
+      <text x="336.0" y="175.0" font-size="17" font-weight="635" fill="#315570" text-anchor="middle">write</text>
+      <text x="336.0" y="198.0" font-size="15" font-weight="490" fill="#315570" text-anchor="middle">追加到 INCR</text>
+      <path d="M409 179L441 179" fill="none" stroke="#315570" stroke-width="1.8" data-connector="true"/>
+      <path d="M434.4 183.6L441 179 434.4 174.4" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <rect x="445" y="159" width="143" height="40" rx="7" fill="#DEF0E6"/>
+      <text x="516.5" y="185.0" font-size="17" font-weight="610" fill="#196348" text-anchor="middle" data-text-role="key">按策略刷盘</text>
+    </g>
+    <g id="redis-persistence-paths-rewrite">
+      <text x="20" y="254" font-size="17" font-weight="640" fill="#68568A" text-anchor="start">AOF</text>
+      <text x="20" y="275" font-size="15" font-weight="500" fill="#535957" text-anchor="start">重写期间</text>
+      <rect x="107" y="222" width="298" height="30" rx="7" fill="#EDE7F5"/>
+      <text x="256.0" y="242.0" font-size="16" font-weight="600" fill="#68568A" text-anchor="middle">子进程从内存生成新 BASE</text>
+      <rect x="107" y="259" width="298" height="30" rx="7" fill="#EDE7F5"/>
+      <text x="256.0" y="279.0" font-size="16" font-weight="600" fill="#68568A" text-anchor="middle">父进程把后续写入追加到新 INCR</text>
+      <path d="M409 237H425V274H409" fill="none" stroke="#68568A" stroke-width="1.7"/>
+      <path d="M425 255L441 255" fill="none" stroke="#68568A" stroke-width="1.8" data-connector="true"/>
+      <path d="M434.4 259.6L441 255 434.4 250.4" fill="none" stroke="#68568A" stroke-width="1.8"/>
+      <rect x="445" y="226" width="143" height="58" rx="7" fill="#DEF0E6"/>
+      <text x="516.5" y="251.0" font-size="17" font-weight="635" fill="#196348" text-anchor="middle">原子切换清单</text>
+      <text x="516.5" y="274.0" font-size="15" font-weight="490" fill="#196348" text-anchor="middle">BASE + INCR</text>
+    </g>
+  </g>
+</svg>

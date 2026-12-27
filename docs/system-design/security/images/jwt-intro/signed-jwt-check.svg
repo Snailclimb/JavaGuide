@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="564" height="266" viewBox="0 0 564 266" role="img" lang="zh-CN" aria-labelledby="signed-jwt-check-title signed-jwt-check-desc">
+  <title id="signed-jwt-check-title">后续请求如何凭签名 JWT 识别用户？</title>
+  <desc id="signed-jwt-check-desc">登录后签发 JWT，后续请求携带令牌，服务端验签、检查声明并核对访问权限后才返回受保护的资源。</desc>
+  <rect width="564" height="266" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="signed-jwt-check-parties">
+      <rect x="19" y="15" width="116" height="35" rx="7" fill="#E3ECF2"/>
+      <text x="77" y="38" text-anchor="middle" font-size="17" font-weight="620" fill="#315570">客户端</text>
+      <path d="M77 52V246" fill="none" stroke="#BDBEB7" stroke-width="1.3" stroke-dasharray="4 5"/>
+      <rect x="299" y="15" width="116" height="35" rx="7" fill="#E3ECF2"/>
+      <text x="357" y="38" text-anchor="middle" font-size="17" font-weight="620" fill="#315570">服务端</text>
+      <path d="M357 52V246" fill="none" stroke="#BDBEB7" stroke-width="1.3" stroke-dasharray="4 5"/>
+    </g>
+    <g id="signed-jwt-check-login">
+      <path d="M77 86H357" fill="none" stroke="#315570" stroke-width="1.6"/>
+      <path d="M350 81L357 86l-7 5" fill="none" stroke="#315570" stroke-width="1.9"/>
+      <text x="217" y="78" text-anchor="middle" font-size="15" font-weight="500" fill="#315570">提交登录凭据</text>
+      <path d="M357 129H77" fill="none" stroke="#535957" stroke-width="1.6" stroke-dasharray="4 5"/>
+      <path d="M84 124L77 129l7 5" fill="none" stroke="#535957" stroke-width="1.9"/>
+      <text x="217" y="121" text-anchor="middle" font-size="15" font-weight="500" fill="#535957">返回签名 JWT</text>
+      <rect x="374" y="67" width="176" height="67" rx="7" fill="#E3ECF2"/>
+      <text x="462" y="93" text-anchor="middle" font-size="17" font-weight="640" fill="#315570">身份验证通过</text>
+      <text x="462" y="119" text-anchor="middle" font-size="15" font-weight="500" fill="#232A2B">签发 JWT</text>
+    </g>
+    <path d="M20 150H544" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    <g id="signed-jwt-check-access">
+      <path d="M77 190H357" fill="none" stroke="#315570" stroke-width="1.6"/>
+      <path d="M350 185L357 190l-7 5" fill="none" stroke="#315570" stroke-width="1.9"/>
+      <text x="217" y="182" text-anchor="middle" font-size="15" font-weight="500" fill="#315570">Authorization 携带 JWT</text>
+      <path d="M357 233H77" fill="none" stroke="#196348" stroke-width="1.6" stroke-dasharray="4 5"/>
+      <path d="M84 228L77 233l7 5" fill="none" stroke="#196348" stroke-width="1.9"/>
+      <text x="217" y="225" text-anchor="middle" font-size="16" font-weight="650" fill="#196348" data-text-role="key">权限检查通过，返回资源</text>
+      <rect x="374" y="171" width="176" height="67" rx="7" fill="#DEF0E6"/>
+      <text x="462" y="197" text-anchor="middle" font-size="17" font-weight="640" fill="#196348" data-text-role="key">验签并检查声明</text>
+      <text x="462" y="223" text-anchor="middle" font-size="14" font-weight="500" fill="#232A2B">签发者、受众、过期时间</text>
+    </g>
+  </g>
+  </svg>

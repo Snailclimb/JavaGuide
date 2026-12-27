@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="532" height="285" viewBox="0 0 532 285" lang="zh-CN" role="img" aria-labelledby="redo-ring-free-space-title redo-ring-free-space-desc">
+  <title id="redo-ring-free-space-title">redo log 的哪个区间可以覆盖？</title>
+  <desc id="redo-ring-free-space-desc">沿顺时针方向，从 write pos 到 checkpoint 是可复用空间，从 checkpoint 到 write pos 的日志仍需保留。</desc>
+  <rect width="532" height="285" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="redo-ring-free-space-heading">
+      <text x="20" y="32" font-size="18" font-weight="650" fill="#232A2B" text-anchor="start">redo log · 循环写入</text>
+      <text x="512" y="31" font-size="15" font-weight="500" fill="#535957" text-anchor="end">四个日志文件示意</text>
+      <path d="M20 48H512" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="redo-ring-free-space-log-153">
+            <g stroke-linecap="butt">
+      <path d="M153.00 90.00A77 77 0 0 1 230.00 167.00" fill="none" stroke="#E9BE75" stroke-width="31.2"/>
+      <path d="M230.00 167.00A77 77 0 1 1 153.00 90.00" fill="none" stroke="#82C3A6" stroke-width="31.2"/>
+            </g>
+      <path d="M153.0 105.6L153.0 74.4" fill="none" stroke="#FAF9F6" stroke-width="2.6"/>
+      <path d="M214.4 167.0L245.6 167.0" fill="none" stroke="#FAF9F6" stroke-width="2.6"/>
+      <path d="M153.0 228.4L153.0 259.6" fill="none" stroke="#FAF9F6" stroke-width="2.6"/>
+      <path d="M91.6 167.0L60.4 167.0" fill="none" stroke="#FAF9F6" stroke-width="2.6"/>
+      <path d="M153.0 108.6L153.0 70.4" fill="none" stroke="#232A2B" stroke-width="2.2"/>
+      <path d="M211.4 167.0L249.6 167.0" fill="none" stroke="#232A2B" stroke-width="2.2"/>
+      <path d="M109.88 167.00A43.120000000000005 43.120000000000005 0 0 1 174.56 129.66" fill="none" stroke="#535957" stroke-width="1.6"/>
+      <path d="M168.3 116.9L174.6 129.7 161.0 137.2" fill="none" stroke="#535957" stroke-width="1.6"/>
+      <text x="153" y="181" font-size="15" font-weight="560" fill="#535957" text-anchor="middle">顺时针</text>
+    </g>
+    <g id="redo-ring-free-space-positions">
+      <path d="M153 70H274" fill="none" stroke="#232A2B" stroke-width="1.4"/>
+      <text x="286" y="76" font-size="17" font-weight="620" fill="#232A2B" text-anchor="start" font-family="Menlo, Consolas, monospace" data-text-role="key">checkpoint</text>
+      <text x="286" y="98" font-size="15" font-weight="500" fill="#535957" text-anchor="start">最早还需保留的位置</text>
+      <path d="M250 167H274" fill="none" stroke="#232A2B" stroke-width="1.4"/>
+      <text x="286" y="157" font-size="17" font-weight="620" fill="#232A2B" text-anchor="start" font-family="Menlo, Consolas, monospace" data-text-role="key">write pos</text>
+      <text x="286" y="180" font-size="15" font-weight="500" fill="#535957" text-anchor="start">下一次写入的位置</text>
+    </g>
+    <g id="redo-ring-free-space-legend">
+      <rect x="282" y="202" width="20" height="20" rx="5" fill="#E9BE75"/>
+      <text x="313" y="218" font-size="16" font-weight="580" fill="#915000" text-anchor="start">已写入，仍需保留</text>
+      <rect x="282" y="239" width="20" height="20" rx="5" fill="#82C3A6"/>
+      <text x="313" y="255" font-size="16" font-weight="580" fill="#196348" text-anchor="start">可复用，能写新日志</text>
+    </g>
+  </g>
+</svg>

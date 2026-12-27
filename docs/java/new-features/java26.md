@@ -187,7 +187,7 @@ JDK 19 以孵化器 API 的形式引入了结构化并发。JDK 26 中该 API �
 
 结构化并发将不同线程中运行的多个任务视为单个工作单元，从而简化错误处理、提高可靠性并增强可观察性。也就是说，结构化并发保留了单线程代码的可读性、可维护性和可观察性。
 
-结构化并发的基本 API 是 `StructuredTaskScope`，它支持将任务拆分为多个并发子任务，在它们自己的线程中执行，并且子任务必须在主/父任务继续之前完成或者子任务随主/父任务失败而取消。
+`StructuredTaskScope` 把相关子任务放进同一个作用域，每个子任务在自己的线程里执行。默认策略下，所有子任务都成功时，`join()` 正常返回。只要有一个子任务失败，作用域就会请求取消尚未完成的子任务。
 
 `StructuredTaskScope` 的基本用法如下：
 
@@ -196,12 +196,18 @@ JDK 19 以孵化器 API 的形式引入了结构化并发。JDK 26 中该 API �
         // 使用fork方法派生线程来执行子任务
         Subtask<Integer> subtask1 = scope.fork(task1);
         Subtask<String> subtask2 = scope.fork(task2);
-        // 等待线程完成
+        // 等待所有子任务成功，或任一子任务失败
         scope.join();
-        // 结果的处理可能包括处理或重新抛出异常
-        ... process results/exceptions ...
+        // join 正常返回后读取结果
+        ... process results ...
     } // close
 ```
+
+假设 A 失败时，B 还在运行。父线程何时能离开整个 `try` 语句？
+
+![默认策略下 A 失败会触发对 B 的中断请求，join 可以先抛出异常，close 仍要等待 B 的线程结束](./images/java26/structured-scope-cancellation.svg)
+
+默认策略下，`join()` 可以在 B 退出前就抛出 `StructuredTaskScope.FailedException`。离开代码块时自动调用的 `close()` 仍要等 B 的线程结束。如果 B 没有及时响应中断，这一步就可能等很久。
 
 结构化并发非常适合虚拟线程，虚拟线程是 JDK 实现的轻量级线程。许多虚拟线程共享同一个操作系统线程，从而允许非常多的虚拟线程。
 

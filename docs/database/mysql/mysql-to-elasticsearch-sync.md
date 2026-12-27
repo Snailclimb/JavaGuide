@@ -94,6 +94,8 @@ MySQL 事务无法回滚已经提交到 Elasticsearch 的写入，Elasticsearch 
 
 事件随业务事务一起落库后，投递程序就有了可恢复的发送依据。后续的重复消费、同一业务主键的消息顺序、全量初始化和数据对账，仍要分别处理。
 
+![业务数据与待发事件一起提交，发送前退出可以补发，发送后未标记成功则可能重复投递](https://oss.javaguide.cn/projects/shared/transactional-outbox-recovery.webp)
+
 ## 定时同步
 
 如果数据量不大、更新频率低，并且业务可以接受分钟级甚至天级延迟，定时任务往往已经够用。个人博客、内部知识库、小型后台搜索都是比较典型的场景。
@@ -140,6 +142,10 @@ public void rebuildArticleIndex() {
 3. 补齐全量任务执行期间产生的增量变更，并让增量任务持续写入新索引。
 4. 使用 `_aliases` API 把业务别名从旧索引原子切换到新索引，切换期间及之后继续向新索引同步增量。
 5. 保留旧索引一段时间，确认无误后再清理。
+
+下图中的 `prod_index` 对应示例中的业务别名 `articles`。重建期间，线上查询仍然指向旧索引。
+
+![线上查询在重建期间仍走旧索引，增量追平并验证后才把别名切换到新索引](../../ai/rag/images/rag-knowledge-update/index-alias-swap.svg)
 
 ```http
 POST /_aliases
@@ -243,6 +249,8 @@ Debezium 的 MySQL Connector 通常运行在 Kafka Connect 上。首次启动时
 binlog 记录的是表中行的变化，而 ES 常用的是反范式文档。一份商品文档可能组合商品、品牌、库存和标签等多张表的数据。
 
 品牌名称变了，CDC 事件里记录的是品牌表的变化，消费端还得找到引用这个品牌的商品，再更新它们的文档。
+
+![品牌 7 更名后，需要更新 Elasticsearch 中商品 A 和 B 的品牌名，品牌 8 的商品 C 不受影响](https://oss.javaguide.cn/github/javaguide/database/mysql/brand-change-es-documents.webp)
 
 直接的做法是根据事件回查 MySQL，重新组装受影响的完整文档，但要控制回查并发和缓存。也可以先在 MySQL 中维护适合搜索的宽表，再同步宽表，代价是多了一份宽表需要维护。数据量和关联逻辑较复杂时，可以用 Flink 等流处理引擎维护关联状态、生成文档，不过状态、Checkpoint 和作业升级都需要专门运维。
 

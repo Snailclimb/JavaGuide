@@ -200,6 +200,10 @@ public void postOrder(TreeNode root){
 | B 树       | 多路平衡搜索树                           | 磁盘 IO 友好                     |
 | B+ 树      | 数据通常在叶子节点，叶子节点有序链表相连 | MySQL 索引、范围查询             |
 
+用同一组键查询 20 到 50 的记录，比较两棵树分别要访问哪些节点。
+
+![查找 20 至 50 时，B 树要回到根取出 30，B+ 树找到 20 后沿叶子链表读取后续记录](../../database/mysql/images/mysql-index/btree-range-scan.svg)
+
 二叉树遍历模板要能手写：
 
 ```java

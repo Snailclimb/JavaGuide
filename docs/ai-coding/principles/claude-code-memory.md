@@ -115,7 +115,7 @@ Auto Memory 是第二类。它记录的是 Claude 在项目里遇到的模式，
 
 真正适合按需加载规则的，是 `.claude/rules/`。
 
-![CLAUDE.md 与其他规则文件怎么分工](https://oss.javaguide.cn/github/javaguide/ai/coding/claudecode/claude-md-best-practices-rule-files-relationship.png)
+![AGENTS.md 存共用指令，CLAUDE.md 补充专用说明，.claude/rules/ 可按路径加载，SPEC.md 记录本次需求](https://oss.javaguide.cn/github/javaguide/ai/coding/claudecode/rule-file-roles-f82e7f2c9d.webp)
 
 ### `.claude/rules/`：放按文件触发的规则
 

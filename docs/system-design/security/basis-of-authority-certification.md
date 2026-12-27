@@ -139,7 +139,7 @@ public String readAllCookies(HttpServletRequest request) {
 
 关于这种认证方式更详细的过程如下：
 
-![](https://oss.javaguide.cn/github/javaguide/system-design/security/session-cookie-authentication-process.png)
+![浏览器保存 Session ID，服务端据此查找会话并确认用户身份](https://oss.javaguide.cn/github/javaguide/system-design/security/cookie-session-lookup.svg)
 
 1. 用户向服务器发送用户名、密码、验证码用于登陆系统。
 2. 服务器验证通过后，会为这个用户创建一个专属的 Session 对象（可以理解为服务器上的一块内存，存放该用户的状态数据，如购物车、登录信息等）存储起来，并给这个 Session 分配一个唯一的 `SessionID`。

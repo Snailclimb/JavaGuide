@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" lang="zh-CN" role="img" aria-labelledby="sentinel-slow-call-window-title sentinel-slow-call-window-desc">
+  <title id="sentinel-slow-call-window-title">三个时点的 P99 都是 800 ms，为什么第 7 次请求结束才熔断？</title>
+  <desc id="sentinel-slow-call-window-desc">同一窗口内，耗时超过 500 ms 算慢调用，至少完成 6 次请求且慢调用比例超过 50% 才触发熔断。三个时点的 P99 都是 800 ms，前 4 次样本不足，前 6 次刚好 50%，第 7 次完成后有 4 次慢调用，才触发熔断。</desc>
+  <rect width="640" height="300" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="sentinel-slow-call-window-conditions">
+      <text x="18" y="29" font-size="17" fill="#232A2B" font-weight="600" text-anchor="start">Sentinel · 慢调用比例</text>
+      <text x="622" y="29" font-size="15" fill="#526362" text-anchor="end">同一统计窗口，三个时点的 P99 都是 800 ms</text>
+      <path d="M18 44L622 44" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+    </g>
+    <g id="sentinel-slow-call-window-sample-rule">
+      <text x="18" y="72" font-size="16" fill="#232A2B" text-anchor="start">耗时超过 500 ms 算慢调用</text>
+      <path d="M237 57L237 75" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+      <text x="320" y="72" font-size="16" fill="#232A2B" font-weight="600">至少完成 6 次</text>
+      <path d="M403 57L403 75" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+      <text x="622" y="72" font-size="16" fill="#232A2B" font-weight="600" text-anchor="end">慢调用比例超过 50%</text>
+      <path d="M18 88L622 88" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+    </g>
+    <g id="sentinel-slow-call-window-head">
+      <text x="50" y="114" font-size="15" fill="#526362" font-weight="600">已完成</text>
+      <text x="246" y="114" font-size="15" fill="#526362" font-weight="600">按完成顺序排列的耗时（ms）</text>
+      <text x="453" y="114" font-size="15" fill="#526362" font-weight="600">慢调用占比</text>
+      <text x="568.5" y="114" font-size="15" fill="#526362" font-weight="600">判断结果</text>
+    </g>
+    <g id="sentinel-slow-call-window-completed-4">
+      <text x="50" y="152" font-size="17" fill="#232A2B" font-weight="600">4 次</text>
+      <rect x="96" y="129" width="39" height="34" rx="6" fill="#F7E1D9" stroke="none"/>
+      <text x="115.5" y="151.76" font-size="16" fill="#A34232" font-weight="600" font-family="Menlo, Consolas, monospace">800</text>
+      <rect x="139" y="129" width="39" height="34" rx="6" fill="#E4EDF3" stroke="none"/>
+      <text x="158.5" y="151.76" font-size="16" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">120</text>
+      <rect x="182" y="129" width="39" height="34" rx="6" fill="#F7E1D9" stroke="none"/>
+      <text x="201.5" y="151.76" font-size="16" fill="#A34232" font-weight="600" font-family="Menlo, Consolas, monospace">800</text>
+      <rect x="225" y="129" width="39" height="34" rx="6" fill="#F7E1D9" stroke="none"/>
+      <text x="244.5" y="151.76" font-size="16" fill="#A34232" font-weight="600" font-family="Menlo, Consolas, monospace">800</text>
+      <rect x="268" y="129" width="39" height="34" rx="5" fill="#FFFEFA" stroke="#CDD8D5"/>
+      <rect x="311" y="129" width="39" height="34" rx="5" fill="#FFFEFA" stroke="#CDD8D5"/>
+      <rect x="354" y="129" width="39" height="34" rx="5" fill="#FFFEFA" stroke="#CDD8D5"/>
+      <text x="453" y="152" font-size="16" fill="#232A2B" font-weight="600">3/4  = 75%</text>
+      <rect x="515" y="128" width="107" height="36" rx="6" fill="#EBEDE9" stroke="none"/>
+      <text x="568.5" y="151.76" font-size="16" fill="#526362" font-weight="600">样本不足</text>
+    </g>
+    <g id="sentinel-slow-call-window-completed-6">
+      <text x="50" y="200" font-size="17" fill="#232A2B" font-weight="600">6 次</text>
+      <rect x="96" y="177" width="39" height="34" rx="6" fill="#F7E1D9" stroke="none"/>
+      <text x="115.5" y="199.76" font-size="16" fill="#A34232" font-weight="600" font-family="Menlo, Consolas, monospace">800</text>
+      <rect x="139" y="177" width="39" height="34" rx="6" fill="#E4EDF3" stroke="none"/>
+      <text x="158.5" y="199.76" font-size="16" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">120</text>
+      <rect x="182" y="177" width="39" height="34" rx="6" fill="#F7E1D9" stroke="none"/>
+      <text x="201.5" y="199.76" font-size="16" fill="#A34232" font-weight="600" font-family="Menlo, Consolas, monospace">800</text>
+      <rect x="225" y="177" width="39" height="34" rx="6" fill="#F7E1D9" stroke="none"/>
+      <text x="244.5" y="199.76" font-size="16" fill="#A34232" font-weight="600" font-family="Menlo, Consolas, monospace">800</text>
+      <rect x="268" y="177" width="39" height="34" rx="6" fill="#E4EDF3" stroke="none"/>
+      <text x="287.5" y="199.76" font-size="16" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">120</text>
+      <rect x="311" y="177" width="39" height="34" rx="6" fill="#E4EDF3" stroke="none"/>
+      <text x="330.5" y="199.76" font-size="16" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">120</text>
+      <rect x="354" y="177" width="39" height="34" rx="5" fill="#FFFEFA" stroke="#CDD8D5"/>
+      <text x="453" y="200" font-size="16" fill="#232A2B" font-weight="600">3/6  = 50%</text>
+      <rect x="515" y="176" width="107" height="36" rx="6" fill="#F9EDD4" stroke="none"/>
+      <text x="568.5" y="199.76" font-size="16" fill="#8A5010" font-weight="600">未超过阈值</text>
+    </g>
+    <g id="sentinel-slow-call-window-completed-7">
+      <text x="50" y="248" font-size="17" fill="#232A2B" font-weight="600">7 次</text>
+      <rect x="96" y="225" width="39" height="34" rx="6" fill="#F7E1D9" stroke="none"/>
+      <text x="115.5" y="247.76" font-size="16" fill="#A34232" font-weight="600" font-family="Menlo, Consolas, monospace">800</text>
+      <rect x="139" y="225" width="39" height="34" rx="6" fill="#E4EDF3" stroke="none"/>
+      <text x="158.5" y="247.76" font-size="16" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">120</text>
+      <rect x="182" y="225" width="39" height="34" rx="6" fill="#F7E1D9" stroke="none"/>
+      <text x="201.5" y="247.76" font-size="16" fill="#A34232" font-weight="600" font-family="Menlo, Consolas, monospace">800</text>
+      <rect x="225" y="225" width="39" height="34" rx="6" fill="#F7E1D9" stroke="none"/>
+      <text x="244.5" y="247.76" font-size="16" fill="#A34232" font-weight="600" font-family="Menlo, Consolas, monospace">800</text>
+      <rect x="268" y="225" width="39" height="34" rx="6" fill="#E4EDF3" stroke="none"/>
+      <text x="287.5" y="247.76" font-size="16" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">120</text>
+      <rect x="311" y="225" width="39" height="34" rx="6" fill="#E4EDF3" stroke="none"/>
+      <text x="330.5" y="247.76" font-size="16" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">120</text>
+      <rect x="354" y="225" width="39" height="34" rx="6" fill="#F7E1D9" stroke="none"/>
+      <text x="373.5" y="247.76" font-size="16" fill="#A34232" font-weight="600" font-family="Menlo, Consolas, monospace">800</text>
+      <text x="453" y="248" font-size="16" fill="#A34232" font-weight="600" data-text-role="key">4/7  ≈ 57%</text>
+      <rect x="515" y="224" width="107" height="36" rx="6" fill="#F7E1D9" stroke="none"/>
+      <text x="568.5" y="247.76" font-size="16" fill="#A34232" font-weight="600" data-text-role="key">触发熔断</text>
+    </g>
+    <g id="sentinel-slow-call-window-legend">
+      <rect x="98" y="274" width="17" height="14" rx="3" fill="#F7E1D9" stroke="none"/>
+      <text x="123" y="287" font-size="15" fill="#A34232" text-anchor="start">慢调用</text>
+      <rect x="231" y="274" width="17" height="14" rx="3" fill="#E4EDF3" stroke="none"/>
+      <text x="256" y="287" font-size="15" fill="#315570" text-anchor="start">正常耗时</text>
+      <rect x="382" y="274" width="17" height="14" rx="3" fill="#FFFEFA" stroke="#CDD8D5"/>
+      <text x="407" y="287" font-size="15" fill="#526362" text-anchor="start">尚未计入统计</text>
+    </g>
+  </g>
+</svg>

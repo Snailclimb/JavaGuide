@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="566" height="344" viewBox="0 0 566 344" role="img" lang="zh-CN" aria-labelledby="osi-tcpip-layer-map-title osi-tcpip-layer-map-desc">
+  <title id="osi-tcpip-layer-map-title">OSI 七层与 TCP/IP 四层如何对应？</title>
+  <desc id="osi-tcpip-layer-map-desc">按功能近似对应，OSI 上三层常归入 TCP/IP 应用层，下两层归入网络接口层，传输层和网络层分别对应。</desc>
+  <rect width="566" height="344" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="osi-tcpip-layer-map-headings">
+      <text x="102" y="31" text-anchor="middle" font-size="17" font-weight="640" fill="#232A2B">OSI 七层</text>
+      <text x="259" y="31" text-anchor="middle" font-size="17" font-weight="640" fill="#232A2B">主要职责</text>
+      <text x="452" y="31" text-anchor="middle" font-size="17" font-weight="640" fill="#232A2B">TCP/IP 四层</text>
+    </g>
+    <g id="osi-tcpip-layer-map-layer-7">
+      <rect x="18" y="46" width="166" height="32" rx="5" fill="#DEF0E6"/>
+      <text x="38" y="68" text-anchor="middle" font-size="16" font-weight="620" fill="#196348">7</text>
+      <text x="114" y="68" text-anchor="middle" font-size="16" font-weight="600" fill="#196348">应用层</text>
+      <text x="259" y="68" text-anchor="middle" font-size="15" font-weight="500" fill="#232A2B">提供网络服务</text>
+      <rect x="357" y="46" width="191" height="104" rx="6" fill="#DEF0E6"/>
+      <text x="452" y="104" text-anchor="middle" font-size="18" font-weight="660" fill="#196348" data-text-role="key">应用层</text>
+    </g>
+    <g id="osi-tcpip-layer-map-layer-6">
+      <rect x="18" y="82" width="166" height="32" rx="5" fill="#DEF0E6"/>
+      <text x="38" y="104" text-anchor="middle" font-size="16" font-weight="620" fill="#196348">6</text>
+      <text x="114" y="104" text-anchor="middle" font-size="16" font-weight="600" fill="#196348">表示层</text>
+      <text x="259" y="104" text-anchor="middle" font-size="15" font-weight="500" fill="#232A2B">转换数据表示</text>
+    </g>
+    <g id="osi-tcpip-layer-map-layer-5">
+      <rect x="18" y="118" width="166" height="32" rx="5" fill="#DEF0E6"/>
+      <text x="38" y="140" text-anchor="middle" font-size="16" font-weight="620" fill="#196348">5</text>
+      <text x="114" y="140" text-anchor="middle" font-size="16" font-weight="600" fill="#196348">会话层</text>
+      <text x="259" y="140" text-anchor="middle" font-size="15" font-weight="500" fill="#232A2B">管理会话</text>
+    </g>
+    <g id="osi-tcpip-layer-map-layer-4">
+      <rect x="18" y="154" width="166" height="32" rx="5" fill="#E3ECF2"/>
+      <text x="38" y="176" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">4</text>
+      <text x="114" y="176" text-anchor="middle" font-size="16" font-weight="600" fill="#315570">传输层</text>
+      <text x="259" y="176" text-anchor="middle" font-size="15" font-weight="500" fill="#232A2B">端到端传输</text>
+      <rect x="357" y="154" width="191" height="32" rx="6" fill="#E3ECF2"/>
+      <text x="452" y="176" text-anchor="middle" font-size="18" font-weight="660" fill="#315570">传输层</text>
+    </g>
+    <g id="osi-tcpip-layer-map-layer-3">
+      <rect x="18" y="190" width="166" height="32" rx="5" fill="#F9E8C9"/>
+      <text x="38" y="212" text-anchor="middle" font-size="16" font-weight="620" fill="#915000">3</text>
+      <text x="114" y="212" text-anchor="middle" font-size="16" font-weight="600" fill="#915000">网络层</text>
+      <text x="259" y="212" text-anchor="middle" font-size="15" font-weight="500" fill="#232A2B">寻址与路由</text>
+      <rect x="357" y="190" width="191" height="32" rx="6" fill="#F9E8C9"/>
+      <text x="452" y="212" text-anchor="middle" font-size="18" font-weight="660" fill="#915000">网络层</text>
+    </g>
+    <g id="osi-tcpip-layer-map-layer-2">
+      <rect x="18" y="226" width="166" height="32" rx="5" fill="#EEEFEA"/>
+      <text x="38" y="248" text-anchor="middle" font-size="16" font-weight="620" fill="#535957">2</text>
+      <text x="114" y="248" text-anchor="middle" font-size="16" font-weight="600" fill="#535957">数据链路层</text>
+      <text x="259" y="248" text-anchor="middle" font-size="15" font-weight="500" fill="#232A2B">成帧与链路传输</text>
+      <rect x="357" y="226" width="191" height="68" rx="6" fill="#EEEFEA"/>
+      <text x="452" y="266" text-anchor="middle" font-size="18" font-weight="660" fill="#535957" data-text-role="key">网络接口层</text>
+    </g>
+    <g id="osi-tcpip-layer-map-layer-1">
+      <rect x="18" y="262" width="166" height="32" rx="5" fill="#EEEFEA"/>
+      <text x="38" y="284" text-anchor="middle" font-size="16" font-weight="620" fill="#535957">1</text>
+      <text x="114" y="284" text-anchor="middle" font-size="16" font-weight="600" fill="#535957">物理层</text>
+      <text x="259" y="284" text-anchor="middle" font-size="15" font-weight="500" fill="#232A2B">传送比特</text>
+    </g>
+    <g id="osi-tcpip-layer-map-mapping">
+      <text x="283" y="323" text-anchor="middle" font-size="15" font-weight="500" fill="#535957">按功能近似对应，各层的协议边界并不完全重合。</text>
+    </g>
+  </g>
+  </svg>

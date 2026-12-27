@@ -196,9 +196,9 @@ public String[] selectImports(AnnotationMetadata annotationMetadata) {
 
 这里我们需要重点关注一下`getAutoConfigurationEntry()`方法，这个方法主要负责加载自动配置类的。
 
-该方法调用链如下：
+下图对照了不同版本加载自动配置候选类的方式。后面的源码分析以 Spring Boot 2.1.x 为例。
 
-![](https://oss.javaguide.cn/github/javaguide/system-design/framework/spring/3c1200712655443ca4b38500d615bb70~tplv-k3u1fbpfcp-watermark.png)
+![Spring Boot 2.1.x 通过 spring.factories 加载候选自动配置类，2.7 兼容两种注册方式，3.x 使用 AutoConfiguration.imports。候选类还要经过排除和条件筛选](./images/spring-boot-auto-assembly-principles/auto-configuration-candidates.svg)
 
 现在我们结合`getAutoConfigurationEntry()`的源码来详细分析一下：
 

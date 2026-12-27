@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="578" height="296" viewBox="0 0 578 296" role="img" lang="zh-CN" aria-labelledby="concurrent-map-write-bins-title concurrent-map-write-bins-desc">
+  <title id="concurrent-map-write-bins-title">JDK 8 的 ConcurrentHashMap 如何按桶写入？</title>
+  <desc id="concurrent-map-write-bins-desc">未扩容时，空桶用 CAS 安装首节点，非空桶锁住桶头并复核，再更新链表或由 TreeBin 操作红黑树。</desc>
+  <rect width="578" height="296" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="concurrent-map-write-bins-header">
+      <text x="20" y="32" text-anchor="start" font-size="18" font-weight="640" fill="#232A2B">ConcurrentHashMap.put · JDK 8</text>
+      <text x="558" y="31" text-anchor="end" font-size="15" font-weight="500" fill="#535957">仅展示数组中的 3 个桶</text>
+      <path d="M20 48H558" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="concurrent-map-write-bins-table">
+      <text x="20" y="80" text-anchor="start" font-size="16" font-weight="580" fill="#535957">Node[]</text>
+      <rect data-node="false" x="20" y="93" width="56" height="171" rx="5" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <text x="48" y="127" text-anchor="middle" font-size="16" font-weight="600" fill="#535957" font-family="Menlo, Consolas, monospace">0</text>
+      <path id="concurrent-map-write-bins-line-1" data-connector="true" d="M78 121H107" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M107 121m-6 -5 6 5-6 5" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <text x="48" y="184" text-anchor="middle" font-size="16" font-weight="600" fill="#535957" font-family="Menlo, Consolas, monospace">1</text>
+      <path d="M20 149H76" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <path id="concurrent-map-write-bins-line-2" data-connector="true" d="M78 178H107" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M107 178m-6 -5 6 5-6 5" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <text x="48" y="241" text-anchor="middle" font-size="16" font-weight="600" fill="#535957" font-family="Menlo, Consolas, monospace">2</text>
+      <path d="M20 206H76" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <path id="concurrent-map-write-bins-line-3" data-connector="true" d="M78 235H107" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M107 235m-6 -5 6 5-6 5" fill="none" stroke="#315570" stroke-width="1.7"/>
+    </g>
+    <g id="concurrent-map-write-bins-structures">
+      <rect id="concurrent-map-write-bins-box-4" data-node="true" x="110" y="103" width="72" height="36" rx="7" fill="#EEEFEA"/>
+      <text x="146.0" y="126.95" text-anchor="middle" font-size="17" font-weight="620" fill="#535957">null</text>
+      <rect id="concurrent-map-write-bins-box-5" data-node="true" x="110" y="160" width="72" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="146.0" y="183.95" text-anchor="middle" font-size="17" font-weight="620" fill="#315570">Node</text>
+      <path id="concurrent-map-write-bins-line-6" data-connector="true" d="M185 178H210" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M210 178m-6 -5 6 5-6 5" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <rect id="concurrent-map-write-bins-box-7" data-node="true" x="214" y="160" width="72" height="36" rx="7" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <text x="250.0" y="183.6" text-anchor="middle" font-size="16" font-weight="620" fill="#232A2B">Node</text>
+      <rect id="concurrent-map-write-bins-box-8" data-node="true" x="110" y="217" width="85" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="152.5" y="240.6" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">TreeBin</text>
+      <path id="concurrent-map-write-bins-line-9" data-connector="true" d="M199 235H233" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M233 235m-6 -5 6 5-6 5" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <text x="216" y="223" text-anchor="middle" font-size="14" font-weight="500" fill="#315570">root</text>
+      <path d="M249 235L228 260M249 235L270 260" fill="none" stroke="#535957" stroke-width="1.5"/>
+      <circle cx="249" cy="235" r="10" fill="#232A2B"/>
+      <circle cx="228" cy="260" r="9" fill="#A33932"/>
+      <circle cx="270" cy="260" r="9" fill="#A33932"/>
+    </g>
+    <g id="concurrent-map-write-bins-operations">
+      <path d="M310 63V276" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="109" y="80" text-anchor="start" font-size="16" font-weight="570" fill="#535957">桶结构</text>
+      <text x="330" y="80" text-anchor="start" font-size="16" font-weight="570" fill="#535957">写入动作（未扩容）</text>
+      <rect id="concurrent-map-write-bins-box-10" data-node="true" x="330" y="103" width="227" height="36" rx="7" fill="#DEF0E6"/>
+      <text x="443.5" y="126.95" text-anchor="middle" font-size="17" font-weight="620" fill="#196348" data-text-role="key">CAS 安装首节点</text>
+      <rect data-node="false" x="330" y="151" width="227" height="115" rx="7" fill="#E3ECF2"/>
+      <text x="443" y="174" text-anchor="middle" font-size="16" font-weight="620" fill="#315570" data-text-role="key">锁住桶头并复核</text>
+      <path d="M345 207H542" fill="none" stroke="#C3D2DB" stroke-width="1.2"/>
+      <text x="443" y="197" text-anchor="middle" font-size="15" font-weight="500" fill="#232A2B">遍历并更新链表</text>
+      <text x="443" y="231" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">锁 TreeBin 并复核</text>
+      <text x="443" y="253" text-anchor="middle" font-size="15" font-weight="500" fill="#232A2B">调用 putTreeVal</text>
+    </g>
+  </g>
+  </svg>

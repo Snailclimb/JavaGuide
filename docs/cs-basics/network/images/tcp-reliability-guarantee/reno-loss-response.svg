@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="622" height="324" viewBox="0 0 622 324" role="img" lang="zh-CN" aria-labelledby="reno-loss-response-title reno-loss-response-desc">
+  <title id="reno-loss-response-title">同样有 16 MSS 在途，丢包后窗口如何变化？</title>
+  <desc id="reno-loss-response-desc">示例采用经典 Reno，两种情况下门限均降到 8 MSS。超时后窗口降至 1，收到三个重复 ACK 后快重传，窗口先调到 11，收到新的累计确认后回到 8。</desc>
+  <rect width="622" height="324" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="reno-loss-response-header">
+      <text x="20" y="32" text-anchor="start" font-size="18" font-weight="640" fill="#232A2B">Reno 示例　丢包前窗口与在途数据均为 16 MSS</text>
+      <path d="M20 48H602" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="reno-loss-response-timeout">
+      <text x="163" y="77" text-anchor="middle" font-size="18" font-weight="650" fill="#A33932">重传超时</text>
+      <path d="M49 97V246H299" fill="none" stroke="#535957" stroke-width="1.2"/>
+      <text x="40" y="106" text-anchor="end" font-size="14" font-weight="500" fill="#535957">16</text>
+      <path d="M50 101h247" fill="none" stroke="#D8D9D1" stroke-width="1.4" stroke-dasharray="4 5"/>
+      <text x="40" y="178" text-anchor="end" font-size="14" font-weight="500" fill="#535957">8</text>
+      <path d="M50 173h247" fill="none" stroke="#915000" stroke-width="1.4" stroke-dasharray="4 5"/>
+      <text x="40" y="241" text-anchor="end" font-size="14" font-weight="500" fill="#535957">1</text>
+      <text x="289" y="196" text-anchor="end" font-size="14" font-weight="560" fill="#915000">门限 8</text>
+      <path d="M59 101L91 101" fill="none" stroke="#315570" stroke-width="2.7"/>
+      <circle cx="91" cy="101" r="3.6" fill="#315570"/>
+      <path d="M91 101L91 236" fill="none" stroke="#A33932" stroke-width="2.7"/>
+      <circle cx="91" cy="236" r="3.6" fill="#A33932"/>
+      <path d="M91 236L128 227" fill="none" stroke="#315570" stroke-width="2.7"/>
+      <circle cx="128" cy="227" r="3.6" fill="#315570"/>
+      <path d="M128 227L165 209" fill="none" stroke="#196348" stroke-width="2.7"/>
+      <circle cx="165" cy="209" r="3.6" fill="#196348"/>
+      <path d="M165 209L202 173" fill="none" stroke="#196348" stroke-width="2.7"/>
+      <circle cx="202" cy="173" r="3.6" fill="#196348"/>
+      <path d="M202 173L245 164" fill="none" stroke="#196348" stroke-width="2.7"/>
+      <circle cx="245" cy="164" r="3.6" fill="#196348"/>
+      <path d="M245 164L286 155" fill="none" stroke="#196348" stroke-width="2.7"/>
+      <circle cx="286" cy="155" r="3.6" fill="#196348"/>
+      <text x="113" y="218" text-anchor="middle" font-size="18" font-weight="680" fill="#A33932" data-text-role="key">1</text>
+      <text x="131" y="193" text-anchor="middle" font-size="15" font-weight="570" fill="#315570">慢开始</text>
+      <text x="202" y="124" text-anchor="middle" font-size="15" font-weight="580" fill="#196348">拥塞避免</text>
+      <text x="172" y="266" text-anchor="middle" font-size="14" font-weight="500" fill="#535957">时间推进 →</text>
+    </g>
+    <g id="reno-loss-response-fast-recovery">
+      <text x="463" y="77" text-anchor="middle" font-size="18" font-weight="650" fill="#315570">第 3 个重复 ACK</text>
+      <path d="M349 97V246H599" fill="none" stroke="#535957" stroke-width="1.2"/>
+      <text x="340" y="106" text-anchor="end" font-size="14" font-weight="500" fill="#535957">16</text>
+      <path d="M350 101h247" fill="none" stroke="#D8D9D1" stroke-width="1.4" stroke-dasharray="4 5"/>
+      <text x="340" y="178" text-anchor="end" font-size="14" font-weight="500" fill="#535957">8</text>
+      <path d="M350 173h247" fill="none" stroke="#915000" stroke-width="1.4" stroke-dasharray="4 5"/>
+      <text x="340" y="241" text-anchor="end" font-size="14" font-weight="500" fill="#535957">1</text>
+      <text x="589" y="196" text-anchor="end" font-size="14" font-weight="560" fill="#915000">门限 8</text>
+      <path d="M359 101L391 101" fill="none" stroke="#315570" stroke-width="2.7"/>
+      <circle cx="391" cy="101" r="3.6" fill="#315570"/>
+      <path d="M391 101L391 146" fill="none" stroke="#A33932" stroke-width="2.7"/>
+      <circle cx="391" cy="146" r="3.6" fill="#A33932"/>
+      <path d="M391 146L451 146" fill="none" stroke="#315570" stroke-width="2.7"/>
+      <circle cx="451" cy="146" r="3.6" fill="#315570"/>
+      <path d="M451 146L451 173" fill="none" stroke="#196348" stroke-width="2.7"/>
+      <circle cx="451" cy="173" r="3.6" fill="#196348"/>
+      <path d="M451 173L496 164" fill="none" stroke="#196348" stroke-width="2.7"/>
+      <circle cx="496" cy="164" r="3.6" fill="#196348"/>
+      <path d="M496 164L541 155" fill="none" stroke="#196348" stroke-width="2.7"/>
+      <circle cx="541" cy="155" r="3.6" fill="#196348"/>
+      <path d="M541 155L586 146" fill="none" stroke="#196348" stroke-width="2.7"/>
+      <circle cx="586" cy="146" r="3.6" fill="#196348"/>
+      <text x="419" y="134" text-anchor="middle" font-size="18" font-weight="680" fill="#315570" data-text-role="key">11</text>
+      <text x="461" y="119" text-anchor="middle" font-size="15" font-weight="570" fill="#315570">快恢复</text>
+      <text x="451" y="198" text-anchor="middle" font-size="15" font-weight="570" fill="#196348">新 ACK 到达</text>
+      <text x="451" y="220" text-anchor="middle" font-size="16" font-weight="650" fill="#196348" data-text-role="key">窗口回到 8</text>
+      <text x="472" y="266" text-anchor="middle" font-size="14" font-weight="500" fill="#535957">时间推进 →</text>
+    </g>
+    <path d="M310 65V263" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    <g id="reno-loss-response-scale">
+      <text x="311" y="303" text-anchor="middle" font-size="15" font-weight="500" fill="#535957">纵轴为 cwnd（单位 MSS）。右图按单个丢包、无额外重复 ACK 举例。</text>
+    </g>
+  </g>
+  </svg>

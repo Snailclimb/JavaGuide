@@ -138,7 +138,7 @@ HMACSHA256(
 
 在基于 JWT 进行身份验证的应用程序中，服务器通过 Payload、Header 和密钥创建 JWT 并将 JWT 发送给客户端。客户端需要根据应用形态和威胁模型安全地保存令牌，以后发出的请求会携带这个令牌。
 
-![JWT 身份验证示意图](https://oss.javaguide.cn/github/javaguide/system-design/jwt/jwt-authentication%20process.png)
+![登录后签发 JWT，后续请求携带令牌，服务端验签并检查声明](https://oss.javaguide.cn/github/javaguide/system-design/security/signed-jwt-check.svg)
 
 简化后的步骤如下：
 

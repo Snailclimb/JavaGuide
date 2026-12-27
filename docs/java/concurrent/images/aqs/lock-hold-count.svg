@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="588" height="266" viewBox="0 0 588 266" role="img" lang="zh-CN" aria-labelledby="lock-hold-count-title lock-hold-count-desc">
+  <title id="lock-hold-count-title">为什么线程 A 要解锁两次？</title>
+  <desc id="lock-hold-count-desc">A 首次加锁后重入，持有次数变为 2。B 竞争失败入队。A 解锁两次，state 降至 0，B 才有机会获取锁。</desc>
+  <rect width="588" height="266" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="lock-hold-count-header">
+      <text x="20" y="32" text-anchor="start" font-size="18" font-weight="640" fill="#232A2B">ReentrantLock · 同一把锁</text>
+      <text x="480" y="31" text-anchor="start" font-size="15" font-weight="500" fill="#535957">时间</text>
+      <path d="M523 25H567m-6 -5 6 5-6 5" fill="none" stroke="#535957" stroke-width="1.8"/>
+      <path d="M20 48H568" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="lock-hold-count-scale">
+      <path d="M112 61V199" fill="none" stroke="#C8CEC7" stroke-width="1.1" stroke-dasharray="4 5"/>
+      <path d="M196 61V199" fill="none" stroke="#C8CEC7" stroke-width="1.1" stroke-dasharray="4 5"/>
+      <path d="M280 61V199" fill="none" stroke="#C8CEC7" stroke-width="1.1" stroke-dasharray="4 5"/>
+      <path d="M364 61V199" fill="none" stroke="#C8CEC7" stroke-width="1.1" stroke-dasharray="4 5"/>
+      <path d="M448 61V199" fill="none" stroke="#C8CEC7" stroke-width="1.1" stroke-dasharray="4 5"/>
+      <path d="M532 61V199" fill="none" stroke="#C8CEC7" stroke-width="1.1" stroke-dasharray="4 5"/>
+      <text x="19" y="89" text-anchor="start" font-size="16" font-weight="620" fill="#232A2B">线程 A</text>
+      <path d="M80 83H567" fill="none" stroke="#C5CDC8" stroke-width="1.2"/>
+      <text x="19" y="142" text-anchor="start" font-size="16" font-weight="620" fill="#232A2B">线程 B</text>
+      <path d="M80 136H567" fill="none" stroke="#C5CDC8" stroke-width="1.2"/>
+      <text x="19" y="193" text-anchor="start" font-size="16" font-weight="620" fill="#232A2B" font-family="Menlo, Consolas, monospace">state</text>
+      <path d="M80 187H567" fill="none" stroke="#C5CDC8" stroke-width="1.2"/>
+    </g>
+    <g id="lock-hold-count-owner">
+      <rect x="75" y="64" width="74" height="38" rx="7" fill="#E3ECF2"/>
+      <text x="112" y="89" text-anchor="middle" font-size="17" font-weight="620" fill="#315570">加锁</text>
+      <rect x="159" y="64" width="74" height="38" rx="7" fill="#E3ECF2"/>
+      <text x="196" y="89" text-anchor="middle" font-size="17" font-weight="620" fill="#315570">重入</text>
+      <rect x="327" y="64" width="74" height="38" rx="7" fill="#E3ECF2"/>
+      <text x="364" y="89" text-anchor="middle" font-size="17" font-weight="620" fill="#315570">解锁</text>
+      <rect x="411" y="64" width="74" height="38" rx="7" fill="#E3ECF2"/>
+      <text x="448" y="89" text-anchor="middle" font-size="17" font-weight="620" fill="#315570">解锁</text>
+    </g>
+    <g id="lock-hold-count-waiter">
+      <rect x="243" y="117" width="202" height="38" rx="7" fill="#F9E8C9"/>
+      <text x="344" y="142" text-anchor="middle" font-size="16" font-weight="620" fill="#915000">竞争失败，入队等待</text>
+      <path d="M452 136H487m-6 -5 6 5-6 5" fill="none" stroke="#196348" stroke-width="1.8"/>
+      <rect x="495" y="117" width="74" height="38" rx="7" fill="#DEF0E6"/>
+      <text x="532" y="142" text-anchor="middle" font-size="17" font-weight="620" fill="#196348">获锁</text>
+    </g>
+    <g id="lock-hold-count-holds">
+      <circle cx="112" cy="187" r="17" fill="#315570"/>
+      <text x="112" y="194" text-anchor="middle" font-size="20" font-weight="670" fill="#FFFEFA" font-family="Menlo, Consolas, monospace" data-text-role="key">1</text>
+      <circle cx="196" cy="187" r="17" fill="#315570"/>
+      <text x="196" y="194" text-anchor="middle" font-size="20" font-weight="670" fill="#FFFEFA" font-family="Menlo, Consolas, monospace" data-text-role="key">2</text>
+      <circle cx="280" cy="187" r="17" fill="#315570"/>
+      <text x="280" y="194" text-anchor="middle" font-size="20" font-weight="670" fill="#FFFEFA" font-family="Menlo, Consolas, monospace" data-text-role="key">2</text>
+      <circle cx="364" cy="187" r="17" fill="#315570"/>
+      <text x="364" y="194" text-anchor="middle" font-size="20" font-weight="670" fill="#FFFEFA" font-family="Menlo, Consolas, monospace" data-text-role="key">1</text>
+      <circle cx="448" cy="187" r="17" fill="#196348"/>
+      <text x="448" y="194" text-anchor="middle" font-size="20" font-weight="670" fill="#FFFEFA" font-family="Menlo, Consolas, monospace" data-text-role="key">0</text>
+      <circle cx="532" cy="187" r="17" fill="#196348"/>
+      <text x="532" y="194" text-anchor="middle" font-size="20" font-weight="670" fill="#FFFEFA" font-family="Menlo, Consolas, monospace" data-text-role="key">1</text>
+    </g>
+    <g id="lock-hold-count-result">
+      <path d="M20 214H568" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="20" y="246" text-anchor="start" font-size="16" font-weight="570" fill="#535957">A 第一次解锁后仍持有锁，第二次解锁才把持有次数减到 0。</text>
+    </g>
+  </g>
+</svg>

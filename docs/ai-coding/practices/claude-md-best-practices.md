@@ -37,7 +37,7 @@ head:
 
 ## CLAUDE.md 和其他规则文件有什么区别？
 
-![CLAUDE.md 与其他规则文件怎么分工](https://oss.javaguide.cn/github/javaguide/ai/coding/claudecode/claude-md-best-practices-rule-files-relationship.png)
+![AGENTS.md 存共用指令，CLAUDE.md 补充专用说明，.claude/rules/ 可按路径加载，SPEC.md 记录本次需求](https://oss.javaguide.cn/github/javaguide/ai/coding/claudecode/rule-file-roles-f82e7f2c9d.webp)
 
 ### CLAUDE.md vs AGENTS.md
 
@@ -129,7 +129,7 @@ head:
 
 `CLAUDE.md` 会和系统指令、对话记录、读取的文件共同占用上下文。Anthropic 在官方文档中指出：**随着上下文窗口被填满，Claude 的整体表现会下降。**
 
-![上下文为什么会失效](https://oss.javaguide.cn/github/javaguide/ai/context-engineering/why-does-the-following-content-fail.png)
+![订单导出时，旧对话容易淹没禁止跨租户的要求，精简上下文后更容易核对租户](https://oss.javaguide.cn/github/javaguide/ai/coding/shared/context-focus-4f10af1ebb.webp)
 
 文件越长，留给后续对话和代码的空间越少，真正重要的规则也更容易被其他内容淹没。
 
@@ -359,7 +359,7 @@ Claude Code 支持在多个位置放置 `CLAUDE.md`，各自的影响范围如�
 
 中小项目通常只需要一份 `CLAUDE.md`。模块增多以后，所有规则继续挤在根目录文件里，会让每个会话都加载一批与当前任务无关的内容。
 
-![CLAUDE.md 组织方式演进](https://oss.javaguide.cn/github/javaguide/ai/coding/claudecode/claude-md-best-practices-scaling-evolution.png)
+![CLAUDE.md 中的 @ 引用会整份导入，普通路径可按需查阅，带 paths 的规则在读取匹配文件时加载](https://oss.javaguide.cn/github/javaguide/ai/coding/claudecode/claude-rule-includes-eb76d887ed.webp)
 
 ### 项目不大时：只保留一份文件
 

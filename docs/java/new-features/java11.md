@@ -10,11 +10,14 @@ head:
       content: Java 11,JDK11,LTS,HTTP 客户端,字符串 API,移除特性
 ---
 
-Java 11 于 2018 年 9 月 25 日正式发布，这是很重要的一个版本！Java 11 是继 Java 8 之后的第一个长期支持（Long-Term-Support）版本。按照 Oracle 当前的支持路线图，Java 11 的 Extended Support 将持续至 2032 年 1 月。
+Java 11 于 2018 年 9 月 25 日正式发布，是继 Java 8 之后的第一个长期支持（LTS）版本。
 
-下面这张图是 Oracle 官方给出的 Oracle JDK 支持的时间线。
+下表列出 [Oracle Java SE 支持路线图](https://www.oracle.com/java/technologies/java-se-support-roadmap.html)中的商业支持截止时间。不同发行版的免费更新期限需要单独确认。
 
-![Oracle 官方给出的 Oracle JDK 支持的时间线](https://oss.javaguide.cn/github/javaguide/java/new-features/4c1611fad59449edbbd6e233690e9fa7.png)
+| JDK | Premier Support | Extended Support |
+| --- | --------------- | ---------------- |
+| 11  | 2023 年 9 月    | 2032 年 1 月     |
+| 17  | 2026 年 9 月    | 2029 年 9 月     |
 
 下图是从 JDK 8 到 JDK 25 每个版本的更新带来的新特性数量和更新时间：
 

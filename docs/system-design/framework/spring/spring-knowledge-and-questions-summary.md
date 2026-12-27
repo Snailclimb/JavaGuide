@@ -584,9 +584,9 @@ public interface InitializingBean {
 
 1. 整体上可以简单分为四步：实例化 —> 属性赋值 —> 初始化 —> 销毁。
 2. 初始化这一步涉及到的步骤比较多，包含 `Aware` 接口的依赖注入、`BeanPostProcessor` 在初始化前后的处理以及 `InitializingBean` 和 `init-method` 的初始化操作。
-3. 销毁这一步会注册相关销毁回调接口，最后通过`DisposableBean` 和 `destory-method` 进行销毁。
+3. 对于由容器管理销毁的单例 Bean，容器在初始化后注册销毁回调，关闭时依次调用已配置的 `DisposableBean.destroy()` 和自定义的 `destroy-method`。
 
-最后，再分享一张清晰的图解（图源：[如何记忆 Spring Bean 的生命周期](https://chaycao.github.io/2020/02/15/如何记忆Spring-Bean的生命周期.html)）。
+下图以普通单例 Bean 为例（参考 [如何记忆 Spring Bean 的生命周期](https://chaycao.github.io/2020/02/15/如何记忆Spring-Bean的生命周期.html)）。
 
 ![普通单例 Bean 实例化并填充属性后执行感知回调，初始化方法位于 BeanPostProcessor 前后处理之间。单例投入使用后，在容器关闭时执行销毁回调](https://oss.javaguide.cn/github/javaguide/system-design/framework/spring/bean-init-callback-order.svg)
 
@@ -596,7 +596,7 @@ public interface InitializingBean {
 
 AOP(Aspect-Oriented Programming:面向切面编程)能够将那些与业务无关，却为业务模块所共同调用的逻辑或责任（例如事务处理、日志管理、权限控制等）封装起来，便于减少系统的重复代码，降低模块间的耦合度，并有利于未来的可拓展性和可维护性。
 
-Spring AOP 就是基于动态代理的，如果要代理的对象，实现了某个接口，那么 Spring AOP 会使用 **JDK Proxy**，去创建代理对象，而对于没有实现接口的对象，就无法使用 JDK Proxy 去进行代理了，这时候 Spring AOP 会使用 **Cglib** 生成一个被代理对象的子类来作为代理，如下图所示：
+Spring AOP 基于动态代理实现。JDK 动态代理实现目标接口，CGLIB 通过生成目标类的子类来代理方法调用。目标类没有可用的业务接口时，通常需要使用类代理。有接口时，也可以通过配置选择类代理。
 
 ![JDK 代理实现业务接口，CGLIB 代理继承目标类。调用经过代理和拦截器链后，可以到达目标对象的方法](https://oss.javaguide.cn/github/javaguide/system-design/framework/spring/proxy-types-and-invocation.svg)
 
@@ -633,12 +633,12 @@ AOP 切面编程涉及到的一些专业术语：
 
 ### ⭐️AOP 常见的通知类型有哪些？
 
-![](https://oss.javaguide.cn/github/javaguide/system-design/framework/spring/aspectj-advice-types.jpg)
+![以 Spring 6 同一切面为例，Around 调用 proceed 后执行 Before 和目标方法。正常返回触发 AfterReturning，异常退出触发 AfterThrowing，两条路径都执行 After](https://oss.javaguide.cn/github/javaguide/system-design/framework/spring/advice-return-and-throw.svg)
 
 - **Before**（前置通知）：目标对象的方法调用之前触发
-- **After** （后置通知）：目标对象的方法调用之后触发
-- **AfterReturning**（返回通知）：目标对象的方法调用完成，在返回结果值之后触发
-- **AfterThrowing**（异常通知）：目标对象的方法运行中抛出 / 触发异常后触发。AfterReturning 和 AfterThrowing 两者互斥。如果方法调用成功无异常，则会有返回值；如果方法抛出了异常，则不会有返回值。
+- **After**（后置通知）在目标方法正常返回或抛出异常后都会执行，语义类似 `finally`。
+- **AfterReturning**（返回通知）在目标方法正常返回时执行。`void` 方法正常结束也可以触发该通知。
+- **AfterThrowing**（异常通知）在目标方法抛出匹配的异常时执行。
 - **Around** （环绕通知）：编程式控制目标对象的方法调用。环绕通知是所有通知类型中可操作范围最大的一种，因为它可以直接拿到目标对象，以及要执行的方法，所以环绕通知可以任意的在目标对象的方法调用前后搞事，甚至不调用目标对象的方法
 
 ### 多个切面的执行顺序如何控制？
@@ -726,19 +726,19 @@ MVC 是一种设计模式，Spring MVC 是一款很优秀的 MVC 框架。Spring
 
 **Spring MVC 原理如下图所示：**
 
-> SpringMVC 工作原理的图解我没有自己画，直接图省事在网上找了一个非常清晰直观的，原出处不明。
+控制器返回逻辑视图名和使用 `@ResponseBody` 直接写响应体时，后续处理路径有所不同。
 
-![](https://oss.javaguide.cn/github/javaguide/system-design/framework/spring/de6d2b213f112297298f3e223bf08f28.png)
+![DispatcherServlet 通过 HandlerMapping 查找处理器，经 HandlerAdapter 调用控制器。视图名交给视图解析器，响应体则由消息转换器写出](./images/spring-knowledge-and-questions-summary/mvc-handler-results.svg)
 
-**流程说明（重要）：**
+**先看视图渲染这条路径。**
 
 1. 客户端（浏览器）发送请求， `DispatcherServlet`拦截请求。
 2. `DispatcherServlet` 根据请求信息调用 `HandlerMapping` 。`HandlerMapping` 根据 URL 去匹配查找能处理的 `Handler`（也就是我们平常说的 `Controller` 控制器） ，并会将请求涉及到的拦截器和 `Handler` 一起封装。
 3. `DispatcherServlet` 调用 `HandlerAdapter`适配器执行 `Handler` 。
 4. `Handler` 完成对用户请求的处理后，会返回一个 `ModelAndView` 对象给`DispatcherServlet`，`ModelAndView` 顾名思义，包含了数据模型以及相应的视图的信息。`Model` 是返回的数据对象，`View` 是个逻辑上的 `View`。
-5. `ViewResolver` 会根据逻辑 `View` 查找实际的 `View`。
-6. `DispaterServlet` 把返回的 `Model` 传给 `View`（视图渲染）。
-7. 把 `View` 返回给请求者（浏览器）
+5. `ViewResolver` 根据逻辑视图名找到对应的 `View`。
+6. `DispatcherServlet` 调用 `View.render()`，传入模型、请求和响应对象。
+7. `View` 根据模型渲染页面，将生成的 HTML 写入响应。
 
 上述流程是传统开发模式（JSP，Thymeleaf 等）的工作原理。然而现在主流的开发方式是前后端分离，这种情况下 Spring MVC 的 `View` 概念发生了一些变化。由于 `View` 通常由前端框架（Vue, React 等）来处理，后端不再负责渲染页面，而是只负责提供数据，因此：
 
@@ -908,18 +908,16 @@ class B {
 }
 ```
 
-以上面的循环依赖代码为例，整个解决循环依赖的流程如下：
+假设 A 和 B 都是单例，通过字段互相注入，容器允许循环依赖。
 
-- 当 Spring 创建 A 之后，发现 A 依赖了 B ，又去创建 B，B 依赖了 A ，又去创建 A；
-- 在 B 创建 A 的时候，那么此时 A 就发生了循环依赖，由于 A 此时还没有初始化完成，因此在 **一二级缓存** 中肯定没有 A；
-- 那么此时就去三级缓存中调用 `getObject()` 方法去获取 A 的 **前期暴露的对象** ，也就是调用上边加入的 `getEarlyBeanReference()` 方法，生成一个 A 的 **前期暴露对象**；
-- 然后就将这个 `ObjectFactory` 从三级缓存中移除，并且将前期暴露对象放入到二级缓存中，那么 B 就将这个前期暴露对象注入到依赖，来支持循环依赖。
+- Spring 实例化 A，把能提供 A 早期引用的 `ObjectFactory` 放入三级缓存。给 A 注入 B 时，Spring 开始创建 B。
+- B 需要 A。此时 A 还没初始化完成，一级缓存中没有 A，二级缓存中也还没有 A 的早期引用。
+- Spring 调用三级缓存中工厂的 `getObject()`，通过 `getEarlyBeanReference()` 取得 A 的早期引用，将引用放入二级缓存，移除三级缓存中的工厂，再把引用注入 B。
+- B 初始化完成后，Spring 把 B 注入 A。等 A 也完成初始化，Spring 将最终的 A 放入一级缓存，并清理二级缓存中 A 的早期引用。
 
-**只用两级缓存够吗？** 在没有 AOP 的情况下，确实可以只使用一级和二级缓存来解决循环依赖问题。但是，当涉及到 AOP 时，三级缓存就显得非常重要了，因为它确保了即使在 Bean 的创建过程中有多次对早期引用的请求，也始终只返回同一个代理对象，从而避免了同一个 Bean 有多个代理对象的问题。
+![允许循环依赖时，B 通过三级缓存中的工厂取得 A 的早期引用，A 初始化完成后进入一级缓存](./images/spring-knowledge-and-questions-summary/spring-early-reference.svg)
 
-**最后总结一下 Spring 如何解决三级缓存**：
-
-在三级缓存这一块，主要记一下 Spring 是如何支持循环依赖的即可，也就是如果发生循环依赖的话，就去 **三级缓存 `singletonFactories`** 中拿到三级缓存中存储的 `ObjectFactory` 并调用它的 `getObject()` 方法来获取这个循环依赖对象的前期暴露对象（虽然还没初始化完成，但是可以拿到该对象在堆中的存储地址了），并且将这个前期暴露对象放到二级缓存中，这样在循环依赖时，就不会重复初始化了！
+**只用两级缓存够吗？** 如果提前为每个单例准备好早期引用，两级缓存也能处理这类循环依赖。Spring 用三级缓存保存工厂，等其他 Bean 确实需要早期引用时，才调用工厂并按需创建代理。之后再请求同一个早期引用，就可以直接复用二级缓存中的对象。
 
 不过，这种机制也有一些缺点，比如增加了内存开销（需要维护三级缓存，也就是三个 Map），降低了性能（需要进行多次检查和转换）。它只适用于部分单例 Bean 的 Setter/字段注入循环依赖，非单例 Bean、构造器循环依赖等场景仍然无法通过三级缓存解决。
 
@@ -998,7 +996,9 @@ SpringBoot 2.6.x 以后，如果你不想重构循环依赖的代码的话，也
 
 **3.`TransactionDefinition.PROPAGATION_NESTED`**
 
-如果当前存在事务，则创建一个事务作为当前事务的嵌套事务来运行；如果当前没有事务，则该取值等价于`TransactionDefinition.PROPAGATION_REQUIRED`。
+已有事务时，支持 JDBC 保存点的事务管理器可以在同一物理事务中创建保存点，允许内部方法局部回滚。内部方法正常返回后，外层事务回滚仍会撤销两者的写入。没有事务时，行为与 `PROPAGATION_REQUIRED` 相同。
+
+![A 经代理调用 B 后回滚，REQUIRED 和 NESTED 的写入一起回滚，REQUIRES_NEW 已独立提交的 B 写入保留](./images/spring-transaction/spring-inner-commit.svg)
 
 **4.`TransactionDefinition.PROPAGATION_MANDATORY`**
 

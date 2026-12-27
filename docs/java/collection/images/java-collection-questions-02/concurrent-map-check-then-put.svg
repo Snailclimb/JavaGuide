@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="596" height="277" viewBox="0 0 596 277" role="img" lang="zh-CN" aria-labelledby="concurrent-map-check-then-put-title concurrent-map-check-then-put-desc">
+  <title id="concurrent-map-check-then-put-title">ConcurrentHashMap 中先检查再写入能保证只写一次吗？</title>
+  <desc id="concurrent-map-check-then-put-desc">两次实验中，同一个 key 起初都不存在。分开检查和写入时，A、B 都能看到键不存在，A 随后覆盖 B。若 B 先调用 putIfAbsent 写入，A 再调用就保留 B 的值。</desc>
+  <rect width="596" height="277" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="concurrent-map-check-then-put-context">
+      <text x="18" y="30" text-anchor="start" font-size="17" font-weight="625" fill="#232A2B">ConcurrentHashMap · 同一个 key</text>
+      <text x="578" y="30" text-anchor="end" font-size="15" font-weight="480" fill="#535957">两次实验都从空表开始</text>
+      <path d="M18 46H578" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+    </g>
+    <g id="concurrent-map-check-then-put-non-atomic">
+      <text x="18" y="75" text-anchor="start" font-size="16" font-weight="610" fill="#232A2B" font-family="Menlo, Consolas, monospace">containsKey + put</text>
+      <text x="577" y="75" text-anchor="end" font-size="15" font-weight="480" fill="#535957">检查和写入分开执行</text>
+      <rect id="concurrent-map-check-then-put-test-a" data-node="true" x="18" y="88" width="110" height="38" rx="6" fill="#E3ECF2"/>
+      <text x="73" y="112.25" text-anchor="middle" font-size="15" font-weight="530" fill="#315570">A 查无此键</text>
+      <path d="M131 107H145m-5 -4 5 4-5 4" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <rect id="concurrent-map-check-then-put-test-b" data-node="true" x="148" y="88" width="110" height="38" rx="6" fill="#E3ECF2"/>
+      <text x="203" y="112.25" text-anchor="middle" font-size="15" font-weight="530" fill="#315570">B 查无此键</text>
+      <path d="M261 107H275m-5 -4 5 4-5 4" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <rect id="concurrent-map-check-then-put-put-b" data-node="true" x="278" y="88" width="152" height="38" rx="6" fill="#F6E8CF"/>
+      <text x="354" y="112.6" text-anchor="middle" font-size="16" font-weight="530" fill="#8A4C0D">B 写入</text>
+      <path d="M433 107H447m-5 -4 5 4-5 4" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <rect id="concurrent-map-check-then-put-put-a" data-node="true" x="450" y="88" width="128" height="38" rx="6" fill="#F8E3DB"/>
+      <text x="514" y="112.95" text-anchor="middle" font-size="17" font-weight="600" fill="#A6351D" data-text-role="key">A 覆盖</text>
+      <text x="354" y="150" text-anchor="middle" font-size="16" font-weight="600" fill="#8A4C0D" font-family="Menlo, Consolas, monospace">anotherValue</text>
+      <text x="514" y="150" text-anchor="middle" font-size="17" font-weight="650" fill="#A6351D" font-family="Menlo, Consolas, monospace" data-text-role="key">value</text>
+      <path d="M18 165H578" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+    </g>
+    <g id="concurrent-map-check-then-put-atomic">
+      <text x="18" y="191" text-anchor="start" font-size="16" font-weight="610" fill="#232A2B" font-family="Menlo, Consolas, monospace">putIfAbsent</text>
+      <text x="577" y="191" text-anchor="end" font-size="15" font-weight="480" fill="#535957">一次调用内完成判断和写入</text>
+      <rect id="concurrent-map-check-then-put-insert-b" data-node="true" x="18" y="204" width="238" height="38" rx="6" fill="#E3ECF2"/>
+      <text x="137" y="228.6" text-anchor="middle" font-size="16" font-weight="530" fill="#315570">B 检查并写入</text>
+      <path d="M260 223H285m-5 -4 5 4-5 4" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <rect id="concurrent-map-check-then-put-keep-b" data-node="true" x="290" y="204" width="288" height="38" rx="6" fill="#DDEFE5"/>
+      <text x="434" y="228.6" text-anchor="middle" font-size="16" font-weight="600" fill="#176648" data-text-role="key">A 发现键已存在，保留原值</text>
+      <text x="137" y="264" text-anchor="middle" font-size="16" font-weight="600" fill="#315570" font-family="Menlo, Consolas, monospace">anotherValue</text>
+      <text x="434" y="264" text-anchor="middle" font-size="16" font-weight="630" fill="#176648" font-family="Menlo, Consolas, monospace" data-text-role="key">anotherValue</text>
+    </g>
+  </g>
+</svg>

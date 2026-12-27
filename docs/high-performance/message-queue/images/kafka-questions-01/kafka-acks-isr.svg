@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="582" height="279" viewBox="0 0 582 279" lang="zh-CN" role="img" aria-labelledby="kafka-acks-isr-title kafka-acks-isr-desc">
+  <title id="kafka-acks-isr-title">acks=all 到底在等哪些副本？</title>
+  <desc id="kafka-acks-isr-desc">同一分区有一个 Leader 和两个 Follower，设置 acks=all、min.insync.replicas=2。假设每次写入期间 ISR 不变，ISR 有 3 个就等 3 个，有 2 个就等 2 个，只剩 1 个时拒绝写入。</desc>
+  <defs><marker id="kafka-acks-isr-arrow-A34232" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#A34232"/></marker></defs>
+  <defs><marker id="kafka-acks-isr-arrow-176653" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#176653"/></marker></defs>
+  <rect width="582" height="279" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="kafka-acks-isr-conditions">
+      <text x="18" y="30" fill="#315570" font-size="17" font-weight="600" text-anchor="start" font-family="Menlo, Consolas, monospace">acks=all</text>
+      <text x="564" y="30" fill="#315570" font-size="16" font-weight="600" text-anchor="end" font-family="Menlo, Consolas, monospace">min.insync.replicas=2</text>
+      <path d="M18 45H564" fill="none" stroke="#CDD8D5" stroke-width="1"/>
+      <text x="53" y="73" fill="#526362" font-size="15">ISR 数量</text>
+      <text x="149" y="73" fill="#526362" font-size="15">Leader</text>
+      <text x="247" y="73" fill="#526362" font-size="15">副本 2</text>
+      <text x="345" y="73" fill="#526362" font-size="15">副本 3</text>
+      <text x="490" y="73" fill="#526362" font-size="15">写入结果</text>
+    </g>
+    <g id="kafka-acks-isr-isr-3">
+      <text x="53" y="110" fill="#176653" font-size="18" font-weight="600" font-family="Menlo, Consolas, monospace">3</text>
+      <rect x="102" y="82" width="290" height="44" rx="10" fill="#D9EFE5" stroke="none"/>
+      <text x="149" y="109" fill="#176653" font-size="15" font-weight="600">在 ISR</text>
+      <text x="247" y="109" fill="#176653" font-size="15" font-weight="600">在 ISR</text>
+      <text x="345" y="109" fill="#176653" font-size="15" font-weight="600">在 ISR</text>
+      <path d="M397 104H419" fill="none" stroke="#176653" stroke-width="1.8" marker-end="url(#kafka-acks-isr-arrow-176653)"/>
+      <text x="493" y="110" fill="#176653" font-size="17" font-weight="600" data-text-role="key">等齐 3 个副本</text>
+    </g>
+    <g id="kafka-acks-isr-isr-2">
+      <text x="53" y="163" fill="#176653" font-size="18" font-weight="600" font-family="Menlo, Consolas, monospace">2</text>
+      <rect x="102" y="135" width="192" height="44" rx="10" fill="#D9EFE5" stroke="none"/>
+      <text x="149" y="162" fill="#176653" font-size="15" font-weight="600">在 ISR</text>
+      <text x="247" y="162" fill="#176653" font-size="15" font-weight="600">在 ISR</text>
+      <rect x="302" y="138" width="86" height="38" rx="8" fill="#FFFEFA" stroke="#CDD8D5"/>
+      <text x="345" y="162" fill="#526362" font-size="15">ISR 外</text>
+      <path d="M397 157H419" fill="none" stroke="#176653" stroke-width="1.8" marker-end="url(#kafka-acks-isr-arrow-176653)"/>
+      <text x="493" y="163" fill="#176653" font-size="17" font-weight="600">等齐 2 个副本</text>
+    </g>
+    <g id="kafka-acks-isr-isr-1">
+      <text x="53" y="216" fill="#A34232" font-size="18" font-weight="600" font-family="Menlo, Consolas, monospace">1</text>
+      <rect x="102" y="188" width="94" height="44" rx="10" fill="#F8E4DC" stroke="none"/>
+      <text x="149" y="215" fill="#A34232" font-size="15" font-weight="600">在 ISR</text>
+      <rect x="204" y="191" width="86" height="38" rx="8" fill="#FFFEFA" stroke="#CDD8D5"/>
+      <text x="247" y="215" fill="#526362" font-size="15">ISR 外</text>
+      <rect x="302" y="191" width="86" height="38" rx="8" fill="#FFFEFA" stroke="#CDD8D5"/>
+      <text x="345" y="215" fill="#526362" font-size="15">ISR 外</text>
+      <path d="M397 210H419" fill="none" stroke="#A34232" stroke-width="1.8" marker-end="url(#kafka-acks-isr-arrow-A34232)"/>
+      <text x="493" y="216" fill="#A34232" font-size="17" font-weight="600" data-text-role="key">拒绝写入</text>
+    </g>
+    <g id="kafka-acks-isr-scope">
+      <path d="M18 242H564" fill="none" stroke="#CDD8D5" stroke-width="1"/>
+      <text x="291" y="266" fill="#526362" font-size="14">同一分区的三种情况，假设每次写入期间 ISR 保持不变</text>
+    </g>
+  </g>
+</svg>

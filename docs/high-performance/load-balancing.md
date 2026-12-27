@@ -83,11 +83,29 @@ head:
 
 在工作中，我们通常会使用 **Nginx** 来做七层负载均衡，LVS(Linux Virtual Server 虚拟服务器， Linux 内核的 4 层负载均衡)来做四层负载均衡。
 
-关于 Nginx 的常见知识点总结，[《Java 面试指北》](https://javaguide.cn/zhuanlan/java-mian-shi-zhi-bei.html) 中「技术面试题篇」中已经有对应的内容了，感兴趣的小伙伴可以去看看。
+比如商城有两个订单服务实例，希望配置更高的那台机器多分担一些请求。可以在 Nginx 的 `http` 块里配置一组上游服务器。
 
-![](https://oss.javaguide.cn/github/javaguide/image-20220328105759300.png)
+```nginx
+upstream order_service {
+    server 10.0.0.1:8080 weight=2;
+    server 10.0.0.2:8080 weight=1;
+}
 
-不过，LVS 这个绝大部分公司真用不上，像阿里、百度、腾讯、eBay 等大厂才会使用到，用的最多的还是 Nginx。
+server {
+    listen 80;
+    location /orders/ {
+        proxy_pass http://order_service;
+    }
+}
+```
+
+收到 `GET /orders/1001` 时，Nginx 先根据路径匹配到 `location /orders/`，再从 `order_service` 中选择一个实例转发请求。这里的 `proxy_pass` 没有指定替换路径，后端收到的仍是 `/orders/1001`。
+
+Nginx 默认使用加权轮询。两台机器都正常时，第一台长期分到的请求数约为第二台的两倍。**请求数之比不等于实际负载之比**。查询一笔订单和导出一年的订单都算一次请求，处理时间却可能相差很大。
+
+更多配置可以参考 [Nginx upstream 文档](https://nginx.org/en/docs/http/ngx_http_upstream_module.html)。我在[《Java 面试指北》](../zhuanlan/java-mian-shi-zhi-bei.md)的「技术面试题篇」里也整理了 Nginx 相关问题。
+
+![Nginx 面试题](https://oss.javaguide.cn/github/javaguide/image-20220328105759300.png)
 
 ### 客户端负载均衡
 

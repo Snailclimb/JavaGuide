@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="610" height="297" viewBox="0 0 610 297" role="img" lang="zh-CN" aria-labelledby="wheel-cascade-title wheel-cascade-desc">
+  <title id="wheel-cascade-title">350 秒后到期的任务放在哪一格？</title>
+  <desc id="wheel-cascade-desc">每层有 20 格。第 2 层每格 20 秒，先放在第 17 格，到 340 秒时转到第 1 层的第 10 格，350 秒时到期。</desc>
+  <rect width="610" height="297" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="wheel-cascade-header">
+      <text x="20" y="32" text-anchor="start" font-size="18" font-weight="640" fill="#232A2B">任务 A 在第 350 秒到期，每层 20 格</text>
+      <path d="M20 48H590" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="wheel-cascade-wheel-2">
+      <text x="114" y="76" text-anchor="middle" font-size="16" font-weight="630" fill="#232A2B">0 秒 · 放入第 2 层</text>
+      <circle cx="114" cy="93" r="8" fill="#315570"/>
+      <text x="114" y="98" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFEFA" data-text-role="aux">0</text>
+      <circle cx="133" cy="96" r="8" fill="#CED9DD"/>
+      <circle cx="150" cy="105" r="8" fill="#CED9DD"/>
+      <circle cx="163" cy="118" r="8" fill="#CED9DD"/>
+      <circle cx="172" cy="135" r="8" fill="#CED9DD"/>
+      <circle cx="175" cy="154" r="8" fill="#CED9DD"/>
+      <circle cx="172" cy="173" r="8" fill="#CED9DD"/>
+      <circle cx="163" cy="190" r="8" fill="#CED9DD"/>
+      <circle cx="150" cy="203" r="8" fill="#CED9DD"/>
+      <circle cx="133" cy="212" r="8" fill="#CED9DD"/>
+      <circle cx="114" cy="215" r="8" fill="#CED9DD"/>
+      <circle cx="95" cy="212" r="8" fill="#CED9DD"/>
+      <circle cx="78" cy="203" r="8" fill="#CED9DD"/>
+      <circle cx="65" cy="190" r="8" fill="#CED9DD"/>
+      <circle cx="56" cy="173" r="8" fill="#CED9DD"/>
+      <circle cx="53" cy="154" r="8" fill="#CED9DD"/>
+      <circle cx="56" cy="135" r="8" fill="#CED9DD"/>
+      <circle cx="65" cy="118" r="14" fill="#915000"/>
+      <text x="65" y="123" text-anchor="middle" font-size="15" font-weight="670" fill="#FFFEFA" data-text-role="key">17</text>
+      <circle cx="78" cy="105" r="8" fill="#CED9DD"/>
+      <circle cx="95" cy="96" r="8" fill="#CED9DD"/>
+      <text x="114" y="150" text-anchor="middle" font-size="15" font-weight="600" fill="#315570">每格 20 秒</text>
+      <text x="114" y="174" text-anchor="middle" font-size="17" font-weight="660" fill="#915000">第 17 格</text>
+    </g>
+    <g id="wheel-cascade-wheel-1">
+      <text x="367" y="76" text-anchor="middle" font-size="16" font-weight="630" fill="#232A2B">340 秒 · 转入第 1 层</text>
+      <circle cx="367" cy="93" r="8" fill="#315570"/>
+      <text x="367" y="98" text-anchor="middle" font-size="13" font-weight="600" fill="#FFFEFA" data-text-role="aux">0</text>
+      <circle cx="386" cy="96" r="8" fill="#CED9DD"/>
+      <circle cx="403" cy="105" r="8" fill="#CED9DD"/>
+      <circle cx="416" cy="118" r="8" fill="#CED9DD"/>
+      <circle cx="425" cy="135" r="8" fill="#CED9DD"/>
+      <circle cx="428" cy="154" r="8" fill="#CED9DD"/>
+      <circle cx="425" cy="173" r="8" fill="#CED9DD"/>
+      <circle cx="416" cy="190" r="8" fill="#CED9DD"/>
+      <circle cx="403" cy="203" r="8" fill="#CED9DD"/>
+      <circle cx="386" cy="212" r="8" fill="#CED9DD"/>
+      <circle cx="367" cy="215" r="14" fill="#915000"/>
+      <text x="367" y="220" text-anchor="middle" font-size="15" font-weight="670" fill="#FFFEFA" data-text-role="key">10</text>
+      <circle cx="348" cy="212" r="8" fill="#CED9DD"/>
+      <circle cx="331" cy="203" r="8" fill="#CED9DD"/>
+      <circle cx="318" cy="190" r="8" fill="#CED9DD"/>
+      <circle cx="309" cy="173" r="8" fill="#CED9DD"/>
+      <circle cx="306" cy="154" r="8" fill="#CED9DD"/>
+      <circle cx="309" cy="135" r="8" fill="#CED9DD"/>
+      <circle cx="318" cy="118" r="8" fill="#CED9DD"/>
+      <circle cx="331" cy="105" r="8" fill="#CED9DD"/>
+      <circle cx="348" cy="96" r="8" fill="#CED9DD"/>
+      <text x="367" y="150" text-anchor="middle" font-size="15" font-weight="600" fill="#315570">每格 1 秒</text>
+      <text x="367" y="174" text-anchor="middle" font-size="17" font-weight="660" fill="#915000">第 10 格</text>
+    </g>
+    <g id="wheel-cascade-downshift">
+      <path d="M193 155H285m-6 -5 6 5-6 5" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <text x="239" y="141" text-anchor="middle" font-size="16" font-weight="600" fill="#315570">剩 10 秒</text>
+      <path d="M448 155H492m-6 -5 6 5-6 5" fill="none" stroke="#196348" stroke-width="1.8"/>
+      <rect x="500" y="126" width="93" height="58" rx="7" fill="#DEF0E6"/>
+      <text x="546" y="161" text-anchor="middle" font-size="18" font-weight="620" fill="#196348" data-text-role="key">A 到期</text>
+      <text x="547" y="109" text-anchor="middle" font-size="16" font-weight="640" fill="#196348">350 秒</text>
+    </g>
+    <g id="wheel-cascade-result">
+      <path d="M20 245H590" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="20" y="277" text-anchor="start" font-size="16" font-weight="570" fill="#535957">350 = 17 × 20 + 10。第 2 层能覆盖 400 秒，这次用不到第 3 层。</text>
+    </g>
+  </g>
+  </svg>

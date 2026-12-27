@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="588" height="258" viewBox="0 0 588 258" role="img" lang="zh-CN" aria-labelledby="aof-manifest-switch-title aof-manifest-switch-desc">
+  <title id="aof-manifest-switch-title">Redis 7 重写 AOF 时怎样保留新写入？</title>
+  <desc id="aof-manifest-switch-desc">子进程根据 fork 时的内存快照生成新 BASE，父进程同时把后续写命令追加到新 INCR。新 BASE 就绪后，父进程原子替换清单，再清理不再使用的旧文件。</desc>
+  <rect width="588" height="258" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="aof-manifest-switch-header">
+      <text x="20" y="32" text-anchor="start" font-size="18" font-weight="640" fill="#232A2B">Redis 7+ · AOF 重写</text>
+      <path d="M20 48H568" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="aof-manifest-switch-base">
+      <text x="20" y="92" text-anchor="start" font-size="16" font-weight="630" fill="#315570">子进程</text>
+      <rect x="88" y="66" width="139" height="40" rx="7" fill="#E3ECF2"/>
+      <text x="157" y="92" text-anchor="middle" font-size="17" font-weight="620" fill="#315570">内存快照</text>
+      <path d="M234 86H256m-6 -5 6 5-6 5" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <rect x="264" y="66" width="119" height="40" rx="7" fill="#E3ECF2"/>
+      <text x="323" y="92" text-anchor="middle" font-size="18" font-weight="620" fill="#315570" data-text-role="key">新 BASE</text>
+    </g>
+    <g id="aof-manifest-switch-incr">
+      <text x="20" y="168" text-anchor="start" font-size="16" font-weight="630" fill="#196348">父进程</text>
+      <rect x="88" y="142" width="139" height="40" rx="7" fill="#DEF0E6"/>
+      <text x="157" y="168" text-anchor="middle" font-size="17" font-weight="620" fill="#196348">后续写命令</text>
+      <path d="M234 162H256m-6 -5 6 5-6 5" fill="none" stroke="#196348" stroke-width="1.8"/>
+      <rect x="264" y="142" width="119" height="40" rx="7" fill="#DEF0E6"/>
+      <text x="323" y="168" text-anchor="middle" font-size="18" font-weight="620" fill="#196348" data-text-role="key">新 INCR</text>
+    </g>
+    <g id="aof-manifest-switch-manifest">
+      <path d="M390 86H406V162H390" fill="none" stroke="#535957" stroke-width="1.6"/>
+      <path d="M406 124H428m-6 -5 6 5-6 5" fill="none" stroke="#535957" stroke-width="1.8"/>
+      <rect x="436" y="65" width="133" height="118" rx="8" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <text x="502" y="96" text-anchor="middle" font-size="17" font-weight="640" fill="#232A2B">新清单</text>
+      <text x="502" y="119" text-anchor="middle" font-size="15" font-weight="530" fill="#535957" font-family="Menlo, Consolas, monospace">manifest</text>
+      <path d="M450 132H555" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="502" y="162" text-anchor="middle" font-size="16" font-weight="620" fill="#232A2B" font-family="Menlo, Consolas, monospace" data-text-role="key">BASE + INCR</text>
+    </g>
+    <g id="aof-manifest-switch-result">
+      <path d="M20 206H568" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="20" y="238" text-anchor="start" font-size="16" font-weight="570" fill="#535957">新 BASE 写好后，父进程原子替换清单，再清理旧文件。</text>
+    </g>
+  </g>
+</svg>

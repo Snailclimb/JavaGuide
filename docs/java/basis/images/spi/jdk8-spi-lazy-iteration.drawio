@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile>
+  <diagram id="jdk8-spi-lazy-iteration" name="JDK 8 的 ServiceLoader 何时实例化服务实现">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="830" pageHeight="420" background="#FFFFFF" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="loader" value="JDK 8 · 同一个 ServiceLoader，两次迭代之间未调用 reload()" style="rounded=1;arcSize=8;html=0;fontFamily=Helvetica;align=left;verticalAlign=top;spacingTop=10;spacingLeft=14;whiteSpace=nowrap;fontSize=19;fontStyle=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;fontColor=#334155;strokeWidth=1.5;container=1;collapsible=0;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="790" height="372" as="geometry" />
+        </mxCell>
+        <mxCell id="n-load" value="load(Logger.class)&#10;取线程上下文类加载器" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=20;fontStyle=1;fillColor=#142F3C;strokeColor=#142F3C;fontColor=#FFFFFF;rounded=1;arcSize=18;strokeWidth=2;" vertex="1" parent="loader">
+          <mxGeometry x="20" y="52" width="222" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n-create" value="创建服务加载器&#10;新建 LazyIterator" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=20;fontStyle=1;fillColor=#F2F5F8;strokeColor=#8095A4;fontColor=#435F72;rounded=1;arcSize=18;strokeWidth=2;" vertex="1" parent="loader">
+          <mxGeometry x="306" y="52" width="206" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n-empty" value="尚未读取配置&#10;实例缓存为空" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=20;fontStyle=1;fillColor=#F2F5F8;strokeColor=#8095A4;fontColor=#435F72;rounded=1;arcSize=18;strokeWidth=2;" vertex="1" parent="loader">
+          <mxGeometry x="576" y="52" width="194" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n-first" value="首次调用&#10;iterator()" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=21;fontStyle=1;fillColor=#142F3C;strokeColor=#142F3C;fontColor=#FFFFFF;rounded=1;arcSize=18;strokeWidth=2;" vertex="1" parent="loader">
+          <mxGeometry x="20" y="162" width="222" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n-find" value="hasNext()&#10;读配置，取实现类名" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=20;fontStyle=1;fillColor=#EAF1FC;strokeColor=#3362AE;fontColor=#204882;rounded=1;arcSize=18;strokeWidth=2;" vertex="1" parent="loader">
+          <mxGeometry x="306" y="162" width="206" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n-instantiate" value="next()&#10;创建并缓存实例" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=21;fontStyle=1;fillColor=#EAF1FC;strokeColor=#3362AE;fontColor=#204882;rounded=1;arcSize=18;strokeWidth=2;" vertex="1" parent="loader">
+          <mxGeometry x="576" y="162" width="194" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n-second" value="再次调用&#10;iterator()" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=21;fontStyle=1;fillColor=#142F3C;strokeColor=#142F3C;fontColor=#FFFFFF;rounded=1;arcSize=18;strokeWidth=2;" vertex="1" parent="loader">
+          <mxGeometry x="20" y="272" width="222" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n-check" value="hasNext()&#10;确认缓存中有实例" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=20;fontStyle=1;fillColor=#E3F6EF;strokeColor=#087B69;fontColor=#075B4C;rounded=1;arcSize=18;strokeWidth=2;" vertex="1" parent="loader">
+          <mxGeometry x="306" y="272" width="206" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n-reuse" value="next()&#10;返回同一个实例" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=21;fontStyle=1;fillColor=#E3F6EF;strokeColor=#087B69;fontColor=#075B4C;rounded=1;arcSize=18;strokeWidth=2;" vertex="1" parent="loader">
+          <mxGeometry x="576" y="272" width="194" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="e-1-n-load-n-create" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=12;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;endArrow=block;endFill=1;strokeColor=#435F72;strokeWidth=2.5;fontSize=19;fontStyle=1;fontColor=#435F72;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="n-load" target="n-create" parent="loader">
+          <mxGeometry relative="1" x="0" as="geometry" />
+        </mxCell>
+        <mxCell id="e-2-n-create-n-empty" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=12;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;endArrow=block;endFill=1;strokeColor=#435F72;strokeWidth=2.5;fontSize=19;fontStyle=1;fontColor=#435F72;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="n-create" target="n-empty" parent="loader">
+          <mxGeometry relative="1" x="0" as="geometry" />
+        </mxCell>
+        <mxCell id="e-3-n-first-n-find" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=12;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;endArrow=block;endFill=1;strokeColor=#3362AE;strokeWidth=2.5;fontSize=19;fontStyle=1;fontColor=#3362AE;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="n-first" target="n-find" parent="loader">
+          <mxGeometry relative="1" x="0" as="geometry" />
+        </mxCell>
+        <mxCell id="e-4-n-find-n-instantiate" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=12;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;endArrow=block;endFill=1;strokeColor=#3362AE;strokeWidth=2.5;fontSize=19;fontStyle=1;fontColor=#3362AE;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="n-find" target="n-instantiate" parent="loader">
+          <mxGeometry relative="1" x="0" as="geometry" />
+        </mxCell>
+        <mxCell id="e-5-n-second-n-check" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=12;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;endArrow=block;endFill=1;strokeColor=#087B69;strokeWidth=2.5;fontSize=19;fontStyle=1;fontColor=#087B69;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="n-second" target="n-check" parent="loader">
+          <mxGeometry relative="1" x="0" as="geometry" />
+        </mxCell>
+        <mxCell id="e-6-n-check-n-reuse" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=12;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;endArrow=block;endFill=1;strokeColor=#087B69;strokeWidth=2.5;fontSize=19;fontStyle=1;fontColor=#087B69;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="n-check" target="n-reuse" parent="loader">
+          <mxGeometry relative="1" x="0" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

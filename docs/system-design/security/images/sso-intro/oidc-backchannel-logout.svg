@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="469" viewBox="0 0 590 469" role="img" lang="zh-CN" aria-labelledby="oidc-backchannel-logout-title oidc-backchannel-logout-desc">
+  <title id="oidc-backchannel-logout-title">跨域登出时谁负责清理会话？</title>
+  <desc id="oidc-backchannel-logout-desc">认证中心终止会话并向业务站发送后通道登出通知，业务站验证后撤销本地会话。图示为通知成功的路径。未收到通知的站点还要靠过期或复核处理。</desc>
+  <rect width="590" height="469" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="oidc-backchannel-logout-participants">
+      <rect x="16" y="15" width="124" height="37" rx="7" fill="#E3ECF2"/>
+      <text x="78" y="39" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">浏览器</text>
+      <path d="M78 53V405" fill="none" stroke="#BDBEB7" stroke-width="1.3" stroke-dasharray="4 5"/>
+      <rect x="233" y="15" width="124" height="37" rx="7" fill="#E3ECF2"/>
+      <text x="295" y="39" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">认证中心</text>
+      <path d="M295 53V405" fill="none" stroke="#BDBEB7" stroke-width="1.3" stroke-dasharray="4 5"/>
+      <rect x="450" y="15" width="124" height="37" rx="7" fill="#DEF0E6"/>
+      <text x="512" y="39" text-anchor="middle" font-size="16" font-weight="620" fill="#196348">业务站后端</text>
+      <path d="M512 53V405" fill="none" stroke="#BDBEB7" stroke-width="1.3" stroke-dasharray="4 5"/>
+    </g>
+    <g id="oidc-backchannel-logout-step-1">
+      <path d="M78 89H295" fill="none" stroke="#315570" stroke-width="1.6"/>
+      <path d="M288 84L295 89l-7 5" fill="none" stroke="#315570" stroke-width="1.9"/>
+      <text x="186" y="81" text-anchor="middle" font-size="15" font-weight="500" fill="#315570">确认退出登录</text>
+    </g>
+    <g id="oidc-backchannel-logout-step-2">
+      <rect x="194" y="101" width="202" height="31" rx="7" fill="#F9E4DE"/>
+      <text x="295" y="122" text-anchor="middle" font-size="16" font-weight="620" fill="#A33932" data-text-role="key">终止中心会话</text>
+    </g>
+    <g id="oidc-backchannel-logout-step-3">
+      <path d="M295 165H512" fill="none" stroke="#315570" stroke-width="1.6"/>
+      <path d="M505 160L512 165l-7 5" fill="none" stroke="#315570" stroke-width="1.9"/>
+      <text x="403" y="157" text-anchor="middle" font-size="15" font-weight="500" fill="#315570">发送登出令牌</text>
+    </g>
+    <g id="oidc-backchannel-logout-step-4">
+      <rect x="445" y="177" width="134" height="31" rx="7" fill="#E3ECF2"/>
+      <text x="512" y="198" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">验证登出令牌</text>
+    </g>
+    <g id="oidc-backchannel-logout-step-5">
+      <rect x="445" y="215" width="134" height="31" rx="7" fill="#F9E4DE"/>
+      <text x="512" y="236" text-anchor="middle" font-size="16" font-weight="620" fill="#A33932" data-text-role="key">撤销对应会话</text>
+    </g>
+    <g id="oidc-backchannel-logout-step-6">
+      <path d="M512 279H295" fill="none" stroke="#535957" stroke-width="1.6" stroke-dasharray="4 5"/>
+      <path d="M302 274L295 279l7 5" fill="none" stroke="#535957" stroke-width="1.9"/>
+      <text x="403" y="271" text-anchor="middle" font-size="15" font-weight="500" fill="#535957">返回处理结果</text>
+    </g>
+    <g id="oidc-backchannel-logout-step-7">
+      <path d="M295 317H78" fill="none" stroke="#535957" stroke-width="1.6" stroke-dasharray="4 5"/>
+      <path d="M85 312L78 317l7 5" fill="none" stroke="#535957" stroke-width="1.9"/>
+      <text x="186" y="309" text-anchor="middle" font-size="15" font-weight="500" fill="#535957">清除中心 Cookie</text>
+    </g>
+    <g id="oidc-backchannel-logout-step-8">
+      <rect x="148" y="330" width="294" height="22" rx="0" fill="#FAF9F6"/>
+      <path d="M78 355H512" fill="none" stroke="#315570" stroke-width="1.6"/>
+      <path d="M505 350L512 355l-7 5" fill="none" stroke="#315570" stroke-width="1.9"/>
+      <text x="295" y="347" text-anchor="middle" font-size="15" font-weight="500" fill="#315570">再次访问业务站</text>
+    </g>
+    <g id="oidc-backchannel-logout-step-9">
+      <rect x="148" y="368" width="294" height="22" rx="0" fill="#FAF9F6"/>
+      <path d="M512 393H78" fill="none" stroke="#535957" stroke-width="1.6" stroke-dasharray="4 5"/>
+      <path d="M85 388L78 393l7 5" fill="none" stroke="#535957" stroke-width="1.9"/>
+      <text x="295" y="385" text-anchor="middle" font-size="15" font-weight="500" fill="#535957">本地会话已失效，需重新登录</text>
+    </g>
+    <g id="oidc-backchannel-logout-result">
+      <path d="M20 417H570" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="20" y="449" text-anchor="start" font-size="16" font-weight="570" fill="#535957">图示为通知成功的路径。未收到通知的站点还要靠过期或复核处理。</text>
+    </g>
+  </g>
+  </svg>

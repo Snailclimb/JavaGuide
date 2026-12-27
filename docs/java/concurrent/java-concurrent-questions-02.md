@@ -18,15 +18,19 @@ JMM（Java 内存模型）相关的问题比较多，也比较重要，于是我
 
 ### 如何保证变量的可见性？
 
-在 Java 中，`volatile` 关键字可以保证变量的可见性。对某个 `volatile` 变量的写入 happens-before 于后续对同一变量的读取，因此读线程能够看到该写入以及写入前按 happens-before 传递过来的结果。这是 JMM 规定的语义，不等同于要求每次访问都绕过 CPU 缓存、直接读写物理主存。
+假设两个线程共享普通变量 `int data = 0` 和 `volatile boolean ready = false`，只有线程 A 写这两个变量。A 先把 `data` 改成 42，再把 `ready` 设为 `true`。线程 B 读到 `ready` 为 `true` 后再读 `data`，能读到多少？
 
-![JMM(Java 内存模型)](https://oss.javaguide.cn/github/javaguide/java/concurrent/jmm.png)
+答案是 **42**。根据 [Java 内存模型的 happens-before 规则](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5)，对 `volatile` 变量的写入 happens-before 于后续对同一变量的读取。结合两个线程各自的程序顺序和传递性，A 对 `data` 的写入也 happens-before 于 B 对 `data` 的读取。
 
-![JMM(Java 内存模型)强制在主存中进行读取](https://oss.javaguide.cn/github/javaguide/java/concurrent/jmm2.png)
+在 Java 内存模型中，每个线程都有自己的工作内存（图中的“本地内存”），其中可以保存共享变量的副本。
 
-`volatile` 关键字并非 Java 语言特有，但不同语言中的语义并不相同。Java 的 `volatile` 由 JMM 定义可见性和有序性保证，不能解释为“禁用 CPU 缓存”。
+![Java 内存模型中两个线程各自的工作内存与主内存](https://oss.javaguide.cn/github/javaguide/java/concurrent/jmm.png)
 
-`volatile` 关键字能保证数据的可见性，但不能保证数据的原子性。`synchronized` 关键字两者都能保证。
+下图用直连主内存的箭头表示 `volatile` 的可见性。这里的箭头表示线程能看到的写入结果，不代表每次访问都要绕过 CPU 缓存。
+
+![用主内存示意 volatile 变量在两个线程之间的可见性](https://oss.javaguide.cn/github/javaguide/java/concurrent/jmm2.png)
+
+`volatile` 不能让 `i++` 这样的复合操作具有原子性。多个线程要对同一个计数器做原子递增，可以用 `AtomicInteger.incrementAndGet()`，也可以用同一把锁保护整个操作。
 
 ### 如何禁止指令重排序？
 
@@ -497,6 +501,8 @@ ABA 问题是 CAS 算法最常见的问题。
 
 ABA 问题的解决思路是在变量前面追加上**版本号或者时间戳**。JDK 1.5 以后的 `AtomicStampedReference` 类就是用来解决 ABA 问题的，其中的 `compareAndSet()` 方法就是首先检查当前引用是否等于预期引用，并且当前标志是否等于预期标志，如果全部相等，则以原子方式将该引用和该标志的值设置为给定的更新值。
 
+![引用从 A 变为 B 又改回 A，普通 CAS 仍能匹配，带版本号的 CAS 因版本从 1 增至 3 而失败](./images/cas/cas-stamp-check.svg)
+
 ```java
 public boolean compareAndSet(V   expectedReference,
                              V   newReference,
@@ -964,6 +970,10 @@ public ReentrantReadWriteLock(boolean fair) {
 ### 读锁为什么不能升级为写锁？
 
 写锁可以降级为读锁，但是 `ReentrantReadWriteLock` 不支持直接把读锁升级为写锁。关键原因是多个线程可能同时持有读锁：如果它们都在不释放读锁的情况下等待写锁，就会彼此等待而无法满足写锁的独占条件。需要升级时，应先释放读锁，再获取写锁，并在获得写锁后重新检查共享状态。
+
+![两个读线程各自持锁等待写锁会互相阻塞，写线程可先获取读锁再释放写锁](./images/java-concurrent-questions-02/read-write-lock-downgrade.svg)
+
+注意线程 C 同时持有两把锁的那段时间。如果先释放写锁再获取读锁，中间就可能有其他线程改写数据。
 
 ## StampedLock
 

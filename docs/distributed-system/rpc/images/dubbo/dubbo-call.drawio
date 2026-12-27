@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile>
+  <diagram id="dubbo-rpc" name="Dubbo 请求路径">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="600" pageHeight="360" background="#FFFFFF" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="consumer" value="消费方" style="rounded=1;arcSize=8;html=0;fontFamily=Helvetica;align=left;verticalAlign=top;spacingTop=10;spacingLeft=14;fontSize=19;fontStyle=1;fillColor=#F5F8FE;strokeColor=#B8CBEB;fontColor=#204882;strokeWidth=1.5;container=1;collapsible=0;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="14" y="14" width="228" height="327" as="geometry" />
+        </mxCell>
+        <mxCell id="provider" value="提供方" style="rounded=1;arcSize=8;html=0;fontFamily=Helvetica;align=left;verticalAlign=top;spacingTop=10;spacingLeft=14;fontSize=19;fontStyle=1;fillColor=#F3FBF7;strokeColor=#A8DEC9;fontColor=#075B4C;strokeWidth=1.5;container=1;collapsible=0;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="348" y="14" width="228" height="327" as="geometry" />
+        </mxCell>
+        <mxCell id="consumer0" value="业务代码" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontSize=17;fontStyle=1;fillColor=#142F3C;strokeColor=#142F3C;fontColor=#FFFFFF;rounded=1;arcSize=18;strokeWidth=2;" vertex="1" parent="consumer">
+          <mxGeometry x="24" y="46" width="180" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="consumer1" value="服务代理 Proxy" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontSize=17;fontStyle=1;fillColor=#EAF1FC;strokeColor=#3362AE;fontColor=#204882;rounded=1;arcSize=18;strokeWidth=2;" vertex="1" parent="consumer">
+          <mxGeometry x="24" y="119" width="180" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="consumer2" value="路由与负载均衡" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontSize=17;fontStyle=1;fillColor=#EAF1FC;strokeColor=#3362AE;fontColor=#204882;rounded=1;arcSize=18;strokeWidth=2;" vertex="1" parent="consumer">
+          <mxGeometry x="24" y="192" width="180" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="consumer3" value="Invoker 封装请求" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontSize=17;fontStyle=1;fillColor=#EAF1FC;strokeColor=#3362AE;fontColor=#204882;rounded=1;arcSize=18;strokeWidth=2;" vertex="1" parent="consumer">
+          <mxGeometry x="24" y="265" width="180" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="provider0" value="服务实现" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontSize=17;fontStyle=1;fillColor=#E3F6EF;strokeColor=#087B69;fontColor=#075B4C;rounded=1;arcSize=18;strokeWidth=2;" vertex="1" parent="provider">
+          <mxGeometry x="24" y="46" width="180" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="provider1" value="调用目标方法" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontSize=17;fontStyle=1;fillColor=#E3F6EF;strokeColor=#087B69;fontColor=#075B4C;rounded=1;arcSize=18;strokeWidth=2;" vertex="1" parent="provider">
+          <mxGeometry x="24" y="119" width="180" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="provider2" value="按服务定位 Invoker" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontSize=17;fontStyle=1;fillColor=#E3F6EF;strokeColor=#087B69;fontColor=#075B4C;rounded=1;arcSize=18;strokeWidth=2;" vertex="1" parent="provider">
+          <mxGeometry x="24" y="192" width="180" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="provider3" value="解码 RPC 请求" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;fontSize=17;fontStyle=1;fillColor=#E3F6EF;strokeColor=#087B69;fontColor=#075B4C;rounded=1;arcSize=18;strokeWidth=2;" vertex="1" parent="provider">
+          <mxGeometry x="24" y="265" width="180" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="e-1-consumer0-consumer1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=12;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;endArrow=block;endFill=1;strokeColor=#435F72;strokeWidth=2.5;fontSize=18;fontStyle=1;fontColor=#435F72;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="consumer0" target="consumer1" parent="consumer">
+          <mxGeometry relative="1" x="0" as="geometry" />
+        </mxCell>
+        <mxCell id="e-2-consumer1-consumer2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=12;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;endArrow=block;endFill=1;strokeColor=#435F72;strokeWidth=2.5;fontSize=18;fontStyle=1;fontColor=#435F72;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="consumer1" target="consumer2" parent="consumer">
+          <mxGeometry relative="1" x="0" as="geometry" />
+        </mxCell>
+        <mxCell id="e-3-consumer2-consumer3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=12;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;endArrow=block;endFill=1;strokeColor=#435F72;strokeWidth=2.5;fontSize=18;fontStyle=1;fontColor=#435F72;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="consumer2" target="consumer3" parent="consumer">
+          <mxGeometry relative="1" x="0" as="geometry" />
+        </mxCell>
+        <mxCell id="e-4-consumer3-provider3" value="RPC 请求" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=12;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;endArrow=block;endFill=1;strokeColor=#435F72;strokeWidth=2.5;fontSize=18;fontStyle=1;fontColor=#435F72;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="consumer3" target="provider3" parent="1">
+          <mxGeometry relative="1" x="0" as="geometry">
+            <mxPoint as="offset" y="-23" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-5-provider3-provider2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=12;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;endArrow=block;endFill=1;strokeColor=#435F72;strokeWidth=2.5;fontSize=18;fontStyle=1;fontColor=#435F72;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" source="provider3" target="provider2" parent="provider">
+          <mxGeometry relative="1" x="0" as="geometry" />
+        </mxCell>
+        <mxCell id="e-6-provider2-provider1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=12;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;endArrow=block;endFill=1;strokeColor=#435F72;strokeWidth=2.5;fontSize=18;fontStyle=1;fontColor=#435F72;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" source="provider2" target="provider1" parent="provider">
+          <mxGeometry relative="1" x="0" as="geometry" />
+        </mxCell>
+        <mxCell id="e-7-provider1-provider0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=12;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;endArrow=block;endFill=1;strokeColor=#435F72;strokeWidth=2.5;fontSize=18;fontStyle=1;fontColor=#435F72;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" source="provider1" target="provider0" parent="provider">
+          <mxGeometry relative="1" x="0" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

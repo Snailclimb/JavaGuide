@@ -238,21 +238,19 @@ MongoDB 计算单个字段的哈希值作为索引值，并以哈希值的范围
 
 **Chunk（块）** 是 MongoDB 分片集群的一个核心概念，其本质上就是由一组 Document 组成的逻辑数据单元。每个 Chunk 包含一定范围片键的数据，互不相交且并集为全部数据，即离散数学中**划分**的概念。
 
-分片集群不会记录每条数据在哪个分片上，而是记录 Chunk 在哪个分片上一级这个 Chunk 包含哪些数据。
+分片集群记录片键范围与分片之间的对应关系。比如，下图中片键为 50 的文档属于左闭右开区间 `[50, 100)`。
 
-默认情况下，一个 Chunk 的最大值默认为 64MB（可调整，取值范围为 1~1024 MB。如无特殊需求，建议保持默认值），进行数据插入、更新、删除时，如果此时 Mongos 感知到了目标 Chunk 的大小或者其中的数据量超过上限，则会触发 **Chunk 分裂**。
+从 [MongoDB 6.0.3](https://www.mongodb.com/docs/manual/reference/method/sh.setbalancerstate/) 开始，写入不再触发旧版的自动分裂机制。当前默认的[范围大小](https://www.mongodb.com/docs/manual/core/sharding-data-partitioning/)为 128 MB。下图展示一次范围迁移，注意迁移前后片键 49 和 50 分别落在哪个分片上。
 
-![Chunk 分裂](https://oss.javaguide.cn/github/javaguide/database/mongodb/chunk-splitting-shard-a.png)
+![片键从 50 到小于 100 的范围由 A 迁至 B，片键 49 仍在 A，50 迁到 B](./images/mongodb-questions-02/shard-range-migration.svg)
 
-数据的增长会让 Chunk 分裂得越来越多。这个时候，各个分片上的 Chunk 数量可能会不平衡。Mongos 中的 **均衡器(Balancer)** 组件就会执行自动平衡，尝试使各个 Shard 上 Chunk 的数量保持均衡，这个过程就是 **再平衡（Rebalance）**。默认情况下，数据库和集合的 Rebalance 是开启的。
+运行在配置服务器副本集主节点上的[均衡器（Balancer）](https://www.mongodb.com/docs/manual/core/sharding-balancer-administration/)会检查同一集合在各分片上的数据量分布。失衡达到迁移阈值时，它可以把一部分数据从较大的分片迁移到较小的分片。
 
-如下图所示，随着数据插入，导致 Chunk 分裂，让 AB 两个分片有 3 个 Chunk，C 分片只有一个，这个时候就会把 B 分配的迁移一个到 C 分片实现集群数据均衡。
+下图是按 Chunk 数量演示迁移方向的旧例。可以看到一个 Chunk 从 B 迁到了 C。判断当前版本是否需要迁移时，还要看各分片上的数据量。
 
 ![Chunk 迁移](https://oss.javaguide.cn/github/javaguide/database/mongodb/mongo-reblance-three-shards.png)
 
-> Balancer 是 MongoDB 的一个运行在 Config Server 的 Primary 节点上(自 MongoDB 3.4 版本起)的后台进程，它监控每个分片上 Chunk 数量，并在某个分片上 Chunk 数量达到阈值进行迁移。
-
-Chunk 只会分裂，不会合并，即使 chunkSize 的值变大。
+从 [MongoDB 7.0](https://www.mongodb.com/docs/manual/core/automerger-concept/) 开始，均衡器还可以自动合并满足条件的相邻 Chunk。
 
 Rebalance 操作是比较耗费系统资源的，我们可以通过在业务低峰期执行、预分片或者设置 Rebalance 时间窗等方式来减少其对 MongoDB 正常使用所带来的影响。
 

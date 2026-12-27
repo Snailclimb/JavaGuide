@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="373" viewBox="0 0 590 373" role="img" lang="zh-CN" aria-labelledby="parent-cookie-check-title parent-cookie-check-desc">
+  <title id="parent-cookie-check-title">收到 Cookie 就能确认登录了吗？</title>
+  <desc id="parent-cookie-check-desc">业务站用 AuthToken 查询中心会话，有效时识别用户，失效时引导重新登录。旧方案中，校验结果决定返回页面还是跳转。Cookie 还在，会话也可能过期。</desc>
+  <rect width="590" height="373" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="parent-cookie-check-participants">
+      <rect x="16" y="15" width="124" height="37" rx="7" fill="#E3ECF2"/>
+      <text x="78" y="39" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">浏览器</text>
+      <path d="M78 53V309" fill="none" stroke="#BDBEB7" stroke-width="1.3" stroke-dasharray="4 5"/>
+      <rect x="233" y="15" width="124" height="37" rx="7" fill="#E3ECF2"/>
+      <text x="295" y="39" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">业务子域</text>
+      <path d="M295 53V309" fill="none" stroke="#BDBEB7" stroke-width="1.3" stroke-dasharray="4 5"/>
+      <rect x="450" y="15" width="124" height="37" rx="7" fill="#DEF0E6"/>
+      <text x="512" y="39" text-anchor="middle" font-size="16" font-weight="620" fill="#196348">认证中心</text>
+      <path d="M512 53V309" fill="none" stroke="#BDBEB7" stroke-width="1.3" stroke-dasharray="4 5"/>
+    </g>
+    <g id="parent-cookie-check-step-1">
+      <path d="M78 92H295" fill="none" stroke="#315570" stroke-width="1.6"/>
+      <path d="M288 87L295 92l-7 5" fill="none" stroke="#315570" stroke-width="1.9"/>
+      <text x="186" y="84" text-anchor="middle" font-size="15" font-weight="500" fill="#315570">携带共享 Cookie</text>
+    </g>
+    <g id="parent-cookie-check-step-2">
+      <path d="M295 133H512" fill="none" stroke="#315570" stroke-width="1.6"/>
+      <path d="M505 128L512 133l-7 5" fill="none" stroke="#315570" stroke-width="1.9"/>
+      <text x="403" y="125" text-anchor="middle" font-size="15" font-weight="500" fill="#315570">用 AuthToken 查会话</text>
+    </g>
+    <g id="parent-cookie-check-step-3">
+      <rect x="445" y="148" width="134" height="31" rx="7" fill="#E3ECF2"/>
+      <text x="512" y="169" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">检查有效期</text>
+    </g>
+    <g id="parent-cookie-check-step-4">
+      <path d="M512 215H295" fill="none" stroke="#535957" stroke-width="1.6" stroke-dasharray="4 5"/>
+      <path d="M302 210L295 215l7 5" fill="none" stroke="#535957" stroke-width="1.9"/>
+      <text x="403" y="207" text-anchor="middle" font-size="15" font-weight="500" fill="#535957">返回校验结果</text>
+    </g>
+    <g id="parent-cookie-check-alternatives">
+      <path d="M315 229h8v69h-8" stroke="#535957" stroke-width="1.5" fill="none"/>
+      <text x="339" y="269" text-anchor="start" font-size="16" font-weight="600" fill="#535957">根据结果二选一</text>
+    </g>
+    <g id="parent-cookie-check-step-5">
+      <path d="M295 256H78" fill="none" stroke="#196348" stroke-width="1.6" stroke-dasharray="4 5"/>
+      <path d="M85 251L78 256l7 5" fill="none" stroke="#196348" stroke-width="1.9"/>
+      <text x="186" y="248" text-anchor="middle" font-size="16" font-weight="650" fill="#196348" data-text-role="key">有效，返回业务页面</text>
+    </g>
+    <g id="parent-cookie-check-step-6">
+      <path d="M295 297H78" fill="none" stroke="#A33932" stroke-width="1.6" stroke-dasharray="4 5"/>
+      <path d="M85 292L78 297l7 5" fill="none" stroke="#A33932" stroke-width="1.9"/>
+      <text x="186" y="289" text-anchor="middle" font-size="15" font-weight="500" fill="#A33932">失效，跳转到登录页</text>
+    </g>
+    <g id="parent-cookie-check-result">
+      <path d="M20 321H570" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="20" y="353" text-anchor="start" font-size="16" font-weight="570" fill="#535957">旧方案中，校验结果决定返回页面还是跳转。Cookie 还在，会话也可能过期。</text>
+    </g>
+  </g>
+  </svg>

@@ -395,6 +395,8 @@ after method send
 1. JDK 动态代理是官方的，它要求被代理的类必须实现接口。它的原理是动态生成一个接口的实现类来作为代理。CGLIB 是第三方的，它不需要接口。它的原理是动态生成一个被代理类的子类来作为代理。但也正因为是继承，所以它不能代理 `final` 的类，被代理的方法也不能是 `final` 或 `private`。
 2. 就二者的效率来说，大部分情况都是 JDK 动态代理更优秀，随着 JDK 版本的升级，这个优势更加明显。
 
+以 Spring AOP 为例，先看代理类和目标类型的关系，再看一次调用如何经过拦截器。
+
 ![以 Spring AOP 为例，JDK 代理实现接口，CGLIB 代理继承目标类，调用都可经过拦截器](https://oss.javaguide.cn/github/javaguide/system-design/framework/spring/proxy-types-and-invocation.svg)
 
 ## 4. 静态代理和动态代理的对比

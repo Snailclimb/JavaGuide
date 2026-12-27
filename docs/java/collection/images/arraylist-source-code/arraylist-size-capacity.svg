@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="636" height="272" viewBox="0 0 636 272" lang="zh-CN" role="img" aria-labelledby="arraylist-size-capacity-title arraylist-size-capacity-desc">
+  <title id="arraylist-size-capacity-title">第 11 次追加后，ArrayList 的大小和容量各是多少？</title>
+  <desc id="arraylist-size-capacity-desc">以 JDK 8 的无参 ArrayList 为例，依次追加整数 1 至 11。首次添加时分配 10 个槽位。第 11 次添加时先复制 10 个引用，再写入 11，元素数为 11，容量为 15。</desc>
+  <rect width="636" height="272" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="arraylist-size-capacity-conditions">
+      <text x="18" y="29" font-size="17" fill="#232A2B" font-weight="600" text-anchor="start">ArrayList · JDK 8 无参构造</text>
+      <text x="618" y="29" font-size="15" fill="#526362" text-anchor="end">逐个追加整数 1 至 11</text>
+      <path d="M18 44L618 44" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+    </g>
+    <g id="arraylist-size-capacity-column-heads">
+      <text x="18" y="70" font-size="15" fill="#526362" font-weight="600" text-anchor="start">操作后</text>
+      <text x="139" y="70" font-size="15" fill="#526362" font-weight="600" font-family="Menlo, Consolas, monospace">size</text>
+      <text x="198" y="70" font-size="15" fill="#526362" font-weight="600">容量</text>
+      <text x="239" y="70" font-size="15" fill="#526362" font-weight="600" text-anchor="start">底层数组 · 每格一个槽位</text>
+    </g>
+    <g id="arraylist-size-capacity-after-0">
+      <text x="18" y="99" font-size="16" fill="#232A2B" font-weight="600" text-anchor="start">刚构造</text>
+      <text x="139" y="99" font-size="18" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="198" y="99" font-size="18" fill="#232A2B" font-weight="600" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="239" y="98" font-size="15" fill="#526362" text-anchor="start">空数组</text>
+    </g>
+    <g id="arraylist-size-capacity-after-1">
+      <text x="18" y="139" font-size="16" fill="#232A2B" font-weight="600" text-anchor="start">第 1 次添加</text>
+      <text x="139" y="139" font-size="18" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="198" y="139" font-size="18" fill="#232A2B" font-weight="600" font-family="Menlo, Consolas, monospace">10</text>
+      <rect x="237" y="119" width="23.6" height="28" rx="4" fill="#E4EDF3" stroke="none"/>
+      <text x="248.8" y="138.5" font-size="15" fill="#315570" font-weight="600">1</text>
+      <rect x="262.55" y="119" width="23.6" height="28" rx="4" fill="#FFFEFA" stroke="#CDD8D5"/>
+      <rect x="288.1" y="119" width="23.6" height="28" rx="4" fill="#FFFEFA" stroke="#CDD8D5"/>
+      <rect x="313.65" y="119" width="23.6" height="28" rx="4" fill="#FFFEFA" stroke="#CDD8D5"/>
+      <rect x="339.2" y="119" width="23.6" height="28" rx="4" fill="#FFFEFA" stroke="#CDD8D5"/>
+      <rect x="364.75" y="119" width="23.6" height="28" rx="4" fill="#FFFEFA" stroke="#CDD8D5"/>
+      <rect x="390.3" y="119" width="23.6" height="28" rx="4" fill="#FFFEFA" stroke="#CDD8D5"/>
+      <rect x="415.85" y="119" width="23.6" height="28" rx="4" fill="#FFFEFA" stroke="#CDD8D5"/>
+      <rect x="441.4" y="119" width="23.6" height="28" rx="4" fill="#FFFEFA" stroke="#CDD8D5"/>
+      <rect x="466.95" y="119" width="23.6" height="28" rx="4" fill="#FFFEFA" stroke="#CDD8D5"/>
+    </g>
+    <g id="arraylist-size-capacity-after-10">
+      <text x="18" y="179" font-size="16" fill="#232A2B" font-weight="600" text-anchor="start">第 10 次添加</text>
+      <text x="139" y="179" font-size="18" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">10</text>
+      <text x="198" y="179" font-size="18" fill="#232A2B" font-weight="600" font-family="Menlo, Consolas, monospace">10</text>
+      <rect x="237" y="159" width="23.6" height="28" rx="4" fill="#E4EDF3" stroke="none"/>
+      <text x="248.8" y="178.5" font-size="15" fill="#315570" font-weight="600">1</text>
+      <rect x="262.55" y="159" width="23.6" height="28" rx="4" fill="#E4EDF3" stroke="none"/>
+      <text x="274.35" y="178.5" font-size="15" fill="#315570" font-weight="600">2</text>
+      <rect x="288.1" y="159" width="23.6" height="28" rx="4" fill="#E4EDF3" stroke="none"/>
+      <text x="299.9" y="178.5" font-size="15" fill="#315570" font-weight="600">3</text>
+      <rect x="313.65" y="159" width="23.6" height="28" rx="4" fill="#E4EDF3" stroke="none"/>
+      <text x="325.45" y="178.5" font-size="15" fill="#315570" font-weight="600">4</text>
+      <rect x="339.2" y="159" width="23.6" height="28" rx="4" fill="#E4EDF3" stroke="none"/>
+      <text x="351" y="178.5" font-size="15" fill="#315570" font-weight="600">5</text>
+      <rect x="364.75" y="159" width="23.6" height="28" rx="4" fill="#E4EDF3" stroke="none"/>
+      <text x="376.55" y="178.5" font-size="15" fill="#315570" font-weight="600">6</text>
+      <rect x="390.3" y="159" width="23.6" height="28" rx="4" fill="#E4EDF3" stroke="none"/>
+      <text x="402.1" y="178.5" font-size="15" fill="#315570" font-weight="600">7</text>
+      <rect x="415.85" y="159" width="23.6" height="28" rx="4" fill="#E4EDF3" stroke="none"/>
+      <text x="427.65" y="178.5" font-size="15" fill="#315570" font-weight="600">8</text>
+      <rect x="441.4" y="159" width="23.6" height="28" rx="4" fill="#E4EDF3" stroke="none"/>
+      <text x="453.2" y="178.5" font-size="15" fill="#315570" font-weight="600">9</text>
+      <rect x="466.95" y="159" width="23.6" height="28" rx="4" fill="#E4EDF3" stroke="none"/>
+      <text x="478.75" y="178.5" font-size="15" fill="#315570" font-weight="600">10</text>
+    </g>
+    <g id="arraylist-size-capacity-after-11">
+      <text x="18" y="219" font-size="16" fill="#232A2B" font-weight="600" text-anchor="start">第 11 次添加</text>
+      <text x="139" y="219" font-size="18" fill="#176653" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">11</text>
+      <text x="198" y="219" font-size="18" fill="#176653" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">15</text>
+      <rect x="237" y="199" width="23.6" height="28" rx="4" fill="#E4EDF3" stroke="none"/>
+      <text x="248.8" y="218.5" font-size="15" fill="#315570" font-weight="600">1</text>
+      <rect x="262.55" y="199" width="23.6" height="28" rx="4" fill="#E4EDF3" stroke="none"/>
+      <text x="274.35" y="218.5" font-size="15" fill="#315570" font-weight="600">2</text>
+      <rect x="288.1" y="199" width="23.6" height="28" rx="4" fill="#E4EDF3" stroke="none"/>
+      <text x="299.9" y="218.5" font-size="15" fill="#315570" font-weight="600">3</text>
+      <rect x="313.65" y="199" width="23.6" height="28" rx="4" fill="#E4EDF3" stroke="none"/>
+      <text x="325.45" y="218.5" font-size="15" fill="#315570" font-weight="600">4</text>
+      <rect x="339.2" y="199" width="23.6" height="28" rx="4" fill="#E4EDF3" stroke="none"/>
+      <text x="351" y="218.5" font-size="15" fill="#315570" font-weight="600">5</text>
+      <rect x="364.75" y="199" width="23.6" height="28" rx="4" fill="#E4EDF3" stroke="none"/>
+      <text x="376.55" y="218.5" font-size="15" fill="#315570" font-weight="600">6</text>
+      <rect x="390.3" y="199" width="23.6" height="28" rx="4" fill="#E4EDF3" stroke="none"/>
+      <text x="402.1" y="218.5" font-size="15" fill="#315570" font-weight="600">7</text>
+      <rect x="415.85" y="199" width="23.6" height="28" rx="4" fill="#E4EDF3" stroke="none"/>
+      <text x="427.65" y="218.5" font-size="15" fill="#315570" font-weight="600">8</text>
+      <rect x="441.4" y="199" width="23.6" height="28" rx="4" fill="#E4EDF3" stroke="none"/>
+      <text x="453.2" y="218.5" font-size="15" fill="#315570" font-weight="600">9</text>
+      <rect x="466.95" y="199" width="23.6" height="28" rx="4" fill="#E4EDF3" stroke="none"/>
+      <text x="478.75" y="218.5" font-size="15" fill="#315570" font-weight="600">10</text>
+      <rect x="492.5" y="199" width="23.6" height="28" rx="4" fill="#D9EFE5" stroke="#176653"/>
+      <text x="504.3" y="218.5" font-size="15" fill="#176653" font-weight="600" data-text-role="key">11</text>
+      <rect x="518.05" y="199" width="23.6" height="28" rx="4" fill="#FFFEFA" stroke="#CDD8D5"/>
+      <rect x="543.6" y="199" width="23.6" height="28" rx="4" fill="#FFFEFA" stroke="#CDD8D5"/>
+      <rect x="569.15" y="199" width="23.6" height="28" rx="4" fill="#FFFEFA" stroke="#CDD8D5"/>
+      <rect x="594.7" y="199" width="23.6" height="28" rx="4" fill="#FFFEFA" stroke="#CDD8D5"/>
+    </g>
+    <g id="arraylist-size-capacity-copy-then-write">
+      <path d="M238 232L238 239" stroke="#315570" stroke-width="1.35" fill="none"/>
+      <path d="M238 239L490 239" stroke="#315570" stroke-width="1.35" fill="none"/>
+      <path d="M490 239L490 232" stroke="#315570" stroke-width="1.35" fill="none"/>
+      <text x="364" y="259" font-size="15" fill="#315570" font-weight="600">先复制 10 个引用</text>
+      <path d="M504 232L504 239" stroke="#176653" stroke-width="1.4" fill="none"/>
+      <path d="M504 239L551 239" stroke="#176653" stroke-width="1.4" fill="none"/>
+      <text x="551" y="259" font-size="15" fill="#176653" font-weight="600">再写入 11</text>
+    </g>
+  </g>
+</svg>

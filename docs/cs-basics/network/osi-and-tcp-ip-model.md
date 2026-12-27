@@ -46,9 +46,9 @@ head:
 
 OSI 七层模型虽然失败了，但是却提供了很多不错的理论基础。为了更好地去了解网络分层，OSI 七层模型还是非常有必要学习的。
 
-最后再分享一个关于 OSI 七层模型非常不错的总结图片！
+把 OSI 七层与 TCP/IP 四层放在一起看，可以先按各层承担的功能找出大致的对应关系。
 
-![OSI 七层模型和 TCP/IP 四层模型的层级对应关系](https://oss.javaguide.cn/github/javaguide/cs-basics/network/osi-model-detail.png)
+![按功能近似对应，OSI 上三层归入 TCP/IP 应用层，下两层归入网络接口层](./images/osi-and-tcp-ip-model/osi-tcpip-layer-map.svg)
 
 ## TCP/IP 四层模型
 

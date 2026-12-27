@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="562" height="230" viewBox="0 0 562 230" role="img" lang="zh-CN" aria-labelledby="threadlocal-pool-reuse-title threadlocal-pool-reuse-desc">
+  <title id="threadlocal-pool-reuse-title">为什么线程池中的任务 B 能读到 A 的用户编号？</title>
+  <desc id="threadlocal-pool-reuse-desc">同一工作线程依次执行 A 和 B，共用默认初始值为 null 的 ThreadLocal。A 写入 11，若未清理，B 直接读取就得到 11。A 在 finally 中调用 remove() 后，B 读到 null。</desc>
+  <rect width="562" height="230" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="threadlocal-pool-reuse-context">
+      <text x="18" y="31" font-size="17" text-anchor="start" font-weight="620" fill="#232A2B">同一工作线程依次处理 A 和 B</text>
+      <text x="544" y="31" font-size="15" text-anchor="end" font-weight="470" fill="#535957">共用同一个 ThreadLocal</text>
+      <path d="M18 47H544" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+    </g>
+    <g id="threadlocal-pool-reuse-task-boundary">
+      <text x="83" y="76" font-size="15" text-anchor="middle" font-weight="520" fill="#535957">任务 A 写入</text>
+      <text x="278" y="76" font-size="15" text-anchor="middle" font-weight="520" fill="#535957">A 结束前</text>
+      <text x="465" y="76" font-size="15" text-anchor="middle" font-weight="520" fill="#535957">B 未写入就读取</text>
+      <path d="M371 60V207" stroke="#D8D9D1" stroke-width="1.3" fill="none" stroke-dasharray="4 5"/>
+      <rect id="threadlocal-pool-reuse-set-user" data-node="true" x="17" y="113" width="132" height="76" rx="7" fill="#E3ECF2"/>
+      <text x="83" y="143" font-size="17" text-anchor="middle" font-weight="590" fill="#315570" font-family="Menlo, Consolas, monospace">userId</text>
+      <text x="83" y="170" font-size="18" text-anchor="middle" font-weight="640" fill="#315570" font-family="Menlo, Consolas, monospace">.set(11)</text>
+      <path d="M149 151H166V114H192m-5 -4 5 4-5 4" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <path d="M166 151V188H192m-5 -4 5 4-5 4" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+    </g>
+    <g id="threadlocal-pool-reuse-forgot">
+      <text x="275" y="120" font-size="17" text-anchor="middle" font-weight="600" fill="#993B2C">遗漏清理</text>
+      <path d="M350 114H392m-6 -4 6 4-6 4" stroke="#993B2C" stroke-width="1.9" fill="none" data-connector="true"/>
+      <rect id="threadlocal-pool-reuse-value-11" data-node="true" x="400" y="84" width="144" height="60" rx="7" fill="#F8E2DB"/>
+      <text x="433" y="110" font-size="15" text-anchor="middle" font-weight="500" fill="#993B2C" font-family="Menlo, Consolas, monospace">get()</text>
+      <path d="M460 104H473m-6 -4 6 4-6 4" stroke="#993B2C" stroke-width="1.9" fill="none" data-connector="true"/>
+      <text x="509" y="111" font-size="20" text-anchor="middle" font-weight="650" fill="#993B2C" font-family="Menlo, Consolas, monospace" data-text-role="key">11</text>
+      <text x="472" y="133" font-size="15" text-anchor="middle" font-weight="520" fill="#993B2C">读到 A 的编号</text>
+    </g>
+    <g id="threadlocal-pool-reuse-removed">
+      <text x="275" y="183" font-size="15" text-anchor="middle" font-weight="510" fill="#196348" font-family="Menlo, Consolas, monospace">finally</text>
+      <text x="275" y="206" font-size="17" text-anchor="middle" font-weight="630" fill="#196348" font-family="Menlo, Consolas, monospace">remove()</text>
+      <path d="M350 188H392m-6 -4 6 4-6 4" stroke="#196348" stroke-width="1.9" fill="none" data-connector="true"/>
+      <rect id="threadlocal-pool-reuse-value-null" data-node="true" x="400" y="158" width="144" height="60" rx="7" fill="#DEF0E6"/>
+      <text x="433" y="184" font-size="15" text-anchor="middle" font-weight="500" fill="#196348" font-family="Menlo, Consolas, monospace">get()</text>
+      <path d="M460 178H473m-6 -4 6 4-6 4" stroke="#196348" stroke-width="1.9" fill="none" data-connector="true"/>
+      <text x="509" y="185" font-size="20" text-anchor="middle" font-weight="650" fill="#196348" font-family="Menlo, Consolas, monospace" data-text-role="key">null</text>
+      <text x="472" y="207" font-size="15" text-anchor="middle" font-weight="520" fill="#196348">默认初始值</text>
+    </g>
+  </g>
+</svg>

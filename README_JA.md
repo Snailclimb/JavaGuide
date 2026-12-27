@@ -246,7 +246,7 @@ JVM の部分は主に [JVM 仕様 - Java 8](https://docs.oracle.com/javase/spec
 
 ## 検索エンジン
 
-[Elasticsearch のよく出る面接問題まとめ（有料）](./docs/database/elasticsearch/elasticsearch-questions-01.md)
+[Elasticsearch のよく出る面接問題まとめ](./docs/database/elasticsearch/elasticsearch-questions-01.md)
 
 ![JavaGuide 公式公衆号](https://oss.javaguide.cn/github/javaguide/gongzhonghaoxuanchuan.png)
 

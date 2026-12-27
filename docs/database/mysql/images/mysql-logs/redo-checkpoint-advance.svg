@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="548" height="306" viewBox="0 0 548 306" lang="zh-CN" role="img" aria-labelledby="redo-checkpoint-advance-title redo-checkpoint-advance-desc">
+  <title id="redo-checkpoint-advance-title">write pos 追上 checkpoint 后，怎样腾出空间？</title>
+  <desc id="redo-checkpoint-advance-desc">脏页落盘后 checkpoint 向前推进，原检查点与新检查点之间的日志区间可以复用，write pos 才能继续写入。</desc>
+  <rect width="548" height="306" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="redo-checkpoint-advance-heading">
+      <text x="20" y="32" font-size="18" font-weight="650" fill="#232A2B" text-anchor="start">redo log · 检查点前移</text>
+      <text x="528" y="31" font-size="15" font-weight="500" fill="#535957" text-anchor="end">同一日志环的两个时刻</text>
+      <path d="M20 48H528" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="redo-checkpoint-advance-log-125">
+            <g stroke-linecap="butt">
+      <path d="M125.00 96.00A65 65 0 0 1 125.00 226.00" fill="none" stroke="#E9BE75" stroke-width="26.3"/>
+      <path d="M125.00 226.00A65 65 0 0 1 125.00 96.00" fill="none" stroke="#E9BE75" stroke-width="26.3"/>
+            </g>
+      <path d="M125.0 109.2L125.0 82.8" fill="none" stroke="#FAF9F6" stroke-width="2.6"/>
+      <path d="M176.8 161.0L203.2 161.0" fill="none" stroke="#FAF9F6" stroke-width="2.6"/>
+      <path d="M125.0 212.8L125.0 239.2" fill="none" stroke="#FAF9F6" stroke-width="2.6"/>
+      <path d="M73.2 161.0L46.8 161.0" fill="none" stroke="#FAF9F6" stroke-width="2.6"/>
+      <path d="M125.0 112.2L125.0 78.8" fill="none" stroke="#232A2B" stroke-width="2.2"/>
+      <path d="M125.0 112.2L125.0 78.8" fill="none" stroke="#232A2B" stroke-width="2.2"/>
+      <path d="M88.60 161.00A36.400000000000006 36.400000000000006 0 0 1 143.20 129.48" fill="none" stroke="#535957" stroke-width="1.6"/>
+      <path d="M137.9 118.7L143.2 129.5 131.7 135.9" fill="none" stroke="#535957" stroke-width="1.6"/>
+      <text x="125" y="175" font-size="15" font-weight="560" fill="#535957" text-anchor="middle">顺时针</text>
+    </g>
+    <g id="redo-checkpoint-advance-log-386">
+            <g stroke-linecap="butt">
+      <path d="M451.00 161.00A65 65 0 1 1 386.00 96.00" fill="none" stroke="#E9BE75" stroke-width="26.3"/>
+      <path d="M386.00 96.00A65 65 0 0 1 451.00 161.00" fill="none" stroke="#82C3A6" stroke-width="26.3"/>
+            </g>
+      <path d="M386.0 109.2L386.0 82.8" fill="none" stroke="#FAF9F6" stroke-width="2.6"/>
+      <path d="M437.8 161.0L464.2 161.0" fill="none" stroke="#FAF9F6" stroke-width="2.6"/>
+      <path d="M386.0 212.8L386.0 239.2" fill="none" stroke="#FAF9F6" stroke-width="2.6"/>
+      <path d="M334.2 161.0L307.8 161.0" fill="none" stroke="#FAF9F6" stroke-width="2.6"/>
+      <path d="M434.8 161.0L468.2 161.0" fill="none" stroke="#232A2B" stroke-width="2.2"/>
+      <path d="M386.0 112.2L386.0 78.8" fill="none" stroke="#232A2B" stroke-width="2.2"/>
+      <path d="M349.60 161.00A36.400000000000006 36.400000000000006 0 0 1 404.20 129.48" fill="none" stroke="#535957" stroke-width="1.6"/>
+      <path d="M398.9 118.7L404.2 129.5 392.7 135.9" fill="none" stroke="#535957" stroke-width="1.6"/>
+      <text x="386" y="175" font-size="15" font-weight="560" fill="#535957" text-anchor="middle">顺时针</text>
+    </g>
+    <g id="redo-checkpoint-advance-labels">
+      <text x="125" y="72" font-size="15" font-weight="620" fill="#232A2B" text-anchor="middle">write pos 和 checkpoint</text>
+      <text x="386" y="72" font-size="15" font-weight="620" fill="#232A2B" text-anchor="middle">write pos</text>
+      <path d="M468 161H498V193" fill="none" stroke="#232A2B" stroke-width="1.4"/>
+      <text x="498" y="210" font-size="14" font-weight="560" fill="#232A2B" text-anchor="middle">checkpoint</text>
+      <path d="M215 161L299 161" fill="none" stroke="#315570" stroke-width="1.8" data-connector="true"/>
+      <path d="M292.4 165.6L299 161 292.4 156.4" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <text x="261" y="145" font-size="16" font-weight="620" fill="#315570" text-anchor="middle">脏页落盘</text>
+      <text x="261" y="187" font-size="15" font-weight="560" fill="#315570" text-anchor="middle">推进检查点</text>
+      <text x="125" y="264" font-size="17" font-weight="630" fill="#915000" text-anchor="middle" data-text-role="key">写满，等待可用空间</text>
+      <text x="386" y="264" font-size="17" font-weight="630" fill="#196348" text-anchor="middle" data-text-role="key">腾出一段可用空间</text>
+      <text x="274" y="292" font-size="15" font-weight="510" fill="#535957" text-anchor="middle">绿色区间从旧检查点开始，到新检查点为止。</text>
+    </g>
+  </g>
+</svg>

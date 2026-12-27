@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="564" height="246" viewBox="0 0 564 246" role="img" lang="zh-CN" aria-labelledby="aqs-node-links-title aqs-node-links-desc">
+  <title id="aqs-node-links-title">JDK 8 的 AQS 如何找前驱和后继？</title>
+  <desc id="aqs-node-links-desc">JDK 8 的 AQS 同步队列用 prev 指向前驱，用 next 指向后继。示例中 B 和 C 均已挂起，前驱节点的 SIGNAL 表示释放时需要唤醒后继。</desc>
+  <rect width="564" height="246" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="aqs-node-links-header">
+      <text x="20" y="32" text-anchor="start" font-size="18" font-weight="640" fill="#232A2B">AQS · JDK 8 的同步队列</text>
+      <path d="M20 48H544" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="aqs-node-links-pointers">
+      <text x="82" y="76" text-anchor="middle" font-size="17" font-weight="620" fill="#315570">head</text>
+      <path id="aqs-node-links-line-1" data-connector="true" d="M82 84V102" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M82 102m-5 -6 5 6 5 -6" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <text x="482" y="76" text-anchor="middle" font-size="17" font-weight="620" fill="#315570">tail</text>
+      <path id="aqs-node-links-line-2" data-connector="true" d="M482 84V102" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M482 102m-5 -6 5 6 5 -6" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <text x="282" y="83" text-anchor="middle" font-size="15" font-weight="500" fill="#535957">B 和 C 已挂起</text>
+    </g>
+    <g id="aqs-node-links-nodes">
+      <rect data-node="false" x="20" y="106" width="124" height="76" rx="7" fill="#E3ECF2"/>
+      <text x="82" y="133" text-anchor="middle" font-size="17" font-weight="610" fill="#232A2B">空头节点</text>
+      <text x="82" y="164" text-anchor="middle" font-size="17" font-weight="630" fill="#315570" font-family="Menlo, Consolas, monospace" data-text-role="key">SIGNAL</text>
+      <rect data-node="false" x="220" y="106" width="124" height="76" rx="7" fill="#F9E8C9"/>
+      <text x="282" y="133" text-anchor="middle" font-size="17" font-weight="610" fill="#232A2B">线程 B</text>
+      <text x="282" y="164" text-anchor="middle" font-size="17" font-weight="630" fill="#915000" font-family="Menlo, Consolas, monospace">SIGNAL</text>
+      <path id="aqs-node-links-line-3" data-connector="true" d="M147 128H216" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M216 128m-6 -5 6 5-6 5" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <text x="182" y="119" text-anchor="middle" font-size="15" font-weight="500" fill="#315570">next</text>
+      <path id="aqs-node-links-line-4" data-connector="true" d="M216 154H147" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <path d="M147 154m6 -5 -6 5 6 5" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <text x="182" y="174" text-anchor="middle" font-size="15" font-weight="500" fill="#535957">prev</text>
+      <rect data-node="false" x="420" y="106" width="124" height="76" rx="7" fill="#F9E8C9"/>
+      <text x="482" y="133" text-anchor="middle" font-size="17" font-weight="610" fill="#232A2B">线程 C</text>
+      <text x="482" y="164" text-anchor="middle" font-size="17" font-weight="630" fill="#915000" font-family="Menlo, Consolas, monospace">0</text>
+      <path id="aqs-node-links-line-5" data-connector="true" d="M347 128H416" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M416 128m-6 -5 6 5-6 5" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <text x="382" y="119" text-anchor="middle" font-size="15" font-weight="500" fill="#315570">next</text>
+      <path id="aqs-node-links-line-6" data-connector="true" d="M416 154H347" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <path d="M347 154m6 -5 -6 5 6 5" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <text x="382" y="174" text-anchor="middle" font-size="15" font-weight="500" fill="#535957">prev</text>
+    </g>
+    <text x="282" y="222" text-anchor="middle" font-size="16" font-weight="550" fill="#232A2B">前驱的 waitStatus 为 SIGNAL，表示要通知后继。</text>
+  </g>
+  </svg>

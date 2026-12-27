@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="240" viewBox="0 0 540 240" role="img" lang="zh-CN" aria-labelledby="token-getdel-title token-getdel-desc">
+  <title id="token-getdel-title">两个请求带着同一个 token，谁能执行业务？</title>
+  <desc id="token-getdel-desc">请求 A 和 B 携带同一令牌。Redis 先执行 A 的 GETDEL，返回值并删除键。B 的 GETDEL 随后返回空，只有 A 进入业务处理。</desc>
+  <rect width="540" height="240" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="token-getdel-header">
+      <text x="20" y="32" text-anchor="start" font-size="18" font-weight="640" fill="#232A2B">同一个 token · Redis 先处理 A</text>
+      <path d="M20 48H520" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="token-getdel-redis">
+      <rect x="116" y="60" width="252" height="115" rx="9" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <path d="M128 117H356" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="242" y="94" text-anchor="middle" font-size="16" font-weight="610" fill="#315570">GETDEL → 取值并删除键</text>
+      <text x="242" y="152" text-anchor="middle" font-size="16" font-weight="610" fill="#A33932">GETDEL → 键已不存在</text>
+    </g>
+    <g id="token-getdel-request-1">
+      <text x="19" y="94" text-anchor="start" font-size="17" font-weight="600" fill="#232A2B">请求 A</text>
+      <path d="M79 88H108m-6 -5 6 5-6 5" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <path d="M375 88H399m-6 -5 6 5-6 5" fill="none" stroke="#196348" stroke-width="1.8"/>
+      <rect x="407" y="68" width="116" height="40" rx="7" fill="#DEF0E6"/>
+      <text x="465" y="94" text-anchor="middle" font-size="16" font-weight="620" fill="#196348" data-text-role="key">执行业务</text>
+    </g>
+    <g id="token-getdel-request-2">
+      <text x="19" y="152" text-anchor="start" font-size="17" font-weight="600" fill="#232A2B">请求 B</text>
+      <path d="M79 146H108m-6 -5 6 5-6 5" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <path d="M375 146H399m-6 -5 6 5-6 5" fill="none" stroke="#A33932" stroke-width="1.8"/>
+      <rect x="407" y="126" width="116" height="40" rx="7" fill="#F9E4DE"/>
+      <text x="465" y="152" text-anchor="middle" font-size="16" font-weight="620" fill="#A33932" data-text-role="key">拒绝重复请求</text>
+    </g>
+    <g id="token-getdel-result">
+      <path d="M20 188H520" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="20" y="220" text-anchor="start" font-size="16" font-weight="570" fill="#535957">令牌只能消费一次。A 的业务是否成功，还要查业务记录。</text>
+    </g>
+  </g>
+</svg>

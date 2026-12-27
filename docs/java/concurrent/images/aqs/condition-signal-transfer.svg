@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="604" height="277" viewBox="0 0 604 277" role="img" lang="zh-CN" aria-labelledby="condition-signal-transfer-title condition-signal-transfer-desc">
+  <title id="condition-signal-transfer-title">signal() 之后，等待线程何时才能从 await() 返回？</title>
+  <desc id="condition-signal-transfer-desc">JDK 8 的 ReentrantLock 中，A 持锁两次，await() 入条件队列并完全释放锁。B 的 signal() 将节点移到同步队列，B 解锁后 A 重新获得锁并恢复持有次数 2，await() 才正常返回。</desc>
+  <rect width="604" height="277" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="condition-signal-transfer-context">
+      <text x="18" y="31" font-size="17" text-anchor="start" font-weight="620" fill="#232A2B">JDK 8 · ReentrantLock 与 Condition</text>
+      <text x="586" y="31" font-size="15" text-anchor="end" font-weight="470" fill="#535957">A 等待，B 通知</text>
+      <path d="M18 47H586" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+    </g>
+    <g id="condition-signal-transfer-clock">
+      <text x="136" y="73" font-size="15" text-anchor="middle" font-weight="580" fill="#315570">A 等待</text>
+      <text x="136" y="94" font-size="15" text-anchor="middle" font-weight="470" fill="#535957" font-family="Menlo, Consolas, monospace">await()</text>
+      <path d="M136 103V246" stroke="#C7CEC9" stroke-width="1.1" fill="none" stroke-dasharray="4 5"/>
+      <text x="290" y="73" font-size="15" text-anchor="middle" font-weight="580" fill="#315570">B 通知</text>
+      <text x="290" y="94" font-size="15" text-anchor="middle" font-weight="470" fill="#535957" font-family="Menlo, Consolas, monospace">signal()</text>
+      <path d="M290 103V246" stroke="#C7CEC9" stroke-width="1.1" fill="none" stroke-dasharray="4 5"/>
+      <text x="426" y="73" font-size="15" text-anchor="middle" font-weight="580" fill="#315570">B 解锁</text>
+      <text x="426" y="94" font-size="15" text-anchor="middle" font-weight="470" fill="#535957" font-family="Menlo, Consolas, monospace">unlock()</text>
+      <path d="M426 103V246" stroke="#C7CEC9" stroke-width="1.1" fill="none" stroke-dasharray="4 5"/>
+      <text x="524" y="73" font-size="15" text-anchor="middle" font-weight="580" fill="#315570">A 重新获锁</text>
+      <path d="M524 103V246" stroke="#C7CEC9" stroke-width="1.1" fill="none" stroke-dasharray="4 5"/>
+      <text x="524" y="94" font-size="15" text-anchor="middle" font-weight="470" fill="#535957">恢复次数</text>
+    </g>
+    <g id="condition-signal-transfer-node">
+      <text x="19" y="131" font-size="16" text-anchor="start" font-weight="590" fill="#232A2B">A 的节点</text>
+      <rect id="condition-signal-transfer-condition" data-node="true" x="136" y="105" width="135" height="40" rx="7" fill="#F8E8C8"/>
+      <text x="203" y="131" font-size="17" text-anchor="middle" font-weight="610" fill="#88500C">条件队列</text>
+      <path d="M275 125H304m-6 -4 6 4-6 4" stroke="#315570" stroke-width="1.9" fill="none" data-connector="true"/>
+      <rect id="condition-signal-transfer-sync" data-node="true" x="309" y="105" width="213" height="40" rx="7" fill="#E3ECF2"/>
+      <text x="415" y="131" font-size="17" text-anchor="middle" font-weight="610" fill="#315570">同步队列中等待获锁</text>
+      <rect id="condition-signal-transfer-new-head" data-node="true" x="525" y="105" width="61" height="40" rx="7" fill="#DEF0E6"/>
+      <text x="555" y="131" font-size="15" text-anchor="middle" font-weight="560" fill="#196348">新队头</text>
+    </g>
+    <g id="condition-signal-transfer-owner">
+      <text x="19" y="187" font-size="16" text-anchor="start" font-weight="590" fill="#232A2B">锁归属</text>
+      <rect id="condition-signal-transfer-a-holds" data-node="true" x="90" y="161" width="45" height="40" rx="7" fill="#E3ECF2"/>
+      <text x="112" y="187" font-size="17" text-anchor="middle" font-weight="620" fill="#315570" font-family="Menlo, Consolas, monospace">A</text>
+      <rect data-node="false" x="137" y="161" width="61" height="40" rx="3" fill="#EEEDE8"/>
+      <text x="167" y="187" font-size="15" text-anchor="middle" font-weight="510" fill="#535957">空闲</text>
+      <rect id="condition-signal-transfer-b-holds" data-node="true" x="200" y="161" width="225" height="40" rx="7" fill="#EEE8F6"/>
+      <text x="312" y="187" font-size="17" text-anchor="middle" font-weight="620" fill="#66558D" data-text-role="key">B 通知后仍持锁</text>
+      <rect data-node="false" x="427" y="161" width="95" height="40" rx="3" fill="#EEEDE8"/>
+      <text x="474" y="187" font-size="15" text-anchor="middle" font-weight="510" fill="#535957">空闲</text>
+      <rect id="condition-signal-transfer-a-holds-again" data-node="true" x="525" y="161" width="61" height="40" rx="7" fill="#DEF0E6"/>
+      <text x="555" y="187" font-size="17" text-anchor="middle" font-weight="630" fill="#196348" font-family="Menlo, Consolas, monospace">A</text>
+    </g>
+    <g id="condition-signal-transfer-hold-count">
+      <text x="19" y="235" font-size="16" text-anchor="start" font-weight="590" fill="#232A2B">A 持有</text>
+      <text x="112" y="236" font-size="20" text-anchor="middle" font-weight="630" fill="#315570" font-family="Menlo, Consolas, monospace">2</text>
+      <text x="201" y="235" font-size="15" text-anchor="middle" font-weight="530" fill="#535957">全部释放</text>
+      <path d="M137 244H523" stroke="#535957" stroke-width="1.4" fill="none"/>
+      <text x="325" y="236" font-size="20" text-anchor="middle" font-weight="580" fill="#535957" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="555" y="236" font-size="20" text-anchor="middle" font-weight="640" fill="#196348" font-family="Menlo, Consolas, monospace" data-text-role="key">2</text>
+      <text x="585" y="263" font-size="16" text-anchor="end" font-weight="600" fill="#196348">await() 正常返回</text>
+    </g>
+  </g>
+</svg>

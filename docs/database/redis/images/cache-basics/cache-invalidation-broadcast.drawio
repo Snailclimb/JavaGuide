@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile>
+  <diagram id="cache-invalidation-broadcast" name="多级缓存的失效通知">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="920" pageHeight="530" background="#FFFFFF" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="first" value="JVM A" style="rounded=1;arcSize=8;html=0;fontFamily=Helvetica;align=left;verticalAlign=top;spacingTop=10;spacingLeft=14;whiteSpace=nowrap;fontSize=19;fontStyle=1;fillColor=#F3FBF7;strokeColor=#A8DEC9;fontColor=#075B4C;strokeWidth=1.5;container=1;collapsible=0;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="20" y="167" width="254" height="234" as="geometry" />
+        </mxCell>
+        <mxCell id="second" value="JVM B" style="rounded=1;arcSize=8;html=0;fontFamily=Helvetica;align=left;verticalAlign=top;spacingTop=10;spacingLeft=14;whiteSpace=nowrap;fontSize=19;fontStyle=1;fillColor=#FFF9F0;strokeColor=#EBC79E;fontColor=#A8430D;strokeWidth=1.5;container=1;collapsible=0;recursiveResize=0;" vertex="1" parent="1">
+          <mxGeometry x="686" y="167" width="224" height="234" as="geometry" />
+        </mxCell>
+        <mxCell id="db" value="MySQL&#10;提交 v2" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=20;fontStyle=1;fillColor=#EAF1FC;strokeColor=#3362AE;fontColor=#204882;shape=cylinder3;boundedLbl=1;size=10;spacingTop=8;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="20" y="27" width="140" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="canal" value="Canal&#10;订阅变更" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=20;fontStyle=1;fillColor=#EAF1FC;strokeColor=#3362AE;fontColor=#204882;rounded=1;arcSize=18;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="202" y="40" width="146" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="sync" value="缓存更新服务" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=20;fontStyle=1;fillColor=#142F3C;strokeColor=#142F3C;fontColor=#FFFFFF;rounded=1;arcSize=18;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="389" y="40" width="174" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="redis" value="Redis · L2&#10;写入 v2" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=20;fontStyle=1;fillColor=#E3F6EF;strokeColor=#087B69;fontColor=#075B4C;shape=cylinder3;boundedLbl=1;size=10;spacingTop=8;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="716" y="27" width="158" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="mq" value="失效广播" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=20;fontStyle=1;fillColor=#EAF1FC;strokeColor=#3362AE;fontColor=#204882;shape=process;size=0.08;rounded=1;arcSize=14;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="382" y="202" width="188" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="clear" value="清除 L1 旧值" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=20;fontStyle=1;fillColor=#E3F6EF;strokeColor=#087B69;fontColor=#075B4C;rounded=1;arcSize=18;strokeWidth=2;" vertex="1" parent="first">
+          <mxGeometry x="22" y="42" width="210" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="now" value="下次从 L2 读 v2" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=20;fontStyle=1;fillColor=#E3F6EF;strokeColor=#087B69;fontColor=#075B4C;rounded=1;arcSize=18;strokeWidth=2;" vertex="1" parent="first">
+          <mxGeometry x="22" y="157" width="210" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="miss" value="L1 仍有 v1" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=20;fontStyle=1;fillColor=#FFF1DF;strokeColor=#CA5A1B;fontColor=#A8430D;rounded=1;arcSize=18;strokeWidth=2;" vertex="1" parent="second">
+          <mxGeometry x="18" y="42" width="188" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="old" value="仍可能读到 v1" style="html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;whiteSpace=nowrap;fontSize=20;fontStyle=1;fillColor=#FFF1DF;strokeColor=#CA5A1B;fontColor=#A8430D;rounded=1;arcSize=18;strokeWidth=2;" vertex="1" parent="second">
+          <mxGeometry x="18" y="157" width="188" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e-1-db-canal" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=12;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;endArrow=block;endFill=1;strokeColor=#435F72;strokeWidth=2.5;fontSize=18;fontStyle=1;fontColor=#435F72;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="db" target="canal" parent="1">
+          <mxGeometry relative="1" x="0" as="geometry" />
+        </mxCell>
+        <mxCell id="e-2-canal-sync" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=12;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;endArrow=block;endFill=1;strokeColor=#435F72;strokeWidth=2.5;fontSize=18;fontStyle=1;fontColor=#435F72;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="canal" target="sync" parent="1">
+          <mxGeometry relative="1" x="0" as="geometry" />
+        </mxCell>
+        <mxCell id="e-3-sync-redis" value="① 先更新" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=12;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;endArrow=block;endFill=1;strokeColor=#087B69;strokeWidth=2.5;fontSize=18;fontStyle=1;fontColor=#087B69;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="sync" target="redis" parent="1">
+          <mxGeometry relative="1" x="0" as="geometry">
+            <mxPoint as="offset" y="-30" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-4-sync-mq" value="② 写入成功后通知" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=12;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;endArrow=block;endFill=1;strokeColor=#3362AE;strokeWidth=2.2;fontSize=18;fontStyle=1;fontColor=#3362AE;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;dashed=1;dashPattern=8 5;" edge="1" source="sync" target="mq" parent="1">
+          <mxGeometry relative="1" x="0" as="geometry">
+            <mxPoint as="offset" x="89" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-5-mq-clear" value="收到通知" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=12;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;endArrow=block;endFill=1;strokeColor=#087B69;strokeWidth=2.2;fontSize=18;fontStyle=1;fontColor=#087B69;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=1;entryY=0.5;dashed=1;dashPattern=8 5;" edge="1" source="mq" target="clear" parent="1">
+          <mxGeometry relative="1" x="0" as="geometry">
+            <mxPoint as="offset" y="-30" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-6-mq-miss" value="漏收通知" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=12;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;endArrow=none;dashed=1;dashPattern=4 4;strokeColor=#C0392B;strokeWidth=2.2;fontSize=18;fontStyle=1;fontColor=#C0392B;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" source="mq" target="miss" parent="1">
+          <mxGeometry relative="1" x="0" as="geometry">
+            <mxPoint as="offset" y="-30" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="notification-lost" value="×" style="edgeLabel;html=0;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Helvetica;fontStyle=1;fontSize=26;fontColor=#C0392B;labelBackgroundColor=#FFFFFF;" vertex="1" connectable="0" parent="e-6-mq-miss">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint y="-6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-7-clear-now" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=12;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;endArrow=block;endFill=1;strokeColor=#087B69;strokeWidth=2.5;fontSize=18;fontStyle=1;fontColor=#087B69;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="clear" target="now" parent="first">
+          <mxGeometry relative="1" x="0" as="geometry" />
+        </mxCell>
+        <mxCell id="e-8-miss-old" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;jettySize=12;html=0;fontFamily=Helvetica;align=center;verticalAlign=middle;endArrow=block;endFill=1;strokeColor=#A8430D;strokeWidth=2.5;fontSize=18;fontStyle=1;fontColor=#A8430D;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" source="miss" target="old" parent="second">
+          <mxGeometry relative="1" x="0" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

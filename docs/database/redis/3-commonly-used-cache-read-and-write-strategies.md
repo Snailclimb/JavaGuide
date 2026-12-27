@@ -79,6 +79,8 @@ head:
 - **结果：** DB 中是新值，Cache 中又是旧值。
 - **发生概率取决于什么？** 关键是“读 DB → 写 Cache”的时间窗口是否与写请求重叠。慢查询、线程暂停、网络延迟都可能拉长这个窗口，不能仅凭“读一般比写快”就认定概率极小。
 
+![读请求先查到 99 元，商家改价为 89 元并删除缓存后，读请求才把 99 元写回 Redis](../../interview-preparation/images/interview-experience/cache-aside-stale-refill.svg)
+
 这里的“先更新 DB”必须包含**事务提交成功**。如果在事务方法内部执行 `UPDATE` 后就删缓存，而事务要等方法返回才提交，其他请求仍可能在提交前读到旧值并回填。提交后的回调可以保证操作顺序，但进程可能在提交后、执行回调前退出，仍需考虑失败补偿。
 
 回源的数据是否足够新也很关键：读写分离时，从库可能尚未应用主库的更新；在 InnoDB 的 `REPEATABLE READ` 隔离级别下，已经建立快照的长事务也可能继续读到旧版本。对新鲜度敏感的回填，应评估是否需要读主库、使用新的短事务，避免把旧快照当作最新数据写入缓存。快照规则可以参考 [MySQL 官方文档](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html)。

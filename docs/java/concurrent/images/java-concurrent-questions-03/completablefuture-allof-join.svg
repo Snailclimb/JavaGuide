@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="606" height="272" viewBox="0 0 606 272" lang="zh-CN" role="img" aria-labelledby="completablefuture-allof-join-title completablefuture-allof-join-desc">
+  <title id="completablefuture-allof-join-title">一个任务先失败，allOf 何时完成，T3 还会执行吗？</title>
+  <desc id="completablefuture-allof-join-desc">用 runAsync 分别提交 T1 和 T2，示例中 T1 先结束。即使 T1 失败，allOf 返回的阶段也要等 T2 结束。只有两者都正常完成，thenRunAsync 才会调度 T3。</desc>
+  <defs><marker id="completablefuture-allof-join-tip-176653" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#176653"/></marker></defs>
+  <defs><marker id="completablefuture-allof-join-tip-A34232" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#A34232"/></marker></defs>
+  <rect width="606" height="272" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="completablefuture-allof-join-conditions">
+      <text x="18" y="29" font-size="17" fill="#232A2B" font-weight="600" text-anchor="start">CompletableFuture · allOf</text>
+      <text x="588" y="29" font-size="15" fill="#526362" text-anchor="end">分别用 runAsync 提交 T1 和 T2</text>
+      <path d="M18 44L588 44" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+    </g>
+    <g id="completablefuture-allof-join-time">
+      <text x="171" y="70" font-size="16" fill="#232A2B" font-weight="600">T1 先结束</text>
+      <text x="337" y="70" font-size="16" fill="#232A2B" font-weight="600">T2 后结束</text>
+      <text x="518" y="70" font-size="16" fill="#232A2B" font-weight="600" font-family="Menlo, Consolas, monospace">thenRunAsync</text>
+      <path d="M248 57L248 76" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+      <path d="M424 57L424 76" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+    </g>
+    <g id="completablefuture-allof-join-normal">
+      <text x="18" y="103" font-size="15" fill="#526362" font-weight="600" text-anchor="start">任务</text>
+      <text x="18" y="144" font-size="16" fill="#232A2B" font-weight="600" text-anchor="start" font-family="Menlo, Consolas, monospace">allOf</text>
+      <rect x="94" y="81" width="154" height="32" rx="6" fill="#D9EFE5" stroke="none"/>
+      <text x="171" y="102.76" font-size="16" fill="#176653" font-weight="600">T1 成功</text>
+      <rect x="260" y="81" width="154" height="32" rx="6" fill="#D9EFE5" stroke="none"/>
+      <text x="337" y="102.76" font-size="16" fill="#176653" font-weight="600">T2 成功</text>
+      <rect x="94" y="121" width="154" height="34" rx="6" fill="#F9EDD4" stroke="none"/>
+      <text x="171" y="143.76" font-size="16" fill="#8A5010" font-weight="600" data-text-role="key">还在等待 T2</text>
+      <rect id="completablefuture-allof-join-join0" data-node="true" x="260" y="121" width="154" height="34" rx="6" fill="#E4EDF3" stroke="none"/>
+      <text x="337" y="143.76" font-size="16" fill="#315570" font-weight="600">正常完成</text>
+      <rect id="completablefuture-allof-join-t30" data-node="true" x="447" y="121" width="141" height="34" rx="6" fill="#D9EFE5" stroke="none"/>
+      <text x="517.5" y="144.12" font-size="17" fill="#176653" font-weight="600" data-text-role="key">调度 T3</text>
+      <path d="M414 138L447 138" stroke="#176653" stroke-width="1.65" fill="none" marker-end="url(#completablefuture-allof-join-tip-176653)" data-from="completablefuture-allof-join-join0" data-to="completablefuture-allof-join-t30"/>
+      <path d="M18 167L588 167" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+    </g>
+    <g id="completablefuture-allof-join-exceptional">
+      <text x="18" y="202" font-size="15" fill="#526362" font-weight="600" text-anchor="start">任务</text>
+      <text x="18" y="243" font-size="16" fill="#232A2B" font-weight="600" text-anchor="start" font-family="Menlo, Consolas, monospace">allOf</text>
+      <rect x="94" y="180" width="154" height="32" rx="6" fill="#F7E1D9" stroke="none"/>
+      <text x="171" y="201.76" font-size="16" fill="#A34232" font-weight="600">T1 失败</text>
+      <rect x="260" y="180" width="154" height="32" rx="6" fill="#D9EFE5" stroke="none"/>
+      <text x="337" y="201.76" font-size="16" fill="#176653" font-weight="600">T2 成功</text>
+      <rect x="94" y="220" width="154" height="34" rx="6" fill="#F9EDD4" stroke="none"/>
+      <text x="171" y="242.76" font-size="16" fill="#8A5010" font-weight="600" data-text-role="key">还在等待 T2</text>
+      <rect id="completablefuture-allof-join-join1" data-node="true" x="260" y="220" width="154" height="34" rx="6" fill="#F7E1D9" stroke="none"/>
+      <text x="337" y="242.76" font-size="16" fill="#A34232" font-weight="600">异常完成</text>
+      <rect id="completablefuture-allof-join-t31" data-node="true" x="447" y="220" width="141" height="34" rx="6" fill="#F7E1D9" stroke="none"/>
+      <text x="517.5" y="243.12" font-size="17" fill="#A34232" font-weight="600" data-text-role="key">跳过 T3</text>
+      <path d="M414 237L447 237" stroke="#A34232" stroke-width="1.65" fill="none" marker-end="url(#completablefuture-allof-join-tip-A34232)" data-from="completablefuture-allof-join-join1" data-to="completablefuture-allof-join-t31"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="610" height="266" viewBox="0 0 610 266" lang="zh-CN" role="img" aria-labelledby="innodb-snapshot-locking-read-title innodb-snapshot-locking-read-desc">
+  <title id="innodb-snapshot-locking-read-title">事务 B 提交后，事务 A 读到哪个值？</title>
+  <desc id="innodb-snapshot-locking-read-desc">在 InnoDB 默认的可重复读隔离级别下，事务 A 首次快照读得到 10。B 将值改为 20 并提交，A 自己未写入，随后快照读仍得到 10，SELECT FOR UPDATE 读到 20。</desc>
+  <defs><marker id="innodb-snapshot-locking-read-tip-315570" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#315570"/></marker></defs>
+  <defs><marker id="innodb-snapshot-locking-read-tip-176653" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#176653"/></marker></defs>
+  <rect width="610" height="266" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="innodb-snapshot-locking-read-conditions">
+      <text x="18" y="29" font-size="17" fill="#232A2B" font-weight="600" text-anchor="start">InnoDB · 可重复读（RR）</text>
+      <text x="592" y="29" font-size="15" fill="#526362" text-anchor="end">同一条记录，事务 A 未写入</text>
+      <path d="M18 44L592 44" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+    </g>
+    <g id="innodb-snapshot-locking-read-time">
+      <text x="136" y="72" font-size="15" fill="#526362" font-weight="600">建立快照</text>
+      <path d="M136 86L136 243" stroke="#B5C2C0" stroke-width="1.15" fill="none" stroke-dasharray="3 5"/>
+      <text x="264" y="72" font-size="15" fill="#526362" font-weight="600">B 提交更新</text>
+      <path d="M264 86L264 243" stroke="#B5C2C0" stroke-width="1.15" fill="none" stroke-dasharray="3 5"/>
+      <text x="390" y="72" font-size="15" fill="#526362" font-weight="600">再读快照</text>
+      <path d="M390 86L390 243" stroke="#B5C2C0" stroke-width="1.15" fill="none" stroke-dasharray="3 5"/>
+      <text x="526" y="72" font-size="15" fill="#526362" font-weight="600">加锁读</text>
+      <path d="M526 86L526 243" stroke="#B5C2C0" stroke-width="1.15" fill="none" stroke-dasharray="3 5"/>
+      <path d="M84 86L591 86" stroke="#315570" stroke-width="1.6" fill="none" marker-end="url(#innodb-snapshot-locking-read-tip-315570)"/>
+      <circle cx="136" cy="86" r="4" fill="#315570" stroke="none" stroke-width="1"/>
+      <circle cx="264" cy="86" r="4" fill="#315570" stroke="none" stroke-width="1"/>
+      <circle cx="390" cy="86" r="4" fill="#315570" stroke="none" stroke-width="1"/>
+      <circle cx="526" cy="86" r="4" fill="#315570" stroke="none" stroke-width="1"/>
+    </g>
+    <g id="innodb-snapshot-locking-read-a-reads">
+      <text x="18" y="135" font-size="16" fill="#232A2B" font-weight="600" text-anchor="start">事务 A</text>
+      <rect x="84" y="103" width="104" height="63" rx="7" fill="#E4EDF3" stroke="none"/>
+      <text x="136" y="126" font-size="16" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">SELECT</text>
+      <text x="136" y="153" font-size="19" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">10</text>
+      <rect x="338" y="103" width="104" height="63" rx="7" fill="#E4EDF3" stroke="none"/>
+      <text x="390" y="126" font-size="16" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">SELECT</text>
+      <text x="390" y="153" font-size="19" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">10</text>
+      <rect x="461" y="103" width="130" height="63" rx="7" fill="#D9EFE5" stroke="none"/>
+      <text x="526" y="126" font-size="16" fill="#176653" font-weight="600" font-family="Menlo, Consolas, monospace">FOR UPDATE</text>
+      <text x="526" y="153" font-size="19" fill="#176653" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">20</text>
+      <path d="M188 135L338 135" stroke="#315570" stroke-width="1.5" fill="none" stroke-dasharray="5 4" marker-end="url(#innodb-snapshot-locking-read-tip-315570)"/>
+      <rect x="208" y="118" width="110" height="30" rx="1" fill="#FAF9F6" stroke="none"/>
+      <text x="263" y="139" font-size="15" fill="#315570">复用同一快照</text>
+    </g>
+    <g id="innodb-snapshot-locking-read-b-writes">
+      <text x="18" y="222" font-size="16" fill="#232A2B" font-weight="600" text-anchor="start">事务 B</text>
+      <rect x="194" y="185" width="140" height="62" rx="7" fill="#F9EDD4" stroke="none"/>
+      <text x="264" y="207" font-size="16" fill="#8A5010" font-weight="600" font-family="Menlo, Consolas, monospace">UPDATE</text>
+      <text x="264" y="232" font-size="18" fill="#8A5010" font-weight="600">10 → 20</text>
+      <path d="M334 216L526 216" stroke="#176653" stroke-width="1.9" fill="none"/>
+      <path d="M526 216L526 166" stroke="#176653" stroke-width="1.9" fill="none" marker-end="url(#innodb-snapshot-locking-read-tip-176653)"/>
+      <text x="458" y="205" font-size="15" fill="#176653" font-weight="600">已提交的新值</text>
+    </g>
+  </g>
+</svg>

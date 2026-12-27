@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="310" viewBox="0 0 580 310" lang="zh-CN" role="img" aria-labelledby="access-refresh-token-routing-title access-refresh-token-routing-desc">
+  <title id="access-refresh-token-routing-title">访问令牌过期后，客户端把刷新令牌交给谁？</title>
+  <desc id="access-refresh-token-routing-desc">示例中，资源服务拒绝过期的访问令牌。客户端把有效的刷新令牌发到授权服务的令牌端点，换到新的访问令牌后，再用它重试资源请求。</desc>
+  <defs><marker id="access-refresh-token-routing-tip-315570" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#315570"/></marker></defs>
+  <defs><marker id="access-refresh-token-routing-tip-526362" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#526362"/></marker></defs>
+  <rect width="580" height="310" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="access-refresh-token-routing-conditions">
+      <text x="18" y="29" font-size="17" fill="#232A2B" font-weight="600" text-anchor="start">OAuth 2.0 · 刷新令牌</text>
+      <text x="562" y="29" font-size="15" fill="#526362" text-anchor="end">访问令牌过期后重试</text>
+      <path d="M18 44L562 44" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+    </g>
+    <g id="access-refresh-token-routing-actors">
+      <rect x="18" y="57" width="112" height="36" rx="7" fill="#E4EDF3" stroke="none"/>
+      <text x="74" y="81.035" font-size="17" fill="#315570" font-weight="600" data-text-role="key">资源服务</text>
+      <path d="M74 94L74 293" stroke="#B5C2C0" stroke-width="1.25" fill="none" stroke-dasharray="4 5"/>
+      <rect x="234" y="57" width="112" height="36" rx="7" fill="#EBEDE9" stroke="none"/>
+      <text x="290" y="81.035" font-size="17" fill="#232A2B" font-weight="600" data-text-role="key">客户端</text>
+      <path d="M290 94L290 293" stroke="#B5C2C0" stroke-width="1.25" fill="none" stroke-dasharray="4 5"/>
+      <rect x="450" y="57" width="112" height="36" rx="7" fill="#D9EFE5" stroke="none"/>
+      <text x="506" y="81.035" font-size="17" fill="#176653" font-weight="600" data-text-role="key">授权服务</text>
+      <path d="M506 94L506 293" stroke="#B5C2C0" stroke-width="1.25" fill="none" stroke-dasharray="4 5"/>
+    </g>
+    <g id="access-refresh-token-routing-message-1">
+      <path d="M290 122L74 122" stroke="#315570" stroke-width="1.8" fill="none" marker-end="url(#access-refresh-token-routing-tip-315570)"/>
+      <text x="182" y="114" font-size="16" fill="#315570" font-weight="600">携带原访问令牌</text>
+      <circle cx="290" cy="122" r="2.4" fill="#315570" stroke="none" stroke-width="1"/>
+    </g>
+    <g id="access-refresh-token-routing-message-2">
+      <path d="M74 154L290 154" stroke="#526362" stroke-width="1.8" fill="none" stroke-dasharray="5 4" marker-end="url(#access-refresh-token-routing-tip-526362)"/>
+      <text x="182" y="146" font-size="16" fill="#A34232" font-weight="600">401 · 访问令牌过期</text>
+      <circle cx="74" cy="154" r="2.4" fill="#526362" stroke="none" stroke-width="1"/>
+    </g>
+    <g id="access-refresh-token-routing-message-3">
+      <path d="M290 188L506 188" stroke="#315570" stroke-width="1.8" fill="none" marker-end="url(#access-refresh-token-routing-tip-315570)"/>
+      <text x="398" y="180" font-size="16" fill="#176653" font-weight="600" data-text-role="key">刷新令牌发往令牌端点</text>
+      <circle cx="290" cy="188" r="2.4" fill="#315570" stroke="none" stroke-width="1"/>
+    </g>
+    <g id="access-refresh-token-routing-message-4">
+      <path d="M506 220L290 220" stroke="#526362" stroke-width="1.8" fill="none" stroke-dasharray="5 4" marker-end="url(#access-refresh-token-routing-tip-526362)"/>
+      <text x="398" y="212" font-size="16" fill="#176653" font-weight="600">签发新访问令牌</text>
+      <circle cx="506" cy="220" r="2.4" fill="#526362" stroke="none" stroke-width="1"/>
+    </g>
+    <g id="access-refresh-token-routing-message-5">
+      <path d="M290 254L74 254" stroke="#315570" stroke-width="1.8" fill="none" marker-end="url(#access-refresh-token-routing-tip-315570)"/>
+      <text x="182" y="246" font-size="16" fill="#315570" font-weight="600" data-text-role="key">携带新访问令牌重试</text>
+      <circle cx="290" cy="254" r="2.4" fill="#315570" stroke="none" stroke-width="1"/>
+    </g>
+    <g id="access-refresh-token-routing-message-6">
+      <path d="M74 286L290 286" stroke="#526362" stroke-width="1.8" fill="none" stroke-dasharray="5 4" marker-end="url(#access-refresh-token-routing-tip-526362)"/>
+      <text x="182" y="278" font-size="16" fill="#176653" font-weight="600">200 · 返回资源</text>
+      <circle cx="74" cy="286" r="2.4" fill="#526362" stroke="none" stroke-width="1"/>
+    </g>
+  </g>
+</svg>

@@ -422,9 +422,9 @@ public V get(Object key) {
 
 ### 1. 存储结构
 
-![Java8 ConcurrentHashMap 存储结构（图片来自 javadoop）](https://oss.javaguide.cn/github/javaguide/java/collection/java8_concurrenthashmap.png)
+![未扩容时，空桶用 CAS 安装首节点，非空桶锁住桶头并复核，再更新链表或由 TreeBin 操作红黑树](https://oss.javaguide.cn/github/javaguide/java/collection/concurrent-map-write-bins.svg)
 
-可以发现 Java8 的 ConcurrentHashMap 相对于 Java7 来说变化比较大，不再是之前的 **Segment 数组 + HashEntry 数组 + 链表**，而是 **Node 数组 + 链表 / 红黑树**。当冲突链表达到一定长度时，链表会转换成红黑树。
+JDK 8 的 `ConcurrentHashMap` 用 `Node` 数组组织各个桶，非空桶可以用链表或红黑树存放节点。插入新键时，如果桶内已有至少 8 个链表节点，就会尝试树化。此时若数组长度小于 64，优先尝试扩容。
 
 ### 2. 初始化 initTable
 

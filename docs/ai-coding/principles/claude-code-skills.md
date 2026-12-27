@@ -83,7 +83,7 @@ Plugin 负责分发。一个 Plugin 可以带 Skills、Agents、Hooks 和 MCP Se
 
 如果项目里同时有 `CLAUDE.md`、`AGENTS.md`、局部规则、SPEC 和 Skills，也可以按这个思路拆：常驻规则放在规则文件里，可复用流程交给 Skill，本次任务的验收标准放到 SPEC。
 
-![CLAUDE.md 与其他规则文件怎么分工](https://oss.javaguide.cn/github/javaguide/ai/coding/claudecode/claude-md-best-practices-rule-files-relationship.png)
+![AGENTS.md 存共用指令，CLAUDE.md 补充专用说明，.claude/rules/ 可按路径加载，SPEC.md 记录本次需求](https://oss.javaguide.cn/github/javaguide/ai/coding/claudecode/rule-file-roles-f82e7f2c9d.webp)
 
 适合变成 Skill 的内容，通常有几个特点：经常复用，有明确触发场景，步骤比较固定，内容比较长，不适合常驻上下文，最好还能配 supporting files 或脚本（例如 `scripts/`、`references/`、`templates/`）。
 

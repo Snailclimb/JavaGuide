@@ -414,6 +414,8 @@ final Node<K,V> getNode(int hash, Object key) {
 
 进行扩容时会遍历 hash 表中的元素，并利用节点已有的 hash 值和旧容量判断节点在新数组中的位置，是非常耗时的。在编写程序中，要尽量避免 resize。resize 方法实际上将 table 初始化和 table 扩容进行了整合，底层的行为都是给 table 赋值一个新的数组。
 
+![HashMap 从 8 个桶扩到 16 个桶，旧桶 4 中的两个节点按 hash 从右数第 4 位分到桶 4 和桶 12](./images/hashmap-source-code/hashmap-resize-split.svg)
+
 ```java
 final Node<K,V>[] resize() {
     Node<K,V>[] oldTab = table;

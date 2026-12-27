@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="556" height="232" viewBox="0 0 556 232" role="img" lang="zh-CN" aria-labelledby="hashmap-resize-split-title hashmap-resize-split-desc">
+  <title id="hashmap-resize-split-title">HashMap 从 8 个桶扩到 16 个桶，旧桶 4 中的节点去哪儿？</title>
+  <desc id="hashmap-resize-split-desc">JDK 8 中，HashMap 从 8 个桶扩到 16 个桶。两个节点的 hash 低三位均为 100，hash &amp; 8 分别为 0 和 8，因此新下标分别为 4 和 12。</desc>
+  <rect width="556" height="232" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="hashmap-resize-split-context">
+      <text x="18" y="31" font-size="17" text-anchor="start" font-weight="620" fill="#232A2B">HashMap 扩容 · JDK 8</text>
+      <text x="538" y="31" font-size="15" text-anchor="end" font-weight="470" fill="#535957">容量从 8 翻倍到 16</text>
+      <path d="M18 47H538" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+    </g>
+    <g id="hashmap-resize-split-columns">
+      <text x="49" y="75" font-size="15" text-anchor="middle" font-weight="510" fill="#535957">旧下标</text>
+      <text x="247" y="75" font-size="15" text-anchor="middle" font-weight="510" fill="#535957">hash 的低 8 位</text>
+      <text x="399" y="75" font-size="15" text-anchor="middle" font-weight="510" fill="#535957" font-family="Menlo, Consolas, monospace">hash &amp; 8</text>
+      <text x="503" y="75" font-size="15" text-anchor="middle" font-weight="510" fill="#535957">新下标</text>
+    </g>
+    <g id="hashmap-resize-split-old-bin">
+      <rect id="hashmap-resize-split-bin-four" data-node="true" x="19" y="104" width="60" height="70" rx="7" fill="#E3ECF2"/>
+      <text x="49" y="146" font-size="21" text-anchor="middle" font-weight="650" fill="#315570" font-family="Menlo, Consolas, monospace">4</text>
+      <path d="M79 139H98V108H114M98 139V170H114" stroke="#315570" stroke-width="1.7" fill="none"/>
+    </g>
+    <g id="hashmap-resize-split-bit-0">
+      <circle cx="129" cy="108" r="14" fill="#315570"/>
+      <text x="129" y="114" font-size="16" text-anchor="middle" font-weight="630" fill="#FFFEFA" font-family="Menlo, Consolas, monospace">A</text>
+      <rect data-node="false" x="155" y="89" width="192" height="38" rx="6" fill="#FFFEFA" stroke="#D8D9D1" stroke-width="1.2"/>
+      <rect data-node="false" x="252" y="90" width="22" height="36" rx="4" fill="#F8E8C8"/>
+      <rect data-node="false" x="275" y="90" width="71" height="36" rx="4" fill="#E3ECF2"/>
+      <text x="167" y="115" font-size="20" text-anchor="middle" font-weight="460" fill="#535957" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="191" y="115" font-size="20" text-anchor="middle" font-weight="460" fill="#535957" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="215" y="115" font-size="20" text-anchor="middle" font-weight="460" fill="#535957" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="239" y="115" font-size="20" text-anchor="middle" font-weight="460" fill="#535957" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="263" y="115" font-size="20" text-anchor="middle" font-weight="680" fill="#88500C" font-family="Menlo, Consolas, monospace" data-text-role="key">0</text>
+      <text x="287" y="115" font-size="20" text-anchor="middle" font-weight="680" fill="#315570" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="311" y="115" font-size="20" text-anchor="middle" font-weight="680" fill="#315570" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="335" y="115" font-size="20" text-anchor="middle" font-weight="680" fill="#315570" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="399" y="115" font-size="20" text-anchor="middle" font-weight="650" fill="#315570" font-family="Menlo, Consolas, monospace">0</text>
+      <path d="M426 108H460m-6 -4 6 4-6 4" stroke="#315570" stroke-width="1.9" fill="none" data-connector="true"/>
+      <rect id="hashmap-resize-split-new-4" data-node="true" x="469" y="88" width="68" height="40" rx="7" fill="#E3ECF2"/>
+      <text x="503" y="115" font-size="21" text-anchor="middle" font-weight="650" fill="#315570" font-family="Menlo, Consolas, monospace" data-text-role="key">4</text>
+    </g>
+    <g id="hashmap-resize-split-bit-1">
+      <circle cx="129" cy="170" r="14" fill="#196348"/>
+      <text x="129" y="176" font-size="16" text-anchor="middle" font-weight="630" fill="#FFFEFA" font-family="Menlo, Consolas, monospace">B</text>
+      <rect data-node="false" x="155" y="151" width="192" height="38" rx="6" fill="#FFFEFA" stroke="#D8D9D1" stroke-width="1.2"/>
+      <rect data-node="false" x="252" y="152" width="22" height="36" rx="4" fill="#F8E8C8"/>
+      <rect data-node="false" x="275" y="152" width="71" height="36" rx="4" fill="#E3ECF2"/>
+      <text x="167" y="177" font-size="20" text-anchor="middle" font-weight="460" fill="#535957" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="191" y="177" font-size="20" text-anchor="middle" font-weight="460" fill="#535957" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="215" y="177" font-size="20" text-anchor="middle" font-weight="460" fill="#535957" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="239" y="177" font-size="20" text-anchor="middle" font-weight="460" fill="#535957" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="263" y="177" font-size="20" text-anchor="middle" font-weight="680" fill="#88500C" font-family="Menlo, Consolas, monospace" data-text-role="key">1</text>
+      <text x="287" y="177" font-size="20" text-anchor="middle" font-weight="680" fill="#315570" font-family="Menlo, Consolas, monospace">1</text>
+      <text x="311" y="177" font-size="20" text-anchor="middle" font-weight="680" fill="#315570" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="335" y="177" font-size="20" text-anchor="middle" font-weight="680" fill="#315570" font-family="Menlo, Consolas, monospace">0</text>
+      <text x="399" y="177" font-size="20" text-anchor="middle" font-weight="650" fill="#196348" font-family="Menlo, Consolas, monospace">8</text>
+      <path d="M426 170H460m-6 -4 6 4-6 4" stroke="#196348" stroke-width="1.9" fill="none" data-connector="true"/>
+      <rect id="hashmap-resize-split-new-12" data-node="true" x="469" y="150" width="68" height="40" rx="7" fill="#DEF0E6"/>
+      <text x="503" y="177" font-size="21" text-anchor="middle" font-weight="650" fill="#196348" font-family="Menlo, Consolas, monospace" data-text-role="key">12</text>
+    </g>
+    <g id="hashmap-resize-split-mask">
+      <path d="M263 191V203H251" stroke="#88500C" stroke-width="1.5" fill="none"/>
+      <text x="244" y="210" font-size="15" text-anchor="end" font-weight="550" fill="#88500C">新增检查的第 4 位</text>
+      <path d="M311 191V203H322" stroke="#315570" stroke-width="1.5" fill="none"/>
+      <text x="330" y="210" font-size="15" text-anchor="start" font-weight="530" fill="#315570">低 3 位决定旧下标</text>
+    </g>
+  </g>
+</svg>

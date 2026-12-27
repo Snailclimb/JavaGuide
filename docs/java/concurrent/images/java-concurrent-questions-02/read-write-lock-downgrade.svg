@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="572" height="310" viewBox="0 0 572 310" role="img" lang="zh-CN" aria-labelledby="read-write-lock-downgrade-title read-write-lock-downgrade-desc">
+  <title id="read-write-lock-downgrade-title">ReentrantReadWriteLock 为什么能降级却不能直接升级？</title>
+  <desc id="read-write-lock-downgrade-desc">两个读者都保留读锁并阻塞请求写锁，写锁的独占条件始终不满足。另一例中 C 持有写锁时获取读锁，释放写锁后仍持有读锁。</desc>
+  <rect width="572" height="310" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="read-write-lock-downgrade-context">
+      <text x="18" y="30" text-anchor="start" font-size="17" font-weight="625" fill="#232A2B">ReentrantReadWriteLock</text>
+      <text x="554" y="30" text-anchor="end" font-size="15" font-weight="480" fill="#535957">两个独立示例，时间向右</text>
+      <path d="M18 46H554" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+    </g>
+    <g id="read-write-lock-downgrade-readers">
+      <text x="18" y="73" text-anchor="start" font-size="16" font-weight="620" fill="#A6351D">尝试直接升级</text>
+      <text x="554" y="73" text-anchor="end" font-size="15" font-weight="500" fill="#535957">双方都不释放读锁</text>
+      <text x="18" y="105" text-anchor="start" font-size="15" font-weight="560" fill="#232A2B">线程 A</text>
+      <rect id="read-write-lock-downgrade-reader-A" data-node="true" x="92" y="85" width="74" height="30" rx="6" fill="#E3ECF2"/>
+      <text x="129" y="105.25" text-anchor="middle" font-size="15" font-weight="530" fill="#315570">持读锁</text>
+      <rect id="read-write-lock-downgrade-wait-A" data-node="true" x="168" y="85" width="386" height="30" rx="6" fill="#F8E3DB"/>
+      <text x="361" y="105.6" text-anchor="middle" font-size="16" font-weight="600" fill="#A6351D" data-text-role="key">继续持读锁，阻塞等待写锁</text>
+      <text x="18" y="142" text-anchor="start" font-size="15" font-weight="560" fill="#232A2B">线程 B</text>
+      <rect id="read-write-lock-downgrade-reader-B" data-node="true" x="92" y="122" width="129" height="30" rx="6" fill="#E3ECF2"/>
+      <text x="156.5" y="142.25" text-anchor="middle" font-size="15" font-weight="530" fill="#315570">持读锁</text>
+      <rect id="read-write-lock-downgrade-wait-B" data-node="true" x="223" y="122" width="331" height="30" rx="6" fill="#F8E3DB"/>
+      <text x="388.5" y="142.6" text-anchor="middle" font-size="16" font-weight="600" fill="#A6351D" data-text-role="key">继续持读锁，阻塞等待写锁</text>
+      <path d="M18 166H554" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+    </g>
+    <g id="read-write-lock-downgrade-writer">
+      <text x="18" y="192" text-anchor="start" font-size="16" font-weight="620" fill="#176648">写锁降级</text>
+      <text x="554" y="192" text-anchor="end" font-size="15" font-weight="500" fill="#535957">同一个线程 C</text>
+      <text x="252" y="218" text-anchor="middle" font-size="15" font-weight="565" fill="#176648">先获得读锁</text>
+      <text x="392" y="218" text-anchor="middle" font-size="15" font-weight="565" fill="#315570">再释放写锁</text>
+      <path d="M252 225V265M392 225V298" stroke="#9CB0AC" stroke-width="1.25" fill="none" stroke-dasharray="4 5"/>
+      <text x="18" y="251" text-anchor="start" font-size="15" font-weight="560" fill="#232A2B">C 的写锁</text>
+      <text x="18" y="288" text-anchor="start" font-size="15" font-weight="560" fill="#232A2B">C 的读锁</text>
+      <rect id="read-write-lock-downgrade-write-lock" data-node="true" x="92" y="230" width="300" height="31" rx="6" fill="#E3ECF2"/>
+      <text x="242" y="251.1" text-anchor="middle" font-size="16" font-weight="530" fill="#315570">持写锁</text>
+      <rect id="read-write-lock-downgrade-both" data-node="true" x="252" y="267" width="140" height="31" rx="6" fill="#F6E8CF"/>
+      <text x="322" y="287.75" text-anchor="middle" font-size="15" font-weight="530" fill="#8A4C0D">同时持有两锁</text>
+      <rect id="read-write-lock-downgrade-read-only" data-node="true" x="394" y="267" width="160" height="31" rx="6" fill="#DDEFE5"/>
+      <text x="474" y="288.45" text-anchor="middle" font-size="17" font-weight="600" fill="#176648" data-text-role="key">只持读锁</text>
+    </g>
+  </g>
+</svg>

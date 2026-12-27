@@ -332,9 +332,22 @@ struct sdshdr {
 
 ### 使用 Redis 实现一个排行榜怎么做？
 
-Redis 中有一个叫做 `Sorted Set`（有序集合）的数据类型经常被用在各种排行榜的场景，比如直播间送礼物的排行榜、朋友圈的微信步数排行榜、王者荣耀中的段位排行榜、话题热度排行榜等等。
+假设要做一个游戏周榜，页面上展示积分最高的 10 名玩家，登录用户还能看到自己的名次。可以用一个 `Sorted Set`（有序集合）保存这一周的积分，成员用玩家 ID，分数用累计积分。每周换一个 key，就能把不同周的成绩分开。
 
-相关的一些 Redis 命令：`ZRANGE`（从小到大排序）、`ZREVRANGE`（从大到小排序）、`ZREVRANK`（指定元素排名）。
+用 Redis 6.2 及以上版本试一下，假设刚开始榜单是空的。
+
+```text
+ZADD game:week:2026-01 80 u1 95 u2 90 u3
+ZINCRBY game:week:2026-01 20 u1
+ZRANGE game:week:2026-01 0 9 REV WITHSCORES
+ZREVRANK game:week:2026-01 u3
+```
+
+第一条命令录入三名玩家的分数，第二条给 u1 加 20 分。此时按分数从高到低查询，结果依次是 u1（100 分）、u2（95 分）、u3（90 分）。最后一条命令返回 `2`，排名从 0 开始，所以页面上显示第 3 名。没有参赛的用户会查不到名次，别把他当成第 1 名。
+
+**两个玩家同分怎么办？** 假设 u3 再拿 5 分。按 [`ZRANGE ... REV` 的规则](https://redis.io/docs/latest/commands/zrange/)，同分时按成员的逆字典序排列，u3 在 u2 前面。如果产品要求并列第 2，就要统计严格高于 95 分的人数，再加 1。这里执行 `ZCOUNT game:week:2026-01 (95 +inf` 得到 1，两人显示的名次都是 2。
+
+还要看积分数据怎么来的。如果每局结束后上报增加的分数，重试一次 `ZINCRBY` 就会多加一次分。可以按对局 ID 和玩家 ID 去重，把首次记录和加分放进同一次原子操作里。如果上游给的是最新总分，则可以用 `ZADD` 更新，并防止旧消息覆盖新成绩。
 
 ![](https://oss.javaguide.cn/github/javaguide/database/redis/2021060714195385.png)
 
@@ -527,12 +540,12 @@ Redis 通过 **IO 多路复用程序** 来监听来自客户端的大量连接�
 
 **Redis6.0 引入多线程主要是为了提高网络 IO 读写性能**，因为这个算是 Redis 中的一个性能瓶颈（Redis 的瓶颈主要受限于内存和网络）。
 
-虽然，Redis6.0 引入了多线程，但是 Redis 的多线程只是在网络数据的读写这类耗时操作上使用了，执行命令仍然是单线程顺序执行。因此，你也不需要担心线程安全问题。
+Redis 6 的 I/O 线程可以分担网络读写，普通命令仍由主线程串行执行。如果业务操作由多条命令组成，其他客户端的命令仍可能穿插执行。
 
-Redis6.0 的多线程默认是禁用的，只使用主线程。如需开启需要设置 IO 线程数 > 1，需要修改 redis 配置文件 `redis.conf`：
+Redis 6 默认只用主线程处理网络 I/O。要启用多线程，在 `redis.conf` 中将 `io-threads` 设为大于 1 的值。下面的 4 包括主线程。Redis 6 的示例配置建议，4 核机器可以先试 2 或 3 个线程，8 核机器可以先试 6 个。
 
 ```bash
-io-threads 4 #设置1的话只会开启主线程，官网建议4核的机器建议设置为2或3个线程，8核的建议设置为6个线程
+io-threads 4
 ```
 
 另外：
@@ -540,13 +553,15 @@ io-threads 4 #设置1的话只会开启主线程，官网建议4核的机器建�
 - io-threads 的个数一旦设置，不能通过 config 动态设置。
 - 当设置 ssl 后，io-threads 将不工作。
 
-开启多线程后，默认只会使用多线程进行 IO 写入 writes，即发送数据给客户端，如果需要开启多线程 IO 读取 reads，同样需要修改 redis 配置文件 `redis.conf`：
+启用多个 I/O 线程后，默认可以并行发送回复。`io-threads-do-reads` 默认为 `no`，如果还要并行读取请求，需要单独开启。
 
 ```bash
 io-threads-do-reads yes
 ```
 
-但是官网描述开启多线程读并不能有太大提升，因此一般情况下并不建议开启。
+![Redis 6 开启多线程网络 I/O 后可以并行写回复，并行读需另行开启，普通命令仍由主线程串行执行](https://oss.javaguide.cn/github/javaguide/database/redis/redis-io-threads-command-execution.webp)
+
+是否开启多线程读，可以结合实际负载压测，比较开启前后的吞吐量和延迟。
 
 相关阅读：
 
@@ -719,6 +734,10 @@ dynamic-hz yes
 
 1. **尽量避免 key 集中过期**：在设置键的过期时间时尽量随机一点。
 2. **开启 lazy free 机制**：修改 `redis.conf` 配置文件，将 `lazyfree-lazy-expire` 参数设置为 `yes`，即可开启 lazy free 机制。开启 lazy free 机制后，Redis 会在后台异步删除过期的 key，不会阻塞主线程的运行，从而降低对 Redis 性能的影响。
+
+以第一种做法为例，同一批写入的三个键原本都在第 10 秒过期。给它们的 TTL 分别加上 0、1、2 秒，就能把过期时间错开。
+
+![给同批键的 TTL 增加随机偏移，把原本集中的过期时间分散开](https://oss.javaguide.cn/projects/shared/cache-expiry-batch-jitter.webp)
 
 ### Redis 内存淘汰策略了解么？
 

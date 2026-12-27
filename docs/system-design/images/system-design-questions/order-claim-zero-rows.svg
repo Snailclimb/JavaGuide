@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="608" height="276" viewBox="0 0 608 276" lang="zh-CN" role="img" aria-labelledby="order-claim-zero-rows-title order-claim-zero-rows-desc">
+  <title id="order-claim-zero-rows-title">抢同一笔订单，两次更新都影响 0 行，如何判断归属？</title>
+  <desc id="order-claim-zero-rows-desc">订单 1001 仅在待接单时允许认领，接单后不可转派。甲提交成功后，乙等到行锁释放才继续，甲也因响应丢失而重试。两次更新都影响 0 行。在主库按订单号做当前读，得知接单人是甲。甲已成功，乙未抢到。</desc>
+  <defs><marker id="order-claim-zero-rows-tip-315570" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#315570"/></marker></defs>
+  <defs><marker id="order-claim-zero-rows-tip-526362" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#526362"/></marker></defs>
+  <rect width="608" height="276" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="order-claim-zero-rows-conditions">
+      <text x="18" y="29" font-size="17" fill="#232A2B" font-weight="600" text-anchor="start">抢单 · 订单 1001</text>
+      <text x="590" y="29" font-size="15" fill="#526362" text-anchor="end">仅限 WAITING，接单后不可转派</text>
+      <path d="M18 44L590 44" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+    </g>
+    <g id="order-claim-zero-rows-first-claim">
+      <rect x="18" y="62" width="168" height="42" rx="7" fill="#E4EDF3" stroke="none"/>
+      <text x="102" y="88.68" font-size="16" fill="#315570" font-weight="600">甲持锁，更新 1 行</text>
+      <path d="M189 83L218 83" stroke="#315570" stroke-width="1.8" fill="none" marker-end="url(#order-claim-zero-rows-tip-315570)"/>
+      <rect x="222" y="62" width="188" height="42" rx="7" fill="#D9EFE5" stroke="none"/>
+      <text x="316" y="88.68" font-size="16" fill="#176653" font-weight="600">甲提交，订单归甲</text>
+      <path d="M414 83L443 83" stroke="#526362" stroke-width="1.8" fill="none" stroke-dasharray="4 4" marker-end="url(#order-claim-zero-rows-tip-526362)"/>
+      <rect x="446" y="62" width="144" height="42" rx="7" fill="#F7E1D9" stroke="none"/>
+      <text x="518" y="88.68" font-size="16" fill="#A34232" font-weight="600">甲未收到响应</text>
+    </g>
+    <g id="order-claim-zero-rows-comparison">
+      <path d="M18 122L590 122" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+      <text x="106" y="148" font-size="15" fill="#526362" font-weight="600">请求</text>
+      <text x="258" y="148" font-size="15" fill="#526362" font-weight="600">影响行数</text>
+      <text x="390" y="148" font-size="15" fill="#526362" font-weight="600">主库当前读</text>
+      <text x="537" y="148" font-size="15" fill="#526362" font-weight="600">返回结果</text>
+    </g>
+    <g id="order-claim-zero-rows-rider-b">
+      <text x="18" y="188" font-size="16" fill="#232A2B" font-weight="600" text-anchor="start">乙拿到锁，条件不符</text>
+      <rect x="216" y="163" width="84" height="38" rx="7" fill="#F9EDD4" stroke="none"/>
+      <text x="258" y="188.39" font-size="18" fill="#8A5010" font-weight="600" data-text-role="key">0 行</text>
+      <rect x="318" y="163" width="144" height="38" rx="7" fill="#E4EDF3" stroke="none"/>
+      <text x="390" y="187.68" font-size="16" fill="#315570" font-weight="600">接单人是甲</text>
+      <rect x="484" y="163" width="106" height="38" rx="7" fill="#F7E1D9" stroke="none"/>
+      <text x="537" y="188.39" font-size="18" fill="#A34232" font-weight="600" data-text-role="key">未抢到</text>
+    </g>
+    <g id="order-claim-zero-rows-rider-a">
+      <text x="18" y="237" font-size="16" fill="#232A2B" font-weight="600" text-anchor="start">甲没收到响应，重试</text>
+      <rect x="216" y="212" width="84" height="38" rx="7" fill="#F9EDD4" stroke="none"/>
+      <text x="258" y="237.39" font-size="18" fill="#8A5010" font-weight="600" data-text-role="key">0 行</text>
+      <rect x="318" y="212" width="144" height="38" rx="7" fill="#E4EDF3" stroke="none"/>
+      <text x="390" y="236.68" font-size="16" fill="#315570" font-weight="600">接单人是甲</text>
+      <rect x="484" y="212" width="106" height="38" rx="7" fill="#D9EFE5" stroke="none"/>
+      <text x="537" y="237.39" font-size="18" fill="#176653" font-weight="600" data-text-role="key">已抢到</text>
+    </g>
+  </g>
+</svg>

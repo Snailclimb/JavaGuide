@@ -75,9 +75,9 @@ SSO 英文全称 Single Sign On，单点登录。SSO 是在多个应用系统中
 
 ### 用户登录/登录校验
 
-**登录时序图**
+**登录时序图（原转载方案，使用父域 Cookie）**
 
-![SSO系统设计-登录时序图](https://oss.javaguide.cn/github/javaguide/system-design/security/sso/sso-login-sequence.png-kbrb.png)
+![旧方案由认证中心设置父域 Cookie，浏览器访问匹配子域时带上同一标识](./images/sso-intro/parent-cookie-login.svg)
 
 上图展示的是通过父域 Cookie 在多个子域间共享 AuthToken 的做法。新系统不建议把认证 Cookie 的 `Domain` 设置为 `.test.com`：这样会把同一凭据发送给所有匹配的子域，任一薄弱、废弃或被接管的子域都可能扩大攻击面。
 
@@ -85,7 +85,7 @@ SSO 英文全称 Single Sign On，单点登录。SSO 是在多个应用系统中
 
 **登录信息获取/登录状态校验**
 
-![SSO系统设计-登录信息获取/登录状态校验](https://oss.javaguide.cn/github/javaguide/system-design/security/sso/sso-logincheck-sequence.png-kbrb.png)
+![业务站用 AuthToken 查询中心会话，有效时识别用户，失效时引导重新登录](./images/sso-intro/parent-cookie-check.svg)
 
 ### 用户登出
 
@@ -95,9 +95,9 @@ SSO 登出不只是删除一个 Cookie：
 2. SSO 站点清除自己的会话 Cookie。
 3. 根据协议和业务风险，通过前通道或后通道通知各业务站点清理本地会话，并处理通知失败、站点离线等情况。
 
-**登出时序图**
+**登出时序图（原转载方案，使用父域 Cookie）**
 
-![SSO系统设计-用户登出](https://oss.javaguide.cn/github/javaguide/system-design/security/sso/sso-logout-sequence.png-kbrb.png)
+![旧方案先撤销中心会话，再让浏览器删除作用域一致的父域 Cookie](./images/sso-intro/parent-cookie-logout.svg)
 
 ### 跨域登录、登出
 
@@ -106,22 +106,22 @@ SSO 登出不只是删除一个 Cookie：
 解决跨域的核心思路就是：
 
 - 登录完成后，SSO 服务只向预先登记并严格匹配的回调地址返回一次性、短时有效的授权码。业务站点后端使用该授权码换取认证结果，并建立自己的会话，不在多个域之间复制同一个长期 Bearer Token。
-- 授权请求需要校验 `state`；使用 OpenID Connect 时还要校验 Issuer、Audience 和签名，并在使用 `nonce` 时核对其值。公共客户端使用 Authorization Code Flow 时还应使用 PKCE。
+- 业务站点在发起授权请求时生成并保存 `state`，在回调时核对返回的 `state`。使用 OpenID Connect 时还要校验 ID Token 的签名、签发者、受众和有效期。如果请求中包含 `nonce`，还要核对其值。公共客户端应使用 PKCE。图中的业务站后端也采用了这一机制，在授权请求中携带挑战值，换取令牌时提交对应的验证值。
 - 跨站登出使用协议定义的前通道或后通道通知，并允许业务站点在通知失败时通过会话过期、令牌撤销和重新校验收敛状态。
 
-**跨域登录（主域名已登录）**
+**跨域登录（认证中心已有会话）**
 
-![SSO系统设计-跨域登录（主域名已登录）](https://oss.javaguide.cn/github/javaguide/system-design/security/sso/sso-crossdomain-login-loggedin-sequence.png-kbrb.png)
+![认证中心复用已有会话，业务站后端用授权码换取令牌并建立本站会话](./images/sso-intro/oidc-existing-session.svg)
 
-**跨域登录（主域名未登录）**
+**跨域登录（认证中心尚无会话）**
 
-![SSO系统设计-跨域登录（主域名未登录）](https://oss.javaguide.cn/github/javaguide/system-design/security/sso/sso-crossdomain-login-unlogin-sequence.png-kbrb.png)
+![首次在认证中心登录后，浏览器带授权码回到业务站，由后端换取令牌](./images/sso-intro/oidc-first-login.svg)
 
 **跨域登出**
 
-![SSO系统设计-跨域登出](https://oss.javaguide.cn/github/javaguide/system-design/security/sso/sso-crossdomain-logout-sequence.png-kbrb.png)
+![认证中心终止会话并向业务站发送后通道登出通知，业务站验证后撤销本地会话](./images/sso-intro/oidc-backchannel-logout.svg)
 
-上面的时序图来自原转载方案，主要用于帮助理解登录跳转和通知关系，其中直接传递 AuthToken、共享父域 Cookie 等细节不应作为新系统的实现依据。新系统应以所选 OpenID Connect/OAuth 协议的当前安全规范为准。
+跨域登录图采用 [OpenID Connect 授权码流程](https://openid.net/specs/openid-connect-core-1_0.html#CodeFlowAuth)，登出图以[后通道通知](https://openid.net/specs/openid-connect-backchannel-1_0.html)为例。认证中心撤销会话后，各业务站点仍需分别清理自己的本地会话。
 
 ## 说明
 

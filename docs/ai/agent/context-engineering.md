@@ -94,7 +94,7 @@ JSON Schema 用于描述字段和结构，Function Calling 还需要提供工具
 
 ## 上下文为什么会失效？
 
-![上下文为什么会失效](https://oss.javaguide.cn/github/javaguide/ai/context-engineering/why-does-the-following-content-fail.png)
+![订单导出时，旧对话容易淹没禁止跨租户的要求，精简上下文后更容易核对租户](https://oss.javaguide.cn/github/javaguide/ai/coding/shared/context-focus-4f10af1ebb.webp)
 
 模型支持长上下文，表示它能接收相应长度的输入，不能由此推出它在这个长度下仍能准确完成所有任务。
 

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="582" height="295" viewBox="0 0 582 295" role="img" lang="zh-CN" aria-labelledby="auto-configuration-candidates-title auto-configuration-candidates-desc">
+  <title id="auto-configuration-candidates-title">Spring Boot 从哪个文件获取自动配置候选类？</title>
+  <desc id="auto-configuration-candidates-desc">Spring Boot 2.1.x 通过 spring.factories 加载候选自动配置类，2.7 兼容两种注册方式，3.x 使用 AutoConfiguration.imports。候选类还要经过排除和条件筛选。</desc>
+  <rect width="582" height="295" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="auto-configuration-candidates-header">
+      <text x="20" y="32" text-anchor="start" font-size="18" font-weight="640" fill="#232A2B">Spring Boot · 自动配置候选类</text>
+      <path d="M20 48H562" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="auto-configuration-candidates-selector">
+      <text x="291" y="76" text-anchor="middle" font-size="17" font-weight="620" fill="#315570">AutoConfigurationImportSelector</text>
+      <text x="291" y="100" text-anchor="middle" font-size="15" font-weight="500" fill="#232A2B">getAutoConfigurationEntry()  →  getCandidateConfigurations()</text>
+    </g>
+    <g id="auto-configuration-candidates-files">
+      <path id="auto-configuration-candidates-line-1" data-connector="true" d="M153 109V124" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M153 124m-5 -6 5 6 5 -6" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <rect data-node="false" x="20" y="128" width="267" height="88" rx="7" fill="#E3ECF2"/>
+      <text x="153" y="151" text-anchor="middle" font-size="15" font-weight="580" fill="#535957">2.1.x 示例</text>
+      <text x="153" y="176" text-anchor="middle" font-size="16" font-weight="550" fill="#232A2B">SpringFactoriesLoader</text>
+      <text x="153" y="200" text-anchor="middle" font-size="17" font-weight="630" fill="#315570" data-text-role="key">spring.factories</text>
+      <path id="auto-configuration-candidates-line-2" data-connector="true" d="M428 109V124" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M428 124m-5 -6 5 6 5 -6" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <rect data-node="false" x="295" y="128" width="267" height="88" rx="7" fill="#DEF0E6"/>
+      <text x="428" y="151" text-anchor="middle" font-size="15" font-weight="580" fill="#535957">3.x 示例</text>
+      <text x="428" y="176" text-anchor="middle" font-size="16" font-weight="550" fill="#232A2B">ImportCandidates</text>
+      <text x="428" y="200" text-anchor="middle" font-size="17" font-weight="630" fill="#196348" data-text-role="key">AutoConfiguration.imports</text>
+    </g>
+    <g id="auto-configuration-candidates-conditions">
+      <text x="291" y="242" text-anchor="middle" font-size="15" font-weight="500" fill="#535957">2.7 同时兼容两种注册方式</text>
+      <path d="M20 256H562" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="291" y="282" text-anchor="middle" font-size="16" font-weight="550" fill="#232A2B">收集候选类后，还要处理排除项并判断配置条件。</text>
+    </g>
+  </g>
+  </svg>

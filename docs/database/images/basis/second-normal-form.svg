@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="592" height="314" viewBox="0 0 592 314" lang="zh-CN" role="img" aria-labelledby="second-normal-form-title second-normal-form-desc">
+  <title id="second-normal-form-title">为什么需要单独保存供货关系？</title>
+  <desc id="second-normal-form-desc">假设商品统一定价，联合主键为供应商 ID 和商品 ID。拆表后，两家供应商与商品 1 的两条供货关系都保留。</desc>
+  <rect width="592" height="314" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="second-normal-form-heading">
+      <text x="20" y="32" font-size="18" font-weight="650" fill="#232A2B" text-anchor="start">供货明细 · 按依赖拆成三张表</text>
+      <text x="572" y="31" font-size="15" font-weight="500" fill="#535957" text-anchor="end">假设同一商品统一定价</text>
+      <path d="M20 48H572" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="second-normal-form-part-dependencies">
+      <rect x="20" y="59" width="552" height="87" rx="7" fill="#FFFEFA" stroke="#D8D9D1" stroke-width="1"/>
+      <rect x="20" y="59" width="552" height="29" rx="5" fill="#EEEDE7"/>
+      <path d="M21 117h550" fill="none" stroke="#D8D9D1" stroke-width="1"/>
+      <text x="69.0" y="78.5" font-size="15" font-weight="615" fill="#535957" text-anchor="middle">供应商 ID</text>
+      <text x="69.0" y="107.5" font-size="16" font-weight="520" fill="#232A2B" text-anchor="middle">1</text>
+      <text x="69.0" y="136.5" font-size="16" font-weight="520" fill="#232A2B" text-anchor="middle">2</text>
+      <text x="160.0" y="78.5" font-size="15" font-weight="615" fill="#535957" text-anchor="middle">商品 ID</text>
+      <text x="160.0" y="107.5" font-size="16" font-weight="520" fill="#232A2B" text-anchor="middle">1</text>
+      <text x="160.0" y="136.5" font-size="16" font-weight="520" fill="#232A2B" text-anchor="middle">1</text>
+      <text x="244.0" y="78.5" font-size="15" font-weight="615" fill="#535957" text-anchor="middle">供应商</text>
+      <text x="244.0" y="107.5" font-size="16" font-weight="520" fill="#232A2B" text-anchor="middle">一厂</text>
+      <text x="244.0" y="136.5" font-size="16" font-weight="520" fill="#232A2B" text-anchor="middle">二厂</text>
+      <text x="329.0" y="78.5" font-size="15" font-weight="615" fill="#535957" text-anchor="middle">商品</text>
+      <text x="329.0" y="107.5" font-size="16" font-weight="520" fill="#232A2B" text-anchor="middle">可乐</text>
+      <text x="329.0" y="136.5" font-size="16" font-weight="520" fill="#232A2B" text-anchor="middle">可乐</text>
+      <text x="419.5" y="78.5" font-size="15" font-weight="615" fill="#535957" text-anchor="middle">电话</text>
+      <text x="419.5" y="107.5" font-size="16" font-weight="520" fill="#232A2B" text-anchor="middle">8888</text>
+      <text x="419.5" y="136.5" font-size="16" font-weight="520" fill="#232A2B" text-anchor="middle">6666</text>
+      <text x="519.5" y="78.5" font-size="15" font-weight="615" fill="#535957" text-anchor="middle">单价（元）</text>
+      <text x="519.5" y="107.5" font-size="16" font-weight="520" fill="#232A2B" text-anchor="middle">3.00</text>
+      <text x="519.5" y="136.5" font-size="16" font-weight="520" fill="#232A2B" text-anchor="middle">3.00</text>
+    </g>
+    <g id="second-normal-form-suppliers">
+      <text x="20" y="178" font-size="15" font-weight="590" fill="#315570" text-anchor="start">供应商 ID 决定名称和电话</text>
+      <rect x="20" y="191" width="180" height="99" rx="7" fill="#FFFEFA" stroke="#D8D9D1" stroke-width="1"/>
+      <rect x="20" y="191" width="180" height="33" rx="5" fill="#E3ECF2"/>
+      <path d="M21 257h178" fill="none" stroke="#D8D9D1" stroke-width="1"/>
+      <text x="46.0" y="212.5" font-size="15" font-weight="615" fill="#315570" text-anchor="middle">ID</text>
+      <text x="46.0" y="245.5" font-size="16" font-weight="520" fill="#232A2B" text-anchor="middle">1</text>
+      <text x="46.0" y="278.5" font-size="16" font-weight="520" fill="#232A2B" text-anchor="middle">2</text>
+      <text x="100.0" y="212.5" font-size="15" font-weight="615" fill="#315570" text-anchor="middle">名称</text>
+      <text x="100.0" y="245.5" font-size="16" font-weight="520" fill="#232A2B" text-anchor="middle">一厂</text>
+      <text x="100.0" y="278.5" font-size="16" font-weight="520" fill="#232A2B" text-anchor="middle">二厂</text>
+      <text x="164.0" y="212.5" font-size="15" font-weight="615" fill="#315570" text-anchor="middle">电话</text>
+      <text x="164.0" y="245.5" font-size="16" font-weight="520" fill="#232A2B" text-anchor="middle">8888</text>
+      <text x="164.0" y="278.5" font-size="16" font-weight="520" fill="#232A2B" text-anchor="middle">6666</text>
+    </g>
+    <g id="second-normal-form-products">
+      <text x="218" y="178" font-size="15" font-weight="590" fill="#68568A" text-anchor="start">商品 ID 决定名称和单价</text>
+      <rect x="218" y="191" width="171" height="66" rx="7" fill="#FFFEFA" stroke="#D8D9D1" stroke-width="1"/>
+      <rect x="218" y="191" width="171" height="33" rx="5" fill="#EDE7F5"/>
+      <text x="240.5" y="212.5" font-size="15" font-weight="615" fill="#68568A" text-anchor="middle">ID</text>
+      <text x="240.5" y="245.5" font-size="16" font-weight="520" fill="#232A2B" text-anchor="middle">1</text>
+      <text x="293.0" y="212.5" font-size="15" font-weight="615" fill="#68568A" text-anchor="middle">名称</text>
+      <text x="293.0" y="245.5" font-size="16" font-weight="520" fill="#232A2B" text-anchor="middle">可乐</text>
+      <text x="356.0" y="212.5" font-size="15" font-weight="615" fill="#68568A" text-anchor="middle">单价</text>
+      <text x="356.0" y="245.5" font-size="16" font-weight="520" fill="#232A2B" text-anchor="middle">3.00</text>
+    </g>
+    <g id="second-normal-form-links">
+      <text x="490" y="178" font-size="16" font-weight="630" fill="#196348" text-anchor="middle">供货关系</text>
+      <rect x="407" y="191" width="165" height="99" rx="7" fill="#FFFEFA" stroke="#D8D9D1" stroke-width="1"/>
+      <rect x="407" y="191" width="165" height="33" rx="5" fill="#DEF0E6"/>
+      <path d="M408 257h163" fill="none" stroke="#D8D9D1" stroke-width="1"/>
+      <text x="452.5" y="212.5" font-size="15" font-weight="615" fill="#196348" text-anchor="middle">供应商 ID</text>
+      <text x="452.5" y="245.5" font-size="16" font-weight="520" fill="#232A2B" text-anchor="middle" data-text-role="key">1</text>
+      <text x="452.5" y="278.5" font-size="16" font-weight="520" fill="#232A2B" text-anchor="middle" data-text-role="key">2</text>
+      <text x="535.0" y="212.5" font-size="15" font-weight="615" fill="#196348" text-anchor="middle">商品 ID</text>
+      <text x="535.0" y="245.5" font-size="16" font-weight="520" fill="#232A2B" text-anchor="middle" data-text-role="key">1</text>
+      <text x="535.0" y="278.5" font-size="16" font-weight="520" fill="#232A2B" text-anchor="middle" data-text-role="key">1</text>
+    </g>
+  </g>
+</svg>

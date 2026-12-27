@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="584" height="308" viewBox="0 0 584 308" role="img" lang="zh-CN" aria-labelledby="aqs-retry-after-wakeup-title aqs-retry-after-wakeup-desc">
+  <title id="aqs-retry-after-wakeup-title">AQS 唤醒等待者时，锁已经归它了吗？</title>
+  <desc id="aqs-retry-after-wakeup-desc">以 JDK 8 的 ReentrantLock 为例，A 释放锁后唤醒 B。B 重新尝试获取，成功后才更新头节点，C 继续等待。</desc>
+  <rect width="584" height="308" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="aqs-retry-after-wakeup-header">
+      <text x="20" y="32" text-anchor="start" font-size="18" font-weight="640" fill="#232A2B">JDK 8 · ReentrantLock 的一次重试</text>
+      <text x="476" y="31" text-anchor="start" font-size="15" font-weight="500" fill="#535957">时间</text>
+      <path id="aqs-retry-after-wakeup-line-1" data-connector="true" d="M519 25H563" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <path d="M563 25m-6 -5 6 5-6 5" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <path d="M20 48H564" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="aqs-retry-after-wakeup-steps">
+      <text x="176" y="80" text-anchor="middle" font-size="16" font-weight="620" fill="#232A2B">A 持有锁</text>
+      <path d="M176 93v45" fill="none" stroke="#C8CEC7" stroke-width="1" stroke-dasharray="4 5"/>
+      <path d="M176 153v45" fill="none" stroke="#C8CEC7" stroke-width="1" stroke-dasharray="4 5"/>
+      <text x="332" y="80" text-anchor="middle" font-size="16" font-weight="620" fill="#232A2B">A 完全释放</text>
+      <path d="M332 93v45" fill="none" stroke="#C8CEC7" stroke-width="1" stroke-dasharray="4 5"/>
+      <path d="M332 153v45" fill="none" stroke="#C8CEC7" stroke-width="1" stroke-dasharray="4 5"/>
+      <text x="488" y="80" text-anchor="middle" font-size="16" font-weight="620" fill="#232A2B">B 重试成功</text>
+      <path d="M488 93v45" fill="none" stroke="#C8CEC7" stroke-width="1" stroke-dasharray="4 5"/>
+      <path d="M488 153v45" fill="none" stroke="#C8CEC7" stroke-width="1" stroke-dasharray="4 5"/>
+      <text x="22" y="121" text-anchor="start" font-size="16" font-weight="620" fill="#232A2B">state</text>
+      <text x="22" y="181" text-anchor="start" font-size="16" font-weight="620" fill="#232A2B">线程 B</text>
+      <path id="aqs-retry-after-wakeup-line-2" data-connector="true" d="M197 115H309" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <path d="M309 115m-6 -5 6 5-6 5" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <path id="aqs-retry-after-wakeup-line-3" data-connector="true" d="M353 115H465" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <path d="M465 115m-6 -5 6 5-6 5" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <circle cx="176" cy="115" r="19" fill="#315570"/>
+      <text x="176" y="122" text-anchor="middle" font-size="20" font-weight="670" fill="#FFFEFA" font-family="Menlo, Consolas, monospace" data-text-role="key">1</text>
+      <rect id="aqs-retry-after-wakeup-box-4" data-node="true" x="113" y="155" width="126" height="40" rx="7" fill="#F9E8C9"/>
+      <text x="176.0" y="180.95" text-anchor="middle" font-size="17" font-weight="620" fill="#915000" data-text-role="key">排队等待</text>
+      <circle cx="332" cy="115" r="19" fill="#315570"/>
+      <text x="332" y="122" text-anchor="middle" font-size="20" font-weight="670" fill="#FFFEFA" font-family="Menlo, Consolas, monospace" data-text-role="key">0</text>
+      <rect id="aqs-retry-after-wakeup-box-5" data-node="true" x="269" y="155" width="126" height="40" rx="7" fill="#E3ECF2"/>
+      <text x="332.0" y="180.95" text-anchor="middle" font-size="17" font-weight="620" fill="#315570" data-text-role="key">被唤醒</text>
+      <path id="aqs-retry-after-wakeup-line-6" data-connector="true" d="M242 175H265" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M265 175m-6 -5 6 5-6 5" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <circle cx="488" cy="115" r="19" fill="#196348"/>
+      <text x="488" y="122" text-anchor="middle" font-size="20" font-weight="670" fill="#FFFEFA" font-family="Menlo, Consolas, monospace" data-text-role="key">1</text>
+      <rect id="aqs-retry-after-wakeup-box-7" data-node="true" x="425" y="155" width="126" height="40" rx="7" fill="#DEF0E6"/>
+      <text x="488.0" y="180.95" text-anchor="middle" font-size="17" font-weight="620" fill="#196348" data-text-role="key">获得锁</text>
+      <path id="aqs-retry-after-wakeup-line-8" data-connector="true" d="M398 175H421" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M421 175m-6 -5 6 5-6 5" fill="none" stroke="#315570" stroke-width="1.7"/>
+    </g>
+    <g id="aqs-retry-after-wakeup-queue">
+      <text x="22" y="231" text-anchor="start" font-size="16" font-weight="620" fill="#232A2B">等待队列</text>
+      <text x="176" y="231" text-anchor="middle" font-size="17" font-weight="590" fill="#535957">B → C</text>
+      <text x="332" y="231" text-anchor="middle" font-size="17" font-weight="590" fill="#535957">B → C</text>
+      <text x="488" y="231" text-anchor="middle" font-size="17" font-weight="590" fill="#196348">C</text>
+    </g>
+    <g id="aqs-retry-after-wakeup-result">
+      <path d="M20 256H564" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="20" y="288" text-anchor="start" font-size="16" font-weight="570" fill="#535957">B 被唤醒后还要重试，获锁后才把自己的节点设为 head。</text>
+    </g>
+  </g>
+  </svg>

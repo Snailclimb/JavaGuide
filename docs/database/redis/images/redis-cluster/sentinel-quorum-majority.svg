@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="566" height="239" viewBox="0 0 566 239" lang="zh-CN" role="img" aria-labelledby="sentinel-quorum-majority-title sentinel-quorum-majority-desc">
+  <title id="sentinel-quorum-majority-title">两名哨兵都认定主节点下线，能否完成切换？</title>
+  <desc id="sentinel-quorum-majority-desc">5 个哨兵，quorum 为 2。S1 和 S2 彼此互通，和其余哨兵失联。两者都认为主节点下线时可以判定客观下线，但这一侧最多拿到 2 票，达不到故障转移所需的 3 票。</desc>
+  <rect width="566" height="239" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="sentinel-quorum-majority-conditions">
+      <text x="18" y="29" font-size="17" fill="#232A2B" font-weight="600" text-anchor="start">Redis · 5 个哨兵，只看 S1 和 S2</text>
+      <text x="548" y="29" font-size="15" fill="#526362" text-anchor="end">quorum = 2</text>
+      <path d="M18 44L548 44" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+    </g>
+    <g id="sentinel-quorum-majority-network">
+      <rect x="18" y="59" width="201" height="48" rx="7" fill="#E4EDF3" stroke="none"/>
+      <path d="M63 83L81 83" stroke="#315570" stroke-width="2" fill="none"/>
+      <circle cx="46" cy="83" r="17" fill="#FFFEFA" stroke="#315570" stroke-width="1.5"/>
+      <text x="46" y="89" font-size="15" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">S1</text>
+      <circle cx="98" cy="83" r="17" fill="#FFFEFA" stroke="#315570" stroke-width="1.5"/>
+      <text x="98" y="89" font-size="15" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">S2</text>
+      <circle cx="298" cy="83" r="17" fill="#FFFEFA" stroke="#B5C2C0" stroke-width="1.5"/>
+      <text x="298" y="89" font-size="15" fill="#526362" font-weight="600" font-family="Menlo, Consolas, monospace">S3</text>
+      <circle cx="350" cy="83" r="17" fill="#FFFEFA" stroke="#B5C2C0" stroke-width="1.5"/>
+      <text x="350" y="89" font-size="15" fill="#526362" font-weight="600" font-family="Menlo, Consolas, monospace">S4</text>
+      <circle cx="402" cy="83" r="17" fill="#FFFEFA" stroke="#B5C2C0" stroke-width="1.5"/>
+      <text x="402" y="89" font-size="15" fill="#526362" font-weight="600" font-family="Menlo, Consolas, monospace">S5</text>
+      <path d="M245 58L245 108" stroke="#A34232" stroke-width="1.8" fill="none" stroke-dasharray="4 5"/>
+      <text x="163" y="89" font-size="16" fill="#315570" font-weight="600">可互通</text>
+      <text x="484" y="89" font-size="15" fill="#526362">与左侧失联</text>
+      <path d="M18 122L548 122" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+    </g>
+    <g id="sentinel-quorum-majority-odown">
+      <text x="18" y="154" font-size="16" fill="#232A2B" font-weight="600" text-anchor="start">客观下线</text>
+      <text x="195" y="154" font-size="15" fill="#526362">2 个都判定下线</text>
+      <text x="343" y="154" font-size="16" fill="#176653" font-weight="600">需要 2 个</text>
+      <rect x="422" y="132" width="126" height="34" rx="7" fill="#D9EFE5" stroke="none"/>
+      <text x="485" y="155" font-size="17" fill="#176653" font-weight="600" data-text-role="key">达到门槛</text>
+    </g>
+    <g id="sentinel-quorum-majority-authorization">
+      <text x="18" y="205" font-size="16" fill="#232A2B" font-weight="600" text-anchor="start">切换授权</text>
+      <text x="195" y="205" font-size="15" fill="#526362">最多拿到 2 票</text>
+      <text x="343" y="205" font-size="16" fill="#A34232" font-weight="600">至少 3 票</text>
+      <rect x="422" y="183" width="126" height="34" rx="7" fill="#F7E1D9" stroke="none"/>
+      <text x="485" y="206" font-size="17" fill="#A34232" font-weight="600" data-text-role="key">左侧无法切换</text>
+    </g>
+  </g>
+</svg>

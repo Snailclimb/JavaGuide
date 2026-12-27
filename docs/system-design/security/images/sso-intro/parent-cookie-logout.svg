@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="393" viewBox="0 0 590 393" role="img" lang="zh-CN" aria-labelledby="parent-cookie-logout-title parent-cookie-logout-desc">
+  <title id="parent-cookie-logout-title">旧方案如何让共享的登录标识失效？</title>
+  <desc id="parent-cookie-logout-desc">旧方案先撤销中心会话，再让浏览器删除作用域一致的父域 Cookie。旧方案中，即使还存有旧标识，中心也不再认可已撤销的会话。</desc>
+  <rect width="590" height="393" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="parent-cookie-logout-participants">
+      <rect x="16" y="15" width="124" height="37" rx="7" fill="#E3ECF2"/>
+      <text x="78" y="39" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">浏览器</text>
+      <path d="M78 53V329" fill="none" stroke="#BDBEB7" stroke-width="1.3" stroke-dasharray="4 5"/>
+      <rect x="233" y="15" width="124" height="37" rx="7" fill="#E3ECF2"/>
+      <text x="295" y="39" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">业务子域</text>
+      <path d="M295 53V329" fill="none" stroke="#BDBEB7" stroke-width="1.3" stroke-dasharray="4 5"/>
+      <rect x="450" y="15" width="124" height="37" rx="7" fill="#DEF0E6"/>
+      <text x="512" y="39" text-anchor="middle" font-size="16" font-weight="620" fill="#196348">认证中心</text>
+      <path d="M512 53V329" fill="none" stroke="#BDBEB7" stroke-width="1.3" stroke-dasharray="4 5"/>
+    </g>
+    <g id="parent-cookie-logout-step-1">
+      <path d="M78 89H295" fill="none" stroke="#315570" stroke-width="1.6"/>
+      <path d="M288 84L295 89l-7 5" fill="none" stroke="#315570" stroke-width="1.9"/>
+      <text x="186" y="81" text-anchor="middle" font-size="15" font-weight="500" fill="#315570">用户选择退出</text>
+    </g>
+    <g id="parent-cookie-logout-step-2">
+      <path d="M295 127H78" fill="none" stroke="#535957" stroke-width="1.6" stroke-dasharray="4 5"/>
+      <path d="M85 122L78 127l7 5" fill="none" stroke="#535957" stroke-width="1.9"/>
+      <text x="186" y="119" text-anchor="middle" font-size="15" font-weight="500" fill="#535957">引导至统一登出入口</text>
+    </g>
+    <g id="parent-cookie-logout-step-3">
+      <rect x="148" y="140" width="294" height="22" rx="0" fill="#FAF9F6"/>
+      <path d="M78 165H512" fill="none" stroke="#315570" stroke-width="1.6"/>
+      <path d="M505 160L512 165l-7 5" fill="none" stroke="#315570" stroke-width="1.9"/>
+      <text x="295" y="157" text-anchor="middle" font-size="15" font-weight="500" fill="#315570">确认退出，携带共享 Cookie</text>
+    </g>
+    <g id="parent-cookie-logout-step-4">
+      <rect x="445" y="177" width="134" height="31" rx="7" fill="#F9E4DE"/>
+      <text x="512" y="198" text-anchor="middle" font-size="16" font-weight="620" fill="#A33932" data-text-role="key">撤销中心会话</text>
+    </g>
+    <g id="parent-cookie-logout-step-5">
+      <rect x="148" y="216" width="294" height="22" rx="0" fill="#FAF9F6"/>
+      <path d="M512 241H78" fill="none" stroke="#535957" stroke-width="1.6" stroke-dasharray="4 5"/>
+      <path d="M85 236L78 241l7 5" fill="none" stroke="#535957" stroke-width="1.9"/>
+      <text x="295" y="233" text-anchor="middle" font-size="15" font-weight="500" fill="#535957">同一 Domain 和 Path，设 Max-Age=0</text>
+    </g>
+    <g id="parent-cookie-logout-step-6">
+      <rect x="11" y="253" width="134" height="31" rx="7" fill="#F9E4DE"/>
+      <text x="78" y="274" text-anchor="middle" font-size="16" font-weight="620" fill="#A33932" data-text-role="key">删除共享标识</text>
+    </g>
+    <g id="parent-cookie-logout-step-7">
+      <path d="M78 317H295" fill="none" stroke="#315570" stroke-width="1.6"/>
+      <path d="M288 312L295 317l-7 5" fill="none" stroke="#315570" stroke-width="1.9"/>
+      <text x="186" y="309" text-anchor="middle" font-size="15" font-weight="500" fill="#315570">再次访问，无登录标识</text>
+    </g>
+    <g id="parent-cookie-logout-result">
+      <path d="M20 341H570" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="20" y="373" text-anchor="start" font-size="16" font-weight="570" fill="#535957">旧方案中，即使还存有旧标识，中心也不再认可已撤销的会话。</text>
+    </g>
+  </g>
+  </svg>

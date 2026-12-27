@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="606" height="313" viewBox="0 0 606 313" lang="zh-CN" role="img" aria-labelledby="redis-slot-redirects-title redis-slot-redirects-desc">
+  <title id="redis-slot-redirects-title">Redis 迁移槽时，ASK 和 MOVED 各自改变什么？</title>
+  <desc id="redis-slot-redirects-desc">迁移中，B 对已迁走的键返回 ASK，客户端在 D 的同一条连接上依次发送 ASKING 和原命令，保留旧映射。迁移结束收到 MOVED 后，客户端改用 D 并更新槽映射。</desc>
+  <defs><marker id="redis-slot-redirects-arrow-315570" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#315570"/></marker></defs>
+  <defs><marker id="redis-slot-redirects-arrow-526362" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#526362"/></marker></defs>
+  <rect width="606" height="313" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="redis-slot-redirects-old-route">
+      <text x="18" y="30" fill="#232A2B" font-size="17" font-weight="600" text-anchor="start">8000 号槽从 B 迁往 D</text>
+      <text x="588" y="30" fill="#526362" font-size="15" text-anchor="end">客户端仍按旧映射访问 B</text>
+      <path d="M18 45H588" fill="none" stroke="#CDD8D5" stroke-width="1"/>
+    </g>
+    <g id="redis-slot-redirects-ask">
+      <text x="18" y="98" fill="#232A2B" font-size="16" font-weight="600" text-anchor="start">迁移中</text>
+      <text x="18" y="124" fill="#526362" font-size="14" text-anchor="start">该键已迁走</text>
+      <rect id="redis-slot-redirects-b-0" data-node="true" x="137" y="55" width="66" height="33" rx="7" fill="#E7EFF4" stroke="none"/>
+      <text x="170" y="77" fill="#315570" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">B</text>
+      <rect id="redis-slot-redirects-client-0" data-node="true" x="339" y="55" width="84" height="33" rx="7" fill="#E7EFF4" stroke="none"/>
+      <text x="381" y="77" fill="#315570" font-size="16" font-weight="600">客户端</text>
+      <path d="M203 72H339" fill="none" stroke="#526362" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#redis-slot-redirects-arrow-526362)"/>
+      <text x="271" y="64" fill="#8A5A18" font-size="16" font-weight="600" font-family="Menlo, Consolas, monospace">ASK</text>
+      <rect id="redis-slot-redirects-d-0" data-node="true" x="137" y="118" width="66" height="33" rx="7" fill="#E7EFF4" stroke="none"/>
+      <text x="170" y="140" fill="#315570" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">D</text>
+      <path d="M381 88V135H203" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#redis-slot-redirects-arrow-315570)"/>
+      <text x="292" y="123" fill="#315570" font-size="14.5" font-weight="600">先 ASKING，再发原命令</text>
+      <text x="292" y="160" fill="#526362" font-size="14">在 D 上用同一连接发送</text>
+      <rect x="453" y="63" width="135" height="83" rx="9" fill="#F9EDD4" stroke="none"/>
+      <text x="521" y="95" fill="#8A5A18" font-size="15">保留映射</text>
+      <text x="521" y="124" fill="#8A5A18" font-size="18" font-weight="600" data-text-role="key">8000 → B</text>
+      <path d="M18 177H588" fill="none" stroke="#CDD8D5" stroke-width="1"/>
+    </g>
+    <g id="redis-slot-redirects-moved">
+      <text x="18" y="226" fill="#232A2B" font-size="16" font-weight="600" text-anchor="start">迁移完成</text>
+      <text x="18" y="252" fill="#526362" font-size="14" text-anchor="start">槽已归 D</text>
+      <rect id="redis-slot-redirects-b-1" data-node="true" x="137" y="183" width="66" height="33" rx="7" fill="#E7EFF4" stroke="none"/>
+      <text x="170" y="205" fill="#315570" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">B</text>
+      <rect id="redis-slot-redirects-client-1" data-node="true" x="339" y="183" width="84" height="33" rx="7" fill="#E7EFF4" stroke="none"/>
+      <text x="381" y="205" fill="#315570" font-size="16" font-weight="600">客户端</text>
+      <path d="M203 200H339" fill="none" stroke="#526362" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#redis-slot-redirects-arrow-526362)"/>
+      <text x="271" y="192" fill="#176653" font-size="16" font-weight="600" font-family="Menlo, Consolas, monospace">MOVED</text>
+      <rect id="redis-slot-redirects-d-1" data-node="true" x="137" y="246" width="66" height="33" rx="7" fill="#E7EFF4" stroke="none"/>
+      <text x="170" y="268" fill="#315570" font-size="17" font-weight="600" font-family="Menlo, Consolas, monospace">D</text>
+      <path d="M381 216V263H203" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#redis-slot-redirects-arrow-315570)"/>
+      <text x="292" y="251" fill="#315570" font-size="14.5" font-weight="600">重发原命令</text>
+      <text x="292" y="288" fill="#526362" font-size="14">后续直接访问 D</text>
+      <rect x="453" y="191" width="135" height="83" rx="9" fill="#D9EFE5" stroke="none"/>
+      <text x="521" y="223" fill="#176653" font-size="15">更新映射</text>
+      <text x="521" y="252" fill="#176653" font-size="18" font-weight="600" data-text-role="key">8000 → D</text>
+    </g>
+  </g>
+</svg>

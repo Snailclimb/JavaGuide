@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="280" viewBox="0 0 600 280" role="img" lang="zh-CN" aria-labelledby="stale-refill-title stale-refill-desc">
+  <title id="stale-refill-title">商家删掉缓存后，小王的读请求又写回了旧价</title>
+  <desc id="stale-refill-desc">小王打开商品详情页，缓存未命中，从 MySQL 查到 99 元。读请求尚未回填时，商家把价格改为 89 元，提交事务后删除缓存。小王的请求随后把旧价写回 Redis。最终 MySQL 里是 89 元，Redis 里是 99 元。</desc>
+  <rect width="600" height="280" rx="12" fill="#FAF9F6" data-node="false"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" fill="#232A2B" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <g id="stale-refill-time" data-text-role="aux">
+      <text x="49" y="33" fill="#535957">时间</text>
+      <path id="stale-refill-time-axis" data-connector="true" d="M94 27H579" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <path d="M571 21L579 27L571 33" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <path d="M246 44V211M426 44V211" fill="none" stroke="#BDBEB7" stroke-width="1.4" stroke-dasharray="4 5"/>
+    </g>
+    <g id="stale-refill-reader">
+      <text x="49" y="78" font-weight="600">小王</text>
+      <text x="49" y="102" fill="#535957">读请求</text>
+      <rect id="stale-refill-read" data-node="true" x="92" y="50" width="143" height="72" rx="8" fill="#E3ECF2"/>
+      <text x="163.5" y="77" fill="#315570">缓存未命中</text>
+      <text x="163.5" y="106" fill="#315570" font-size="19" font-weight="600">查库读到 99 元</text>
+      <text x="336" y="78" fill="#315570">尚未写回缓存</text>
+      <path id="stale-refill-wait" data-connector="true" d="M257 94H415" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <path d="M408 89L415 94L408 99" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <rect id="stale-refill-backfill" data-node="true" x="437" y="50" width="143" height="72" rx="8" fill="#F8E6DF"/>
+      <text x="508.5" y="77" fill="#913E2E">写回 Redis</text>
+      <text x="508.5" y="106" fill="#913E2E" font-size="20" font-weight="600">旧价 99 元</text>
+    </g>
+    <g id="stale-refill-writer">
+      <text x="49" y="165" font-weight="600">商家</text>
+      <text x="49" y="189" fill="#535957">写请求</text>
+      <rect id="stale-refill-update" data-node="true" x="257" y="137" width="158" height="72" rx="8" fill="#DDEFE5"/>
+      <text x="336" y="166" fill="#216A53" font-size="19" font-weight="600">提交新价 89 元</text>
+      <text x="336" y="193" fill="#216A53">再删除缓存</text>
+    </g>
+    <g id="stale-refill-result">
+      <path d="M20 224H580" stroke="#D8D9D1" stroke-width="1.4"/>
+      <text x="49" y="258" font-weight="600">最终</text>
+      <g font-size="23" font-weight="600" data-text-role="key">
+        <text x="210" y="259" fill="#216A53">MySQL 89 元</text>
+        <text x="467" y="259" fill="#913E2E">Redis 99 元</text>
+      </g>
+      <text x="336" y="259" font-size="24" fill="#535957">≠</text>
+    </g>
+  </g>
+</svg>

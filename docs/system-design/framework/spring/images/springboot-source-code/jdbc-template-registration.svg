@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="624" height="260" viewBox="0 0 624 260" role="img" lang="zh-CN" aria-labelledby="jdbc-title jdbc-desc">
+  <title id="jdbc-title">Spring Boot 为什么跳过默认的 JdbcTemplate？</title>
+  <desc id="jdbc-desc">在同一个数据源下，Spring Boot 先看已有的 Bean 定义。找不到 JdbcOperations 时注册默认模板，之后创建 jdbcTemplate，超时 3 秒。用户声明的 reportJdbc 已满足该类型时，跳过默认模板的注册，之后只创建 reportJdbc，超时 30 秒。</desc>
+  <rect width="624" height="260" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="17" text-anchor="middle" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="phases">
+      <rect x="14" y="14" width="432" height="36" rx="8" fill="#E2EBF1"/>
+      <rect x="474" y="14" width="136" height="36" rx="8" fill="#DDEFE5"/>
+      <text x="230" y="39" font-size="19" fill="#315570" font-weight="650">先注册 Bean 定义</text>
+      <text x="542" y="39" font-size="19" fill="#216A53" font-weight="650">再创建实例</text>
+      <path d="M460 15V94M460 142V176M460 224V246" stroke="#B4B9B2" stroke-width="1.4" stroke-dasharray="4 4" fill="none"/>
+      <g fill="#535957" font-size="16" font-weight="500">
+        <text x="76" y="78">自定义模板</text>
+        <text x="229" y="78">查找 JdbcOperations</text>
+        <text x="384" y="78">默认模板定义</text>
+        <text x="542" y="78">名称与超时</text>
+      </g>
+    </g>
+    <g id="default-template">
+      <rect id="no-user" data-node="true" x="14" y="89" width="124" height="62" rx="9" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <text x="76" y="127" font-size="19">无</text>
+      <rect id="not-found" data-node="true" x="167" y="89" width="126" height="62" rx="9" fill="#EDF1F3"/>
+      <text x="230" y="127" font-size="19" fill="#315570">未找到</text>
+      <rect id="register-default" data-node="true" x="322" y="89" width="124" height="62" rx="9" fill="#DDEFE5"/>
+      <text x="384" y="128" fill="#216A53" font-size="24" font-weight="650" data-text-role="key">注册</text>
+      <rect id="default-bean" data-node="true" x="474" y="89" width="136" height="62" rx="9" fill="#FFFEFA" stroke="#8EAE9E"/>
+      <text x="542" y="113" font-size="16" font-family="Menlo, Consolas, monospace">jdbcTemplate</text>
+      <text x="542" y="140" font-size="22" fill="#216A53" font-weight="600">3 秒</text>
+    </g>
+    <g id="report-template">
+      <rect id="user" data-node="true" x="14" y="173" width="124" height="72" rx="9" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <text x="76" y="201">已注册定义</text>
+      <text x="76" y="226" font-size="16" font-family="Menlo, Consolas, monospace" fill="#315570">reportJdbc</text>
+      <rect id="found" data-node="true" x="167" y="173" width="126" height="72" rx="9" fill="#EDF1F3"/>
+      <text x="230" y="203" font-size="19" fill="#315570">已找到</text>
+      <text x="230" y="227" font-size="15" fill="#315570">尚未实例化</text>
+      <rect id="skip-default" data-node="true" x="322" y="173" width="124" height="72" rx="9" fill="#F8E6DF"/>
+      <text x="384" y="217" fill="#913E2E" font-size="24" font-weight="650" data-text-role="key">跳过</text>
+      <rect id="report-bean" data-node="true" x="474" y="173" width="136" height="72" rx="9" fill="#FFFEFA" stroke="#8EAE9E"/>
+      <text x="542" y="201" font-size="16" font-family="Menlo, Consolas, monospace">reportJdbc</text>
+      <text x="542" y="230" font-size="22" fill="#216A53" font-weight="600">30 秒</text>
+    </g>
+    <g id="execution" fill="none" stroke="#315570" stroke-width="1.9">
+      <path data-connector="true" data-from="no-user" data-to="not-found" d="M142 120H163"/>
+      <path d="M157 114l6 6-6 6"/>
+      <path data-connector="true" data-from="not-found" data-to="register-default" d="M297 120H318"/>
+      <path d="M312 114l6 6-6 6"/>
+      <path data-connector="true" data-from="register-default" data-to="default-bean" d="M450 120H470"/>
+      <path d="M464 114l6 6-6 6"/>
+      <path data-connector="true" data-from="user" data-to="found" d="M142 209H163"/>
+      <path d="M157 203l6 6-6 6"/>
+      <path data-connector="true" data-from="found" data-to="skip-default" d="M297 209H318"/>
+      <path d="M312 203l6 6-6 6"/>
+      <path data-connector="true" data-from="skip-default" data-to="report-bean" d="M450 209H470"/>
+      <path d="M464 203l6 6-6 6"/>
+    </g>
+  </g>
+</svg>

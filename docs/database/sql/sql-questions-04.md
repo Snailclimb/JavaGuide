@@ -19,26 +19,40 @@ head:
 
 MySQL 8.0 版本引入了窗口函数的支持，下面是 MySQL 中常见的窗口函数及其用法：
 
-1. `ROW_NUMBER()`: 为查询结果集中的每一行分配一个唯一的整数值。
+1. `ROW_NUMBER()` 按顺序为分区内的每一行分配唯一的行号。下面用成绩表 `scores` 举例，同分时按学号升序编号。
 
 ```sql
-SELECT col1, col2, ROW_NUMBER() OVER (ORDER BY col1) AS row_num
-FROM table;
+SELECT student_id, score,
+       ROW_NUMBER() OVER (ORDER BY score DESC, student_id) AS row_num
+FROM scores
+ORDER BY score DESC, student_id;
 ```
 
-2. `RANK()`: 计算每一行在排序结果中的排名。
+2. `RANK()` 让同分的学生并列，后面的名次会跳号。
 
 ```sql
-SELECT col1, col2, RANK() OVER (ORDER BY col1 DESC) AS ranking
-FROM table;
+SELECT student_id, score,
+       RANK() OVER (ORDER BY score DESC) AS ranking
+FROM scores
+ORDER BY score DESC, student_id;
 ```
 
-3. `DENSE_RANK()`: 计算每一行在排序结果中的排名，保留相同的排名。
+3. `DENSE_RANK()` 也保留并列名次，但后面的名次连续。
 
 ```sql
-SELECT col1, col2, DENSE_RANK() OVER (ORDER BY col1 DESC) AS ranking
-FROM table;
+SELECT student_id, score,
+       DENSE_RANK() OVER (ORDER BY score DESC) AS ranking
+FROM scores
+ORDER BY score DESC, student_id;
 ```
+
+假设有 4 名同学，分数分别是 95、90、90、80。两个 90 分并列第 2 名后，80 分排第几？
+
+![两个 90 分的行号分别是 2 和 3，排名都为 2，80 分的 RANK 是 4，DENSE_RANK 是 3](./images/sql-questions-04/window-function-ties.svg)
+
+80 分前面有 3 个人，所以 `RANK()` 给出第 4 名。比 80 分高的分数只有 95 和 90 两种，所以 `DENSE_RANK()` 给出第 3 名。
+
+这三个查询最外层的 `ORDER BY` 只决定结果的展示顺序。计算排名时，只有 `ROW_NUMBER()` 的 `OVER (...)` 里加了学号。如果也把唯一的学号加进另外两个窗口的排序条件，同分的学生就不会并列了。
 
 4. `NTILE(n)`: 将结果分成 n 个基本均匀的桶，并为每个桶分配一个标识号。
 

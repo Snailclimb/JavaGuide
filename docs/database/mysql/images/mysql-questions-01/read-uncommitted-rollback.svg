@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="232" viewBox="0 0 560 232" role="img" lang="zh-CN" aria-labelledby="read-uncommitted-rollback-title read-uncommitted-rollback-desc">
+  <title id="read-uncommitted-rollback-title">事务 2 读到的 19 为什么消失了？</title>
+  <desc id="read-uncommitted-rollback-desc">事务 1 把 A 从 20 改成 19。事务 2 读到尚未提交的 19，事务 1 随后回滚，A 恢复为 20。</desc>
+  <rect width="560" height="232" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="read-uncommitted-rollback-header">
+      <text x="20" y="32" text-anchor="start" font-size="18" font-weight="640" fill="#232A2B">读未提交 · 初始值 A = 20</text>
+      <text x="452" y="31" text-anchor="start" font-size="15" font-weight="500" fill="#535957">时间</text>
+      <path d="M495 25H539m-6 -5 6 5-6 5" fill="none" stroke="#535957" stroke-width="1.8"/>
+      <path d="M20 48H540" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="read-uncommitted-rollback-timeline">
+      <path d="M132 60V167" fill="none" stroke="#C9CCC4" stroke-width="1.2" stroke-dasharray="4 5"/>
+      <path d="M252 60V167" fill="none" stroke="#C9CCC4" stroke-width="1.2" stroke-dasharray="4 5"/>
+      <path d="M372 60V167" fill="none" stroke="#C9CCC4" stroke-width="1.2" stroke-dasharray="4 5"/>
+      <path d="M492 60V167" fill="none" stroke="#C9CCC4" stroke-width="1.2" stroke-dasharray="4 5"/>
+      <text x="21" y="93" text-anchor="start" font-size="16" font-weight="610" fill="#232A2B">事务 1</text>
+      <path d="M85 87H540" fill="none" stroke="#BDC6C3" stroke-width="1.5"/>
+      <text x="21" y="148" text-anchor="start" font-size="16" font-weight="610" fill="#232A2B">事务 2</text>
+      <path d="M85 142H540" fill="none" stroke="#BDC6C3" stroke-width="1.5"/>
+    </g>
+    <g id="read-uncommitted-rollback-event-1">
+      <rect x="78" y="67" width="108" height="40" rx="7" fill="#F9E8C9"/>
+      <text x="132" y="93" text-anchor="middle" font-size="17" font-weight="620" fill="#915000" data-text-role="key">写入 19</text>
+    </g>
+    <g id="read-uncommitted-rollback-event-2">
+      <rect x="198" y="122" width="108" height="40" rx="7" fill="#F9E4DE"/>
+      <text x="252" y="148" text-anchor="middle" font-size="17" font-weight="620" fill="#A33932" data-text-role="key">读到 19</text>
+    </g>
+    <g id="read-uncommitted-rollback-event-3">
+      <rect x="318" y="67" width="108" height="40" rx="7" fill="#F9E4DE"/>
+      <text x="372" y="93" text-anchor="middle" font-size="17" font-weight="620" fill="#A33932" data-text-role="key">回滚</text>
+    </g>
+    <g id="read-uncommitted-rollback-event-4">
+      <rect x="438" y="122" width="108" height="40" rx="7" fill="#E3ECF2"/>
+      <text x="492" y="148" text-anchor="middle" font-size="17" font-weight="620" fill="#315570" data-text-role="key">读到 20</text>
+    </g>
+    <g id="read-uncommitted-rollback-result">
+      <path d="M20 180H540" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="20" y="212" text-anchor="start" font-size="16" font-weight="570" fill="#535957">第一次读到 19 时，事务 1 还没有提交。</text>
+    </g>
+  </g>
+</svg>

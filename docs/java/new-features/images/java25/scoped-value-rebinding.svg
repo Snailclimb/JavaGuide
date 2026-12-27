@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="556" height="318" viewBox="0 0 556 318" lang="zh-CN" role="img" aria-labelledby="scoped-value-rebinding-title scoped-value-rebinding-desc">
+  <title id="scoped-value-rebinding-title">内层 run 退出后，V.get() 读到什么？</title>
+  <desc id="scoped-value-rebinding-desc">JDK 25 中，初始未绑定的 V 在外层 run 绑定到 10，内层临时改绑到 20。内层创建的结构化任务作用域捕获该绑定，随后在同层派生的子任务继承 20。退出内层后恢复 10，退出外层后不再绑定。</desc>
+  <rect width="556" height="318" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="scoped-value-rebinding-context">
+      <text x="18" y="29" font-size="17" fill="#232A2B" font-weight="600" text-anchor="start" font-family="Menlo, Consolas, monospace">ScopedValue&lt;Integer&gt; V</text>
+      <text x="538" y="29" font-size="15" fill="#526362" text-anchor="end">JDK 25 · V 初始未绑定</text>
+      <path d="M18 44L538 44" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+    </g>
+    <g id="scoped-value-rebinding-outer">
+      <text x="18" y="69" font-size="16" fill="#315570" text-anchor="start" font-family="Menlo, Consolas, monospace">ScopedValue.where(V, 10).run(() -&gt; {</text>
+      <path d="M23 80L23 249" stroke="#99B6C9" stroke-width="2" fill="none"/>
+      <text x="45" y="99" font-size="16" fill="#232A2B" text-anchor="start" font-family="Menlo, Consolas, monospace">V.get();</text>
+      <path d="M141 94L378 94" stroke="#B5C2C0" stroke-width="1.2" fill="none" stroke-dasharray="2 5"/>
+      <rect x="390" y="78" width="66" height="31" rx="6" fill="#E4EDF3" stroke="none"/>
+      <text x="423" y="99.98" font-size="18" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace">10</text>
+      <text x="470" y="99" font-size="16" fill="#315570" text-anchor="start">外层绑定</text>
+    </g>
+    <g id="scoped-value-rebinding-nested">
+      <rect x="35" y="116" width="507" height="107" rx="8" fill="#F8F1E3" stroke="none"/>
+      <text x="45" y="137" font-size="16" fill="#8A5010" text-anchor="start" font-family="Menlo, Consolas, monospace">ScopedValue.where(V, 20).run(() -&gt; {</text>
+      <path d="M51 147L51 194" stroke="#CDAD77" stroke-width="2" fill="none"/>
+      <text x="70" y="167" font-size="16" fill="#232A2B" text-anchor="start" font-family="Menlo, Consolas, monospace">V.get();</text>
+      <path d="M165 162L378 162" stroke="#B5C2C0" stroke-width="1.2" fill="none" stroke-dasharray="2 5"/>
+      <rect x="390" y="146" width="66" height="31" rx="6" fill="#F3DCAE" stroke="none"/>
+      <text x="423" y="167.98" font-size="18" fill="#8A5010" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">20</text>
+      <text x="470" y="167" font-size="16" fill="#8A5010" text-anchor="start">内层绑定</text>
+    </g>
+    <g id="scoped-value-rebinding-inherit">
+      <text x="70" y="196" font-size="15" fill="#8A5010" text-anchor="start">// 若在此打开 StructuredTaskScope（预览），子任务继承 20</text>
+      <text x="45" y="217" font-size="16" fill="#8A5010" text-anchor="start" font-family="Menlo, Consolas, monospace">});</text>
+    </g>
+    <g id="scoped-value-rebinding-restored">
+      <text x="45" y="248" font-size="16" fill="#232A2B" text-anchor="start" font-family="Menlo, Consolas, monospace">V.get();</text>
+      <path d="M141 243L378 243" stroke="#B5C2C0" stroke-width="1.2" fill="none" stroke-dasharray="2 5"/>
+      <rect x="390" y="227" width="66" height="31" rx="6" fill="#E4EDF3" stroke="none"/>
+      <text x="423" y="248.98" font-size="18" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">10</text>
+      <text x="470" y="248" font-size="16" fill="#315570" text-anchor="start">恢复外层</text>
+      <text x="18" y="269" font-size="16" fill="#315570" text-anchor="start" font-family="Menlo, Consolas, monospace">});</text>
+    </g>
+    <g id="scoped-value-rebinding-unbound">
+      <text x="18" y="297" font-size="16" fill="#232A2B" text-anchor="start" font-family="Menlo, Consolas, monospace">V.isBound();</text>
+      <path d="M154 292L378 292" stroke="#B5C2C0" stroke-width="1.2" fill="none" stroke-dasharray="2 5"/>
+      <rect x="390" y="276" width="66" height="31" rx="6" fill="#EBEDE9" stroke="none"/>
+      <text x="423" y="297.98" font-size="18" fill="#526362" font-weight="600" font-family="Menlo, Consolas, monospace">false</text>
+      <text x="470" y="297" font-size="16" fill="#526362" text-anchor="start">退出外层</text>
+    </g>
+  </g>
+</svg>

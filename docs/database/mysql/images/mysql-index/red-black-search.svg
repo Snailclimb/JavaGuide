@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="478" height="309" viewBox="0 0 478 309" lang="zh-CN" role="img" aria-labelledby="red-black-search-title red-black-search-desc">
+  <title id="red-black-search-title">红黑树中如何找到 11？</title>
+  <desc id="red-black-search-desc">查找 11 时从根 12 向左到 5，再向右经过 9 找到 11。省略的 NIL 叶子均为黑色。</desc>
+  <rect width="478" height="309" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="red-black-search-heading">
+      <text x="20" y="32" font-size="18" font-weight="650" fill="#232A2B" text-anchor="start">红黑树 · 查找 11</text>
+      <text x="458" y="31" font-size="15" font-weight="500" fill="#535957" text-anchor="end">黑色 NIL 叶子已省略</text>
+      <path d="M20 48H458" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="red-black-search-edges">
+      <path d="M248 81L125 132" fill="none" stroke="#196348" stroke-width="3.2"/>
+      <path d="M248 81L372 132" fill="none" stroke="#BDBEB7" stroke-width="2"/>
+      <path d="M125 132L57 183" fill="none" stroke="#BDBEB7" stroke-width="2"/>
+      <path d="M125 132L193 183" fill="none" stroke="#196348" stroke-width="3.2"/>
+      <path d="M57 183L99 234" fill="none" stroke="#BDBEB7" stroke-width="2"/>
+      <path d="M193 183L151 234" fill="none" stroke="#BDBEB7" stroke-width="2"/>
+      <path d="M193 183L235 234" fill="none" stroke="#196348" stroke-width="3.2"/>
+      <path d="M372 132L321 183" fill="none" stroke="#BDBEB7" stroke-width="2"/>
+      <path d="M372 132L421 183" fill="none" stroke="#BDBEB7" stroke-width="2"/>
+      <path d="M321 183L363 234" fill="none" stroke="#BDBEB7" stroke-width="2"/>
+      <path d="M151 234L113 279" fill="none" stroke="#BDBEB7" stroke-width="2"/>
+      <path d="M151 234L189 279" fill="none" stroke="#BDBEB7" stroke-width="2"/>
+    </g>
+    <g id="red-black-search-nodes">
+      <circle cx="248" cy="81" r="18" fill="#212829"/>
+      <text x="248" y="87" font-size="18" font-weight="650" fill="#FFFEFA" text-anchor="middle" font-family="Menlo, Consolas, monospace">12</text>
+      <circle cx="125" cy="132" r="18" fill="#212829"/>
+      <text x="125" y="138" font-size="18" font-weight="650" fill="#FFFEFA" text-anchor="middle" font-family="Menlo, Consolas, monospace">5</text>
+      <circle cx="372" cy="132" r="18" fill="#212829"/>
+      <text x="372" y="138" font-size="18" font-weight="650" fill="#FFFEFA" text-anchor="middle" font-family="Menlo, Consolas, monospace">15</text>
+      <circle cx="57" cy="183" r="18" fill="#212829"/>
+      <text x="57" y="189" font-size="18" font-weight="650" fill="#FFFEFA" text-anchor="middle" font-family="Menlo, Consolas, monospace">3</text>
+      <circle cx="193" cy="183" r="18" fill="#C44038"/>
+      <text x="193" y="189" font-size="18" font-weight="650" fill="#FFFEFA" text-anchor="middle" font-family="Menlo, Consolas, monospace">9</text>
+      <circle cx="321" cy="183" r="18" fill="#212829"/>
+      <text x="321" y="189" font-size="18" font-weight="650" fill="#FFFEFA" text-anchor="middle" font-family="Menlo, Consolas, monospace">13</text>
+      <circle cx="421" cy="183" r="18" fill="#212829"/>
+      <text x="421" y="189" font-size="18" font-weight="650" fill="#FFFEFA" text-anchor="middle" font-family="Menlo, Consolas, monospace">17</text>
+      <circle cx="99" cy="234" r="18" fill="#C44038"/>
+      <text x="99" y="240" font-size="18" font-weight="650" fill="#FFFEFA" text-anchor="middle" font-family="Menlo, Consolas, monospace">4</text>
+      <circle cx="151" cy="234" r="18" fill="#212829"/>
+      <text x="151" y="240" font-size="18" font-weight="650" fill="#FFFEFA" text-anchor="middle" font-family="Menlo, Consolas, monospace">7</text>
+      <circle cx="235" cy="234" r="23" fill="#DEF0E6" stroke="#196348" stroke-width="1.5"/>
+      <circle cx="235" cy="234" r="18" fill="#212829"/>
+      <text x="235" y="240" font-size="18" font-weight="650" fill="#FFFEFA" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">11</text>
+      <circle cx="363" cy="234" r="18" fill="#C44038"/>
+      <text x="363" y="240" font-size="18" font-weight="650" fill="#FFFEFA" text-anchor="middle" font-family="Menlo, Consolas, monospace">14</text>
+      <circle cx="113" cy="279" r="18" fill="#C44038"/>
+      <text x="113" y="285" font-size="18" font-weight="650" fill="#FFFEFA" text-anchor="middle" font-family="Menlo, Consolas, monospace">6</text>
+      <circle cx="189" cy="279" r="18" fill="#C44038"/>
+      <text x="189" y="285" font-size="18" font-weight="650" fill="#FFFEFA" text-anchor="middle" font-family="Menlo, Consolas, monospace">8</text>
+    </g>
+    <g id="red-black-search-search">
+      <text x="306" y="272" font-size="17" font-weight="640" fill="#196348" text-anchor="start" data-text-role="key">12 → 5 → 9 → 11</text>
+    </g>
+  </g>
+</svg>

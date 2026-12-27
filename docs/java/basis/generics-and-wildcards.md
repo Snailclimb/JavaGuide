@@ -306,7 +306,11 @@ List<? super Employee>
 
 两者接收类型实参的范围不同。对于 `List<? extends Xxx>`，可以读取为 `Xxx`，但除 `null` 外不能安全写入；对于 `List<? super Xxx>`，可以写入 `Xxx` 及其子类型，读取结果只能安全地视为 `Object`。
 
-**PECS 原则（Producer Extends, Consumer Super）**：从数据结构**取**元素时用 `extends`（生产者，Producer）；向数据结构**写**元素时用 `super`（消费者，Consumer）。例如：`List<? extends Number>` 只能从中读取 `Number`，不能写入；`List<? super Integer>` 可以写入 `Integer` 及其子类，读取时得到的是 `Object`。`Collections.copy(List<? super T> dest, List<? extends T> src)` 就是典型用法：从 `src` 读、往 `dest` 写。
+**PECS 原则（Producer Extends, Consumer Super）** 把提供元素的源列表看作生产者，用 `extends`，把接收元素的目标列表看作消费者，用 `super`。以 `Collections.copy(List<? super T> dest, List<? extends T> src)` 为例，假设 `T` 是 `Number`。
+
+![以 Number 为 T，从 Integer 列表读出 7，再写入 Object 列表](https://oss.javaguide.cn/github/javaguide/java/basis/pecs-producer-consumer.webp)
+
+源列表可以是 `List<Integer>`，读出的 7 可以当作 `Number`。目标列表可以是 `List<Object>`，能接收这个值。`Collections.copy` 会覆盖已有元素，所以目标列表要支持 `set`，且 `size()` 不能小于源列表的 `size()`。例如，`new ArrayList<Object>(10)` 的初始大小为 0，直接复制这个元素会抛出 `IndexOutOfBoundsException`。
 
 **`T extends xxx` 和 `? extends xxx` 又有什么区别？**
 

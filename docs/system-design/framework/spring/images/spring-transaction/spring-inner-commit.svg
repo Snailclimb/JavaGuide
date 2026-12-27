@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="614" height="298" viewBox="0 0 614 298" role="img" lang="zh-CN" aria-labelledby="spring-inner-commit-title spring-inner-commit-desc">
+  <title id="spring-inner-commit-title">内层方法 B 正常结束，外层 A 随后回滚，哪些写入能保留？</title>
+  <desc id="spring-inner-commit-desc">A 在事务中经代理调用 B，B 正常结束后 A 回滚。在支持保存点的事务管理器中，REQUIRED 和 NESTED 共用外层物理事务，只有 REQUIRES_NEW 已独立提交的 B 写入保留。</desc>
+  <rect width="614" height="298" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="spring-inner-commit-context">
+      <text x="18" y="31" font-size="17" text-anchor="start" font-weight="620" fill="#232A2B">A 经代理调用 B，B 正常返回后 A 回滚</text>
+      <text x="596" y="31" font-size="15" text-anchor="end" font-weight="470" fill="#535957">事务管理器支持保存点</text>
+      <path d="M18 47H596" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+    </g>
+    <g id="spring-inner-commit-stages">
+      <text x="83" y="74" font-size="15" text-anchor="middle" font-weight="510" fill="#535957">B 的传播行为</text>
+      <text x="208" y="74" font-size="15" text-anchor="middle" font-weight="510" fill="#535957">外层事务</text>
+      <text x="335" y="74" font-size="15" text-anchor="middle" font-weight="510" fill="#535957">B 执行</text>
+      <text x="453" y="74" font-size="15" text-anchor="middle" font-weight="510" fill="#535957">A 回滚</text>
+      <text x="552" y="74" font-size="15" text-anchor="middle" font-weight="510" fill="#535957">最终写入</text>
+    </g>
+    <g id="spring-inner-commit-required">
+      <text x="16" y="117" font-size="16" text-anchor="start" font-weight="620" fill="#315570" font-family="Menlo, Consolas, monospace">REQUIRED</text>
+      <rect id="spring-inner-commit-required-tx" data-node="true" x="153" y="90" width="338" height="42" rx="7" fill="#E3ECF2"/>
+      <text x="207" y="117" font-size="16" text-anchor="middle" font-weight="570" fill="#315570">A 写入</text>
+      <text x="335" y="117" font-size="16" text-anchor="middle" font-weight="560" fill="#315570">B 加入并写入</text>
+      <text x="453" y="117" font-size="16" text-anchor="middle" font-weight="590" fill="#993B2C">回滚</text>
+      <rect id="spring-inner-commit-out-111" data-node="true" x="508" y="90" width="88" height="42" rx="7" fill="#F8E2DB"/>
+      <text x="552" y="117" font-size="18" text-anchor="middle" font-weight="640" fill="#993B2C" data-text-role="key">都撤销</text>
+    </g>
+    <g id="spring-inner-commit-requires_new">
+      <text x="16" y="187" font-size="16" text-anchor="start" font-weight="620" fill="#315570" font-family="Menlo, Consolas, monospace">REQUIRES_NEW</text>
+      <rect id="spring-inner-commit-outer" data-node="true" x="153" y="145" width="338" height="33" rx="7" fill="#E3ECF2"/>
+      <text x="207" y="167" font-size="16" text-anchor="middle" font-weight="570" fill="#315570">A 写入</text>
+      <rect data-node="false" x="262" y="145" width="138" height="33" rx="4" fill="#F8E8C8"/>
+      <text x="331" y="167" font-size="15" text-anchor="middle" font-weight="590" fill="#88500C">外层挂起</text>
+      <text x="453" y="167" font-size="16" text-anchor="middle" font-weight="590" fill="#993B2C">回滚</text>
+      <path d="M247 181V203H256m-5 -4 5 4-5 4" stroke="#196348" stroke-width="1.6" fill="none" data-connector="true"/>
+      <rect id="spring-inner-commit-independent" data-node="true" x="262" y="185" width="138" height="35" rx="6" fill="#DEF0E6"/>
+      <text x="331" y="208" font-size="16" text-anchor="middle" font-weight="610" fill="#196348">B 写入并提交</text>
+      <path d="M405 203H418V181m-4 5 4 -5 4 5" stroke="#196348" stroke-width="1.6" fill="none" data-connector="true"/>
+      <text x="455" y="208" font-size="15" text-anchor="middle" font-weight="480" fill="#535957">恢复</text>
+      <text x="205" y="208" font-size="15" text-anchor="middle" font-weight="550" fill="#196348">独立事务</text>
+      <rect id="spring-inner-commit-out-181" data-node="true" x="508" y="160" width="88" height="42" rx="7" fill="#DEF0E6"/>
+      <text x="552" y="187" font-size="18" text-anchor="middle" font-weight="640" fill="#196348" data-text-role="key">仅 B</text>
+    </g>
+    <g id="spring-inner-commit-nested">
+      <text x="16" y="259" font-size="16" text-anchor="start" font-weight="620" fill="#315570" font-family="Menlo, Consolas, monospace">NESTED</text>
+      <rect id="spring-inner-commit-nested-tx" data-node="true" x="153" y="232" width="338" height="42" rx="7" fill="#E3ECF2"/>
+      <text x="207" y="259" font-size="16" text-anchor="middle" font-weight="570" fill="#315570">A 写入</text>
+      <path d="M258 233V273" stroke="#88500C" stroke-width="2" fill="none" stroke-dasharray="3 3"/>
+      <text x="300" y="259" font-size="15" text-anchor="middle" font-weight="590" fill="#88500C">保存点</text>
+      <text x="376" y="259" font-size="16" text-anchor="middle" font-weight="570" fill="#315570">B 写入</text>
+      <text x="453" y="259" font-size="16" text-anchor="middle" font-weight="590" fill="#993B2C">回滚</text>
+      <rect id="spring-inner-commit-out-253" data-node="true" x="508" y="232" width="88" height="42" rx="7" fill="#F8E2DB"/>
+      <text x="552" y="259" font-size="18" text-anchor="middle" font-weight="640" fill="#993B2C" data-text-role="key">都撤销</text>
+    </g>
+  </g>
+</svg>

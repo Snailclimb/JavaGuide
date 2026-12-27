@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="606" height="274" viewBox="0 0 606 274" lang="zh-CN" role="img" aria-labelledby="replica-read-window-title replica-read-window-desc">
+  <title id="replica-read-window-title">写入主库后，为什么马上查不到？</title>
+  <desc id="replica-read-window-desc">同一笔支付提交后，从库接收日志和应用事务分别发生在两个时刻。在两者之间发起新查询，直接读从库仍显示未支付，读主库已显示已支付。等目标 GTID 执行成功后再发起新查询，从库也显示已支付。</desc>
+  <defs><marker id="replica-read-window-arrow-315570" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#315570"/></marker></defs>
+  <rect width="606" height="274" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="replica-read-window-events">
+      <text x="173" y="29" fill="#526362" font-size="15" font-weight="600">主库提交</text>
+      <path d="M173 50V190" fill="none" stroke="#B5C2C0" stroke-width="1.4" stroke-dasharray="3 4"/>
+      <text x="288" y="29" fill="#526362" font-size="15" font-weight="600">从库收日志</text>
+      <path d="M288 50V190" fill="none" stroke="#B5C2C0" stroke-width="1.4" stroke-dasharray="3 4"/>
+      <text x="472" y="29" fill="#526362" font-size="15" font-weight="600">从库应用完成</text>
+      <path d="M472 50V190" fill="none" stroke="#B5C2C0" stroke-width="1.4" stroke-dasharray="3 4"/>
+      <path d="M90 46H587" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#replica-read-window-arrow-315570)"/>
+      <circle cx="173" cy="46" r="4" fill="#315570" stroke="none" stroke-width="1"/>
+      <circle cx="288" cy="46" r="4" fill="#315570" stroke="none" stroke-width="1"/>
+      <circle cx="472" cy="46" r="4" fill="#315570" stroke="none" stroke-width="1"/>
+    </g>
+    <g id="replica-read-window-state">
+      <text x="18" y="91" fill="#232A2B" font-size="16" font-weight="600" text-anchor="start">主库</text>
+      <rect x="90" y="67" width="83" height="36" rx="5" fill="#F9EDD4" stroke="none"/>
+      <rect x="173" y="67" width="414" height="36" rx="5" fill="#D9EFE5" stroke="none"/>
+      <text x="131" y="91" fill="#8A5A18" font-size="15">未支付</text>
+      <text x="229" y="91" fill="#176653" font-size="15">已支付</text>
+      <text x="527" y="91" fill="#176653" font-size="16" font-weight="600">已支付</text>
+      <text x="18" y="149" fill="#232A2B" font-size="16" font-weight="600" text-anchor="start">从库</text>
+      <rect x="90" y="125" width="382" height="36" rx="5" fill="#F9EDD4" stroke="none"/>
+      <rect x="472" y="125" width="115" height="36" rx="5" fill="#D9EFE5" stroke="none"/>
+      <text x="131" y="149" fill="#8A5A18" font-size="15">未支付</text>
+      <text x="229" y="149" fill="#8A5A18" font-size="15">未支付</text>
+      <text x="527" y="149" fill="#176653" font-size="16" font-weight="600" data-text-role="key">已支付</text>
+    </g>
+    <g id="replica-read-window-read">
+      <rect x="334" y="67" width="94" height="36" rx="8" fill="#FFFEFA" stroke="#176653"/>
+      <text x="381" y="91" fill="#176653" font-size="17" font-weight="600" data-text-role="key">已支付</text>
+      <rect x="334" y="125" width="94" height="36" rx="8" fill="#FFFEFA" stroke="#8A5A18"/>
+      <text x="381" y="149" fill="#8A5A18" font-size="17" font-weight="600" data-text-role="key">未支付</text>
+      <path d="M381 103V125M381 161V183" fill="none" stroke="#315570" stroke-width="1.5" stroke-dasharray="3 4"/>
+      <text x="381" y="201" fill="#315570" font-size="15" font-weight="600">此时发起查询</text>
+    </g>
+    <g id="replica-read-window-wait">
+      <path d="M381 213V221H527V163" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#replica-read-window-arrow-315570)"/>
+      <text x="18" y="205" fill="#526362" font-size="15" text-anchor="start">同一笔订单</text>
+      <text x="18" y="231" fill="#526362" font-size="15" text-anchor="start">每次查询各用一个新快照</text>
+      <text x="452" y="247" fill="#315570" font-size="15" font-weight="600">等目标 GTID 执行成功后再读从库</text>
+    </g>
+  </g>
+</svg>

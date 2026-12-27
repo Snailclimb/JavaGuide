@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="264" viewBox="0 0 576 264" role="img" lang="zh-CN" aria-labelledby="spring-async-transaction-boundary-title spring-async-transaction-boundary-desc">
+  <title id="spring-async-transaction-boundary-title">Spring 异步任务会和调用方一起回滚吗？</title>
+  <desc id="spring-async-transaction-boundary-desc">假设使用线程绑定的事务管理器，异步调用经过代理并在另一线程中执行。示例中 B 独立提交后 A 才回滚，A 的回滚不会撤销 B 已提交的写入。</desc>
+  <rect width="576" height="264" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="spring-async-transaction-boundary-context">
+      <text x="18" y="30" text-anchor="start" font-size="17" font-weight="625" fill="#232A2B">Spring · @Async 经代理调用</text>
+      <text x="558" y="30" text-anchor="end" font-size="15" font-weight="480" fill="#535957">异步方法配置 REQUIRES_NEW</text>
+      <path d="M18 46H558" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+    </g>
+    <g id="spring-async-transaction-boundary-time">
+      <text x="193" y="74" text-anchor="middle" font-size="15" font-weight="600" fill="#62498D">提交任务</text>
+      <text x="398" y="74" text-anchor="middle" font-size="15" font-weight="600" fill="#176648">B 提交</text>
+      <text x="521" y="74" text-anchor="middle" font-size="15" font-weight="600" fill="#A6351D">A 回滚</text>
+      <path d="M398 80V199M521 80V199" stroke="#9CB0AC" stroke-width="1.2" fill="none" stroke-dasharray="4 5"/>
+    </g>
+    <g id="spring-async-transaction-boundary-caller">
+      <text x="18" y="109" text-anchor="start" font-size="15" font-weight="580" fill="#232A2B">调用线程 A</text>
+      <rect id="spring-async-transaction-boundary-transaction-a" data-node="true" x="117" y="86" width="404" height="35" rx="6" fill="#E3ECF2"/>
+      <text x="319" y="109.1" text-anchor="middle" font-size="16" font-weight="530" fill="#315570">外层事务 A</text>
+      <path d="M521 88V119" stroke="#A6351D" stroke-width="3" fill="none"/>
+    </g>
+    <g id="spring-async-transaction-boundary-handoff">
+      <path d="M193 122V141H220V161m-4 -5 4 5 4-5" stroke="#62498D" stroke-width="1.9" fill="none" data-connector="true"/>
+      <text x="236" y="147" text-anchor="start" font-size="15" font-weight="520" fill="#62498D">线程 B 开启新事务</text>
+    </g>
+    <g id="spring-async-transaction-boundary-executor">
+      <text x="18" y="187" text-anchor="start" font-size="15" font-weight="580" fill="#232A2B">执行线程 B</text>
+      <rect id="spring-async-transaction-boundary-transaction-b" data-node="true" x="220" y="164" width="178" height="35" rx="6" fill="#DDEFE5"/>
+      <text x="309" y="187.1" text-anchor="middle" font-size="16" font-weight="530" fill="#176648">独立事务 B</text>
+      <path d="M398 166V197" stroke="#176648" stroke-width="3" fill="none"/>
+    </g>
+    <g id="spring-async-transaction-boundary-changes">
+      <path d="M18 214H558" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+      <text x="18" y="244" text-anchor="start" font-size="16" font-weight="600" fill="#232A2B">A 回滚后</text>
+      <rect id="spring-async-transaction-boundary-result-a" data-node="true" x="117" y="223" width="200" height="32" rx="6" fill="#F8E3DB"/>
+      <text x="217" y="244.6" text-anchor="middle" font-size="16" font-weight="600" fill="#A6351D" data-text-role="key">A 的写入撤销</text>
+      <rect id="spring-async-transaction-boundary-result-b" data-node="true" x="326" y="223" width="232" height="32" rx="6" fill="#DDEFE5"/>
+      <text x="442" y="244.95" text-anchor="middle" font-size="17" font-weight="600" fill="#176648" data-text-role="key">B 的写入保留</text>
+    </g>
+  </g>
+</svg>

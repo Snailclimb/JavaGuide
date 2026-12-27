@@ -60,6 +60,10 @@ head:
 
 在 Java 里，自定义对象作为 `HashMap` 的 key 时，`hashCode()` 和 `equals()` 必须配合好：如果两个对象通过 `equals()` 判断相等，它们的 `hashCode()` 也必须相同；但两个对象的 `hashCode()` 相同，不代表它们一定相等。这一点正是哈希冲突会存在的根源之一。
 
+假设两个不同的键 `a` 和 `b` 按 `equals()` 判断相等。先向空表写入 `map.put(a, v)`，再用 `map.get(b)` 查找。
+
+![两个相等的键若散列到不同桶，存入 a 后用 b 查不到值，修正 hashCode 后能命中同一条记录](../../java/basis/images/java-basic-questions-02/hashmap-equal-key-buckets.svg)
+
 ## 面试考察重点
 
 - 哈希函数负责把 key 映射成数组下标。

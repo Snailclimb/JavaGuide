@@ -19,6 +19,8 @@ An open-source guide for backend developers on AI application development, AI pr
 - [Java Learning Roadmap (Latest, 4w+ Words)](./docs/interview-preparation/java-roadmap.md)
 - [Programmer Resume Writing Guide](./docs/interview-preparation/resume-guide.md)
 - [Project Experience Guide](./docs/interview-preparation/project-experience-guide.md)
+- [Java Interview Practice Questions](./docs/interview-preparation/self-test-of-common-interview-questions.md)
+- [Selected Interview Experiences](./docs/interview-preparation/interview-experience.md)
 - [How to Deal with Interview Nervousness?](./docs/interview-preparation/how-to-handle-interview-nerves.md)
 - [What to Do Without Internship Experience in Campus Recruitment? How to Write About Internship Experience?](./docs/interview-preparation/internship-experience.md)
 
@@ -259,7 +261,7 @@ Additionally, [GeeksforGeeks](https://www.geeksforgeeks.org/fundamentals-of-algo
 
 ## Search Engines
 
-[Elasticsearch Common Interview Questions Summary (Paid)](./docs/database/elasticsearch/elasticsearch-questions-01.md)
+[Elasticsearch Common Interview Questions Summary](./docs/database/elasticsearch/elasticsearch-questions-01.md)
 
 ![JavaGuide Official Public Account](https://oss.javaguide.cn/github/javaguide/gongzhonghaoxuanchuan.png)
 
@@ -294,7 +296,7 @@ Additionally, [GeeksforGeeks](https://www.geeksforgeeks.org/fundamentals-of-algo
 ## System Design
 
 - [⭐Common System Design Interview Questions Summary](./docs/system-design/system-design-questions.md)
-- [⭐Common Design Pattern Interview Questions Summary](https://interview.javaguide.cn/system-design/design-pattern.html)
+- [⭐Common Design Pattern Interview Questions Summary](./docs/system-design/design-pattern.md)
 
 ### System Design Basics
 

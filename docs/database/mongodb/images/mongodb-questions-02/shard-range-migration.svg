@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="524" height="266" viewBox="0 0 524 266" lang="zh-CN" role="img" aria-labelledby="shard-range-migration-title shard-range-migration-desc">
+  <title id="shard-range-migration-title">迁移一个片键范围后，哪些数据换了分片？</title>
+  <desc id="shard-range-migration-desc">以片键区间为例，[50, 100) 从分片 A 迁至 B，[0, 50) 仍留在 A。均衡器根据分片间的数据量差异安排迁移。</desc>
+  <rect width="524" height="266" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="shard-range-migration-heading">
+      <text x="20" y="32" font-size="18" font-weight="650" fill="#232A2B" text-anchor="start">MongoDB · 按片键范围迁移</text>
+      <text x="504" y="31" font-size="15" font-weight="500" fill="#535957" text-anchor="end">局部区间示例</text>
+      <path d="M20 48H504" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="shard-range-migration-ranges">
+      <text x="182" y="76" font-size="17" font-weight="630" fill="#315570" text-anchor="middle">分片 A</text>
+      <text x="398" y="76" font-size="17" font-weight="630" fill="#196348" text-anchor="middle">分片 B</text>
+      <text x="18" y="113" font-size="16" font-weight="605" fill="#232A2B" text-anchor="start">迁移前</text>
+      <rect x="87" y="89" width="95" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="134.5" y="112.0" font-size="16" font-weight="595" fill="#315570" text-anchor="middle" font-family="Menlo, Consolas, monospace">[0, 50)</text>
+      <text x="18" y="192" font-size="16" font-weight="605" fill="#232A2B" text-anchor="start">迁移后</text>
+      <rect x="87" y="168" width="95" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="134.5" y="191.0" font-size="16" font-weight="595" fill="#315570" text-anchor="middle" font-family="Menlo, Consolas, monospace">[0, 50)</text>
+      <rect x="184" y="89" width="103" height="36" rx="7" fill="#F9E8C9"/>
+      <text x="235.5" y="112.0" font-size="16" font-weight="595" fill="#915000" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">[50, 100)</text>
+      <rect x="184" y="168" width="103" height="36" rx="6" fill="none" stroke="#D8D9D1" stroke-width="1"/>
+      <rect x="344" y="168" width="108" height="36" rx="7" fill="#DEF0E6"/>
+      <text x="398.0" y="191.0" font-size="16" font-weight="635" fill="#196348" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">[50, 100)</text>
+      <path d="M313 59V209" fill="none" stroke="#BDBEB7" stroke-width="1.1" stroke-dasharray="5 5"/>
+    </g>
+    <g id="shard-range-migration-migration">
+      <path d="M235 127V146H398" fill="none" stroke="#915000" stroke-width="1.8"/>
+      <path d="M398 146L398 166" fill="none" stroke="#915000" stroke-width="1.8" data-connector="true"/>
+      <path d="M393.4 159.4L398 166 402.6 159.4" fill="none" stroke="#915000" stroke-width="1.8"/>
+      <text x="398" y="132" font-size="16" font-weight="595" fill="#915000" text-anchor="middle">迁移这段数据</text>
+    </g>
+    <g id="shard-range-migration-note">
+      <path d="M20 218H504" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="20" y="249" font-size="16" font-weight="560" fill="#535957" text-anchor="start">例如，片键为 50 的文档迁到 B，片键为 49 的仍在 A。</text>
+    </g>
+  </g>
+</svg>

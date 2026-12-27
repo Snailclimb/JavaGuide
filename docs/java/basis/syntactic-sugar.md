@@ -201,7 +201,9 @@ public static void main(String args[])
 }
 ```
 
-从反编译得到内容可以看出，在装箱的时候自动调用的是 `Integer` 的 `valueOf(int)` 方法。而在拆箱的时候自动调用的是 `Integer` 的 `intValue` 方法。
+把反编译结果和源码对照起来看，`Integer i = 10` 编译后调用 `Integer.valueOf(10)`，`int n = i` 则调用 `i.intValue()`。
+
+![自动装箱调用 Integer.valueOf，自动拆箱调用 intValue](./images/java-basic-questions-01/integer-boxing.svg)
 
 所以，**装箱过程是通过调用包装器的 valueOf 方法实现的，而拆箱过程是通过调用包装器的 xxxValue 方法实现的。**
 

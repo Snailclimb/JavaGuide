@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="296" viewBox="0 0 620 296" lang="zh-CN" role="img" aria-labelledby="spring-early-reference-title spring-early-reference-desc">
+  <title id="spring-early-reference-title">循环依赖中，B 拿到的是哪一个 A？</title>
+  <desc id="spring-early-reference-desc">单例属性注入且允许循环引用时，A 实例化后才登记工厂。B 请求 A 会触发工厂生成早期引用并放入二级缓存，A 完成初始化后单例进入一级缓存。直接互相依赖的构造器无法走到登记工厂这一步。</desc>
+  <defs><marker id="spring-early-reference-arrow-A34232" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#A34232"/></marker></defs>
+  <defs><marker id="spring-early-reference-arrow-315570" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#315570"/></marker></defs>
+  <rect width="620" height="296" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="spring-early-reference-preconditions">
+      <text x="18" y="29" fill="#315570" font-size="17" font-weight="600" text-anchor="start">单例属性注入</text>
+      <text x="602" y="29" fill="#526362" font-size="15" text-anchor="end">容器允许循环引用</text>
+      <path d="M18 44H602" fill="none" stroke="#CDD8D5" stroke-width="1"/>
+    </g>
+    <g id="spring-early-reference-creation">
+      <text x="99" y="76" fill="#232A2B" font-size="16" font-weight="600">实例化 A</text>
+      <text x="310" y="76" fill="#232A2B" font-size="16" font-weight="600">创建 B 时需要 A</text>
+      <text x="521" y="76" fill="#232A2B" font-size="16" font-weight="600">A 完成初始化</text>
+      <path d="M156 70H230" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#spring-early-reference-arrow-315570)"/>
+      <path d="M391 70H465" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#spring-early-reference-arrow-315570)"/>
+    </g>
+    <g id="spring-early-reference-factory">
+      <rect id="spring-early-reference-stage-0" data-node="true" x="18" y="95" width="162" height="76" rx="9" fill="#E7EFF4" stroke="none"/>
+      <text x="99" y="121" fill="#315570" font-size="15">三级缓存</text>
+      <text x="99" y="151" fill="#315570" font-size="18" font-weight="600">ObjectFactory</text>
+      <text x="99" y="197" fill="#526362" font-size="15">登记工厂后，开始创建 B</text>
+      <path d="M180 139H229" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#spring-early-reference-arrow-315570)"/>
+      <text x="204" y="127" fill="#315570" font-size="14">调用</text>
+    </g>
+    <g id="spring-early-reference-early">
+      <rect id="spring-early-reference-stage-1" data-node="true" x="229" y="95" width="162" height="76" rx="9" fill="#F9EDD4" stroke="none"/>
+      <text x="310" y="121" fill="#8A5A18" font-size="15">二级缓存</text>
+      <text x="310" y="151" fill="#8A5A18" font-size="18" font-weight="600" data-text-role="key">A 的早期引用</text>
+      <text x="310" y="197" fill="#526362" font-size="15">移除工厂，引用注入 B</text>
+      <path d="M391 139H440" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#spring-early-reference-arrow-315570)"/>
+      <text x="415" y="127" fill="#315570" font-size="14">完成</text>
+    </g>
+    <g id="spring-early-reference-singleton">
+      <rect id="spring-early-reference-stage-2" data-node="true" x="440" y="95" width="162" height="76" rx="9" fill="#D9EFE5" stroke="none"/>
+      <text x="521" y="121" fill="#176653" font-size="15">一级缓存</text>
+      <text x="521" y="151" fill="#176653" font-size="18" font-weight="600">最终单例 A</text>
+      <text x="521" y="197" fill="#526362" font-size="15">清除二级缓存中的 A</text>
+    </g>
+    <g id="spring-early-reference-constructor">
+      <path d="M18 218H602" fill="none" stroke="#CDD8D5" stroke-width="1"/>
+      <text x="19" y="248" fill="#A34232" font-size="16" font-weight="600" text-anchor="start">构造器互相依赖</text>
+      <text x="19" y="275" fill="#232A2B" font-size="15" text-anchor="start">构造 A 需要 B</text>
+      <path d="M133 270H180" fill="none" stroke="#315570" stroke-width="1.8" marker-end="url(#spring-early-reference-arrow-315570)"/>
+      <text x="196" y="275" fill="#232A2B" font-size="15" text-anchor="start">构造 B 又需要 A</text>
+      <path d="M326 270H374" fill="none" stroke="#A34232" stroke-width="1.8" marker-end="url(#spring-early-reference-arrow-A34232)"/>
+      <text x="390" y="275" fill="#A34232" font-size="15" font-weight="600" text-anchor="start">A 尚未实例化，无法登记工厂</text>
+    </g>
+  </g>
+</svg>

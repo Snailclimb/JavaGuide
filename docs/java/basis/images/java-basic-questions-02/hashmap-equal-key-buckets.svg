@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="574" height="277" viewBox="0 0 574 277" role="img" lang="zh-CN" aria-labelledby="hashmap-equal-key-buckets-title hashmap-equal-key-buckets-desc">
+  <title id="hashmap-equal-key-buckets-title">两个键按 equals 相等时，HashMap 为什么可能查不到值？</title>
+  <desc id="hashmap-equal-key-buckets-desc">示例用 8 个桶，表中只插入 a，且 a 与 b 是相等的不同对象。若 a 和 b 的 hashCode 分别为 2 和 6，查 b 时会走到空桶 6。都为 2 时，查 b 在桶 2 比较相等后取到 v。</desc>
+  <rect width="574" height="277" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="hashmap-equal-key-buckets-context">
+      <text x="18" y="30" text-anchor="start" font-size="17" font-weight="625" fill="#232A2B">HashMap · a.equals(b) 为 true</text>
+      <text x="556" y="30" text-anchor="end" font-size="15" font-weight="480" fill="#535957">8 个桶，只执行一次 put(a, v)</text>
+      <path d="M18 46H556" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+    </g>
+    <g id="hashmap-equal-key-buckets-buckets">
+      <text x="18" y="73" text-anchor="start" font-size="15" font-weight="560" fill="#535957" font-family="Menlo, Consolas, monospace">hashCode()</text>
+      <text x="122" y="73" text-anchor="start" font-size="15" font-weight="540" fill="#535957">桶下标</text>
+      <text x="498" y="73" text-anchor="middle" font-size="16" font-weight="600" fill="#535957" font-family="Menlo, Consolas, monospace">get(b)</text>
+      <text x="201" y="73" text-anchor="middle" font-size="15" font-weight="520" fill="#535957" font-family="Menlo, Consolas, monospace" data-text-role="aux">0</text>
+      <text x="231" y="73" text-anchor="middle" font-size="15" font-weight="520" fill="#535957" font-family="Menlo, Consolas, monospace" data-text-role="aux">1</text>
+      <text x="261" y="73" text-anchor="middle" font-size="15" font-weight="520" fill="#535957" font-family="Menlo, Consolas, monospace" data-text-role="aux">2</text>
+      <text x="291" y="73" text-anchor="middle" font-size="15" font-weight="520" fill="#535957" font-family="Menlo, Consolas, monospace" data-text-role="aux">3</text>
+      <text x="321" y="73" text-anchor="middle" font-size="15" font-weight="520" fill="#535957" font-family="Menlo, Consolas, monospace" data-text-role="aux">4</text>
+      <text x="351" y="73" text-anchor="middle" font-size="15" font-weight="520" fill="#535957" font-family="Menlo, Consolas, monospace" data-text-role="aux">5</text>
+      <text x="381" y="73" text-anchor="middle" font-size="15" font-weight="520" fill="#535957" font-family="Menlo, Consolas, monospace" data-text-role="aux">6</text>
+      <text x="411" y="73" text-anchor="middle" font-size="15" font-weight="520" fill="#535957" font-family="Menlo, Consolas, monospace" data-text-role="aux">7</text>
+    </g>
+    <g id="hashmap-equal-key-buckets-broken">
+      <text x="18" y="104" text-anchor="start" font-size="16" font-weight="550" fill="#315570" font-family="Menlo, Consolas, monospace">a → 2</text>
+      <text x="18" y="131" text-anchor="start" font-size="16" font-weight="600" fill="#A6351D" font-family="Menlo, Consolas, monospace">b → 6</text>
+      <path d="M81 98H113m-5 -4 5 4-5 4" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <text x="143" y="104" text-anchor="middle" font-size="16" font-weight="580" fill="#315570">桶 2</text>
+      <path d="M81 125H113m-5 -4 5 4-5 4" stroke="#A6351D" stroke-width="1.8" fill="none" data-connector="true"/>
+      <text x="143" y="131" text-anchor="middle" font-size="16" font-weight="580" fill="#A6351D">桶 6</text>
+      <rect id="hashmap-equal-key-buckets-broken-bucket-0" data-node="true" x="187" y="93" width="28" height="42" rx="4" fill="#FFFEFA" stroke="#D8D9D1" stroke-width="1.4"/>
+      <rect id="hashmap-equal-key-buckets-broken-bucket-1" data-node="true" x="217" y="93" width="28" height="42" rx="4" fill="#FFFEFA" stroke="#D8D9D1" stroke-width="1.4"/>
+      <rect id="hashmap-equal-key-buckets-broken-bucket-2" data-node="true" x="247" y="93" width="28" height="42" rx="4" fill="#E3ECF2" stroke="#D8D9D1" stroke-width="1.4"/>
+      <text x="261" y="120" text-anchor="middle" font-size="18" font-weight="650" fill="#315570" font-family="Menlo, Consolas, monospace">a</text>
+      <rect id="hashmap-equal-key-buckets-broken-bucket-3" data-node="true" x="277" y="93" width="28" height="42" rx="4" fill="#FFFEFA" stroke="#D8D9D1" stroke-width="1.4"/>
+      <rect id="hashmap-equal-key-buckets-broken-bucket-4" data-node="true" x="307" y="93" width="28" height="42" rx="4" fill="#FFFEFA" stroke="#D8D9D1" stroke-width="1.4"/>
+      <rect id="hashmap-equal-key-buckets-broken-bucket-5" data-node="true" x="337" y="93" width="28" height="42" rx="4" fill="#FFFEFA" stroke="#D8D9D1" stroke-width="1.4"/>
+      <rect id="hashmap-equal-key-buckets-broken-bucket-6" data-node="true" x="367" y="93" width="28" height="42" rx="4" fill="#F8E3DB" stroke="#A6351D" stroke-width="1.4"/>
+      <text x="381" y="119" text-anchor="middle" font-size="15" font-weight="550" fill="#A6351D">空</text>
+      <rect id="hashmap-equal-key-buckets-broken-bucket-7" data-node="true" x="397" y="93" width="28" height="42" rx="4" fill="#FFFEFA" stroke="#D8D9D1" stroke-width="1.4"/>
+      <rect id="hashmap-equal-key-buckets-result-broken" data-node="true" x="447" y="93" width="105" height="42" rx="6" fill="#F8E3DB"/>
+      <text x="499.5" y="120.3" text-anchor="middle" font-size="18" font-weight="600" fill="#A6351D" font-family="Menlo, Consolas, monospace" data-text-role="key">null</text>
+      <text x="499" y="161" text-anchor="middle" font-size="15" font-weight="570" fill="#A6351D">桶 6 为空</text>
+      <text x="306" y="161" text-anchor="middle" font-size="15" font-weight="540" fill="#A6351D">查 b 时定位到桶 6</text>
+      <text x="18" y="161" text-anchor="start" font-size="15" font-weight="600" fill="#A6351D">违反约定</text>
+      <path d="M18 175H556" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+    </g>
+    <g id="hashmap-equal-key-buckets-valid">
+      <text x="18" y="200" text-anchor="start" font-size="16" font-weight="550" fill="#315570" font-family="Menlo, Consolas, monospace">a → 2</text>
+      <text x="18" y="227" text-anchor="start" font-size="16" font-weight="600" fill="#176648" font-family="Menlo, Consolas, monospace">b → 2</text>
+      <path d="M81 194H113m-5 -4 5 4-5 4" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <text x="143" y="200" text-anchor="middle" font-size="16" font-weight="580" fill="#315570">桶 2</text>
+      <path d="M81 221H113m-5 -4 5 4-5 4" stroke="#176648" stroke-width="1.8" fill="none" data-connector="true"/>
+      <text x="143" y="227" text-anchor="middle" font-size="16" font-weight="580" fill="#176648">桶 2</text>
+      <rect id="hashmap-equal-key-buckets-valid-bucket-0" data-node="true" x="187" y="189" width="28" height="42" rx="4" fill="#FFFEFA" stroke="#D8D9D1" stroke-width="1.4"/>
+      <rect id="hashmap-equal-key-buckets-valid-bucket-1" data-node="true" x="217" y="189" width="28" height="42" rx="4" fill="#FFFEFA" stroke="#D8D9D1" stroke-width="1.4"/>
+      <rect id="hashmap-equal-key-buckets-valid-bucket-2" data-node="true" x="247" y="189" width="28" height="42" rx="4" fill="#DDEFE5" stroke="#176648" stroke-width="1.4"/>
+      <text x="261" y="216" text-anchor="middle" font-size="18" font-weight="650" fill="#315570" font-family="Menlo, Consolas, monospace">a</text>
+      <rect id="hashmap-equal-key-buckets-valid-bucket-3" data-node="true" x="277" y="189" width="28" height="42" rx="4" fill="#FFFEFA" stroke="#D8D9D1" stroke-width="1.4"/>
+      <rect id="hashmap-equal-key-buckets-valid-bucket-4" data-node="true" x="307" y="189" width="28" height="42" rx="4" fill="#FFFEFA" stroke="#D8D9D1" stroke-width="1.4"/>
+      <rect id="hashmap-equal-key-buckets-valid-bucket-5" data-node="true" x="337" y="189" width="28" height="42" rx="4" fill="#FFFEFA" stroke="#D8D9D1" stroke-width="1.4"/>
+      <rect id="hashmap-equal-key-buckets-valid-bucket-6" data-node="true" x="367" y="189" width="28" height="42" rx="4" fill="#FFFEFA" stroke="#D8D9D1" stroke-width="1.4"/>
+      <rect id="hashmap-equal-key-buckets-valid-bucket-7" data-node="true" x="397" y="189" width="28" height="42" rx="4" fill="#FFFEFA" stroke="#D8D9D1" stroke-width="1.4"/>
+      <rect id="hashmap-equal-key-buckets-result-valid" data-node="true" x="447" y="189" width="105" height="42" rx="6" fill="#DDEFE5"/>
+      <text x="499.5" y="216.3" text-anchor="middle" font-size="18" font-weight="600" fill="#176648" font-family="Menlo, Consolas, monospace" data-text-role="key">v</text>
+      <text x="499" y="257" text-anchor="middle" font-size="15" font-weight="570" fill="#176648">同桶且相等</text>
+      <text x="306" y="257" text-anchor="middle" font-size="15" font-weight="540" fill="#176648">查 b 时定位到桶 2</text>
+      <text x="18" y="257" text-anchor="start" font-size="15" font-weight="600" fill="#176648">遵守约定</text>
+    </g>
+  </g>
+</svg>

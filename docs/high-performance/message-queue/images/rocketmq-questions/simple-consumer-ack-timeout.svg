@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="624" height="304" viewBox="0 0 624 304" lang="zh-CN" role="img" aria-labelledby="simple-consumer-ack-timeout-title simple-consumer-ack-timeout-desc">
+  <title id="simple-consumer-ack-timeout-title">SimpleConsumer 的不可见时间到了，A 的处理会自动停止吗？</title>
+  <desc id="simple-consumer-ack-timeout-desc">A 和 B 属于同一消费组，消息的不可见时间为 30 秒。A 在第 15 秒确认成功就不会触发本次超时重试。若未续期且到期未确认，在仍可重试的前提下，B 可能取到消息，此时 A 的处理逻辑可能还在执行。</desc>
+  <defs><marker id="simple-consumer-ack-timeout-tip-526362" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#526362"/></marker></defs>
+  <rect width="624" height="304" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="simple-consumer-ack-timeout-conditions">
+      <text x="18" y="29" font-size="17" fill="#232A2B" font-weight="600" text-anchor="start">RocketMQ · SimpleConsumer</text>
+      <text x="606" y="29" font-size="15" fill="#526362" text-anchor="end">A、B 同组，未续期且仍可重试</text>
+      <path d="M18 44L606 44" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+    </g>
+    <g id="simple-consumer-ack-timeout-shared-clock">
+      <text x="18" y="75" font-size="15" fill="#526362" font-weight="600" text-anchor="start">时间</text>
+      <text x="132" y="73" font-size="15" fill="#232A2B" font-weight="600">0 秒 · A 取到消息</text>
+      <path d="M132 87L132 280" stroke="#B5C2C0" stroke-width="1.25" fill="none" stroke-dasharray="3 4"/>
+      <text x="289" y="73" font-size="15" fill="#232A2B" font-weight="600">15 秒</text>
+      <path d="M289 87L289 103" stroke="#B5C2C0" stroke-width="1.25" fill="none" stroke-dasharray="3 4"/>
+      <text x="446" y="73" font-size="15" fill="#232A2B" font-weight="600">30 秒 · 不可见时间到期</text>
+      <path d="M446 87L446 103" stroke="#B5C2C0" stroke-width="1.25" fill="none" stroke-dasharray="3 4"/>
+      <path d="M132 84L604 84" stroke="#526362" stroke-width="1.25" fill="none" marker-end="url(#simple-consumer-ack-timeout-tip-526362)"/>
+      <circle cx="132" cy="84" r="3.4" fill="#526362" stroke="none" stroke-width="1"/>
+      <circle cx="289" cy="84" r="3.4" fill="#526362" stroke="none" stroke-width="1"/>
+      <circle cx="446" cy="84" r="3.4" fill="#526362" stroke="none" stroke-width="1"/>
+      <path d="M106 102L106 184" stroke="#CDD8D5" stroke-width="1.2" fill="none"/>
+      <path d="M106 213L106 293" stroke="#CDD8D5" stroke-width="1.2" fill="none"/>
+      <path d="M18 199L606 199" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+    </g>
+    <g id="simple-consumer-ack-timeout-ack-at-15">
+      <text x="18" y="138" font-size="17" fill="#176653" font-weight="600" text-anchor="start">按时</text>
+      <text x="18" y="161" font-size="17" fill="#176653" font-weight="600" text-anchor="start">确认</text>
+      <text x="88" y="126" font-size="18" fill="#232A2B" font-weight="600" font-family="Menlo, Consolas, monospace">A</text>
+      <text x="88" y="171" font-size="18" fill="#232A2B" font-weight="600" font-family="Menlo, Consolas, monospace">B</text>
+      <text x="88" y="235" font-size="18" fill="#232A2B" font-weight="600" font-family="Menlo, Consolas, monospace">A</text>
+      <text x="88" y="280" font-size="18" fill="#232A2B" font-weight="600" font-family="Menlo, Consolas, monospace">B</text>
+      <rect x="132" y="102" width="157" height="36" rx="6" fill="#E4EDF3" stroke="none"/>
+      <text x="210.5" y="125.76" font-size="16" fill="#315570" font-weight="600">处理消息</text>
+      <rect x="289" y="102" width="317" height="36" rx="6" fill="#D9EFE5" stroke="none"/>
+      <text x="447.5" y="126.12" font-size="17" fill="#176653" font-weight="600" data-text-role="key">ACK 成功，消费结束</text>
+      <rect x="132" y="147" width="157" height="36" rx="6" fill="#EBEDE9" stroke="none"/>
+      <text x="210.5" y="170.76" font-size="16" fill="#526362" font-weight="600">消息不可见</text>
+      <text x="447.5" y="171" font-size="16" fill="#526362">已确认，不触发超时重试</text>
+      <path d="M289 99L289 141" stroke="#176653" stroke-width="2.5" fill="none"/>
+    </g>
+    <g id="simple-consumer-ack-timeout-timeout-at-30">
+      <text x="18" y="246" font-size="17" fill="#A34232" font-weight="600" text-anchor="start">到期</text>
+      <text x="18" y="269" font-size="17" fill="#A34232" font-weight="600" text-anchor="start">未确认</text>
+      <rect x="132" y="211" width="314" height="36" rx="6" fill="#E4EDF3" stroke="none"/>
+      <text x="289" y="234.76" font-size="16" fill="#315570" font-weight="600">处理消息，未成功确认</text>
+      <rect x="446" y="211" width="160" height="36" rx="6" fill="#F9EDD4" stroke="none"/>
+      <text x="526" y="234.76" font-size="16" fill="#8A5010" font-weight="600">可能仍在处理</text>
+      <rect x="132" y="256" width="314" height="36" rx="6" fill="#EBEDE9" stroke="none"/>
+      <text x="289" y="279.76" font-size="16" fill="#526362" font-weight="600">消息不可见</text>
+      <rect x="446" y="256" width="160" height="36" rx="6" fill="#F7E1D9" stroke="none"/>
+      <text x="526" y="280.12" font-size="17" fill="#A34232" font-weight="600" data-text-role="key">可能取到该消息</text>
+      <path d="M446 208L446 294" stroke="#A34232" stroke-width="2.4" fill="none"/>
+    </g>
+  </g>
+</svg>

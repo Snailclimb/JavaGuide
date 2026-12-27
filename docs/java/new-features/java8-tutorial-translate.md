@@ -25,9 +25,9 @@ JDK 8 引入了许多重要的新特性，这篇文章会挑选其中较为重�
 - Date/Time API
 - 注解增强
 
-下图是从 JDK 8 到 JDK 24 每个版本的更新带来的新特性数量和更新时间：
+下图对比了 JDK 8 到 JDK 25 各版本的发布时间和新特性数量。
 
-![](https://oss.javaguide.cn/github/javaguide/java/new-features/jdk8~jdk24.png)
+![JDK 8 至 JDK 25 的发布时间和新特性数量](https://oss.javaguide.cn/github/javaguide/java/new-features/jdk8~jdk24.png)
 
 随着 Java 8 的普及度越来越高，很多人都提到面试中关于 Java 8 也是非常常问的知识点。应各位要求和需要，我打算对这部分知识做一个总结。本来准备自己总结的，后面看到 GitHub 上有一个相关的仓库，地址：
 [https://github.com/winterbe/java8-tutorial](https://github.com/winterbe/java8-tutorial)。这个仓库是英文的，我对其进行了翻译并添加和修改了部分内容，下面是正文。

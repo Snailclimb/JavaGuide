@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="566" height="243" viewBox="0 0 566 243" lang="zh-CN" role="img" aria-labelledby="recover-rollback-title recover-rollback-desc">
+  <title id="recover-rollback-title">binlog 未写完整，恢复时如何处理？</title>
+  <desc id="recover-rollback-desc">事务 42 在崩溃后仍处于 prepare 状态，binlog 中找不到完整的对应事务记录，恢复时回滚。</desc>
+  <rect width="566" height="243" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="recover-rollback-heading">
+      <text x="20" y="32" font-size="18" font-weight="650" fill="#232A2B" text-anchor="start">MySQL · 两阶段提交</text>
+      <text x="546" y="31" font-size="15" font-weight="500" fill="#535957" text-anchor="end">事务 XID = 42</text>
+      <path d="M20 48H546" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <circle cx="284" cy="26" r="10" fill="#A44336"/>
+      <path d="M280.6 22.6l6.8 6.8m0 -6.8l-6.8 6.8" fill="none" stroke="#FFFEFA" stroke-width="1.9"/>
+      <text x="300" y="31" font-size="15" font-weight="600" fill="#A44336" text-anchor="start">崩溃点</text>
+    </g>
+    <g id="recover-rollback-before">
+      <text x="20" y="106" font-size="16" font-weight="620" fill="#232A2B" text-anchor="start">崩溃前</text>
+      <rect x="90" y="73" width="115" height="56" rx="7" fill="#E3ECF2"/>
+      <text x="147.5" y="97.0" font-size="17" font-weight="635" fill="#315570" text-anchor="middle">redo log</text>
+      <text x="147.5" y="120.0" font-size="15" font-weight="490" fill="#315570" text-anchor="middle">prepare</text>
+      <path d="M208 101L229 101" fill="none" stroke="#315570" stroke-width="1.8" data-connector="true"/>
+      <path d="M222.4 105.6L229 101 222.4 96.4" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <rect x="233" y="73" width="138" height="56" rx="7" fill="#FBE6DF"/>
+      <text x="302.0" y="97.0" font-size="17" font-weight="635" fill="#A44336" text-anchor="middle">binlog</text>
+      <text x="302.0" y="120.0" font-size="15" font-weight="490" fill="#A44336" text-anchor="middle">未写完整</text>
+      <rect x="413" y="73" width="132" height="56" rx="7" fill="#EEEDE7"/>
+      <text x="479.0" y="97.0" font-size="17" font-weight="635" fill="#535957" text-anchor="middle">redo log</text>
+      <text x="479.0" y="120.0" font-size="15" font-weight="490" fill="#535957" text-anchor="middle">未完成 commit</text>
+      <circle cx="361" cy="70" r="10" fill="#A44336"/>
+      <path d="M357.6 66.6l6.8 6.8m0 -6.8l-6.8 6.8" fill="none" stroke="#FFFEFA" stroke-width="1.9"/>
+    </g>
+    <g id="recover-rollback-recover">
+      <path d="M20 151H546" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="20" y="201" font-size="16" font-weight="620" fill="#232A2B" text-anchor="start">恢复时</text>
+      <rect x="90" y="173" width="116" height="44" rx="7" fill="#E3ECF2"/>
+      <text x="148.0" y="201.0" font-size="17" font-weight="610" fill="#315570" text-anchor="middle" font-family="Menlo, Consolas, monospace">prepare</text>
+      <path d="M211 195L229 195" fill="none" stroke="#315570" stroke-width="1.8" data-connector="true"/>
+      <path d="M222.4 199.6L229 195 222.4 190.4" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <rect x="233" y="166" width="140" height="58" rx="7" fill="#EEEDE7"/>
+      <text x="303.0" y="191.0" font-size="17" font-weight="635" fill="#535957" text-anchor="middle">核对 binlog</text>
+      <text x="303.0" y="214.0" font-size="15" font-weight="490" fill="#535957" text-anchor="middle">无完整事务记录</text>
+      <path d="M378 195L406 195" fill="none" stroke="#315570" stroke-width="1.8" data-connector="true"/>
+      <path d="M399.4 199.6L406 195 399.4 190.4" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <rect x="412" y="173" width="134" height="44" rx="7" fill="#FBE6DF"/>
+      <text x="479.0" y="201.0" font-size="19" font-weight="650" fill="#A44336" text-anchor="middle" data-text-role="key">回滚事务</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="598" height="258" viewBox="0 0 598 258" role="img" lang="zh-CN" aria-labelledby="http-loss-streams-title http-loss-streams-desc">
+  <title id="http-loss-streams-title">流 A 的数据丢失，会挡住流 B 吗？</title>
+  <desc id="http-loss-streams-desc">同一连接上，先发送的 A 数据缺失，后到的 B 数据完整。TCP 等待前面的缺口，QUIC 可独立交付流 B。</desc>
+  <rect width="598" height="258" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="http-loss-streams-header">
+      <text x="20" y="32" text-anchor="start" font-size="18" font-weight="640" fill="#232A2B">接收端看见了缺口，后面的 B 数据已到齐</text>
+      <path d="M20 48H578" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="http-loss-streams-tcp">
+      <text x="69" y="84" text-anchor="middle" font-size="18" font-weight="670" fill="#232A2B">HTTP/2</text>
+      <text x="69" y="108" text-anchor="middle" font-size="16" font-weight="600" fill="#535957">TCP</text>
+      <rect x="131" y="64" width="117" height="54" rx="7" fill="#F9E4DE"/>
+      <text x="189" y="97" text-anchor="middle" font-size="17" font-weight="620" fill="#A33932">A 缺失</text>
+      <rect x="256" y="64" width="117" height="54" rx="7" fill="#E3ECF2"/>
+      <text x="314" y="97" text-anchor="middle" font-size="17" font-weight="620" fill="#315570">B 已到</text>
+      <path d="M387 91H419m-6 -5 6 5-6 5" fill="none" stroke="#915000" stroke-width="1.8"/>
+      <rect x="431" y="64" width="149" height="54" rx="7" fill="#F9E8C9"/>
+      <text x="505" y="97" text-anchor="middle" font-size="18" font-weight="620" fill="#915000" data-text-role="key">B 等待补齐</text>
+    </g>
+    <g id="http-loss-streams-quic">
+      <text x="69" y="157" text-anchor="middle" font-size="18" font-weight="670" fill="#232A2B">HTTP/3</text>
+      <text x="69" y="181" text-anchor="middle" font-size="16" font-weight="600" fill="#535957">QUIC</text>
+      <rect x="131" y="137" width="117" height="54" rx="7" fill="#F9E4DE"/>
+      <text x="189" y="170" text-anchor="middle" font-size="17" font-weight="620" fill="#A33932">A 缺失</text>
+      <rect x="256" y="137" width="117" height="54" rx="7" fill="#E3ECF2"/>
+      <text x="314" y="170" text-anchor="middle" font-size="17" font-weight="620" fill="#315570">B 已到</text>
+      <path d="M387 164H419m-6 -5 6 5-6 5" fill="none" stroke="#196348" stroke-width="1.8"/>
+      <rect x="431" y="137" width="149" height="54" rx="7" fill="#DEF0E6"/>
+      <text x="505" y="170" text-anchor="middle" font-size="18" font-weight="620" fill="#196348" data-text-role="key">B 可独立交付</text>
+    </g>
+    <g id="http-loss-streams-result">
+      <path d="M20 206H578" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="20" y="238" text-anchor="start" font-size="16" font-weight="570" fill="#535957">假设两条流互不依赖。QUIC 中，A 仍要等本流缺失的数据补齐。</text>
+    </g>
+  </g>
+  </svg>

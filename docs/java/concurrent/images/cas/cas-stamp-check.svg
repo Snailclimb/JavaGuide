@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="566" height="236" viewBox="0 0 566 236" role="img" lang="zh-CN" aria-labelledby="cas-stamp-check-title cas-stamp-check-desc">
+  <title id="cas-stamp-check-title">另一个线程把 A 改成 B 又改回 A，CAS 能发现吗？</title>
+  <desc id="cas-stamp-check-desc">线程 1 读到 A 后，线程 2 将引用从 A 改为 B 又改回原来的 A。只比较引用仍会匹配，若每次更新都递增版本号，则预期的版本 1 与当前版本 3 不同，CAS 失败。</desc>
+  <rect width="566" height="236" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="cas-stamp-check-context">
+      <text x="18" y="31" font-size="17" text-anchor="start" font-weight="620" fill="#232A2B">CAS 尝试把原来的 A 换成 C</text>
+      <text x="548" y="31" font-size="15" text-anchor="end" font-weight="470" fill="#535957">每次修改都递增版本号</text>
+      <path d="M18 47H548" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+    </g>
+    <g id="cas-stamp-check-sequence">
+      <text x="140" y="75" font-size="15" text-anchor="middle" font-weight="520" fill="#535957">线程 1 读取</text>
+      <text x="238" y="75" font-size="15" text-anchor="middle" font-weight="520" fill="#535957">线程 2 改写</text>
+      <text x="338" y="75" font-size="15" text-anchor="middle" font-weight="520" fill="#535957">线程 2 恢复</text>
+      <text x="477" y="75" font-size="15" text-anchor="middle" font-weight="520" fill="#535957">线程 1 执行 CAS</text>
+      <path d="M140 85V214" stroke="#D8D9D1" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
+      <path d="M238 85V214" stroke="#D8D9D1" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
+      <path d="M338 85V214" stroke="#D8D9D1" stroke-width="1" fill="none" stroke-dasharray="4 4"/>
+    </g>
+    <g id="cas-stamp-check-reference">
+      <text x="17" y="118" font-size="16" text-anchor="start" font-weight="550" fill="#232A2B">只比较引用</text>
+      <circle cx="140" cy="112" r="20" fill="#E3ECF2"/>
+      <text x="140" y="119" font-size="20" text-anchor="middle" font-weight="640" fill="#315570" font-family="Menlo, Consolas, monospace">A</text>
+      <circle cx="238" cy="112" r="20" fill="#F8E8C8"/>
+      <text x="238" y="119" font-size="20" text-anchor="middle" font-weight="640" fill="#88500C" font-family="Menlo, Consolas, monospace">B</text>
+      <circle cx="338" cy="112" r="20" fill="#E3ECF2"/>
+      <text x="338" y="119" font-size="20" text-anchor="middle" font-weight="640" fill="#315570" font-family="Menlo, Consolas, monospace">A</text>
+      <path d="M167 112H210m-6 -4 6 4-6 4" stroke="#315570" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M265 112H310m-6 -4 6 4-6 4" stroke="#315570" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M368 112H397m-6 -4 6 4-6 4" stroke="#315570" stroke-width="1.9" fill="none" data-connector="true"/>
+      <rect id="cas-stamp-check-outcome-112" data-node="true" x="405" y="85" width="143" height="54" rx="7" fill="#DEF0E6"/>
+      <text x="476" y="107" font-size="15" text-anchor="middle" font-weight="530" fill="#196348">A 仍是原引用</text>
+      <text x="476" y="130" font-size="18" text-anchor="middle" font-weight="650" fill="#196348" data-text-role="key">更新成功</text>
+    </g>
+    <g id="cas-stamp-check-stamped">
+      <text x="17" y="174" font-size="16" text-anchor="start" font-weight="550" fill="#232A2B">同时比较</text>
+      <text x="17" y="197" font-size="16" text-anchor="start" font-weight="550" fill="#232A2B">版本号</text>
+      <rect id="cas-stamp-check-pair-0" data-node="true" x="108" y="159" width="64" height="40" rx="7" fill="#E3ECF2"/>
+      <text x="140" y="185" font-size="17" text-anchor="middle" font-weight="600" fill="#315570" font-family="Menlo, Consolas, monospace" data-text-role="key">A / 1</text>
+      <rect id="cas-stamp-check-pair-1" data-node="true" x="206" y="159" width="64" height="40" rx="7" fill="#F8E8C8"/>
+      <text x="238" y="185" font-size="17" text-anchor="middle" font-weight="600" fill="#88500C" font-family="Menlo, Consolas, monospace">B / 2</text>
+      <rect id="cas-stamp-check-pair-2" data-node="true" x="306" y="159" width="64" height="40" rx="7" fill="#F8E2DB"/>
+      <text x="338" y="185" font-size="17" text-anchor="middle" font-weight="600" fill="#993B2C" font-family="Menlo, Consolas, monospace" data-text-role="key">A / 3</text>
+      <path d="M176 179H201m-6 -4 6 4-6 4" stroke="#315570" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M274 179H301m-6 -4 6 4-6 4" stroke="#315570" stroke-width="1.9" fill="none" data-connector="true"/>
+      <path d="M375 179H397m-6 -4 6 4-6 4" stroke="#315570" stroke-width="1.9" fill="none" data-connector="true"/>
+      <rect id="cas-stamp-check-outcome-179" data-node="true" x="405" y="152" width="143" height="54" rx="7" fill="#F8E2DB"/>
+      <text x="476" y="174" font-size="15" text-anchor="middle" font-weight="530" fill="#993B2C">预期 1，实际 3</text>
+      <text x="476" y="197" font-size="18" text-anchor="middle" font-weight="650" fill="#993B2C" data-text-role="key">更新失败</text>
+    </g>
+    <g id="cas-stamp-check-notation">
+      <text x="237" y="222" font-size="15" text-anchor="middle" font-weight="450" fill="#535957">引用 / 版本号</text>
+    </g>
+  </g>
+</svg>

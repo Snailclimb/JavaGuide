@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="606" height="274" viewBox="0 0 606 274" lang="zh-CN" role="img" aria-labelledby="kafka-rebalance-replay-title kafka-rebalance-replay-desc">
+  <title id="kafka-rebalance-replay-title">Kafka 分区转交后，哪条消息会再次投递？</title>
+  <desc id="kafka-rebalance-replay-desc">同一消费组在该分区的已提交位点为 10。A 完成消息 10 的业务写入，未及提交 11 就失去分区。B 接手时从 10 重读，业务写入需要幂等保护。</desc>
+  <defs><marker id="kafka-rebalance-replay-tip-315570" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#315570"/></marker></defs>
+  <rect width="606" height="274" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="kafka-rebalance-replay-conditions">
+      <text x="18" y="29" font-size="17" fill="#232A2B" font-weight="600" text-anchor="start">Kafka · 同组同一分区</text>
+      <text x="588" y="29" font-size="15" fill="#526362" text-anchor="end">提交的位点指向下一条要读的消息</text>
+      <path d="M18 44L588 44" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+    </g>
+    <g id="kafka-rebalance-replay-progress">
+      <text x="78" y="74" font-size="16" fill="#232A2B" font-weight="600">A 读取</text>
+      <text x="222" y="74" font-size="16" fill="#232A2B" font-weight="600">A 写入成功</text>
+      <text x="376" y="74" font-size="16" fill="#232A2B" font-weight="600">分区转交给 B</text>
+      <text x="526" y="74" font-size="16" fill="#232A2B" font-weight="600">B 重新读取</text>
+      <path d="M23 91L583 91" stroke="#315570" stroke-width="1.8" fill="none" marker-end="url(#kafka-rebalance-replay-tip-315570)"/>
+      <circle cx="78" cy="91" r="4" fill="#315570" stroke="none" stroke-width="1"/>
+      <circle cx="222" cy="91" r="4" fill="#315570" stroke="none" stroke-width="1"/>
+      <circle cx="376" cy="91" r="4" fill="#315570" stroke="none" stroke-width="1"/>
+      <circle cx="526" cy="91" r="4" fill="#315570" stroke="none" stroke-width="1"/>
+    </g>
+    <g id="kafka-rebalance-replay-records">
+      <rect x="18" y="113" width="38" height="40" rx="5" fill="#EBEDE9" stroke="none"/>
+      <text x="37" y="139" font-size="18" fill="#526362" font-weight="600" font-family="Menlo, Consolas, monospace">9</text>
+      <rect x="59" y="113" width="38" height="40" rx="5" fill="#E4EDF3" stroke="none"/>
+      <text x="78" y="139" font-size="18" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">10</text>
+      <rect x="100" y="113" width="38" height="40" rx="5" fill="#EBEDE9" stroke="none"/>
+      <text x="119" y="139" font-size="18" fill="#526362" font-weight="600" font-family="Menlo, Consolas, monospace">11</text>
+      <rect x="466" y="113" width="38" height="40" rx="5" fill="#EBEDE9" stroke="none"/>
+      <text x="485" y="139" font-size="18" fill="#526362" font-weight="600" font-family="Menlo, Consolas, monospace">9</text>
+      <rect x="507" y="113" width="38" height="40" rx="5" fill="#F7E1D9" stroke="none"/>
+      <text x="526" y="139" font-size="18" fill="#A34232" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">10</text>
+      <rect x="548" y="113" width="38" height="40" rx="5" fill="#EBEDE9" stroke="none"/>
+      <text x="567" y="139" font-size="18" fill="#526362" font-weight="600" font-family="Menlo, Consolas, monospace">11</text>
+      <path d="M78 160L78 198" stroke="#B5C2C0" stroke-width="1.8" fill="none" stroke-dasharray="4 4"/>
+      <path d="M526 160L526 198" stroke="#B5C2C0" stroke-width="1.8" fill="none" stroke-dasharray="4 4"/>
+      <rect x="154" y="113" width="136" height="40" rx="7" fill="#D9EFE5" stroke="none"/>
+      <text x="222" y="139" font-size="16" fill="#176653" font-weight="600">已处理消息 10</text>
+      <rect x="308" y="113" width="136" height="40" rx="7" fill="#F9EDD4" stroke="none"/>
+      <text x="376" y="139" font-size="16" fill="#8A5010" font-weight="600">尚未提交 11</text>
+    </g>
+    <g id="kafka-rebalance-replay-commit">
+      <rect x="18" y="188" width="570" height="40" rx="7" fill="#E4EDF3" stroke="none"/>
+      <text x="78" y="214" font-size="19" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">10</text>
+      <text x="526" y="214" font-size="19" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">10</text>
+      <path d="M108 208L193 208" stroke="#315570" stroke-width="1.6" fill="none"/>
+      <path d="M411 208L496 208" stroke="#315570" stroke-width="1.6" fill="none" marker-end="url(#kafka-rebalance-replay-tip-315570)"/>
+      <text x="302" y="214" font-size="15" fill="#315570" font-weight="600">消费组已提交位点保持不变</text>
+      <text x="303" y="257" font-size="15" fill="#A34232" font-weight="600">同一条消息可能触发两次写入，业务侧需要做幂等处理</text>
+    </g>
+  </g>
+</svg>

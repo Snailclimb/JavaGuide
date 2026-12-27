@@ -239,6 +239,8 @@ static int hash(int h) {
 
 我们来结合源码分析一下 `HashMap` 链表到红黑树的转换。
 
+![HashMap 插入触发 treeifyBin 时，数组长度小于 64 会先扩容](./images/hashmap-source-code/hashmap-put-flow.svg)
+
 **1、 `putVal` 方法中执行链表转红黑树的判断逻辑。**
 
 链表的长度大于 8 的时候，就执行 `treeifyBin`（转换红黑树）的逻辑。
@@ -332,6 +334,8 @@ index       = 00001100  (12)
 1.高位为 0：位置不变。
 2.高位为 1：移动到新位置（原索引位置+原容量）。
 ```
+
+![HashMap 从 8 个桶扩到 16 个桶，旧桶 4 中的两个节点按 hash 从右数第 4 位分到桶 4 和桶 12](./images/hashmap-source-code/hashmap-resize-split.svg)
 
 ⚠️注意：这里列举的场景看的是第四个二进制位，更准确点来说看的是高位（从右数），例如 `length = 32` 时，`length - 1 = 31`，二进制为 `11111`，这里看的就是第五个二进制位。
 
@@ -468,11 +472,11 @@ Test.parallelStream     avgt    5   186345456.667 ±  3210435.590  ns/op
 
 **JDK1.8 的 ConcurrentHashMap**：
 
-![Java8 ConcurrentHashMap 存储结构](https://oss.javaguide.cn/github/javaguide/java/collection/java8_concurrenthashmap.png)
+![未扩容时，空桶用 CAS 安装首节点，非空桶锁住桶头并复核，再更新链表或由 TreeBin 操作红黑树](https://oss.javaguide.cn/github/javaguide/java/collection/concurrent-map-write-bins.svg)
 
-JDK1.8 的 `ConcurrentHashMap` 不再是 **Segment 数组 + HashEntry 数组 + 链表**，而是 **Node 数组 + 链表 / 红黑树**。不过，Node 只能用于链表的情况，红黑树的情况需要使用 **`TreeNode`**。当冲突链表达到一定长度时，链表会转换成红黑树。
+JDK 8 的 `ConcurrentHashMap` 使用 `Node` 数组。普通链表桶的桶头是链表首节点，树桶的桶头是 `TreeBin`。插入新键时，如果桶内已有至少 8 个链表节点，就会尝试树化。此时若数组长度小于 64，优先尝试扩容。
 
-`TreeNode` 是存储红黑树节点，被 `TreeBin` 包装。`TreeBin` 通过 `root` 属性维护红黑树的根结点，因为红黑树在旋转的时候，根结点可能会被它原来的子节点替换掉，在这个时间点，如果有其他线程要写这棵红黑树就会发生线程不安全问题，所以在 `ConcurrentHashMap` 中 `TreeBin` 通过 `waiter` 属性维护当前使用这棵红黑树的线程，来防止其他线程的进入。
+`TreeBin.root` 指向红黑树的根节点，旋转时根节点可能变化。更新树桶时，写线程先锁住桶头并复核。需要调整树结构时，还要通过 `lockState` 协调读写。`waiter` 记录正在等待内部写锁的线程，方便最后一个读线程退出时将其唤醒。
 
 ```java
 static final class TreeBin<K,V> extends Node<K,V> {
@@ -511,11 +515,11 @@ static class Segment<K,V> extends ReentrantLock implements Serializable {
 
 #### JDK1.8 之后
 
-![Java8 ConcurrentHashMap 存储结构](https://oss.javaguide.cn/github/javaguide/java/collection/java8_concurrenthashmap.png)
+![未扩容时，空桶用 CAS 安装首节点，非空桶锁住桶头并复核，再更新链表或由 TreeBin 操作红黑树](https://oss.javaguide.cn/github/javaguide/java/collection/concurrent-map-write-bins.svg)
 
 Java 8 几乎完全重写了 `ConcurrentHashMap`，代码量从原来 Java 7 中的 1000 多行，变成了现在的 6000 多行。
 
-`ConcurrentHashMap` 取消了 `Segment` 分段锁，采用 `Node + CAS + synchronized` 来保证并发安全。数据结构跟 `HashMap` 1.8 的结构类似，数组+链表/红黑二叉树。Java 8 在链表长度超过一定阈值（8）时将链表（寻址时间复杂度为 O(N)）转换为红黑树（寻址时间复杂度为 O(log(N))）。
+JDK 8 的 `ConcurrentHashMap` 取消了 `Segment` 分段锁，采用 `Node + CAS + synchronized` 保证并发安全。插入新键时，如果桶内已有至少 8 个链表节点，就会尝试树化。此时若数组长度小于 64，优先尝试扩容。
 
 Java 8 中，锁粒度更细，更新非空桶时通常使用 `synchronized` 锁定桶的首节点，不同桶上的更新通常可以并行执行，读取操作也不会使用这些桶锁。
 
@@ -584,9 +588,13 @@ map.put(key, anotherValue);
 
 那么最终的结果是 (key, value)，而不是预期的 (key, anotherValue)。这就是复合操作的非原子性导致的问题。
 
+让 B 先写入同一个键。如果 A 使用 `putIfAbsent`，结果会有什么不同？
+
+![B 先写入后，A 的普通 put 会覆盖原值，putIfAbsent 会保留 B 的值](./images/java-collection-questions-02/concurrent-map-check-then-put.svg)
+
 **那如何保证 `ConcurrentHashMap` 复合操作的原子性呢？**
 
-`ConcurrentHashMap` 提供了一些原子性的复合操作，如 `putIfAbsent`、`compute`、`computeIfAbsent`、`computeIfPresent`、`merge` 等。这些方法都可以接受一个函数作为参数，根据给定的 key 和 value 来计算一个新的 value，并且将其更新到 map 中。
+`ConcurrentHashMap` 提供了能原子执行的复合操作。`putIfAbsent(key, value)` 在键不存在时才写入传入的值。如果需要用函数计算新值，可以用 `compute`、`computeIfAbsent`、`computeIfPresent` 或 `merge`。
 
 上面的代码可以改写为：
 

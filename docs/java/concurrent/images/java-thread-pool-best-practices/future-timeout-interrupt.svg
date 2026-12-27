@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="263" viewBox="0 0 590 263" role="img" lang="zh-CN" aria-labelledby="future-timeout-interrupt-title future-timeout-interrupt-desc">
+  <title id="future-timeout-interrupt-title">Future.get 超时后，后台任务停了吗？</title>
+  <desc id="future-timeout-interrupt-desc">调用线程等待 200 毫秒后超时，随后调用 cancel(true) 尝试中断工作线程。示例中底层调用不响应中断，工作线程仍被占用。</desc>
+  <rect width="590" height="263" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="future-timeout-interrupt-context">
+      <text x="18" y="30" text-anchor="start" font-size="17" font-weight="625" fill="#232A2B">Future.get 超时后的执行情况</text>
+      <text x="572" y="30" text-anchor="end" font-size="15" font-weight="480" fill="#535957">示例中底层调用不响应中断</text>
+      <path d="M18 46H572" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+    </g>
+    <g id="future-timeout-interrupt-wait-limit">
+      <path d="M274 74V219" stroke="#9CB0AC" stroke-width="1.35" fill="none" stroke-dasharray="4 5"/>
+      <text x="274" y="68" text-anchor="middle" font-size="15" font-weight="570" fill="#A6351D">超时</text>
+      <text x="18" y="107" text-anchor="start" font-size="16" font-weight="560" fill="#232A2B">调用线程</text>
+      <rect id="future-timeout-interrupt-get" data-node="true" x="105" y="84" width="169" height="35" rx="6" fill="#E3ECF2"/>
+      <text x="189.5" y="107.1" text-anchor="middle" font-size="16" font-weight="600" fill="#315570" data-text-role="key">get 等待 200 ms</text>
+      <rect id="future-timeout-interrupt-timeout" data-node="true" x="275" y="84" width="162" height="35" rx="6" fill="#F8E3DB"/>
+      <text x="356" y="106.75" text-anchor="middle" font-size="15" font-weight="530" fill="#A6351D" font-family="Menlo, Consolas, monospace">TimeoutException</text>
+      <path d="M441 101H455m-5 -4 5 4-5 4" stroke="#315570" stroke-width="1.8" fill="none" data-connector="true"/>
+      <rect id="future-timeout-interrupt-cancel" data-node="true" x="460" y="84" width="112" height="35" rx="6" fill="#EBE5F3"/>
+      <text x="516" y="106.4" text-anchor="middle" font-size="14" font-weight="530" fill="#62498D" font-family="Menlo, Consolas, monospace">cancel(true)</text>
+    </g>
+    <g id="future-timeout-interrupt-worker">
+      <text x="18" y="180" text-anchor="start" font-size="16" font-weight="560" fill="#232A2B">工作线程</text>
+      <path d="M464 123V155m-4 -5 4 5 4-5" stroke="#62498D" stroke-width="1.8" fill="none" data-connector="true"/>
+      <text x="454" y="144" text-anchor="end" font-size="15" font-weight="550" fill="#62498D">尝试中断</text>
+      <rect id="future-timeout-interrupt-busy" data-node="true" x="129" y="157" width="334" height="35" rx="6" fill="#E3ECF2"/>
+      <text x="296" y="180.1" text-anchor="middle" font-size="16" font-weight="530" fill="#315570">执行任务，等待远程响应</text>
+      <rect id="future-timeout-interrupt-running" data-node="true" x="465" y="157" width="107" height="35" rx="6" fill="#F6E8CF"/>
+      <text x="518.5" y="180.45" text-anchor="middle" font-size="17" font-weight="600" fill="#8A4C0D" data-text-role="key">仍被占用</text>
+    </g>
+    <g id="future-timeout-interrupt-remote">
+      <text x="18" y="231" text-anchor="start" font-size="16" font-weight="560" fill="#232A2B">远程调用</text>
+      <rect id="future-timeout-interrupt-io" data-node="true" x="161" y="208" width="302" height="35" rx="6" fill="#ECEDE7"/>
+      <text x="312" y="231.1" text-anchor="middle" font-size="16" font-weight="530" fill="#535957">请求已发出</text>
+      <rect id="future-timeout-interrupt-blocked" data-node="true" x="465" y="208" width="107" height="35" rx="6" fill="#F6E8CF"/>
+      <text x="518.5" y="231.1" text-anchor="middle" font-size="16" font-weight="600" fill="#8A4C0D" data-text-role="key">尚未结束</text>
+    </g>
+  </g>
+</svg>

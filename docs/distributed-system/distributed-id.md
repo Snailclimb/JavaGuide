@@ -293,9 +293,9 @@ JDK 就提供了现成的生成 UUID 的方法，一行代码就行了。
 UUID.randomUUID()
 ```
 
-[RFC 9562](https://www.rfc-editor.org/rfc/rfc9562.html) 已经取代 [RFC 4122](https://tools.ietf.org/html/rfc4122)，重新规范了 UUID，并新增了 v6、v7、v8。旧资料里仍会看到 RFC 4122 的说法，但新文章建议以 RFC 9562 为主。RFC 9562 中关于 UUID 的示例是这样的：
+[RFC 9562](https://www.rfc-editor.org/rfc/rfc9562.html) 已经取代 [RFC 4122](https://tools.ietf.org/html/rfc4122)，重新规范了 UUID，并新增了 v6、v7、v8。旧资料里仍会看到 RFC 4122 的说法，但新文章建议以 RFC 9562 为主。下图用 v4 和 v7 两个例子标出版本和变体字段。
 
-![](https://oss.javaguide.cn/github/javaguide/system-design/distributed-system/rfc-4122-uuid.png)
+![第三组首位 4、7 分别标识 UUID v4、v7。第四组首位 b 和 9 的最高两位均为二进制 10，属于同一变体](./images/distributed-id/uuid-version-variant.svg)
 
 我们这里重点关注一下这个 Version（版本），不同的版本对应的 UUID 的生成规则是不同的。
 

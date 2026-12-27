@@ -681,7 +681,7 @@ class CustomAsyncExceptionHandler implements AsyncUncaughtExceptionHandler {
 
 ### 未考虑事务管理
 
-`@Async`注解的方法需要事务支持时，务必在该异步方法上独立使用。
+在常规的 Spring 事务管理中，事务上下文绑定在当前线程上。`@Async` 方法切换到执行器线程后，不会自动加入调用线程的事务。需要事务时，可以在异步方法上声明 `@Transactional`。
 
 ```java
 @Service
@@ -696,6 +696,12 @@ public class AsyncTransactionalService {
     }
 }
 ```
+
+假设线程 A 在外层事务中通过 Spring 代理调用上面的方法，执行器把任务交给线程 B。下面是一种可能的执行顺序。
+
+![异步线程 B 提交独立事务后，调用线程 A 回滚外层事务，B 的写入仍然保留](./images/async/spring-async-transaction-boundary.svg)
+
+线程 B 的事务已经独立提交，线程 A 随后回滚也撤销不了 B 的写入。
 
 ### 未指定异步方法执行顺序
 

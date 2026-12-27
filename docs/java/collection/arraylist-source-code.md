@@ -740,6 +740,8 @@ private void grow(int minCapacity) {
 - 当 `add` 第 11 个元素进入 `grow` 方法时，`newCapacity` 为 15，比 `minCapacity`（为 11）大，第一个 if 判断不成立。新容量没有大于数组最大 size，不会进入 `hugeCapacity` 方法。数组容量扩为 15，add 方法中 return true,size 增为 11。
 - 以此类推······
 
+![无参构造后逐个追加，第 10 个元素填满数组，第 11 次追加时先复制 10 个引用，再写入新元素，容量变为 15](./images/arraylist-source-code/arraylist-size-capacity.svg)
+
 **这里补充一点比较重要，但是容易被忽视掉的知识点：**
 
 - Java 中的 `length` 属性是针对数组说的，比如说你声明了一个数组，想知道这个数组的长度则用到了 length 这个属性.

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="310" viewBox="0 0 600 310" role="img" lang="zh-CN" aria-labelledby="g1-mixed-regions-title g1-mixed-regions-desc">
+  <title id="g1-mixed-regions-title">G1 混合回收会搬走哪些 Region 中的存活对象？</title>
+  <desc id="g1-mixed-regions-desc">G1 并发标记时应用可以运行，最终标记结束后应用恢复运行。图中省略了清理等阶段。进入混合回收时再次暂停应用，转移年轻代及选中老年代分区的存活对象，回收这些源分区。</desc>
+  <rect width="600" height="310" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="g1-mixed-regions-header">
+      <text x="20" y="32" text-anchor="start" font-size="18" font-weight="640" fill="#232A2B">G1 · 标记与混合回收</text>
+      <text x="321" y="31" text-anchor="middle" font-size="15" font-weight="540" fill="#196348">最终标记结束后，应用恢复运行</text>
+      <text x="492" y="31" text-anchor="start" font-size="15" font-weight="500" fill="#535957">时间</text>
+      <path id="g1-mixed-regions-line-1" data-connector="true" d="M535 25H579" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <path d="M579 25m-6 -5 6 5-6 5" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <path d="M20 48H580" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="g1-mixed-regions-phases">
+      <rect id="g1-mixed-regions-box-2" data-node="true" x="75" y="72" width="104" height="39" rx="7" fill="#E3ECF2"/>
+      <text x="127.0" y="97.1" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">初始标记</text>
+      <rect id="g1-mixed-regions-box-3" data-node="true" x="75" y="122" width="104" height="39" rx="7" fill="#F9E8C9"/>
+      <text x="127.0" y="147.45" text-anchor="middle" font-size="17" font-weight="620" fill="#915000" data-text-role="key">暂停</text>
+      <path d="M183 62V173" fill="none" stroke="#C2CBC7" stroke-width="1.2" stroke-dasharray="4 5"/>
+      <rect id="g1-mixed-regions-box-4" data-node="true" x="187" y="72" width="118" height="39" rx="7" fill="#E3ECF2"/>
+      <text x="246" y="97.1" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">并发标记</text>
+      <rect id="g1-mixed-regions-box-5" data-node="true" x="187" y="122" width="118" height="39" rx="7" fill="#DEF0E6"/>
+      <text x="246" y="147.45" text-anchor="middle" font-size="17" font-weight="620" fill="#196348" data-text-role="key">运行</text>
+      <path d="M309 62V173" fill="none" stroke="#C2CBC7" stroke-width="1.2" stroke-dasharray="4 5"/>
+      <rect id="g1-mixed-regions-box-6" data-node="true" x="313" y="72" width="104" height="39" rx="7" fill="#E3ECF2"/>
+      <text x="365" y="97.1" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">最终标记</text>
+      <rect id="g1-mixed-regions-box-7" data-node="true" x="313" y="122" width="104" height="39" rx="7" fill="#F9E8C9"/>
+      <text x="365" y="147.45" text-anchor="middle" font-size="17" font-weight="620" fill="#915000" data-text-role="key">暂停</text>
+      <text x="435" y="98" text-anchor="middle" font-size="21" font-weight="550" fill="#535957">…</text>
+      <text x="435" y="148" text-anchor="middle" font-size="21" font-weight="550" fill="#535957">…</text>
+      <rect id="g1-mixed-regions-box-8" data-node="true" x="452" y="72" width="128" height="39" rx="7" fill="#E3ECF2"/>
+      <text x="516.0" y="97.1" text-anchor="middle" font-size="16" font-weight="620" fill="#315570">混合回收</text>
+      <rect id="g1-mixed-regions-box-9" data-node="true" x="452" y="122" width="128" height="39" rx="7" fill="#F9E8C9"/>
+      <text x="516.0" y="147.45" text-anchor="middle" font-size="17" font-weight="620" fill="#915000" data-text-role="key">再次暂停</text>
+      <text x="19" y="98" text-anchor="start" font-size="16" font-weight="630" fill="#232A2B">GC</text>
+      <text x="19" y="147" text-anchor="start" font-size="16" font-weight="630" fill="#232A2B">应用</text>
+    </g>
+    <path d="M20 181H580" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    <g id="g1-mixed-regions-regions">
+      <text x="20" y="210" text-anchor="start" font-size="16" font-weight="620" fill="#232A2B">一次混合回收</text>
+      <rect id="g1-mixed-regions-box-10" data-node="true" x="20" y="224" width="68" height="36" rx="7" fill="#EEEFEA"/>
+      <text x="54.0" y="247.25" text-anchor="middle" font-size="15" font-weight="620" fill="#535957">老年代</text>
+      <rect id="g1-mixed-regions-box-11" data-node="true" x="93" y="224" width="68" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="127.0" y="247.25" text-anchor="middle" font-size="15" font-weight="620" fill="#315570">年轻代</text>
+      <rect id="g1-mixed-regions-box-12" data-node="true" x="166" y="224" width="68" height="36" rx="7" fill="#E3ECF2"/>
+      <text x="200.0" y="247.25" text-anchor="middle" font-size="15" font-weight="620" fill="#315570">年轻代</text>
+      <rect id="g1-mixed-regions-box-13" data-node="true" x="239" y="224" width="68" height="36" rx="7" fill="#ECE7F4"/>
+      <text x="273.0" y="247.25" text-anchor="middle" font-size="15" font-weight="620" fill="#624D85">老年代</text>
+      <path d="M94 267V273H306V267" fill="none" stroke="#315570" stroke-width="1.5"/>
+      <text x="200" y="296" text-anchor="middle" font-size="15" font-weight="620" fill="#315570">选入回收集</text>
+      <text x="54" y="296" text-anchor="middle" font-size="15" font-weight="560" fill="#535957">未选中</text>
+      <path id="g1-mixed-regions-line-14" data-connector="true" d="M316 243H453" fill="none" stroke="#196348" stroke-width="1.7"/>
+      <path d="M453 243m-6 -5 6 5-6 5" fill="none" stroke="#196348" stroke-width="1.7"/>
+      <text x="385" y="232" text-anchor="middle" font-size="15" font-weight="500" fill="#196348">转移存活对象</text>
+      <rect id="g1-mixed-regions-box-15" data-node="true" x="460" y="224" width="119" height="36" rx="7" fill="#DEF0E6"/>
+      <text x="519.5" y="247.6" text-anchor="middle" font-size="16" font-weight="620" fill="#196348">目标分区</text>
+      <text x="452" y="296" text-anchor="middle" font-size="15" font-weight="560" fill="#196348">转移完成后释放源分区</text>
+    </g>
+  </g>
+  </svg>

@@ -12,9 +12,12 @@ head:
 
 Java 17（JDK 17）于 2021 年 9 月 14 日正式发布，是 Oracle 认定的长期支持（LTS）版本。
 
-按照 Oracle 2026 年 4 月更新的 Java SE 支持路线图，Oracle JDK 17 的 Premier Support 持续到 2026 年 9 月，Extended Support 持续到 2029 年 9 月。不同 JDK 发行版的免费更新和商业支持周期并不相同，生产环境还要以实际使用的发行版为准。
+下表列出 [Oracle Java SE 支持路线图](https://www.oracle.com/java/technologies/java-se-support-roadmap.html)中的商业支持截止时间。不同发行版的免费更新期限需要单独确认。
 
-![](https://oss.javaguide.cn/github/javaguide/java/new-features/4c1611fad59449edbbd6e233690e9fa7.png)
+| JDK | Premier Support | Extended Support |
+| --- | --------------- | ---------------- |
+| 11  | 2023 年 9 月    | 2032 年 1 月     |
+| 17  | 2026 年 9 月    | 2029 年 9 月     |
 
 从 JDK 11 升级到 JDK 17 时，建议重点关注密封类、switch 模式匹配、新的伪随机数 API，以及 JDK 内部 API 强封装带来的兼容性变化。Spring 6.x 和 Spring Boot 3.x 的最低 Java 版本也是 Java 17。
 
@@ -31,9 +34,9 @@ JDK 17 共有 14 个新特性，这篇文章会挑选其中较为重要的一些
 - [JEP 412: Foreign Function & Memory API (Incubator)（外部函数和内存 API，第一次孵化）](https://openjdk.java.net/jeps/412)
 - [JEP 414: Vector API (Second Incubator)（向量 API，第二次孵化）](https://openjdk.java.net/jeps/414)
 
-下图是从 JDK 8 到 JDK 16 每个版本的更新带来的新特性数量和更新时间：
+下图对比了 JDK 8 到 JDK 25 各版本的发布时间和新特性数量。
 
-![](https://oss.javaguide.cn/github/javaguide/java/new-features/jdk8~jdk24.png)
+![JDK 8 至 JDK 25 的发布时间和新特性数量](https://oss.javaguide.cn/github/javaguide/java/new-features/jdk8~jdk24.png)
 
 相关阅读：[OpenJDK Java 17 文档](https://openjdk.java.net/projects/jdk/17/)。
 

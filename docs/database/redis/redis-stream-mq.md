@@ -112,8 +112,12 @@ Redis 5.0 新增了 `Stream` 数据结构。这是一个基于 Radix Tree（基�
 这里再对图中涉及到的一些概念，进行简单解释：
 
 - `Consumer Group`：消费者组用于组织和管理多个消费者。消费者组本身不处理消息，而是再将消息分发给消费者，由消费者进行真正的消费。
-- `last_delivered_id`：标识消费者组当前消费位置的游标，消费者组中任意一个消费者读取了消息都会使 last_delivered_id 往前移动。
-- `pending_ids`：记录已经被客户端消费但没有 ack 的消息的 ID。
+- `last_delivered_id`：记录消费组最近一次收到的新消息 ID。读取新消息会推进游标，重读已投递但尚未确认的消息不会。
+- `pending_ids`：记录已投递但尚未确认的消息 ID。使用 `NOACK` 读取新消息时，这些消息不会进入待确认列表（PEL）。
+
+图中两个信封上的 `600519` 是消息内容，A 和 B 的消息 ID 不同。消费组只收到了 A。执行 `XACK` 确认 A 后，待确认数 `pending` 从 1 降到 0。B 仍未投递，`lag` 仍为 1。`XACK` 不删除消息，Stream 中仍有两条记录。
+
+![确认消息 A 后待确认数降为 0，消息 B 尚未投递，Stream 仍保留两条消息](https://oss.javaguide.cn/projects/shared/redis-stream-ack-pending-lag.webp)
 
 下面是`Stream` 用作消息队列时常用的命令：
 

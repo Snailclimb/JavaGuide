@@ -66,6 +66,8 @@ export default sidebar({
           text: "⭐后端项目面试怎么讲？",
           link: "backend-project-interview-guide",
         },
+        "self-test-of-common-interview-questions",
+        "interview-experience",
         "how-to-handle-interview-nerves",
         "internship-experience",
       ],
@@ -323,7 +325,7 @@ export default sidebar({
         },
         {
           text: "⭐设计模式常见面试题总结",
-          link: "https://interview.javaguide.cn/system-design/design-pattern.html",
+          link: "design-pattern",
         },
         "state-machine-and-workflow",
         "schedule-task",

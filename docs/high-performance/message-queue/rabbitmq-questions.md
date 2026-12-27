@@ -150,12 +150,15 @@ DLX，全称为 `Dead-Letter-Exchange`（死信交换器），当消息在一个
 
 延迟队列保存的是延迟消息：消息已经发送到 RabbitMQ，但业务希望它过一段时间后再被消费者拿到。
 
-RabbitMQ 本身是没有延迟队列的，要实现延迟消息，一般有两种方式：
+如果希望消息发送后先等一段时间再让消费者收到，可以用 **消息 TTL + 死信交换器（DLX）**。消息先进入没有消费者的等待队列。队列把过期消息作为死信重新发布到 DLX，DLX 再根据绑定关系把消息路由到业务队列。
 
-1. 使用 TTL + DLX。消息先进入带 TTL 的队列，过期后被投递到死信交换器，再进入真正消费队列。缺点是容易受到队列头部阻塞影响；如果每种延迟时间都建一组队列，维护成本也会变高。
-2. 使用 `rabbitmq-delayed-message-exchange` 插件。它提供 `x-delayed-message` 交换器，可以按消息设置延迟时间。官方 README 的定位是秒、分钟、小时级延迟，最多一两天；如果要做天、周、月级调度，或者要堆积十万、百万级延迟消息，应使用外部存储和调度系统。
+逐条设置 TTL 时，要注意[队头阻塞](https://www.rabbitmq.com/docs/ttl#per-message-ttl-and-dead-lettering)。假设 A、B 紧接着进入同一个 Quorum Queue，TTL 分别为 60 秒和 5 秒。B 虽然先过期，仍要等前面的 A 被移走，自己到达队头，才会触发死信处理。
 
-也就是说，RabbitMQ 常见延迟消息不是普通队列的原生能力，TTL + DLX 和延迟插件都能做，但都要看延迟规模和可恢复性要求。
+![RabbitMQ 等待队列中，B 已过期但被 A 挡住，到达队头后才作为死信经 DLX 路由到业务队列](./images/rabbitmq-questions/rabbitmq-ttl-head-of-line.svg)
+
+按延迟时长分别建队列，同一队列使用相同的 TTL，可以避免短延迟消息排在长延迟消息后面。延迟档位越多，要维护的队列也越多。
+
+旧项目还可能使用 [`rabbitmq-delayed-message-exchange` 插件](https://github.com/rabbitmq/rabbitmq-delayed-message-exchange)，通过 `x-delayed-message` 交换器逐条指定延迟。RabbitMQ 团队已停止维护该插件。需要按天、周、月调度或长期积压大量消息时，建议使用外部存储和调度系统。
 
 ## 什么是优先级队列？
 

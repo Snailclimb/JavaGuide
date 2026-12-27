@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="286" viewBox="0 0 580 286" lang="zh-CN" role="img" aria-labelledby="mysql-replica-events-title mysql-replica-events-desc">
+  <title id="mysql-replica-events-title">MySQL 从库如何获取并应用主库的更新？</title>
+  <desc id="mysql-replica-events-desc">从库请求主库的 binlog 事件，主库的 dump 线程发送事件。从库接收线程写入 relay log，再由回放线程应用到本地。</desc>
+  <rect width="580" height="286" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="mysql-replica-events-heading">
+      <text x="20" y="32" font-size="18" font-weight="650" fill="#232A2B" text-anchor="start">MySQL · 主从复制</text>
+      <text x="560" y="31" font-size="15" font-weight="500" fill="#535957" text-anchor="end">以一条行变更为例</text>
+      <path d="M20 48H560" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="mysql-replica-events-source">
+      <rect x="18" y="62" width="184" height="204" rx="9" fill="#FFFEFA" stroke="#D8D9D1" stroke-width="1"/>
+      <text x="110" y="89" font-size="17" font-weight="620" fill="#232A2B" text-anchor="middle">主库 · Source</text>
+      <rect x="34" y="109" width="152" height="37" rx="7" fill="#E3ECF2"/>
+      <text x="110.0" y="132.5" font-size="16" font-weight="600" fill="#315570" text-anchor="middle">变更写入 binlog</text>
+      <path d="M110 151L110 178" fill="none" stroke="#315570" stroke-width="1.8" data-connector="true"/>
+      <path d="M105.4 171.4L110 178 114.6 171.4" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <rect x="34" y="184" width="152" height="54" rx="7" fill="#E3ECF2"/>
+      <text x="110.0" y="216.0" font-size="16" font-weight="610" fill="#315570" text-anchor="middle">binlog dump 线程</text>
+    </g>
+    <g id="mysql-replica-events-replica">
+      <rect x="344" y="62" width="218" height="204" rx="9" fill="#FFFEFA" stroke="#D8D9D1" stroke-width="1"/>
+      <text x="453" y="89" font-size="17" font-weight="620" fill="#232A2B" text-anchor="middle">从库 · Replica</text>
+      <rect x="359" y="108" width="188" height="64" rx="7" fill="#EDE7F5"/>
+      <text x="453.0" y="136.0" font-size="17" font-weight="635" fill="#68568A" text-anchor="middle">I/O 接收线程</text>
+      <text x="453.0" y="159.0" font-size="15" font-weight="490" fill="#68568A" text-anchor="middle">写入 relay log</text>
+      <path d="M453 175L453 194" fill="none" stroke="#68568A" stroke-width="1.8" data-connector="true"/>
+      <path d="M448.4 187.4L453 194 457.6 187.4" fill="none" stroke="#68568A" stroke-width="1.8"/>
+      <rect x="359" y="197" width="188" height="58" rx="7" fill="#DEF0E6"/>
+      <text x="453.0" y="222.0" font-size="17" font-weight="635" fill="#196348" text-anchor="middle">回放线程 applier</text>
+      <text x="453.0" y="245.0" font-size="15" font-weight="490" fill="#196348" text-anchor="middle">应用到本地数据</text>
+    </g>
+    <g id="mysql-replica-events-exchange">
+      <path d="M357 125L205 125" fill="none" stroke="#315570" stroke-width="1.8" data-connector="true"/>
+      <path d="M211.6 120.4L205 125 211.6 129.6" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <text x="279" y="115" font-size="16" font-weight="600" fill="#315570" text-anchor="middle">请求日志</text>
+      <path d="M189 211H247L318 154H335" fill="none" stroke="#68568A" stroke-width="1.9"/>
+      <path d="M334 154L357 154" fill="none" stroke="#68568A" stroke-width="1.8" data-connector="true"/>
+      <path d="M350.4 158.6L357 154 350.4 149.4" fill="none" stroke="#68568A" stroke-width="1.8"/>
+      <text x="288" y="233" font-size="16" font-weight="625" fill="#68568A" text-anchor="middle" data-text-role="key">发送事件</text>
+    </g>
+  </g>
+</svg>

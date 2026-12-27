@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="294" viewBox="0 0 590 294" lang="zh-CN" role="img" aria-labelledby="seata-at-undo-images-title seata-at-undo-images-desc">
+  <title id="seata-at-undo-images-title">Seata AT 本地提交后，怎样根据镜像补偿？</title>
+  <desc id="seata-at-undo-images-desc">一阶段在同一本地事务中提交业务更新和回滚日志。全局提交时异步清理日志，全局回滚时校验当前值，匹配后镜像才按前镜像补偿。</desc>
+  <rect width="590" height="294" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+    <g id="seata-at-undo-images-heading">
+      <text x="18" y="29" text-anchor="start" font-size="18" font-weight="650" fill="#232A2B">Seata AT · 库存扣减</text>
+      <text x="572" y="28" text-anchor="end" font-size="15" font-weight="500" fill="#535957">二阶段 · 根据全局结果处理</text>
+      <path d="M18 43 L572 43" stroke="#D8D9D1" fill="none" stroke-width="1.2"/>
+    </g>
+    <g id="seata-at-undo-images-local-transaction">
+      <rect x="17" y="58" width="231" height="218" rx="7" fill="#FFFEFA" stroke="#D8D9D1" stroke-width="1.2"/>
+      <text x="132" y="86" text-anchor="middle" font-size="16" font-weight="600" fill="#315570">一阶段 · 同一本地事务</text>
+      <rect x="32" y="102" width="201" height="37" rx="7" fill="#E3ECF2" stroke="none" stroke-width="1.2"/>
+      <text x="132.5" y="126.8" text-anchor="middle" font-size="18" font-weight="600" fill="#315570" data-text-role="key">库存    10 → 8</text>
+      <rect x="32" y="149" width="201" height="73" rx="7" fill="#EEEDE7" stroke="none" stroke-width="1.2"/>
+      <text x="132" y="175" text-anchor="middle" font-size="17" font-weight="600" fill="#232A2B" font-family="Menlo, Consolas, monospace">undo_log</text>
+      <text x="82" y="205" text-anchor="middle" font-size="15" font-weight="500" fill="#232A2B">前镜像 10</text>
+      <text x="183" y="205" text-anchor="middle" font-size="15" font-weight="500" fill="#232A2B">后镜像 8</text>
+      <path d="M133 188 L133 209" stroke="#C0C4BB" fill="none" stroke-width="1.2"/>
+      <text x="132" y="255" text-anchor="middle" font-size="17" font-weight="650" fill="#315570" data-text-role="key">一起提交</text>
+    </g>
+    <g id="seata-at-undo-images-branch">
+      <path d="M249 165 L295 165" stroke="#315570" fill="none" stroke-width="1.6"/>
+      <path d="M295 96 L295 220" stroke="#315570" fill="none" stroke-width="1.6"/>
+      <path data-connector="true" d="M295 96 L336 96" stroke="#315570" fill="none" stroke-width="1.7"/>
+      <path d="M330 92 L336 96 L330 100" fill="none" stroke="#315570" stroke-width="1.8"/>
+      <path data-connector="true" d="M295 220 L336 220" stroke="#315570" fill="none" stroke-width="1.7"/>
+      <path d="M330 216 L336 220 L330 224" fill="none" stroke="#315570" stroke-width="1.8"/>
+    </g>
+    <g id="seata-at-undo-images-commit">
+      <rect x="340" y="58" width="233" height="76" rx="7" fill="#DBEEE6" stroke="none" stroke-width="1.2"/>
+      <text x="456" y="87" text-anchor="middle" font-size="17" font-weight="650" fill="#11664F">全局提交</text>
+      <text x="456" y="114" text-anchor="middle" font-size="16" font-weight="500" fill="#11664F">异步清理 undo_log</text>
+    </g>
+    <g id="seata-at-undo-images-rollback">
+      <rect x="340" y="150" width="233" height="126" rx="7" fill="#FCEBC9" stroke="none" stroke-width="1.2"/>
+      <text x="456" y="177" text-anchor="middle" font-size="17" font-weight="650" fill="#8B4B07">全局回滚</text>
+      <text x="456" y="204" text-anchor="middle" font-size="16" font-weight="500" fill="#232A2B">当前值 8 与后镜像一致</text>
+      <path data-connector="true" d="M443 242 L468 242" stroke="#8B4B07" fill="none" stroke-width="1.7"/>
+      <path d="M462 238 L468 242 L462 246" fill="none" stroke="#8B4B07" stroke-width="1.8"/>
+      <text x="430" y="249" text-anchor="end" font-size="20" font-weight="650" fill="#8B4B07">8</text>
+      <text x="478" y="249" text-anchor="start" font-size="20" font-weight="650" fill="#8B4B07" data-text-role="key">10</text>
+      <text x="391" y="247" text-anchor="middle" font-size="15" font-weight="550" fill="#8B4B07">补偿</text>
+      <text x="530" y="247" text-anchor="middle" font-size="14" font-weight="500" fill="#8B4B07">前镜像</text>
+    </g>
+  </g>
+</svg>

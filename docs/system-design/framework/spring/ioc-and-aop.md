@@ -103,12 +103,12 @@ AOP 之所以叫面向切面编程，是因为它的核心思想就是将横切�
 
 ### AOP 常见的通知类型有哪些？
 
-![](https://oss.javaguide.cn/github/javaguide/system-design/framework/spring/aspectj-advice-types.jpg)
+![以 Spring 6 同一切面为例，Around 调用 proceed 后执行 Before 和目标方法。正常返回触发 AfterReturning，异常退出触发 AfterThrowing，两条路径都执行 After](https://oss.javaguide.cn/github/javaguide/system-design/framework/spring/advice-return-and-throw.svg)
 
 - **Before**（前置通知）：目标对象的方法调用之前触发
-- **After** （后置通知）：目标对象的方法调用之后触发
-- **AfterReturning**（返回通知）：目标对象的方法调用完成，在返回结果值之后触发
-- **AfterThrowing**（异常通知）：目标对象的方法运行中抛出 / 触发异常后触发。AfterReturning 和 AfterThrowing 两者互斥。如果方法调用成功无异常，则会有返回值；如果方法抛出了异常，则不会有返回值。
+- **After**（后置通知）在目标方法正常返回或抛出异常后都会执行，语义类似 `finally`。
+- **AfterReturning**（返回通知）在目标方法正常返回时执行。`void` 方法正常结束也可以触发该通知。
+- **AfterThrowing**（异常通知）在目标方法抛出匹配的异常时执行。
 - **Around** （环绕通知）：编程式控制目标对象的方法调用。环绕通知是所有通知类型中可操作范围最大的一种，因为它可以直接拿到目标对象，以及要执行的方法，所以环绕通知可以任意的在目标对象的方法调用前后搞事，甚至不调用目标对象的方法
 
 ### AOP 解决了什么问题？
@@ -215,7 +215,7 @@ public CommonResponse<Object> method1() {
 
 AOP 的常见实现方式有动态代理、字节码操作等方式。
 
-Spring AOP 就是基于动态代理的，如果要代理的对象，实现了某个接口，那么 Spring AOP 会使用 **JDK Proxy**，去创建代理对象，而对于没有实现接口的对象，就无法使用 JDK Proxy 去进行代理了，这时候 Spring AOP 会使用 CGLIB 生成一个被代理对象的子类来作为代理，如下图所示：
+Spring AOP 基于动态代理实现。JDK 动态代理实现目标接口，CGLIB 通过生成目标类的子类来代理方法调用。目标类没有可用的业务接口时，通常需要使用类代理。有接口时，也可以通过配置选择类代理。
 
 ![JDK 代理实现业务接口，CGLIB 代理继承目标类。调用经过代理和拦截器链后，可以到达目标对象的方法](https://oss.javaguide.cn/github/javaguide/system-design/framework/spring/proxy-types-and-invocation.svg)
 

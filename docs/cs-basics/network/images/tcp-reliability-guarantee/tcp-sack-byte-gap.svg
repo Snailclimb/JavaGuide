@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="558" height="237" viewBox="0 0 558 237" role="img" lang="zh-CN" aria-labelledby="tcp-sack-byte-gap-title tcp-sack-byte-gap-desc">
+  <title id="tcp-sack-byte-gap-title">ACK 仍为 1000 时，SACK 能报告哪些字节已收到？</title>
+  <desc id="tcp-sack-byte-gap-desc">第二段尚未收到，累积确认停在字节 1000。后两段连续，接收方可以用一个 SACK 块报告 [2000, 4000)，发送方据此定位缺口 [1000, 2000)。</desc>
+  <rect width="558" height="237" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="tcp-sack-byte-gap-context">
+      <text x="18" y="30" text-anchor="start" font-size="17" font-weight="625" fill="#232A2B">TCP · 接收端看到的字节区间</text>
+      <text x="540" y="30" text-anchor="end" font-size="15" font-weight="480" fill="#535957">左端包含，右端不包含</text>
+      <path d="M18 46H540" stroke="#D8D9D1" stroke-width="1.2" fill="none"/>
+    </g>
+    <g id="tcp-sack-byte-gap-sequence">
+      <text x="35" y="74" text-anchor="middle" font-size="16" font-weight="590" fill="#232A2B" font-family="Menlo, Consolas, monospace">0</text>
+      <path d="M35 81V88" stroke="#535957" stroke-width="1.4" fill="none"/>
+      <text x="157" y="74" text-anchor="middle" font-size="16" font-weight="590" fill="#232A2B" font-family="Menlo, Consolas, monospace">1000</text>
+      <path d="M157 81V88" stroke="#535957" stroke-width="1.4" fill="none"/>
+      <text x="279" y="74" text-anchor="middle" font-size="16" font-weight="590" fill="#232A2B" font-family="Menlo, Consolas, monospace">2000</text>
+      <path d="M279 81V88" stroke="#535957" stroke-width="1.4" fill="none"/>
+      <text x="401" y="74" text-anchor="middle" font-size="16" font-weight="590" fill="#232A2B" font-family="Menlo, Consolas, monospace">3000</text>
+      <path d="M401 81V88" stroke="#535957" stroke-width="1.4" fill="none"/>
+      <text x="523" y="74" text-anchor="middle" font-size="16" font-weight="590" fill="#232A2B" font-family="Menlo, Consolas, monospace">4000</text>
+      <path d="M523 81V88" stroke="#535957" stroke-width="1.4" fill="none"/>
+      <rect id="tcp-sack-byte-gap-segment-1" data-node="true" x="36" y="92" width="120" height="42" rx="6" fill="#DDEFE5"/>
+      <text x="96" y="118.6" text-anchor="middle" font-size="16" font-weight="530" fill="#176648">按序收到</text>
+      <rect id="tcp-sack-byte-gap-segment-2" data-node="true" x="158" y="92" width="120" height="42" rx="6" fill="#F8E3DB"/>
+      <text x="218" y="118.6" text-anchor="middle" font-size="16" font-weight="600" fill="#A6351D" data-text-role="key">尚未收到</text>
+      <rect id="tcp-sack-byte-gap-segment-3" data-node="true" x="280" y="92" width="120" height="42" rx="6" fill="#E3ECF2"/>
+      <text x="340" y="118.6" text-anchor="middle" font-size="16" font-weight="530" fill="#315570">乱序收到</text>
+      <rect id="tcp-sack-byte-gap-segment-4" data-node="true" x="402" y="92" width="120" height="42" rx="6" fill="#E3ECF2"/>
+      <text x="462" y="118.6" text-anchor="middle" font-size="16" font-weight="530" fill="#315570">乱序收到</text>
+    </g>
+    <g id="tcp-sack-byte-gap-ack">
+      <path d="M35 141V149H156V141" stroke="#176648" stroke-width="1.8" fill="none"/>
+      <path d="M159 141V149H278V141" stroke="#A6351D" stroke-width="1.8" fill="none"/>
+      <path d="M280 141V149H523V141" stroke="#315570" stroke-width="1.8" fill="none"/>
+      <text x="96" y="175" text-anchor="middle" font-size="17" font-weight="630" fill="#176648" font-family="Menlo, Consolas, monospace" data-text-role="key">ACK = 1000</text>
+      <text x="218" y="174" text-anchor="middle" font-size="16" font-weight="580" fill="#A6351D">缺口</text>
+      <text x="401" y="175" text-anchor="middle" font-size="17" font-weight="620" fill="#315570" font-family="Menlo, Consolas, monospace" data-text-role="key">SACK [2000, 4000)</text>
+      <text x="96" y="210" text-anchor="middle" font-size="14" font-weight="470" fill="#535957">下个期望序号</text>
+      <text x="218" y="210" text-anchor="middle" font-size="15" font-weight="560" fill="#A6351D" font-family="Menlo, Consolas, monospace">[1000, 2000)</text>
+      <text x="401" y="210" text-anchor="middle" font-size="15" font-weight="470" fill="#535957">合并报告两个连续区间</text>
+    </g>
+  </g>
+</svg>

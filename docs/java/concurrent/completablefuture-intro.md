@@ -553,38 +553,32 @@ try {
 
 ### 等待多个 CompletableFuture 完成
 
-你可以通过 `CompletableFuture` 的 `allOf()` 静态方法等待多个 `CompletableFuture` 全部完成。`allOf()` 只组合已有阶段的完成状态，不负责启动这些任务；任务是否并行取决于它们的创建方式和执行器。
+`CompletableFuture.allOf()` 把多个已有任务组合成一个新的 `CompletableFuture<Void>`。调用它不会启动这些任务，也不会阻塞当前线程。任务能否并行取决于提交方式和执行器。
 
-实际项目中，我们经常需要并行运行多个互不相关的任务，这些任务之间没有依赖关系，可以互相独立地运行。
+假设分别用 `runAsync()` 提交 T1 和 T2，再用 `allOf(t1, t2).thenRunAsync(...)` 安排 T3。如果 T1 先失败，T3 还会执行吗？
 
-比说我们要读取处理 6 个文件，这 6 个任务都是没有执行顺序依赖的任务，但是我们需要返回给用户的时候将这几个文件的处理的结果进行统计整理。像这种情况我们就可以使用并行运行多个 `CompletableFuture` 来处理。
+![T1 先结束时 allOf 仍要等待 T2，只有两者都成功才会通过 thenRunAsync 调度 T3](./images/java-concurrent-questions-03/completablefuture-allof-join.svg)
 
-示例代码如下：
+T1 失败后，组合阶段会等 T2 结束再异常完成，T3 不会执行。只有 T1 和 T2 都正常完成，才会调度 T3。
+
+同样的写法也可以用来处理 6 个互不依赖的文件。下面用打印文件编号代替实际的处理逻辑。只有所有任务都成功，才会打印最后一行。
 
 ```java
-CompletableFuture<Void> task1 =
-  CompletableFuture.supplyAsync(()->{
-    //自定义业务操作
-  });
-......
-CompletableFuture<Void> task6 =
-  CompletableFuture.supplyAsync(()->{
-    //自定义业务操作
-  });
-......
- CompletableFuture<Void> headerFuture=CompletableFuture.allOf(task1,.....,task6);
+CompletableFuture<?>[] tasks = new CompletableFuture<?>[6];
+for (int i = 0; i < tasks.length; i++) {
+    int fileNo = i + 1;
+    tasks[i] = CompletableFuture.runAsync(() ->
+        System.out.println("Processing file " + fileNo)
+    );
+}
 
-  try {
-    headerFuture.join();
-  } catch (Exception ex) {
-    ......
-  }
-System.out.println("all done. ");
+CompletableFuture.allOf(tasks).join();
+System.out.println("all done.");
 ```
 
 经常和 `allOf()` 方法拿来对比的是 `anyOf()` 方法。
 
-**`allOf()` 方法会等到所有的 `CompletableFuture` 都运行完成之后再返回**
+**`allOf()` 返回的阶段要等所有输入都完成才会完成。** 其中只要有一个异常完成，组合阶段就会异常完成。
 
 ```java
 Random rand = new Random();
@@ -610,7 +604,7 @@ CompletableFuture<String> future2 = CompletableFuture.supplyAsync(() -> {
 });
 ```
 
-调用 `join()` 可以让程序等 `future1` 和 `future2` 都运行完了之后再继续执行。
+如果组合阶段还没完成，调用 `join()` 的线程就会阻塞，直到 `future1` 和 `future2` 都完成。
 
 ```java
 CompletableFuture<Void> completableFuture = CompletableFuture.allOf(future1, future2);
@@ -627,7 +621,7 @@ future2 done...
 all futures done...
 ```
 
-**`anyOf()` 方法不会等待所有的 `CompletableFuture` 都运行完成之后再返回，只要有一个执行完成即可！**
+**`anyOf()` 返回的阶段只需等到任意一个输入完成。** 这个输入可能正常完成，也可能异常完成。
 
 ```java
 CompletableFuture<Object> f = CompletableFuture.anyOf(future1, future2);

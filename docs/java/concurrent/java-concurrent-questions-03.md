@@ -193,7 +193,9 @@ Thread ──→ ThreadLocalMap ──→ Entry ─── key（WeakReference）
 但在**线程池**场景下，问题会被严重放大。线程池中的核心线程默认不会被销毁，它们会被反复复用来执行不同的任务。这意味着：
 
 1. **内存泄漏可能累积**：如果任务不断创建新的临时 `ThreadLocal`，或使用多个 `ThreadLocal` 却没有清理，失去强引用的 key 被回收后，对应 value 仍可能残留在复用线程的 `ThreadLocalMap` 中。对同一个仍可达的 `ThreadLocal` 反复调用 `set()` 通常会替换旧 value，但最新 value 仍会一直保留到被覆盖、移除、清理或线程终止。
-2. **数据污染（脏数据）**：上一个任务设置的 `ThreadLocal` 值，如果没有被清理，下一个被分配到同一线程的任务就能读取到这个残留值。这可能导致严重的业务逻辑错误，比如用户 A 的请求读取到了用户 B 的身份信息。
+2. **数据污染（脏数据）**：假设同一个工作线程先处理用户 A 的请求，再处理用户 B 的请求。A 的请求把用户编号 `11` 写入 `ThreadLocal` 后没有清理。B 的请求在写入自己的编号前读取同一个 `ThreadLocal`，就会读到 A 的编号。
+
+![同一工作线程执行 A 后再执行 B，A 未清理时 B 读到 11，在 finally 中调用 remove() 后 B 读到默认初始值 null](./images/java-concurrent-questions-03/threadlocal-pool-reuse.svg)
 
 **美团技术团队的真实事故案例：**
 
@@ -242,11 +244,11 @@ public void processRequest(HttpServletRequest request) {
 Thread → ThreadLocalMap → Entry(ThreadLocal, value)
 ```
 
-`ThreadLocal` 数据结构如下图所示：
+例如，同一个 `ThreadLocal` 对象 `userId` 在线程 A 和线程 B 中分别关联了 11 和 27。
 
-![ThreadLocal 数据结构](https://oss.javaguide.cn/github/javaguide/java/concurrent/threadlocal-data-structure.png)
+![两个线程各自维护 ThreadLocalMap，用同一个 userId 键分别取到 11 和 27](./images/thread-local/threadlocal-overview.svg)
 
-异步执行往往意味着任务会从当前线程切换到另一个线程（例如线程池中的工作线程）执行。由于不同线程各自维护独立的 `ThreadLocalMap`，默认情况下 `ThreadLocal` 的上下文无法在异步执行中自动传递。
+如果线程 A 把任务交给线程 B，任务在 B 中调用 `userId.get()`，查的是 B 自己的 `ThreadLocalMap`。图中读到的是 27。A 中的 11 不会随着任务提交自动传过去。
 
 **如何跨线程传递 ThreadLocal 的值？**
 
@@ -565,7 +567,7 @@ public ScheduledThreadPoolExecutor(int corePoolSize) {
 - `threadFactory` :executor 创建新线程的时候会用到。
 - `handler` :拒绝策略（后面会单独详细介绍一下）。
 
-下面这张图可以加深你对线程池中各个参数的相互关系的理解（图片来源：《Java 性能调优实战》）：
+下面用一个线程池示例说明各参数如何配合（参考《Java 性能调优实战》）。
 
 ![线程池正常运行时，工作线程数达到核心值 2 后优先入队。队列已满时可以继续增至 4 个工作线程，队满且达到上限后触发拒绝策略](https://oss.javaguide.cn/github/javaguide/java/concurrent/pool-size-and-queue.svg)
 
@@ -857,14 +859,14 @@ new RejectedExecutionHandler() {
 
 ### ⭐️ 线程池中线程异常后，销毁还是复用？
 
-直接说结论，需要分两种情况：
+以 `ThreadPoolExecutor` 的默认实现为例，假设一个普通的 `Runnable` 在工作线程中抛出了未捕获的 `RuntimeException`。
 
-- **使用 `execute()` 提交任务**：当任务通过 `execute()` 提交到线程池并在执行过程中抛出异常时，如果这个异常没有在任务内被捕获，那么该异常会导致当前线程终止，并且异常会被打印到控制台或日志文件中。线程池会检测到这种线程终止，并创建一个新线程来替换它，从而保持配置的线程数不变。
-- **使用 `submit()` 提交任务**：对于通过 `submit()` 提交的任务，如果在任务执行中发生异常，这个异常不会直接打印出来。相反，异常会被封装在由 `submit()` 返回的 `Future` 对象中。当调用 `Future.get()` 方法时，可以捕获到一个 `ExecutionException`。在这种情况下，线程不会因为异常而终止，它会继续存在于线程池中，准备执行后续的任务。
+- 通过 **`execute()`** 提交时，异常从 `run()` 抛出。工作线程因异常退出前，JVM 会调用该线程的 `UncaughtExceptionHandler`。线程池会根据运行状态和工作线程数决定是否补充线程。
+- 通过 **`submit()`** 提交时，`FutureTask` 会捕获并保存异常。即使调用方没有调用 `get()`，工作线程也能继续执行其他任务。调用 `Future.get()` 时会抛出 `ExecutionException`，通过它的 `getCause()` 可以拿到原始异常。
 
-简单来说：使用 `execute()` 时，未捕获异常导致线程终止，线程池创建新线程替代；使用 `submit()` 时，异常被封装在 `Future` 中，线程继续复用。
+![普通任务抛出未捕获异常，execute 的工作线程退出，submit 让调用方通过 Future.get 获知异常](https://oss.javaguide.cn/github/javaguide/java/concurrent/thread-pool-task-exceptions.webp)
 
-这种设计允许 `submit()` 提供更灵活的错误处理机制，因为它允许调用者决定如何处理异常，而 `execute()` 则适用于那些不需要关注执行结果的场景。
+如果调用方丢弃了 `submit()` 返回的 `Future`，任务内部也没有记录异常，业务日志里就可能看不到这次失败。
 
 具体的源码分析可以参考这篇：[线程池中线程异常后：销毁还是复用？ - 京东技术](https://mp.weixin.qq.com/s/9ODjdUU-EwQFF5PrnzOGfw)。
 
@@ -1118,7 +1120,7 @@ public class CompletableFuture<T> implements Future<T>, CompletionStage<T> {
 
 ### ⭐️ 一个任务需要依赖另外两个任务执行完之后再执行，怎么设计？
 
-这种任务编排场景非常适合通过 `CompletableFuture` 实现。这里假设要实现 T3 在 T2 和 T1 执行完后执行。
+可以用 `CompletableFuture` 组合任务。假设只有 T1 和 T2 都正常完成，才能执行 T3。
 
 代码如下（这里为了简化代码，用到了 Hutool 的线程工具类 `ThreadUtil` 和日期时间工具类 `DateUtil`）：
 
@@ -1135,15 +1137,18 @@ CompletableFuture<Void> futureT2 = CompletableFuture.runAsync(() -> {
     ThreadUtil.sleep(1000);
 });
 
-// 使用allOf()方法合并T1和T2的CompletableFuture，等待它们都完成
+// 组合 T1 和 T2 的完成状态
 CompletableFuture<Void> bothCompleted = CompletableFuture.allOf(futureT1, futureT2);
-// 当T1和T2都完成后，执行T3
-bothCompleted.thenRunAsync(() -> System.out.println("T3 is executing after T1 and T2 have completed.Current time：" + DateUtil.now()));
-// 等待所有任务完成，验证效果
-ThreadUtil.sleep(3000);
+// 只有 T1 和 T2 都正常完成，才会调度 T3
+CompletableFuture<Void> futureT3 = bothCompleted.thenRunAsync(() ->
+    System.out.println("T3 is executing. Current time：" + DateUtil.now())
+);
+futureT3.join();
 ```
 
-`T1` 和 `T2` 在前面通过 `runAsync()` 启动，`allOf()` 只组合它们的完成状态：当二者都完成后，再执行 T3。是否并行取决于任务的创建方式和执行器，而不是 `allOf()` 本身。
+两次 `runAsync()` 分别提交 T1 和 T2。它们能否并行取决于执行器。图中假设 T1 先结束。如果 T1 失败，`allOf()` 返回的阶段仍要等 T2 结束才会异常完成。此时 T3 会被跳过，`futureT3.join()` 会抛出 `CompletionException`。
+
+![T1 先结束时 allOf 仍要等待 T2，只有两者都成功才会通过 thenRunAsync 调度 T3](./images/java-concurrent-questions-03/completablefuture-allof-join.svg)
 
 ### ⭐️ 使用 CompletableFuture，有一个任务失败，如何处理异常？
 
@@ -1199,7 +1204,7 @@ AQS 核心思想是，如果被请求的共享资源空闲，则将当前请求�
 
 **CLH 锁** 对自旋锁进行了改进，是基于单链表的自旋锁。在多线程场景下，会将请求获取锁的线程组织成一个单向队列，每个等待的线程会通过自旋访问前一个线程节点的状态，前一个节点释放锁之后，当前节点才可以获取锁。**CLH 锁** 的队列结构如下图所示。
 
-![CLH 锁的队列结构](https://oss.javaguide.cn/github/javaguide/open-source-project/clh-lock-queue-structure.png)
+![CLH 锁中，C 入队后成为队尾，C 自旋读取 B 的状态。A 释放锁时，直接观察到这个变化的是 B](https://oss.javaguide.cn/github/javaguide/java/concurrent/clh-predecessor-spin.svg)
 
 AQS 中使用的 **等待队列** 是 CLH 锁队列的变体（接下来简称为 CLH 变体队列）。
 
@@ -1212,11 +1217,11 @@ AQS 将每条请求共享资源的线程封装成一个 CLH 变体队列的一�
 
 AQS 中的 CLH 变体队列结构如下图所示：
 
-![CLH 变体队列结构](https://oss.javaguide.cn/github/javaguide/java/concurrent/clh-queue-structure-bianti.png)
+![JDK 8 的 AQS 同步队列用 prev 指向前驱，用 next 指向后继。示例中 B 和 C 均已挂起，前驱节点的 SIGNAL 表示释放时需要唤醒后继](./images/aqs/aqs-node-links.svg)
 
 AQS(`AbstractQueuedSynchronizer`)的核心原理图：
 
-![CLH 变体队列](https://oss.javaguide.cn/github/javaguide/java/concurrent/clh-queue-state.png)
+![以 JDK 8 的 ReentrantLock 为例，A 释放锁后唤醒 B。B 重新尝试获取，成功后才更新头节点，C 继续等待](https://oss.javaguide.cn/github/javaguide/java/concurrent/aqs-retry-after-wakeup.svg)
 
 AQS 使用 **int 成员变量 `state` 表示同步状态**，通过内置的 **线程等待队列** 来完成获取资源线程的排队工作。
 

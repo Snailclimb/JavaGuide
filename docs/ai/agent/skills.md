@@ -176,7 +176,7 @@ If you did not watch the test fail, the test is not trusted.
 
 正文一旦加载，就会和对话历史、系统提示共用上下文。省下无关解释，是为了让文件路径和处理条件更容易被找到。
 
-![上下文为什么会失效](https://oss.javaguide.cn/github/javaguide/ai/context-engineering/why-does-the-following-content-fail.png)
+![订单导出时，旧对话容易淹没禁止跨租户的要求，精简上下文后更容易核对租户](https://oss.javaguide.cn/github/javaguide/ai/coding/shared/context-focus-4f10af1ebb.webp)
 
 检查一段说明是否需要保留，可以看删掉它会不会改变执行。例如默认库、输出路径和错误处理会改变动作；“PDF 是一种常见文件格式”通常不会。
 

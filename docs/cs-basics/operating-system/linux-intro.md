@@ -126,6 +126,8 @@ Linux/Unix 文件系统使用 inode 标识文件系统对象。同一文件系�
 - 不同于硬链接，可以对目录或者不存在的文件创建软链接，并且，软链接可以跨越文件系统。
 - `ln -s` 命令用于创建软链接。
 
+![硬链接共享同一个 inode，软链接保存目标路径，删除原文件名后两者的访问结果不同](https://oss.javaguide.cn/github/javaguide/cs-basics/operating-system/file-hardlink-symlink.webp)
+
 **硬链接为什么不能跨文件系统？**
 
 我们之前提到过，硬链接是通过 inode 节点号建立连接的，而硬链接和源文件共享相同的 inode 节点号。

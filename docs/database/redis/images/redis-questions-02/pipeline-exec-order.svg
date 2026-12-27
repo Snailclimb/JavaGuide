@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="253" viewBox="0 0 540 253" lang="zh-CN" role="img" aria-labelledby="pipeline-exec-order-title pipeline-exec-order-desc">
+  <title id="pipeline-exec-order-title">Pipeline 和事务里的命令能否被其他客户端插入？</title>
+  <desc id="pipeline-exec-order-desc">两个客户端各发两条命令。Pipeline 批量发送时两批命令可能交错执行，EXEC 执行事务队列时同一事务内的命令连续执行。</desc>
+  <rect width="540" height="253" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="pipeline-exec-order-heading">
+      <text x="20" y="32" font-size="18" font-weight="650" fill="#232A2B" text-anchor="start">Redis · 客户端 A、B 各发两条命令</text>
+      <text x="520" y="31" font-size="15" font-weight="500" fill="#535957" text-anchor="end">分批到达示例</text>
+      <path d="M20 48H520" fill="none" stroke="#D8D9D1" stroke-width="1.2"/>
+    </g>
+    <g id="pipeline-exec-order-orders">
+      <path d="M154 73L515 73" fill="none" stroke="#535957" stroke-width="1.8" data-connector="true"/>
+      <path d="M508.4 77.6L515 73 508.4 68.4" fill="none" stroke="#535957" stroke-width="1.8"/>
+      <text x="20" y="78" font-size="15" font-weight="500" fill="#535957" text-anchor="start">时间</text>
+      <text x="20" y="112" font-size="17" font-weight="620" fill="#232A2B" text-anchor="start">Pipeline</text>
+      <text x="20" y="136" font-size="15" font-weight="610" fill="#915000" text-anchor="start">可能穿插</text>
+      <rect x="154" y="96" width="79" height="45" rx="7" fill="#E3ECF2"/>
+      <text x="193.5" y="124.5" font-size="19" font-weight="640" fill="#315570" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">A1</text>
+      <rect x="247" y="96" width="79" height="45" rx="7" fill="#EDE7F5"/>
+      <text x="286.5" y="124.5" font-size="19" font-weight="640" fill="#68568A" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">B1</text>
+      <rect x="340" y="96" width="79" height="45" rx="7" fill="#E3ECF2"/>
+      <text x="379.5" y="124.5" font-size="19" font-weight="640" fill="#315570" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">A2</text>
+      <rect x="433" y="96" width="79" height="45" rx="7" fill="#EDE7F5"/>
+      <text x="472.5" y="124.5" font-size="19" font-weight="640" fill="#68568A" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">B2</text>
+      <text x="20" y="180" font-size="17" font-weight="620" fill="#232A2B" text-anchor="start">EXEC</text>
+      <text x="20" y="204" font-size="15" font-weight="610" fill="#196348" text-anchor="start">执行时不穿插</text>
+      <rect x="154" y="164" width="79" height="45" rx="7" fill="#E3ECF2"/>
+      <text x="193.5" y="192.5" font-size="19" font-weight="640" fill="#315570" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">A1</text>
+      <rect x="247" y="164" width="79" height="45" rx="7" fill="#E3ECF2"/>
+      <text x="286.5" y="192.5" font-size="19" font-weight="640" fill="#315570" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">A2</text>
+      <rect x="340" y="164" width="79" height="45" rx="7" fill="#EDE7F5"/>
+      <text x="379.5" y="192.5" font-size="19" font-weight="640" fill="#68568A" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">B1</text>
+      <rect x="433" y="164" width="79" height="45" rx="7" fill="#EDE7F5"/>
+      <text x="472.5" y="192.5" font-size="19" font-weight="640" fill="#68568A" text-anchor="middle" font-family="Menlo, Consolas, monospace" data-text-role="key">B2</text>
+      <path d="M154 215v6h172v-6" fill="none" stroke="#196348" stroke-width="1.7"/>
+      <text x="240" y="242" font-size="15" font-weight="590" fill="#196348" text-anchor="middle">事务 A</text>
+      <path d="M340 215v6h172v-6" fill="none" stroke="#196348" stroke-width="1.7"/>
+      <text x="426" y="242" font-size="15" font-weight="590" fill="#196348" text-anchor="middle">事务 B</text>
+    </g>
+  </g>
+</svg>

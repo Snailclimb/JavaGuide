@@ -302,6 +302,8 @@ public synchronized String load() throws IOException {
 
 如果你使用 JDK 24 或更高版本，`synchronized` 导致的主要 Pinning 问题已经被 JEP 491 解决。选择 `synchronized` 还是 `java.util.concurrent.locks`，可以重新回到代码语义、可维护性和锁能力本身来判断。
 
+![在 synchronized 内等待网络读取时，JDK 21 至 23 的虚拟线程 A 可能固定载体，JDK 24 起 A 通常可卸载，载体可运行不争用该锁的 B](./images/virtual-thread/virtual-thread-unmount.svg)
+
 ## 使用虚拟线程有哪些注意事项？
 
 ### 不要把虚拟线程当作提速 CPU 的工具

@@ -295,7 +295,7 @@ A facility to load implementations of a service.
 
 这是 JDK 官方给的注释：**一种加载服务实现的工具。**
 
-再往下看，我们发现这个类是一个 `final` 类型的，所以是不可被继承修改，同时它实现了 `Iterable` 接口。之所以实现了迭代器，是为了方便后续我们能够通过迭代的方式得到对应的服务实现。
+`ServiceLoader` 是 `final` 类，不能被继承。它实现了 `Iterable<S>` 接口，所以可以用增强 `for` 循环遍历服务实现。每次开始遍历时，循环都会调用 `iterator()` 获取一个新的迭代器。
 
 ```java
 public final class ServiceLoader<S> implements Iterable<S>{ xxx...}
@@ -335,9 +335,15 @@ public void reload() {
 
 线程上下文类加载器默认情况下是应用程序类加载器（Application ClassLoader），它负责加载 classpath 上的类。当核心库需要加载应用程序提供的类时，它可以使用线程上下文类加载器来完成。这样，即使是由引导类加载器加载的核心库代码，也能够加载并使用由应用程序类加载器加载的类。
 
-根据代码的调用顺序，在 `reload()` 方法中是通过一个内部类 `LazyIterator` 实现的。先继续往下面看。
+`load(Logger.class)` 创建 `ServiceLoader` 时会调用 `reload()`，清空实例缓存并创建 `LazyIterator`。这时还没读取 `META-INF/services/` 下的配置文件。
 
-`ServiceLoader` 实现了 `Iterable` 接口的方法后，具有了迭代的能力，在这个 `iterator` 方法被调用时，首先会在 `ServiceLoader` 的 `Provider` 缓存中进行查找，如果缓存中没有命中那么则在 `LazyIterator` 中进行查找。
+`iterator()` 返回一个新的迭代器。遍历时，`hasNext()` 和 `next()` 先检查 `providers` 中已经缓存的实例。缓存遍历完后，才交给 `LazyIterator` 继续查找。
+
+沿用前面的例子，假设只配置了 `Logback` 这一个实现。用同一个 `ServiceLoader` 先后遍历两次，`Logback` 的构造方法会执行几次？
+
+![JDK 8 的 ServiceLoader 首次迭代时由 hasNext() 读取配置，next() 创建并缓存实例，再次迭代先返回同一实例](./images/spi/jdk8-spi-lazy-iteration.svg)
+
+只会执行一次。第一次用增强 `for` 循环遍历时，`hasNext()` 先找到实现类名，`next()` 再加载实现类、创建实例并缓存。只要中间没有调用 `reload()`，第二次遍历就会先取出这个实例。
 
 ```java
 
@@ -390,7 +396,7 @@ private boolean hasNextService() {
     }
     if (configs == null) {
         try {
-            //通过PREFIX（META-INF/services/）和类名 获取对应的配置文件，得到具体的实现类
+            // 根据服务接口的全限定名定位配置文件，随后从中解析出实现类名
             String fullName = PREFIX + service.getName();
             if (loader == null)
                 configs = ClassLoader.getSystemResources(fullName);

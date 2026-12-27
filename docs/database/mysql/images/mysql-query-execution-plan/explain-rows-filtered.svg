@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="546" height="248" viewBox="0 0 546 248" lang="zh-CN" role="img" aria-labelledby="explain-rows-filtered-title explain-rows-filtered-desc">
+  <title id="explain-rows-filtered-title">EXPLAIN 中第一张表有多少行参与下一步连接？</title>
+  <desc id="explain-rows-filtered-desc">第一张表的 rows 为 1000，filtered 为 10.00，预计 10% 的行通过当前表的条件。约 100 行会参与下一步连接，最终返回行数还取决于后续匹配。</desc>
+  <rect width="546" height="248" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" font-size="16" text-anchor="middle" fill="#232A2B" stroke-linecap="round" stroke-linejoin="round">
+    <g id="explain-rows-filtered-conditions">
+      <text x="18" y="29" font-size="17" fill="#232A2B" font-weight="600" text-anchor="start">MySQL · EXPLAIN</text>
+      <text x="528" y="29" font-size="15" fill="#526362" text-anchor="end">以连接中的第一张表为例</text>
+      <path d="M18 44L528 44" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+    </g>
+    <g id="explain-rows-filtered-estimate">
+      <text x="99" y="74" font-size="15" fill="#526362" font-weight="600">预计检查</text>
+      <text x="273" y="74" font-size="15" fill="#526362" font-weight="600">预计留存比例</text>
+      <text x="447" y="74" font-size="15" fill="#526362" font-weight="600">参与下一步连接</text>
+      <rect x="26" y="86" width="146" height="44" rx="7" fill="#E4EDF3" stroke="none"/>
+      <text x="99" y="114.035" font-size="17" fill="#315570" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">rows = 1000</text>
+      <rect x="189" y="86" width="168" height="44" rx="7" fill="#F9EDD4" stroke="none"/>
+      <text x="273" y="113.68" font-size="16" fill="#8A5010" font-weight="600" font-family="Menlo, Consolas, monospace" data-text-role="key">filtered = 10.00</text>
+      <rect x="375" y="86" width="144" height="44" rx="7" fill="#D9EFE5" stroke="none"/>
+      <text x="447" y="114.745" font-size="19" fill="#176653" font-weight="600" data-text-role="key">约 100 行</text>
+      <path d="M26 138L519 138" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+    </g>
+    <g id="explain-rows-filtered-retained">
+      <rect x="27" y="147" width="42" height="20" rx="4" fill="#176653"/>
+      <path d="M41 157L46 162L55 152" stroke="#FFFFFF" stroke-width="2.6" fill="none"/>
+      <rect x="77" y="147" width="42" height="20" rx="4" fill="#EBEDE9" stroke="#B5C2C0"/>
+      <rect x="127" y="147" width="42" height="20" rx="4" fill="#EBEDE9" stroke="#B5C2C0"/>
+      <rect x="177" y="147" width="42" height="20" rx="4" fill="#EBEDE9" stroke="#B5C2C0"/>
+      <rect x="227" y="147" width="42" height="20" rx="4" fill="#EBEDE9" stroke="#B5C2C0"/>
+      <rect x="277" y="147" width="42" height="20" rx="4" fill="#EBEDE9" stroke="#B5C2C0"/>
+      <rect x="327" y="147" width="42" height="20" rx="4" fill="#EBEDE9" stroke="#B5C2C0"/>
+      <rect x="377" y="147" width="42" height="20" rx="4" fill="#EBEDE9" stroke="#B5C2C0"/>
+      <rect x="427" y="147" width="42" height="20" rx="4" fill="#EBEDE9" stroke="#B5C2C0"/>
+      <rect x="477" y="147" width="42" height="20" rx="4" fill="#EBEDE9" stroke="#B5C2C0"/>
+      <text x="27" y="193" font-size="15" fill="#526362" text-anchor="start">每格代表 100 行，预计保留 1 格</text>
+      <text x="519" y="193" font-size="18" fill="#176653" font-weight="600" text-anchor="end" font-family="Menlo, Consolas, monospace">1000 × 10% = 100</text>
+    </g>
+    <g id="explain-rows-filtered-note">
+      <path d="M18 209L528 209" stroke="#CDD8D5" stroke-width="1" fill="none"/>
+      <text x="273" y="232" font-size="15" fill="#526362">这 100 行还要和下一张表匹配，最终返回的行数可能不同。</text>
+    </g>
+  </g>
+</svg>

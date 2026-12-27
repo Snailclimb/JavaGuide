@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="584" height="270" viewBox="0 0 584 270" role="img" lang="zh-CN" aria-labelledby="advice-return-and-throw-title advice-return-and-throw-desc">
+  <title id="advice-return-and-throw-title">Spring AOP 中哪些通知会在方法抛错时执行？</title>
+  <desc id="advice-return-and-throw-desc">以 Spring 6 同一切面为例，Around 调用 proceed 后执行 Before 和目标方法。正常返回触发 AfterReturning，异常退出触发 AfterThrowing，两条路径都执行 After。</desc>
+  <rect width="584" height="270" rx="12" fill="#FAF9F6"/>
+  <g font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+    <g id="advice-return-and-throw-scope">
+      <rect data-node="false" x="18" y="16" width="548" height="236" rx="10" fill="#FFFEFA" stroke="#D8D9D1"/>
+      <text x="35" y="46" text-anchor="start" font-size="18" font-weight="640" fill="#315570">@Around</text>
+      <text x="549" y="46" text-anchor="end" font-size="14" font-weight="500" fill="#535957">Spring 6 示例 · 同一切面中调用 proceed()</text>
+      <rect id="advice-return-and-throw-box-1" data-node="true" x="36" y="64" width="128" height="38" rx="7" fill="#E3ECF2"/>
+      <text x="100.0" y="88.95" text-anchor="middle" font-size="17" font-weight="620" fill="#315570">proceed()</text>
+      <path id="advice-return-and-throw-line-2" data-connector="true" d="M168 83H208" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M208 83m-6 -5 6 5-6 5" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <rect id="advice-return-and-throw-box-3" data-node="true" x="212" y="64" width="123" height="38" rx="7" fill="#E3ECF2"/>
+      <text x="273.5" y="88.95" text-anchor="middle" font-size="17" font-weight="620" fill="#315570">@Before</text>
+      <path id="advice-return-and-throw-line-4" data-connector="true" d="M339 83H380" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <path d="M380 83m-6 -5 6 5-6 5" fill="none" stroke="#315570" stroke-width="1.7"/>
+      <rect id="advice-return-and-throw-box-5" data-node="true" x="384" y="64" width="164" height="38" rx="7" fill="#E3ECF2"/>
+      <text x="466.0" y="88.95" text-anchor="middle" font-size="17" font-weight="620" fill="#315570">目标方法</text>
+      <path d="M466 104V116H149" fill="none" stroke="#535957" stroke-width="1.5"/>
+      <path id="advice-return-and-throw-line-6" data-connector="true" d="M149 118V139" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <path d="M149 139m-5 -6 5 6 5 -6" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <path id="advice-return-and-throw-line-7" data-connector="true" d="M429 118V139" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <path d="M429 139m-5 -6 5 6 5 -6" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <rect data-node="false" x="35" y="143" width="237" height="54" rx="7" fill="#DEF0E6"/>
+      <text x="153" y="164" text-anchor="middle" font-size="14" font-weight="570" fill="#196348">正常返回</text>
+      <text x="153" y="186" text-anchor="middle" font-size="17" font-weight="630" fill="#196348" data-text-role="key">@AfterReturning</text>
+      <path id="advice-return-and-throw-line-8" data-connector="true" d="M153 200V210" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <path d="M153 210m-5 -6 5 6 5 -6" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <rect data-node="false" x="311" y="143" width="237" height="54" rx="7" fill="#F9E4DE"/>
+      <text x="429" y="164" text-anchor="middle" font-size="14" font-weight="570" fill="#A33932">抛出异常</text>
+      <text x="429" y="186" text-anchor="middle" font-size="17" font-weight="630" fill="#A33932" data-text-role="key">@AfterThrowing</text>
+      <path id="advice-return-and-throw-line-9" data-connector="true" d="M429 200V210" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <path d="M429 210m-5 -6 5 6 5 -6" fill="none" stroke="#535957" stroke-width="1.7"/>
+      <rect id="advice-return-and-throw-box-10" data-node="true" x="35" y="213" width="513" height="29" rx="7" fill="#F9E8C9"/>
+      <text x="291.5" y="233.1" text-anchor="middle" font-size="16" font-weight="620" fill="#915000">@After   ·   两条路径都执行（finally）</text>
+    </g>
+  </g>
+  </svg>
