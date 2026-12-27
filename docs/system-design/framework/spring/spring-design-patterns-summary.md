@@ -198,9 +198,9 @@ Spring 中 `JdbcTemplate`、`HibernateTemplate` 等以 Template 结尾的对数�
 
 #### 事件角色
 
-`ApplicationEvent` (`org.springframework.context`包下)充当事件的角色,这是一个抽象类，它继承了`java.util.EventObject`并实现了 `java.io.Serializable`接口。
+Spring 内置的应用事件继承自 `org.springframework.context.ApplicationEvent`。这是一个抽象类，继承自 `java.util.EventObject`。自定义事件既可以继承 `ApplicationEvent`，也可以直接使用普通的 Java 对象。
 
-Spring 中默认存在以下事件，他们都是对 `ApplicationContextEvent` 的实现(继承自`ApplicationContextEvent`)：
+下面这些常见的容器事件都继承自 `ApplicationContextEvent`：
 
 - `ContextStartedEvent`：`ApplicationContext` 启动后触发的事件;
 - `ContextStoppedEvent`：`ApplicationContext` 停止后触发的事件;
@@ -211,14 +211,14 @@ Spring 中默认存在以下事件，他们都是对 `ApplicationContextEvent` �
 
 #### 事件监听者角色
 
-`ApplicationListener` 充当了事件监听者角色，它是一个接口，里面只定义了一个 `onApplicationEvent()`方法来处理`ApplicationEvent`。`ApplicationListener`接口类源码如下，可以看出接口定义看出接口中的事件只要实现了 `ApplicationEvent`就可以了。所以，在 Spring 中我们只要实现 `ApplicationListener` 接口的 `onApplicationEvent()` 方法即可完成监听事件
+`ApplicationListener` 是 Spring 提供的事件监听接口。实现这个接口时，泛型参数 `E` 必须是 `ApplicationEvent` 或它的子类。除了实现接口，也可以用 `@EventListener` 注解来监听事件，后面会举例说明。
 
 ```java
 package org.springframework.context;
 import java.util.EventListener;
 @FunctionalInterface
 public interface ApplicationListener<E extends ApplicationEvent> extends EventListener {
-    void onApplicationEvent(E var1);
+    void onApplicationEvent(E event);
 }
 ```
 
@@ -233,7 +233,7 @@ public interface ApplicationEventPublisher {
         this.publishEvent((Object)event);
     }
 
-    void publishEvent(Object var1);
+    void publishEvent(Object event);
 }
 
 ```
@@ -242,57 +242,57 @@ public interface ApplicationEventPublisher {
 
 ### Spring 的事件流程总结
 
-1. 定义一个事件: 实现一个继承自 `ApplicationEvent`，并且写相应的构造函数；
-2. 定义一个事件监听者：实现 `ApplicationListener` 接口，重写 `onApplicationEvent()` 方法；
-3. 使用事件发布者发布消息: 可以通过 `ApplicationEventPublisher` 的 `publishEvent()` 方法发布消息。
+举个例子，假设我们想在发布消息后，把消息内容打印到控制台。用 Spring 的事件机制，分三步就能实现。
 
-Example:
+1. 定义事件。Spring 4.2 引入了 [`publishEvent(Object event)`](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/context/ApplicationEventPublisher.html#publishEvent(java.lang.Object))，所以用一个普通的 Java 类就能表示消息事件。
 
 ```java
-// 定义一个事件,继承自ApplicationEvent并且写相应的构造函数
-public class DemoEvent extends ApplicationEvent{
-    private static final long serialVersionUID = 1L;
+public class DemoEvent {
+    private final String message;
 
-    private String message;
-
-    public DemoEvent(Object source,String message){
-        super(source);
+    public DemoEvent(String message) {
         this.message = message;
     }
 
     public String getMessage() {
-         return message;
-          }
-
-
-// 定义一个事件监听者,实现ApplicationListener接口，重写 onApplicationEvent() 方法；
-@Component
-public class DemoListener implements ApplicationListener<DemoEvent>{
-
-    //使用onApplicationEvent接收消息
-    @Override
-    public void onApplicationEvent(DemoEvent event) {
-        String msg = event.getMessage();
-        System.out.println("接收到的信息是："+msg);
-    }
-
-}
-// 发布事件，可以通过ApplicationEventPublisher  的 publishEvent() 方法发布消息。
-@Component
-public class DemoPublisher {
-
-    @Autowired
-    ApplicationContext applicationContext;
-
-    public void publish(String message){
-        //发布事件
-        applicationContext.publishEvent(new DemoEvent(this, message));
+        return message;
     }
 }
-
 ```
 
-当调用 `DemoPublisher` 的 `publish()` 方法的时候，比如 `demoPublisher.publish("你好")` ，控制台就会打印出:`接收到的信息是：你好` 。
+2. 监听事件。在 Spring Bean 的方法上加上 `@EventListener`，Spring 会根据方法的参数类型来匹配事件。这里的 `onMessage()` 方法只处理 `DemoEvent` 及其子类的实例。
+
+```java
+@Component
+public class DemoListener {
+    @EventListener
+    public void onMessage(DemoEvent event) {
+        System.out.println("接收到的信息是：" + event.getMessage());
+    }
+}
+```
+
+3. 发布事件。注入 `ApplicationEventPublisher`，调用它的 `publishEvent()` 方法。
+
+```java
+@Component
+public class DemoPublisher {
+    private final ApplicationEventPublisher publisher;
+
+    @Autowired
+    public DemoPublisher(ApplicationEventPublisher publisher) {
+        this.publisher = publisher;
+    }
+
+    public void publish(String message) {
+        publisher.publishEvent(new DemoEvent(message));
+    }
+}
+```
+
+调用 `demoPublisher.publish("你好")`，控制台就会打印出 `接收到的信息是：你好`。
+
+前面说的 `ApplicationListener<E extends ApplicationEvent>` 限定了事件类型，那普通的 Java 对象是怎么传给监听器的呢？Spring 会把它包装成 `PayloadApplicationEvent`，调用上面的 `@EventListener` 方法时，再把其中的 `DemoEvent` 取出来作为参数传进去。
 
 ## 适配器模式
 
