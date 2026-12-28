@@ -54,6 +54,7 @@ Java 集合是业务开发中使用频率最高的基础库之一，也是 Java 
 - [LinkedList 源码分析](./linkedlist-source-code.md)：理解双向链表、头尾操作和适用场景。
 - [HashMap 源码分析](./hashmap-source-code.md)：理解数组、链表、红黑树、扰动函数、扩容和树化。
 - [LinkedHashMap 源码分析](./linkedhashmap-source-code.md)：理解访问顺序、插入顺序和 LRU 场景。
+- [为什么一次 equals 比较会改变 LinkedHashMap 的淘汰顺序？](./linkedhashmap-lru-equals.md)：用一个缓存测试区分内容相等和顺序相同。
 
 如果对底层结构还不熟，可以先看 [线性数据结构详解](../../cs-basics/data-structure/linear-data-structure.md)、[哈希表面试题总结](../../cs-basics/data-structure/hash-table.md)、[红黑树详解](../../cs-basics/data-structure/red-black-tree.md) 和 [LRU 缓存面试题总结](../../cs-basics/data-structure/lru-cache.md)，再回来看集合源码会顺很多。
 

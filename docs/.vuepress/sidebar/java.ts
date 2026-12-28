@@ -65,6 +65,7 @@ export const java = {
           link: "java-collection-questions-02",
         },
         "java-collection-precautions-for-use",
+        "linkedhashmap-lru-equals",
         createSourceCodeSection([
           "arraylist-source-code",
           "linkedlist-source-code",
