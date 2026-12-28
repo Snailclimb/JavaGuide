@@ -20,6 +20,8 @@ head:
       content: 梳理 Claude Code、Cursor、OpenAI Codex、Trae、oh-my-pi 等 AI 编程工具的使用边界、上下文管理、原理机制、规则文件、代码审查和真实项目落地经验。
 ---
 
+JavaGuide 的 AI 编程专题已经单独做成了 [**AI Coding Guide（AI 编程实战指南）**](https://ai.javaguide.cn/)。工具使用指南、原理解析和实战案例都会在新站更新。第一次来，可以先看[项目介绍和阅读建议](../about-the-author/ai-coding-guide.md)。
+
 AI 编程工具好不好用，真不全看模型。很多时候，差别反而出在你怎么给上下文、怎么拆任务、怎么看 diff。
 
 当然，这不是说模型不重要。模型质量是底座，但同一个模型放在不同的人手里，最后出来的效果可能差很多。
@@ -27,11 +29,6 @@ AI 编程工具好不好用，真不全看模型。很多时候，差别反而�
 别把 AI 编程想成“我把需求丢进去，代码自己就写好了”。真实项目里没这么轻松。更常见的是：AI 写到一半方向歪了，你得接回来；一次改太多文件，你得拆小；测试没过，你还得顺着错误往回追；它一本正经瞎编的时候，你得能看出来。
 
 所以这个专题不会只聊“哪个工具最强”。Claude Code、Cursor、OpenAI Codex、Trae 都有能帮上忙的地方，关键是你得知道：什么时候让 AI 写代码，什么时候让它查资料、读代码，什么时候该自己上手。还有更重要的一点：出问题以后怎么回滚，怎么把影响控制住。
-
-本专栏属于 AIGuide 项目，对标 JavaGuide 质量，免费开源，欢迎 Star 支持：
-
-- **项目地址**：[https://github.com/Snailclimb/AIGuide](https://github.com/Snailclimb/AIGuide)
-- **在线阅读**：[https://ai.javaguide.cn/](https://ai.javaguide.cn/)
 
 ## 适合谁看
 

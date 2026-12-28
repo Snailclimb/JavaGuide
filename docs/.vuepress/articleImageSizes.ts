@@ -7,6 +7,18 @@ const interactionPage =
 // 按 docs/ 下的文章路径和原图文件名配置例外，优先于系列默认值。
 // 高度按原图比例四舍五入，供加载前预留空间（CSS px）。
 export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
+  "about-the-author/ai-coding-guide.md": {
+    "screenshot-ai-coding-guide-wechat.webp": [540, 127],
+    "screenshot-ai-coding-guide-publishing.webp": [480, 353],
+    "screenshot-ai-coding-guide-home.webp": [800, 688],
+    "screenshot-ai-coding-guide-search.webp": [540, 436],
+    "screenshot-ai-coding-guide-navbar.webp": [800, 409],
+    "screenshot-ai-coding-guide-tools.webp": [800, 662],
+    "screenshot-ai-coding-guide-deepseek.webp": [800, 399],
+    "screenshot-ai-coding-guide-pi.webp": [800, 397],
+    "screenshot-ai-coding-guide-blender.webp": [800, 401],
+    "screenshot-ai-coding-guide-overview.webp": [640, 1252, "scroll"],
+  },
   "about-the-author/cguide.md": {
     "screenshot-cguide-desktop-reading.webp": [800, 230],
     "screenshot-cguide-mobile-reading.webp": [540, 545],

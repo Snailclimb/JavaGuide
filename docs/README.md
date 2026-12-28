@@ -37,7 +37,7 @@ footer: |-
 - **计算机基础**：[计算机基础面试指南](./cs-basics/)：系统梳理计算机网络、操作系统、数据结构与算法等后端面试底层基础，适合补齐基础短板。
 - **[全栈开发实战](./full-stack/)** 从“Vue 和 React 怎么选”讲起，再结合用户列表、订单导出等例子，介绍怎么检查 AI 写的页面、排查联调和部署问题。
 - **AI 应用开发**：[AI 应用开发面试指南](./ai/)（⭐新增）：面向后端开发者梳理大模型基础、Prompt、Agent、RAG、MCP、LLM API 工程和 AI 系统设计等高频知识；如果想系统学习，可以配合 [AI 应用开发与 Agent 学习路线（2026 最新版）](./roadmap/java-to-ai-roadmap.md) 和 [后端转 AI Agent 学习建议（2026 最新版）](./roadmap/backend-to-ai-agent-roadmap.md)。
-- **AI 编程实战**：[AI 编程实践指南](https://ai.javaguide.cn/)（⭐新增）：聚焦 Claude Code、Codex、AI IDE、CLI Agent、上下文管理和 AI 辅助开发工作流，帮助你把 AI 真正用进日常编码。
+- **[AI Coding Guide（AI 编程实战指南）](https://ai.javaguide.cn/)** 介绍怎么用 Claude Code、Codex 等工具排查 Bug、优化 SQL、重构老项目。[了解项目](./about-the-author/ai-coding-guide.md)
 - **学习路线**：[学习路线合集（2026 最新版）](./roadmap/)：整理 Java 后端、AI 应用开发、AI Agent 和全栈开发等方向的系统学习建议。
 - **[《Java 面试指北》公开节选](./zhuanlan/java-mian-shi-zhi-bei.md#可以直接阅读的文章)** 介绍如何安排复习、写简历，讲清楚自己在项目中的贡献。[CGuide 年度会员和永久会员](./about-the-author/cguide.md#如何开通-javaguide-会员)都可以加我微信领取完整版。
 - **[《后端面试系统设计》](./zhuanlan/back-end-interview-high-frequency-system-design-and-scenario-questions.md)** 两名骑手同时抢一单，怎么保证只有一个人成功？结合抢单、秒杀、短链等案例，练习设计方案、回答面试追问。
