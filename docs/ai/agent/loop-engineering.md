@@ -112,7 +112,7 @@ TDD、CI、ReAct 和工作流图早就有循环。代码 Agent 把原来由人�
 
 ## Claude Code 的 /loop、/goal 可以怎么理解？
 
-Claude Code 的 [`/loop`](https://code.claude.com/docs/en/scheduled-tasks) 和 [`/goal`](https://code.claude.com/docs/en/goal) 分别提供时间调度与目标检查。其他命令见 [Claude Code 命令详解](https://javaguide.cn/ai-coding/practices/claudecode-commands.html)。
+Claude Code 的 [`/loop`](https://code.claude.com/docs/en/scheduled-tasks) 和 [`/goal`](https://code.claude.com/docs/en/goal) 分别提供时间调度与目标检查。其他命令见 [Claude Code 命令详解](https://ai.javaguide.cn/tools/claude-code/commands/)。
 
 ![Claude Code 推荐使用 loop 命令](https://oss.javaguide.cn/github/javaguide/ai/coding/claudecode/claudecode-father-loop.png)
 

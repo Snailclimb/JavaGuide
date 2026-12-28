@@ -8,7 +8,7 @@ head:
       content: CLAUDE.md,Claude Code,AI编程,AI项目规范,Agentic Coding,AI辅助开发,CLAUDE.md最佳实践,.claude/rules
 ---
 
-你好，我是小 G。前几天分享 [Claude Code 使用技巧](https://javaguide.cn/ai-coding/practices/claudecode-tips.html) 时，我简单介绍了 `CLAUDE.md`。有 G 友在评论区问，这个文件能不能单独写一篇。
+你好，我是小 G。前几天分享 [Claude Code 使用技巧](https://ai.javaguide.cn/tools/claude-code/guide/) 时，我简单介绍了 `CLAUDE.md`。有 G 友在评论区问，这个文件能不能单独写一篇。
 
 很多朋友第一次看到 `CLAUDE.md`，会把它当成另一份 README。README 主要给人介绍项目，`CLAUDE.md` 则给 Claude Code 提供工作指令，例如项目怎么启动、哪些文件不能改、接口返回格式是什么、改完代码要运行哪些检查。
 
@@ -93,7 +93,7 @@ head:
 
 上图中的 `requirements.md` 是该工作流在 `Specify` 阶段生成的需求文件；其他团队也可能把同类任务规格集中写在 `SPEC.md`，两者不是通用的固定别名。
 
-我在 [Spec Coding 规范驱动编程实战：从 Vibe Coding 到 AI 代码规范](https://javaguide.cn/ai-coding/practices/spec-coding.html) 这篇文章中有详细介绍。
+我在 [Spec Coding 规范驱动编程实战：从 Vibe Coding 到 AI 代码规范](https://ai.javaguide.cn/tools/spec-coding/) 这篇文章中有详细介绍。
 
 可以这样区分：**CLAUDE.md 管长期行为规范，Spec 管当次任务约束。**
 

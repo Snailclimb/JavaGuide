@@ -90,7 +90,7 @@ dsh plugin --profile web add @deepseek-ai/dsh-client-ui-sidechat
 
 ### 用 `/goal` 设置任务目标
 
-如果连去重规则都还没定，可以借用 [grilling](https://javaguide.cn/ai-coding/practices/mattpocock-skills.html) 的做法，让 Agent 按取舍分轮追问，并给出建议。比如先确定发现重复记录时是整批跳过，还是只跳过重复项。选了逐条去重，再问用哪个字段判断两条记录是不是同一条。
+如果连去重规则都还没定，可以借用 [grilling](https://ai.javaguide.cn/tools/mattpocock-skills/) 的做法，让 Agent 按取舍分轮追问，并给出建议。比如先确定发现重复记录时是整批跳过，还是只跳过重复项。选了逐条去重，再问用哪个字段判断两条记录是不是同一条。
 
 ![grilling 先追问待定的取舍，再按答复展开下一轮问题](https://oss.javaguide.cn/projects/shared/grilling-decision-tree.webp)
 
@@ -114,11 +114,11 @@ dsh plugin --profile web add @deepseek-ai/dsh-client-ui-sidechat
 
 ## DSH 插件推荐
 
-想挑几个插件试试，可以先看我整理的[《DeepSeek Harness 插件》](./deepseek-harness-plugins)。如果手头已经有具体任务，也可以去 [DSH 插件导航](https://dshnav.com/) 按用途找插件，装之前看看安装条件和已知限制。
+想挑几个插件试试，可以先看我整理的[《DeepSeek Harness 插件》](https://ai.javaguide.cn/tools/deepseek/plugins/)。如果手头已经有具体任务，也可以去 [DSH 插件导航](https://dshnav.com/) 按用途找插件，装之前看看安装条件和已知限制。
 
 ## DSH 所说的“一切皆插件”，到底包括哪些部分？
 
-DSH 的插件可以按用途分成两类。**面向用户的交互和扩展插件**提供侧聊、历史会话搜索这类按需启用的功能。想给工作区挑扩展，可以看[《10 个值得装的 DeepSeek Harness 插件》](./deepseek-harness-plugins.md)。
+DSH 的插件可以按用途分成两类。**面向用户的交互和扩展插件**提供侧聊、历史会话搜索这类按需启用的功能。想给工作区挑扩展，可以看[《10 个值得装的 DeepSeek Harness 插件》](https://ai.javaguide.cn/tools/deepseek/plugins/)。
 
 **Agent 内核的基础插件**负责让任务跑起来。按[官方架构文档](https://github.com/deepseek-ai/deepseek-harness/blob/d743267388641bc76f17c45ce8b4c231aed1d32c/docs/architecture.zh.md "官方架构文档")，可以先看四块核心能力。
 

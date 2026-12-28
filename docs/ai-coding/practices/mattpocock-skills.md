@@ -2,8 +2,6 @@
 title: mattpocock/skills 里，我最推荐的 4 个 AI 编程 Skill
 description: 结合知识库面试、SDK 升级和订单导出的例子，讲清 grilling、research、diagnosing-bugs 和 code-review 的用法，并说明什么时候该用其他 Skill，以及如何按需安装。
 category: AI 编程实战
-redirectFrom:
-  - /ai-coding/practices/mattpocock-skills-picks.html
 tag:
   - AI 编程
   - Skills

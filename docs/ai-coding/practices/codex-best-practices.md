@@ -383,7 +383,7 @@ Done when:
 - **两个 Skill 总被同一个任务触发**：把各自负责的动作写进描述，让 Codex 能按任务选。
 - **一个 Skill 的步骤太长**：入口只留适用条件和流程，把设计检查、发布步骤拆到各自的参考文件，用到哪一步再读哪一份。
 
-想用现成的，可以看 [AI 编程 Skills 选型清单](https://javaguide.cn/ai-coding/practices/programmer-essential-skills.html)。比如 Superpowers 里有 TDD、代码审查、Spec、Git worktree 和子 Agent 协作流程。安装前翻一下正文、`scripts/` 和 `references/`，看看它会执行哪些命令、需要什么权限。
+想用现成的，可以看 [AI 编程 Skills 选型清单](https://ai.javaguide.cn/tools/programmer-essential-skills/)。比如 Superpowers 里有 TDD、代码审查、Spec、Git worktree 和子 Agent 协作流程。安装前翻一下正文、`scripts/` 和 `references/`，看看它会执行哪些命令、需要什么权限。
 
 ## Subagents 适合处理支线调查
 

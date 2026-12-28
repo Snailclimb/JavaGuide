@@ -783,7 +783,7 @@ CDN 就是将静态资源分发到多个不同的地方以实现就近访问，�
 - [Java/Go 开发者 AI 应用开发与 Agent 学习路线（2026 最新版）](./java-to-ai-roadmap.md)：面向后端开发者，按大模型基础、LLM API、Prompt、RAG、Agent、工程化和项目实战拆解学习路径。
 - [后端开发者转型 AI Agent 学习建议（2026 最新版）](./backend-to-ai-agent-roadmap.md)：如果你不确定要不要转 AI、Java AI 和 Python AI 怎么选、能投什么岗位，可以先看这篇。
 - [AI 应用开发知识体系](../ai/)：学习路线之外的系统文章入口，覆盖大模型基础、Agent、RAG、MCP、Prompt 工程、评测和 AI 系统设计。
-- [AI 编程实践指南](../ai-coding/)：日常编码提效路线，重点看 Claude Code、Codex、AI IDE、CLI Agent、上下文管理和 AI 辅助开发工作流。
+- [AI 编程实践指南](https://ai.javaguide.cn/)：日常编码提效路线，重点看 Claude Code、Codex、AI IDE、CLI Agent、上下文管理和 AI 辅助开发工作流。
 
 ## 总结
 

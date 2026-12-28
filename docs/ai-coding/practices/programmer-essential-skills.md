@@ -26,7 +26,7 @@ Skill 刚出来那会，模型能力还没那么强。项目还没读明白就�
 
 所以这份清单会收得比较克制。我现在愿意留下的，通常能补上模型猜不到的项目约定，或者自带专业流程、脚本、模板和参考资料。只会提醒“先读代码、再修改、最后跑测试”的 Skill，我基本不会再推荐了。
 
-之前的[万字详解 Agent Skills](https://javaguide.cn/ai/agent/skills.html)讲过 Skill 和 Prompt、MCP 的区别；如果你想知道我为什么开始删减 Skills，可以接着看最新写的这篇 [强模型时代，AI 编程 Skills 还有必要装吗？](./skill-selection-and-pruning.md)。
+之前的[万字详解 Agent Skills](https://javaguide.cn/ai/agent/skills.html)讲过 Skill 和 Prompt、MCP 的区别；如果你想知道我为什么开始删减 Skills，可以接着看最新写的这篇 [强模型时代，AI 编程 Skills 还有必要装吗？](https://ai.javaguide.cn/tools/skill-selection-and-pruning/)。
 
 ## xg-dev-skills
 
@@ -76,7 +76,7 @@ mattpocock/skills 是一组可以按需搭配的工程 Skill，让 Agent 在需�
 npx skills@latest add mattpocock/skills
 ```
 
-我单独写过这几个 Skill 的实际用法：[mattpocock/skills 里，我最推荐的 4 个 AI 编程 Skill](https://javaguide.cn/ai-coding/practices/mattpocock-skills.html)。
+我单独写过这几个 Skill 的实际用法：[mattpocock/skills 里，我最推荐的 4 个 AI 编程 Skill](https://ai.javaguide.cn/tools/mattpocock-skills/)。
 
 项目地址：<https://github.com/mattpocock/skills>
 

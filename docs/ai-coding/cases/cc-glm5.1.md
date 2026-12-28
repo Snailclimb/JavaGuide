@@ -8,7 +8,7 @@ head:
       content: Claude Code,AI编程,GLM-5.1,JVM诊断,慢查询优化,AI辅助开发,Arthas,Agent,Spring AI
 ---
 
-大家好，我是小 G。前面分享过 [IDEA 搭配 Qoder 插件的实战](./idea-qoder-plugin.md)和 [Trae 接入大模型的实战](./trae-m2.7.md)，分别覆盖了 JetBrains 体系和 VS Code 体系下的 AI 辅助编码。这篇换个角度，聊聊 **Claude Code 接入第三方模型** 的实战体验。
+大家好，我是小 G。前面分享过 [IDEA 搭配 Qoder 插件的实战](https://ai.javaguide.cn/projects/idea-qoder-plugin/)和 [Trae 接入大模型的实战](https://ai.javaguide.cn/projects/redis-debug/)，分别覆盖了 JetBrains 体系和 VS Code 体系下的 AI 辅助编码。这篇换个角度，聊聊 **Claude Code 接入第三方模型** 的实战体验。
 
 Claude Code 本身是 Anthropic 官方的 CLI 编码工具。部分服务商通过 Anthropic 兼容接口和环境变量提供第三方模型接入，但兼容程度、可用功能和数据处理方式由服务商决定，不能默认与 Claude 模型完全一致。本文记录的是 GLM-5.1 当时的使用过程。
 

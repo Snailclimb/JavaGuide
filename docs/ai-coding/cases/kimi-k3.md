@@ -350,7 +350,7 @@ K3 这块给我的感觉是，速度很快，价格放到同类模型里也比�
 
 - [后端开发学习 + 面试指南](https://javaguide.cn/home.html)：覆盖 Java、计算机基础、数据库、框架、系统设计等后端开发核心知识与面试内容。
 - [AI 应用开发学习 + 面试指南](https://javaguide.cn/ai/)：覆盖 LLM、RAG、Agent、MCP、Prompt、评测、系统设计等 AI 应用开发知识与面试内容。
-- [AI 编程实战指南](https://javaguide.cn/ai-coding/)：覆盖 Claude Code、Cursor、Codex、Trae 等工具的使用技巧与面试内容。
+- [AI 编程实战指南](https://ai.javaguide.cn/)：覆盖 Claude Code、Cursor、Codex、Trae 等工具的使用技巧与面试内容。
 
 ## 小结
 

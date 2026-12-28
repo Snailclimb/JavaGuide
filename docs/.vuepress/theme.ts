@@ -28,11 +28,15 @@ const MAX_META_DESCRIPTION_LENGTH = 160;
 // Keep high-value legacy URLs found in Search Console working after file moves.
 // The redirect plugin normalizes directory-style sources to `index.html`.
 const legacyRedirects = {
-  "/ai/ai-coding/cc-glm5.1.html": "/ai-coding/cases/cc-glm5.1.html",
-  "/ai/ai-coding/trae-m2.7.html": "/ai-coding/cases/trae-m2.7.html",
+  "/ai/ai-coding/cc-glm5.1.html":
+    "https://ai.javaguide.cn/projects/jvm-diagnosis/",
+  "/ai/ai-coding/trae-m2.7.html":
+    "https://ai.javaguide.cn/projects/redis-debug/",
   "/ai/llm-basis/ai-ide.html": "/ai-coding/practices/ai-ide.html",
   "/ai-coding/practices/claudecode-agentview.html":
-    "/ai-coding/practices/claudecode-tips.html#多实例和-worktree",
+    "https://ai.javaguide.cn/tools/claude-code/guide/#用-agent-view-管理多个后台会话",
+  "/ai-coding/practices/mattpocock-skills-picks.html":
+    "https://ai.javaguide.cn/tools/mattpocock-skills/",
   "/category/分布式系统/": "/distributed-system/",
   "/cs-basics/data-structure/bloom-filter/":
     "/cs-basics/data-structure/bloom-filter.html",

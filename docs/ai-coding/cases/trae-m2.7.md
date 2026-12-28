@@ -8,7 +8,7 @@ head:
       content: Trae,AI编程,AI编程IDE,Redis故障排查,跨语言重构,Go语言,AI辅助开发,大模型编程
 ---
 
-大家好，我是小 G。前面分享过一篇 [IDEA 搭配 Qoder 插件的实战](./idea-qoder-plugin.md)，那篇主要讲在 JetBrains 体系内用 AI 辅助编码。这篇换个角度，聊聊 **Trae IDE 接入大模型** 的实战体验。
+大家好，我是小 G。前面分享过一篇 [IDEA 搭配 Qoder 插件的实战](https://ai.javaguide.cn/projects/idea-qoder-plugin/)，那篇主要讲在 JetBrains 体系内用 AI 辅助编码。这篇换个角度，聊聊 **Trae IDE 接入大模型** 的实战体验。
 
 Trae 是字节跳动推出的 AI 编程 IDE，基于 VS Code 生态，支持接入多种大模型。本文使用 MiniMax M2.7 作为示例，但 Trae 的接入方式是通用的——换成 Claude、GPT 等其他模型，流程基本一致。
 

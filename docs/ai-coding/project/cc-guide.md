@@ -118,7 +118,7 @@ CC GUI 支持 **Skill（斜杠命令）**，可以把特定的审查流程整理
 
 好用的 Vibe Coding Skills 推荐以及 Skills 常见问题解答，可以阅读笔者写的这两篇文章：
 
-1. [AI 编程 Skills 选型清单：需求澄清、TDD、代码审查与 UI 设计](https://javaguide.cn/ai-coding/practices/programmer-essential-skills.html)
+1. [AI 编程 Skills 选型清单：需求澄清、TDD、代码审查与 UI 设计](https://ai.javaguide.cn/tools/programmer-essential-skills/)
 2. [Agent Skills 是什么？和 Prompt、MCP 到底差在哪？](https://mp.weixin.qq.com/s/5iaTBH12VTH55jYwo4wmwA)
 
 ## CC GUI 内置功能

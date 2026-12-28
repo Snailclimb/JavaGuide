@@ -8,7 +8,7 @@ head:
       content: Claude Code,AI编程,CLAUDE.md,MCP,Skills,Sub-Agent,Agentic Coding,AI辅助开发
 ---
 
-你好，我是小 G。前几天那篇 [Vibe Coding 实用技巧总结](./the-cool-tricks-for-vibe-coding.md)，公众号阅读两天时间到了 6w+，评论区里问 Claude Code 的朋友不少。
+你好，我是小 G。前几天那篇 [Vibe Coding 实用技巧总结](https://ai.javaguide.cn/tools/the-cool-tricks-for-vibe-coding/)，公众号阅读两天时间到了 6w+，评论区里问 Claude Code 的朋友不少。
 
 这篇就来单独聊聊 Claude Code。
 
@@ -227,7 +227,7 @@ Skill 就是一份按需加载的任务说明。某类任务怎么做、有哪�
 
 现成 Skill 也可以用，比如 Superpowers 把 TDD、Code Review、Spec-Driven、Git Worktree、子 Agent 协作这些步骤封装好了。
 
-我在 [AI 编程 Skills 选型清单：需求澄清、TDD、代码审查与 UI 设计](https://javaguide.cn/ai-coding/practices/programmer-essential-skills.html) 这篇文章中有详细推荐。
+我在 [AI 编程 Skills 选型清单：需求澄清、TDD、代码审查与 UI 设计](https://ai.javaguide.cn/tools/programmer-essential-skills/) 这篇文章中有详细推荐。
 
 第三方 Skill 不要拿来就跑。`SKILL.md` 本身就是指令，里面如果带了危险命令、奇怪脚本、过宽权限，Agent 可能会照着做。装之前至少看一眼正文、`scripts/` 和 `references/`，确认它没有越权操作。
 
@@ -362,7 +362,7 @@ AI 写代码最麻烦的地方在于，它很会写“看起来合理”的代�
 
 如果测试没有先失败过，就很难确认后面的实现到底修到了哪个问题。否则它可能直接改一堆代码，然后告诉你“已修复”。
 
-[AI 编程 Skills 选型清单](https://javaguide.cn/ai-coding/practices/programmer-essential-skills.html) 中推荐的 Superpowers 就把 TDD 给封装好了。
+[AI 编程 Skills 选型清单](https://ai.javaguide.cn/tools/programmer-essential-skills/) 中推荐的 Superpowers 就把 TDD 给封装好了。
 
 ### 让 Claude 自己验证
 
@@ -502,7 +502,7 @@ Claude 写 commit message 和 PR 描述很快，但最后别只看它的总结�
 
 这些命令和内置 Skills 会随版本变化，不同平台、套餐能看到的列表也可能不同。比如老版本里，`/simplify` 和 `/code-review --fix` 的关系就变过。遇到和本文不一致的地方，先看当前环境的 `/help` 和官方命令文档。
 
-具体用法我在 [Claude Code 核心命令详解：code-review、loop、goal、batch、run、verify](https://javaguide.cn/ai-coding/practices/claudecode-commands.html) 里展开写过。
+具体用法我在 [Claude Code 核心命令详解：code-review、loop、goal、batch、run、verify](https://ai.javaguide.cn/tools/claude-code/commands/) 里展开写过。
 
 ## 提示词怎么写
 
@@ -557,7 +557,7 @@ Claude 写 commit message 和 PR 描述很快，但最后别只看它的总结�
 
 设计规范也可以做成 Skill，让 Claude 每次写前端前先读项目视觉约束。先把不该出现的套路挡住。后台工具就按后台工具来，信息密度、可扫描性、操作反馈，比“氛围感”重要得多。
 
-[AI 编程 Skills 选型清单](https://javaguide.cn/ai-coding/practices/programmer-essential-skills.html) 中也有推荐前端相关的开源 Skills。
+[AI 编程 Skills 选型清单](https://ai.javaguide.cn/tools/programmer-essential-skills/) 中也有推荐前端相关的开源 Skills。
 
 ## 常见失败模式
 

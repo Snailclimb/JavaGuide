@@ -136,7 +136,7 @@ head:
 
 ## 相关专题
 
-- [AI 编程实战指南](../ai-coding/)
+- [AI 编程实战指南](https://ai.javaguide.cn/)
 - [系统设计](../system-design/)
 - [高可用系统知识体系](../high-availability/)
 - [高性能系统知识体系](../high-performance/)

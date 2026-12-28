@@ -69,7 +69,7 @@ Auto Memory 是第二类。它记录的是 Claude 在项目里遇到的模式，
 
 ### `CLAUDE.md`：放每次都要看的规则
 
-`CLAUDE.md` 的具体写法，我之前在 [《CLAUDE.md 最佳实践：该写什么、不该写什么、项目变大后怎么拆》](https://javaguide.cn/ai-coding/practices/claude-md-best-practices.html) 里已经单独讲过。这篇不重复模板和示例，只看它在 memory 体系里的位置。
+`CLAUDE.md` 的具体写法，我之前在 [《CLAUDE.md 最佳实践：该写什么、不该写什么、项目变大后怎么拆》](https://ai.javaguide.cn/tools/claude-code/claude-md/) 里已经单独讲过。这篇不重复模板和示例，只看它在 memory 体系里的位置。
 
 官方文档里这些位置分散在不同段落里看，我更建议直接按五层来记：
 
