@@ -11,7 +11,7 @@ icon: mdi:code-tags
 head:
   - - meta
     - name: keywords
-      content: AI编程,AI辅助编程,AI编程实战,AI编程技巧,AI编程面试题,AI编程工具,Claude Code,Claude Code教程,Claude Code使用技巧,Claude Code原理,Claude Code上下文管理,AutoCompact,CLAUDE.md,Claude Code Hooks,Auto Memory,Multi-Agent,Cursor,OpenAI Codex,Codex最佳实践,oh-my-pi,Trae,CLI vs IDE,Spec Coding,AI Skills,AI代码审查,drawio-chart,draw.io技术图
+      content: AI编程,AI辅助编程,AI编程实战,AI编程技巧,AI编程面试题,AI编程工具,Claude Code,Claude Code教程,Claude Code使用技巧,Claude Code原理,Claude Code上下文管理,AutoCompact,CLAUDE.md,Claude Code Hooks,Auto Memory,Multi-Agent,Cursor,OpenAI Codex,Codex最佳实践,oh-my-pi,Trae,CLI vs IDE,Spec Coding,AI Skills,AI代码审查,xg-drawio,draw.io技术图
   - - meta
     - property: og:title
       content: AI 编程实战指南：Claude Code、Cursor、Codex、Trae 使用技巧与面试题
@@ -85,7 +85,7 @@ AI 生成的代码，一定要过测试、审查和可回滚的提交管理。�
 - [AI 编程必备 Skills 推荐](./practices/programmer-essential-skills.md)：按任务场景整理 TDD、代码审查、UI 设计、网页自动化和 Skill 开发工作流，并说明哪些情况不值得安装。
 - [强模型时代，AI 编程 Skills 还有必要装吗？](./practices/skill-selection-and-pruning.md)：从 Superpowers 和 `grilling` 的实际使用出发，讨论哪些 Skill 值得保留，以及怎么给 Skill 列表做减法。
 - [mattpocock/skills 使用指南](./practices/mattpocock-skills.md)：用知识库面试、SDK 升级和订单导出讲解需求访谈、资料核实、Bug 诊断与代码审查。
-- [drawio-chart Skill 开源](./practices/drawio-chart-skill.md)：分享如何用 Agent 自动生成可编辑的 draw.io 技术图，适合流程图、架构图和模块关系图。
+- [xg-drawio 绘图 Skill](./practices/drawio-chart-skill.md)：分享如何用 Agent 自动生成可编辑的 draw.io 技术图，适合流程图、架构图和模块关系图。
 - [15 个 Gemini 和 Antigravity 实用技巧](./practices/gemini-antigravity-tips.md)：用知识书架的订单和评论审核案例，讲解方案评审、代码批注和页面验收。
 - [DeepSeek Harness 使用与原理](./practices/deepseek-harness-guide.md)：系统梳理 DSH 的定位与亮点、7 个上手技巧，以及“一切皆插件”的底层架构与 Cordis 插件机制。
 - [10 个值得装的 DeepSeek Harness 插件](./practices/deepseek-harness-plugins.md)：精选 10 个高实用性的 DSH 插件与开源客户端，覆盖多后端终端、侧栏工作台、计划批注、上下文分析和飞书/微信机器人。
