@@ -695,6 +695,8 @@ CompletableFuture.runAsync(() -> {
 
 上面这段代码在调用 `get()` 时抛出了 `TimeoutException` 异常。这样我们就可以在异常处理中进行相应的操作，比如取消任务、重试任务、记录日志等。
 
+如果多个调用方复用同一个 `CompletableFuture`，把带超时的 `get()` 换成 `orTimeout()` 还会影响其他调用方。详见 [CompletableFuture 超时后，为什么另一个请求也拿到了默认值？](./completablefuture-timeout.md)
+
 ### 正确进行异常处理
 
 使用 `CompletableFuture` 的时候一定要以正确的方式进行异常处理，避免异常丢失或者出现不可控问题。

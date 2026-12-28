@@ -110,6 +110,7 @@ export const java = {
           "atomic-classes",
           "threadlocal",
           "completablefuture-intro",
+          "completablefuture-timeout",
           "virtual-thread",
         ]),
       ],

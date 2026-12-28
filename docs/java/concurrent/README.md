@@ -66,6 +66,7 @@ Java 并发编程是后端开发和面试中最重要、也最容易混淆的模
 - [Atomic 原子类总结](./atomic-classes.md)：理解原子更新基本类型、数组、引用和字段。
 - [ThreadLocal 详解](./threadlocal.md)：理解线程本地变量、ThreadLocalMap 和内存泄漏风险。
 - [CompletableFuture 详解](./completablefuture-intro.md)：掌握异步编排、异常处理和线程池使用。
+- [CompletableFuture 超时后，为什么另一个请求也拿到了默认值？](./completablefuture-timeout.md) 用库存查询复现共享结果被提前完成的问题。
 - [虚拟线程常见问题总结](./virtual-thread.md)：理解虚拟线程的定位、适用场景和使用限制。
 
 ## 高频问题
