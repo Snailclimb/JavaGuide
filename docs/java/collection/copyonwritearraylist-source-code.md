@@ -40,8 +40,8 @@ JDK1.5 引入了 `Java.util.concurrent`（JUC）包，其中提供了很多线�
 
 不过，写时复制机制并不是银弹，其依然存在一些缺点，下面列举几点：
 
-1. 内存占用：每次写操作都需要复制一份原始数据，会占用额外的内存空间，在数据量比较大的情况下，可能会导致内存资源不足。
-2. 写操作开销：每一次写操作都需要复制一份原始数据，然后再进行修改和替换，所以写操作的开销相对较大，在写入比较频繁的场景下，性能可能会受到影响。
+1. 内存占用：复制底层数组时，新旧数组会同时占用内存。列表越大，需要的额外空间就越多。
+2. 写操作开销：复制包含 n 个元素的数组需要 O(n) 的时间。频繁写入时，这部分开销会影响性能。
 3. 快照一致性：迭代器会保留创建时底层数组的快照，后续修改不会反映到这个迭代器中。
 4. ……
 
@@ -138,7 +138,7 @@ public boolean add(E e) {
 
 - `add` 方法内部用到了 `ReentrantLock` 加锁，保证了同步，避免了多个线程同时执行写操作。锁字段被 `final` 修饰，引用初始化后不能再指向其他对象，并且，释放锁的逻辑放在 `finally` 中，可以保证锁能被释放。
 - `CopyOnWriteArrayList` 通过复制底层数组的方式实现写操作，即先创建一个新的数组来容纳新添加的元素，然后在新数组中进行写操作，最后将新数组赋值给底层数组的引用，替换掉旧的数组。这也就证明了我们前面说的：`CopyOnWriteArrayList` 线程安全的核心在于其采用了 **写时复制（Copy-On-Write）** 的策略。
-- 每次写操作都需要通过 `Arrays.copyOf` 复制底层数组，时间复杂度是 O(n) 的，且会占用额外的内存空间。因此，`CopyOnWriteArrayList` 适用于读多写少的场景，在写操作不频繁且内存资源充足的情况下，可以提升系统的性能表现。
+- 每次调用 `add(E e)` 都需要通过 `Arrays.copyOf` 复制底层数组，时间复杂度是 O(n) 的，且会占用额外的内存空间。因此，`CopyOnWriteArrayList` 适用于读多写少的场景，在写操作不频繁且内存资源充足的情况下，可以提升系统的性能表现。
 - `CopyOnWriteArrayList` 中并没有类似于 `ArrayList` 的 `grow()` 方法扩容的操作。
 
 > `Arrays.copyOf` 方法的时间复杂度是 O(n)，其中 n 表示需要复制的数组长度。因为这个方法的实现原理是先创建一个新的数组，然后将源数组中的数据复制到新数组中，最后返回新数组。这个方法会复制整个数组，因此其时间复杂度与数组长度成正比，即 O(n)。值得注意的是，由于底层调用了系统级别的拷贝指令，因此在实际应用中这个方法的性能表现比较优秀，但是也需要注意控制复制的数据量，避免出现内存占用过高的情况。
@@ -233,6 +233,41 @@ public E remove(int index) {
     }
 }
 ```
+
+### 修改元素
+
+调用 `set(index, element)` 替换指定位置的元素时，一定会复制数组吗？
+
+```java
+/**
+ * 将列表中的指定位置替换为指定元素
+ *
+ * @throws IndexOutOfBoundsException {@inheritDoc}
+ */
+public E set(int index, E element) {
+    final ReentrantLock lock = this.lock;
+    lock.lock();
+    try {
+        Object[] elements = getArray();
+        E oldValue = get(elements, index);
+
+        if (oldValue != element) {
+            int len = elements.length;
+            Object[] newElements = Arrays.copyOf(elements, len);
+            newElements[index] = element;
+            setArray(newElements);
+        } else {
+            // 即使复用原数组，也要保留 volatile 写语义
+            setArray(elements);
+        }
+        return oldValue;
+    } finally {
+        lock.unlock();
+    }
+}
+```
+
+`oldValue != element` 比较的是两个引用。只要引用不同，即使 `equals` 返回 `true`，`set` 也会复制数组，在副本中替换元素。引用相同时，`set` 直接复用原数组，仍会调用 `setArray(elements)`，对 `volatile` 字段 `array` 执行一次写入。
 
 ### 判断元素是否存在
 
