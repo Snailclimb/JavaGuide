@@ -125,6 +125,74 @@ executor.shutdown();
 
 不论是使用 `Timer` 还是 `ScheduledExecutorService` 都无法使用 Cron 表达式指定任务执行的具体时间。
 
+#### 缓存一直是旧值，定时刷新怎么停了？
+
+假设你每分钟刷新一次本地缓存。日志里有第一次、第二次刷新，之后再也没有刷新记录。往同一个单线程调度器里提交查询，还能读到第一版缓存。该查线程池，还是查刷新任务？
+
+先保留 `scheduleAtFixedRate()` 返回的 `ScheduledFuture`。**一个 `ScheduledFuture` 管的是这次注册的所有轮次**。第一轮正常结束后，`get()` 还会继续等。如果第二轮抛出异常且任务自身没有处理，后面的刷新就会停止。此时 `get()` 会抛出 `ExecutionException`。
+
+把下面的代码保存为 `PeriodicFailure.java`。为了方便复现，把周期缩短到 50 毫秒，用 `null` 模拟第二次刷新拿不到快照。
+
+```java
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
+
+public class PeriodicFailure {
+    public static void main(String[] args) throws Exception {
+        ScheduledExecutorService pool = Executors.newSingleThreadScheduledExecutor();
+        try {
+            AtomicInteger runs = new AtomicInteger();
+            AtomicReference<String> cache = new AtomicReference<>();
+            ScheduledFuture<?> refresh = pool.scheduleAtFixedRate(() -> {
+                int n = runs.incrementAndGet();
+                System.out.println("refresh " + n);
+                String snapshot = n == 2 ? null : "v" + n;
+                if (snapshot == null) {
+                    throw new IllegalStateException("empty snapshot");
+                }
+                cache.set(snapshot);
+            }, 0, 50, TimeUnit.MILLISECONDS);
+
+            try {
+                refresh.get(5, TimeUnit.SECONDS);
+            } catch (ExecutionException e) {
+                System.out.println(e.getCause());
+            }
+            System.out.println("done=" + refresh.isDone() + ", cancelled=" + refresh.isCancelled());
+            Future<String> probe = pool.submit(() -> "cached=" + cache.get());
+            System.out.println(probe.get(5, TimeUnit.SECONDS));
+        } finally {
+            pool.shutdownNow();
+        }
+    }
+}
+```
+
+执行 `javac PeriodicFailure.java` 和 `java PeriodicFailure`，输出如下。
+
+```text
+refresh 1
+refresh 2
+java.lang.IllegalStateException: empty snapshot
+done=true, cancelled=false
+cached=v1
+```
+
+最后两行分别回答了两个问题。刷新任务已经结束，而且没有被取消。失败原因可以从 `e.getCause()` 取到。同一个调度器仍能执行新提交的查询，只是读到的还是第一次写入的 `v1`。把 `scheduleAtFixedRate` 换成 `scheduleWithFixedDelay` 再跑一次，结果相同。这两个方法计算下次执行时间的方式不同，[遇到未处理异常时都会停止这个任务的后续执行](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/ScheduledExecutorService.html)。
+
+排查线上问题时，可以先看这两个状态。
+
+| `isDone()` | `isCancelled()` | 下一步                                                                   |
+| ---------- | --------------- | ------------------------------------------------------------------------ |
+| `false`    | 无需判断        | 任务还没结束。检查上轮是否卡住、下一轮是否到期、工作线程是否忙。         |
+| `true`     | `true`          | 任务已取消。检查谁调用了 `cancel()`，以及调度器是否已经关闭。            |
+| `true`     | `false`         | 对这里的周期任务，调用 `get()`，从 `ExecutionException` 中取出原始异常。 |
+
+示例中的 5 秒只限制主线程等多久。只要周期任务还在正常运行，无超时参数的 `get()` 就会一直等下去，实际排查时先检查 `isDone()`。
+
+如果业务允许继续使用旧缓存，遇到空快照时就记录告警，直接 `return`，让这一轮正常结束。这样 `v1` 不会被覆盖，下一轮仍有机会写入 `v3`。等到调用 `get()` 时才捕获异常，已经停止的刷新任务不会恢复。
+
 ### DelayQueue
 
 `DelayQueue` 是 JUC 包(`java.util.concurrent)`为我们提供的延迟队列，用于实现延时任务比如订单下单 15 分钟未支付直接取消。它是 `BlockingQueue` 的一种，底层是一个基于 `PriorityQueue` 实现的一个无界队列，是线程安全的。关于`PriorityQueue`可以参考笔者编写的这篇文章：[PriorityQueue 源码分析](https://javaguide.cn/java/collection/priorityqueue-source-code.html) 。
