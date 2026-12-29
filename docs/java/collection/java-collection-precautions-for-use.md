@@ -428,17 +428,17 @@ System.out.println(arrayToList(myArray).getClass());//class java.util.ArrayList
 2、最简便的方法
 
 ```java
-List list = new ArrayList<>(Arrays.asList("a", "b", "c"))
+List<String> list = new ArrayList<>(Arrays.asList("a", "b", "c"));
 ```
 
 3、使用 Java8 的 `Stream`（推荐）
 
 ```java
 Integer [] myArray = { 1, 2, 3 };
-List myList = Arrays.stream(myArray).collect(Collectors.toList());
+List<Integer> myList = Arrays.stream(myArray).collect(Collectors.toList());
 //基本类型也可以实现转换（依赖boxed的装箱操作）
 int [] myArray2 = { 1, 2, 3 };
-List myList = Arrays.stream(myArray2).boxed().collect(Collectors.toList());
+List<Integer> myList2 = Arrays.stream(myArray2).boxed().collect(Collectors.toList());
 ```
 
 4、使用 Guava
