@@ -38,7 +38,7 @@ JDK 8 引入了许多重要的新特性，这篇文章会挑选其中较为重�
 
 ## 接口的默认方法(Default Methods for Interfaces)
 
-Java 8 使我们能够通过使用 `default` 关键字向接口添加非抽象方法实现。 此功能也称为[虚拟扩展方法](http://stackoverflow.com/a/24102730)。
+Java 8 使我们能够通过使用 `default` 关键字向接口添加非抽象方法实现。 此功能也称为[虚拟扩展方法](https://stackoverflow.com/a/24102730)。
 
 第一个例子：
 
