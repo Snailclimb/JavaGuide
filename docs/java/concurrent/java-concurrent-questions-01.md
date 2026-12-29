@@ -261,7 +261,7 @@ Java 使用的线程调度是抢占式的。也就是说，JVM 本身不负责�
 
 线程死锁描述的是这样一种情况：多个线程同时被阻塞，它们中的一个或者全部都在等待某个资源被释放。由于线程被无限期地阻塞，因此程序不可能正常终止。
 
-如下图所示，线程 A 持有资源 2，线程 B 持有资源 1，他们同时都想申请对方的资源，所以这两个线程就会互相等待而进入死锁状态。
+如下图所示，线程 A 持有资源 1，线程 B 持有资源 2，他们同时都想申请对方的资源，所以这两个线程就会互相等待而进入死锁状态。
 
 ![死锁场景示意图：线程 A 持有 resource1 并等待 resource2，线程 B 持有 resource2 并等待 resource1，等待链形成闭环](https://oss.javaguide.cn/github/javaguide/cs-basics/operating-system/dead-lock-deadlock-scenario.png)
 
