@@ -1,31 +1,36 @@
 ---
-title: JavaGuide 知识星球介绍：后端 + AI 应用开发、简历修改与实战项目
-description: JavaGuide 知识星球定位为后端 + AI 应用开发成长社群，提供 Java 后端面试资料、AI 应用开发教程、实战项目、简历修改和一对一答疑，已帮助 9000+ 位球友提升求职竞争力。
+title: JavaGuide｜后端 + AI 全栈（知识星球介绍）
+description: 在 JavaGuide 知识星球，跟小 G 一起学 Java 后端、AI 编程和 AI 应用开发，看看如何用 3 天独立开发并上线一个插件推荐网站。准备校招或社招的同学，还可以找我改简历、一对一聊面试。
 category: 知识星球
 star: 2
 head:
   - - meta
     - name: keywords
-      content: JavaGuide知识星球,Java知识星球,后端学习,Java面试资料,Java面试指北,Java后端面试,AI应用开发,大模型应用开发,Spring AI,RAG,Agent,MCP,简历修改,简历优化,一对一答疑,Java实战项目,后端实战项目,大模型实战项目,AI面试项目,JavaGuide星球
+      content: JavaGuide知识星球,Java知识星球,后端学习,Java面试资料,Java面试指北,Java后端面试,AI全栈开发,AI编程,AI应用开发,大模型应用开发,Spring AI,RAG,Agent,MCP,简历修改,简历优化,一对一答疑,Java实战项目,后端实战项目,大模型实战项目,AI面试项目,JavaGuide星球
 ---
 
-JavaGuide 知识星球是我长期维护的 **后端 + AI 应用开发与求职成长社群**，主要面向正在准备校招、社招、转行和技术进阶的同学，也适合想从传统后端延伸到 AI 应用开发的开发者。
+<!-- markdownlint-disable-next-line MD033 -->
+<script setup>
+import CGuideMigrationNotice from "@source/.vuepress/components/CGuideMigrationNotice.vue";
+</script>
 
-后端仍然是星球的基本盘。Java 基础、数据库、Spring、Redis、消息队列、分布式、高可用、系统设计和面试准备，这些内容会继续更新。AI 应用开发是目前重点投入的方向，内容会覆盖大模型 API、Prompt 与上下文工程、RAG、Agent、MCP、评测和 AI 系统设计，并通过实战项目讲清楚如何把大模型能力接入后端业务。
+JavaGuide 知识星球是我长期维护的一个专注于 **AI 全栈开发、AI 编程、AI 应用开发、后端技术和程序员成长** 的技术社群。
 
-星球里的 AI 内容侧重应用开发和工程落地，不以模型训练、算法研究和论文复现为主。对于 Java 后端开发者来说，原来积累的数据库、缓存、队列、鉴权、异步任务和稳定性治理经验，在 AI 应用里依然用得上。
+后端技术依然是星球的重要组成部分。Java、数据库、中间件、分布式、系统设计、面试准备等内容，我也会继续更新。毕竟，即使有了 AI，扎实的计算机基础和工程实践能力依然非常重要。
 
-如果你正在找系统的后端面试资料、想优化简历、需要一个能写进简历的后端或 AI 实战项目，或者希望有人结合你的情况给出具体建议，这篇文章会完整介绍 JavaGuide 知识星球能提供什么、适合哪些人、为什么值得加入。
+AI 是我目前重点投入的方向。一方面，我会结合实际项目，分享大模型、RAG、Agent、MCP、Skills 等技术的应用。另一方面，我也会分享自己使用 Codex、Claude Code 等 AI 编程工具的经验，以及如何借助 AI 独立开发并上线一款产品。
 
-在 **2019 年 12 月 29 号**，经过了大概一年左右的犹豫期，我正式确定要开始做一个自己的星球，帮助学习 Java 和准备 Java 面试的同学。一转眼，已经六年了。感谢大家一路陪伴，我会信守承诺，继续认真维护这个以后端为基本盘、持续补充 AI 应用开发内容的知识星球，不让信任我的读者失望。
+如果你正在准备校招、社招，想从传统后端转向 AI 应用开发，或者对 AI 全栈开发、独立开发感兴趣，相信都能在这里有所收获。
+
+**希望大家既有找到一份好工作的能力，也有独立开发并上线一款产品的能力。**
+
+还记得 **2019 年 12 月 29 日**，犹豫了快一年之后，我终于创建了这个星球。当时的想法很简单，帮大家学好 Java、准备面试，找工作时少走些弯路。
 
 ![星球创立日期](https://oss.javaguide.cn/xingqiu/640-20230727145252757.png)
 
-我是比较早一批做星球的技术号主，也是坚持做下来的那一少部人（大部分博主割一波韭菜就不维护星球了）。最开始的一两年，纯粹靠爱发电。当初定价非常低（一顿饭钱），加上刚工作的时候比较忙，提供的服务也没有现在这么多。
+最开始的一两年，加入星球只要一顿饭钱。那时我刚工作，能给大家提供的帮助也有限。后来，星球里慢慢有了专栏、实战项目和一对一简历修改。考虑到很多球友还在读书，我一直尽量把价格定得低一些，也没打算做训练营。
 
-慢慢的价格提上来，星球的收入确实慢慢也上来了。不过，考虑到我的受众主要是学生，定价依然比同类星球低很多。另外，我也没有弄训练营的打算，虽然训练营对于我这个流量来说可以赚到更多钱。
-
-**我有自己的原则，不割韭菜，用心做内容，真心希望帮助到他人！**
+感谢大家一路以来的信任。我会继续把自己做过的项目、踩过的坑和解决问题的过程分享出来，也欢迎大家来聊聊自己的尝试。
 
 ## 我的知识星球评价如何？
 
@@ -61,12 +66,12 @@ JavaGuide 知识星球是我长期维护的 **后端 + AI 应用开发与求职�
 
 **🚀 实战项目**
 
-星球已经推出的实战项目如下：
+下面 4 个项目都已开源，配套教程在 [CGuide](https://cguide.cn/books/) 更新。点开项目名就能找到源码和教程目录。
 
-- [⭐AI 智能面试辅助平台 + RAG 知识库](https://javaguide.cn/zhuanlan/interview-guide.html)：基于 Spring Boot 4.0 + Java 21 + Spring AI 2.0 开发。非常适合作为学习和简历项目，学习门槛低，帮助提升求职竞争力，是主打就业的实战项目。
-- [手写 RPC 框架](https://javaguide.cn/zhuanlan/handwritten-rpc-framework.html)：从零开始基于 Netty+Kyro+Zookeeper 实现一个简易的 RPC 框架。麻雀虽小五脏俱全，项目代码注释详细，结构清晰。
-
-今年陆续还会推出更多企业级实战案例（预告一下，下一个是大家期待的：**企业智能客服**）！
+- [**AI 全栈开发实战**](../zhuanlan/dsh-picks.md)。我用 Codex 和 Antigravity 独立开发了一个插件推荐网站，从画原型到上线只用了 **3 天**。教程里讲了我怎么让 AI 写接口、调页面、做自动化测试，最后把网站部署到腾讯云，还附上了当时用的提示词。
+- [**AI 模拟面试 + RAG 知识库**](../zhuanlan/interview-guide.md)。用 Java 25、Spring Boot 4.1 和 Spring AI 2.0 做一个能根据简历和岗位要求出题的 AI 面试官。你可以和它语音对练，也可以把自己的复习笔记传到知识库，针对薄弱环节再练一场。
+- [**多 Agent 股票分析实战**](../zhuanlan/agent-invest.md)。用 AgentScope Java 让多个 Agent 分工查财报、看行情、分析舆情，再把结果汇总成一份报告。如果报告里的股价有误，你可以对照工具调用记录，查出哪一步出了问题。
+- [**手写 RPC 框架**](../zhuanlan/handwritten-rpc-framework.md)。从一次简单的远程调用开始，用 Netty 实现网络通信，用 ZooKeeper 或 Nacos 做服务发现。最后接入 Spring AI，让订单助手通过你写的框架查订单、物流和库存。
 
 🔥 **氛围与福利**
 
@@ -75,6 +80,9 @@ JavaGuide 知识星球是我长期维护的 **后端 + AI 应用开发与求职�
 - **惊喜福利**：不定期节日抽奖、送书送课，福利拿到手软。
 
 💡 **总结**：这里的任何一项服务（尤其是简历修改和面试资料），单独拎出来的价值都已远超星球门票。
+
+<!-- markdownlint-disable-next-line MD033 -->
+<CGuideMigrationNotice links-only />
 
 目前星球正在做活动，两本书的价格，就能让你拥有上万培训班的服务！
 
@@ -96,12 +104,11 @@ JavaGuide 知识星球是我长期维护的 **后端 + AI 应用开发与求职�
 
 ### 实战项目
 
-星球已经推出的实战项目如下：
+**项目做完了，简历上怎么写？** 拿 AI 模拟面试项目来说，如果你写了“优化了知识库的检索效果”，面试官很可能会接着问“你具体改了什么？怎么知道效果变好了？”
 
-- [⭐AI 智能面试辅助平台 + RAG 知识库](https://javaguide.cn/zhuanlan/interview-guide.html)：基于 Spring Boot 4.0 + Java 21 + Spring AI 2.0 开发。非常适合作为学习和简历项目，学习门槛低，帮助提升求职竞争力，是主打就业的实战项目。
-- [手写 RPC 框架](https://javaguide.cn/zhuanlan/handwritten-rpc-framework.html)：从零开始基于 Netty+Kyro+Zookeeper 实现一个简易的 RPC 框架。麻雀虽小五脏俱全，项目代码注释详细，结构清晰。
+你可以用项目自带的 [RAG 评测题集](https://github.com/Snailclimb/interview-guide/blob/master/app/src/test/resources/rag-eval/dataset-v1.jsonl)做个实验。保持其他条件不变，把每道题取回的文档片段从 4 个增加到 8 个。对照题集里标注的出处，分别统计两次实验中有多少道题找到了正确的原文，模型又答对了多少道题。面试时，你就能拿具体的题目和数据解释为什么选这个参数。
 
-今年陆续还会推出更多企业级实战案例！并且，星球还分享了很多高频项目经历的优化版介绍和面试准备（持续更新中）。
+我也在星球里整理了一些常见项目的简历写法和面试官可能追问的问题，大家可以对照自己的经历来准备。
 
 ![高频项目经历的优化版介绍和面试准备](https://oss.javaguide.cn/xingqiu/practical-project-introduction-template.png)
 
@@ -183,6 +190,13 @@ JavaGuide 知识星球优质主题汇总传送门：<https://www.yuque.com/snail
 4. 合理的收费是对我付出劳动的一种正向激励，促进我继续输出！同时，这份收入还可以让我们家人过上更好的生活。虽然累点，但也是值得的！
 
 ## 如何加入？
+
+第一次加入的同学，可以用微信扫描下方海报上的二维码。
+
+![JavaGuide｜后端 + AI 全栈知识星球邀请海报，含 AI 全栈开发实战、项目源码、求职指导和入群二维码](https://oss.javaguide.cn/github/javaguide/about-the-author/zsxq-backend-ai-fullstack.webp)
+
+<!-- markdownlint-disable-next-line MD033 -->
+<CGuideMigrationNotice />
 
 目前星球正在做活动，两本书的价格，就能让你拥有上万培训班的服务！
 

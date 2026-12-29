@@ -35,8 +35,8 @@ export const aboutTheAuthor = arraySidebar([
     collapsible: false,
     children: [
       { text: "AI Coding Guide（AI 编程实战指南）", link: "ai-coding-guide" },
-      { text: "CGuide 介绍与会员权益", link: "cguide" },
-      { text: "知识星球介绍（历史版）", link: "zhishixingqiu-two-years" },
+      { text: "CGuide 实战与成长", link: "cguide" },
+      { text: "知识星球介绍", link: "zhishixingqiu-two-years" },
     ],
   },
 ]);

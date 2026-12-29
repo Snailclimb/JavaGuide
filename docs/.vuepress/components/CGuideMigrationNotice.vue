@@ -1,24 +1,25 @@
 <template>
   <aside class="migration-notice" aria-label="知识星球迁移说明">
     <template v-if="!linksOnly">
-      <strong>JavaGuide 实战项目与会员服务已迁移至 CGuide</strong>
+      <strong>加入过 JavaGuide 知识星球？</strong>
       <p>
-        我会在 CGuide 继续更新 Java 和 AI
-        实战项目、技术专栏，也会亲自帮大家改简历、解答问题。
-        加入过知识星球的同学，即使星球已经过期，也可以领取老球友权益。
+        星球过期了也能领，不用续费。准备开通 CGuide
+        会员的同学，记得先领权益，再付款。
       </p>
     </template>
     <div class="actions">
+      <a
+        href="https://cguide.cn/membership/zsxq/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span aria-hidden="true">🎁</span> 免费领取老球友权益
+      </a>
       <RouteLink to="/about-the-author/cguide.html">
         <span aria-hidden="true">🚀</span> 了解 CGuide
       </RouteLink>
-      <RouteLink to="/about-the-author/cguide.html#老球友如何领取权益">
-        <span aria-hidden="true">🎁</span> 领取老球友权益
-      </RouteLink>
     </div>
-    <small v-if="!linksOnly"
-      >以下为原知识星球介绍，当前服务和会员权益请以 CGuide 为准。</small
-    >
+    <small v-if="!linksOnly">当前服务和会员权益请以 CGuide 为准。</small>
   </aside>
 </template>
 
@@ -37,7 +38,7 @@ defineProps<{ linksOnly?: boolean }>();
   background: var(--vp-c-accent-soft);
   line-height: 1.65;
 
-  strong {
+  > strong {
     font-size: 1.08rem;
   }
 

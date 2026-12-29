@@ -77,18 +77,11 @@ export default defineUserConfig({
           star: false,
           sitemap: false,
         };
-        // 仅在渲染时替换两处活动内容，保留下一个标题和“如何加入”的原锚点。
-        const content = state.src.replace(
+        // 渲染时隐藏两处旧活动，保留“如何加入”的原锚点。权益说明由正文安排位置。
+        state.src = state.src.replace(
           /^目前星球正在做活动，.*(?:\r?\n(?!#).*)*/gm,
-          "<CGuideMigrationNotice links-only />\n",
+          "",
         );
-        state.src = `<script setup>
-import CGuideMigrationNotice from "@source/.vuepress/components/CGuideMigrationNotice.vue";
-</script>
-
-<CGuideMigrationNotice />
-
-${content}`;
       }
     });
 

@@ -39,4 +39,4 @@ head:
 
 已经在知识星球获得永久阅读权的同学，仍可通过原渠道阅读。有原帖访问权限的同学，也可以从[星球使用指南](https://t.zsxq.com/0d18KSarv)和[优质主题汇总](https://t.zsxq.com/12uSKgTIm)查找旧资料。
 
-加入过星球的同学，即使星球已经过期，也可以[领取 CGuide 老球友权益](../about-the-author/cguide.md#老球友如何领取权益)。页面列出了可永久阅读的四本专栏和申请步骤。
+加入过星球的同学，即使星球已经过期，也可以[领取 CGuide 老球友权益](https://cguide.cn/membership/zsxq/)。页面列出了可永久阅读的四本专栏和申请步骤。

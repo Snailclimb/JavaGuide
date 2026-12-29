@@ -37,5 +37,5 @@ export const zhuanlan = arraySidebar([
       { text: "Java 必读源码系列", link: "source-code-reading" },
     ],
   },
-  { text: "CGuide 介绍与会员权益", link: "/about-the-author/cguide.html" },
+  { text: "CGuide 实战与成长", link: "/about-the-author/cguide.html" },
 ]);

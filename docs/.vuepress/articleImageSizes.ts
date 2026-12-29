@@ -29,6 +29,7 @@ export const articleImageSizes: Record<string, Record<string, ImageSize>> = {
   },
   // 旧星球链接可直达文末的“如何加入”，上方截图需在加载前占位。
   "about-the-author/zhishixingqiu-two-years.md": {
+    "zsxq-backend-ai-fullstack.webp": [800, 450],
     "640-20230727145252757.png": [800, 402],
     "praise-that-the-planet-received.png": [800, 490],
     "job-hunting-results-from-members-2025.png": [800, 418],
