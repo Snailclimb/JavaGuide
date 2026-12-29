@@ -10,8 +10,6 @@ head:
       content: Java 8,指南,Lambda,方法引用,默认方法,Stream API,函数式接口,Date/Time API
 ---
 
-#《Java8 指南》中文翻译
-
 JDK 8 于 2014 年 3 月 18 日发布，这是一个 LTS（长期支持版）版本，是 Java 历史上最重要的版本之一。至此为止，目前有 JDK8、JDK11、JDK17、JDK21 和 JDK 25 这五个长期支持版了。
 
 JDK 8 引入了许多重要的新特性，这篇文章会挑选其中较为重要的一些新特性进行详细介绍：
