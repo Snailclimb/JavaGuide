@@ -84,7 +84,7 @@ JavaGuide 最初是一份 Java 面试指南，后来逐步加入了 Go 和 Pytho
 如果觉得 JavaGuide 的内容对你有帮助的话，还请点个免费的 Star（绝不强制点 Star，觉得内容不错有收获再点赞就好），这是对我最大的鼓励，感谢各位一路同行，共勉！传送门：[GitHub](https://github.com/Snailclimb/JavaGuide) | [Gitee](https://gitee.com/SnailClimb/JavaGuide)。
 
 - [项目介绍](./javaguide/intro.md)（JavaGuide 的诞生）
-- [贡献指南](./javaguide/contribution-guideline.md)（期待你的贡献，奖励丰富）
+- [贡献指南](./javaguide/contribution-guideline.md)（如何参与 JavaGuide 的维护）
 - [常见问题](./javaguide/faq.md)（统一回复大家的一些疑问）
 
 ## PDF 版本 & 微信联系
