@@ -77,11 +77,6 @@ export default defineUserConfig({
           star: false,
           sitemap: false,
         };
-        // 渲染时隐藏两处旧活动，保留“如何加入”的原锚点。权益说明由正文安排位置。
-        state.src = state.src.replace(
-          /^目前星球正在做活动，.*(?:\r?\n(?!#).*)*/gm,
-          "",
-        );
       }
     });
 

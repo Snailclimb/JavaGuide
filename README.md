@@ -17,6 +17,13 @@
 > - **更多实战项目** [AI 模拟面试 2.0](https://cguide.cn/books/interview-guide/) · [手写 Java RPC 框架（AI Agent 增强版）](https://cguide.cn/books/java-rpc-framework/)
 > - **[《后端面试系统设计》](https://cguide.cn/books/backend-system-design/)** 两名骑手同时抢一单，怎么保证只有一个人成功？结合抢单、秒杀、短链等案例，练习设计方案、回答面试追问。
 > - **原知识星球专栏** 可以先读[《Java 面试指北》公开节选](https://javaguide.cn/zhuanlan/java-mian-shi-zhi-bei.html#可以直接阅读的文章)。[CGuide 年度会员和永久会员](https://javaguide.cn/about-the-author/cguide.html#如何开通-javaguide-会员)都可以加我微信领取《Java 面试指北》和[《Java 必读源码系列》](https://javaguide.cn/zhuanlan/source-code-reading.html)的完整版。
+
+<p align="center">
+  <a href="https://cguide.cn/">
+    <img src="https://oss.javaguide.cn/github/javaguide/about-the-author/cguide-bookshelf-poster-v1.webp" alt="CGuide｜AI 时代的程序员成长指南，点击或扫码免费试读 AI 全栈开发、Java 实战项目和后端面试专栏" width="800" />
+  </a>
+</p>
+
 > - **使用建议** ：如果你想要系统准备 Java 后端面试但又不知道如何开始的，可以参考 [Java 后端面试通关计划（后端通用）](https://javaguide.cn/interview-preparation/backend-interview-plan.html)。
 > - **求个 Star**：如果觉得 JavaGuide 的内容对你有帮助的话，还请点个免费的 Star，这是对我最大的鼓励，感谢各位一起同行，共勉！传送门：[GitHub](https://github.com/Snailclimb/JavaGuide) | [Gitee](https://gitee.com/SnailClimb/JavaGuide)。
 > - **转载须知**：以下所有文章如非文首说明为转载皆为 JavaGuide 原创，转载请在文首注明出处。如发现恶意抄袭/搬运，会动用法律武器维护自己的权益。让我们一起维护一个良好的技术创作环境！
