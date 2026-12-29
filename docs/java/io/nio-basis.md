@@ -276,14 +276,41 @@ Selector 还提供了一系列和 `select()` 相关的方法：
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.nio.ByteBuffer;
+import java.nio.CharBuffer;
 import java.nio.channels.SelectionKey;
 import java.nio.channels.Selector;
 import java.nio.channels.ServerSocketChannel;
 import java.nio.channels.SocketChannel;
+import java.nio.charset.CharsetDecoder;
+import java.nio.charset.CodingErrorAction;
+import java.nio.charset.StandardCharsets;
 import java.util.Iterator;
 import java.util.Set;
 
 public class NioSelectorExample {
+
+  private static class ClientState {
+    final ByteBuffer input = ByteBuffer.allocate(1024);
+    // 对 UTF-8 而言，每个输入字节至多对应一个 UTF-16 代码单元
+    final CharBuffer text = CharBuffer.allocate(input.capacity());
+    final ByteBuffer reply = StandardCharsets.UTF_8.encode("Hello, Client!");
+    final CharsetDecoder decoder = StandardCharsets.UTF_8.newDecoder()
+        .onMalformedInput(CodingErrorAction.REPLACE);
+
+    void printReceived(boolean endOfInput) {
+      input.flip();
+      text.clear();
+      decoder.decode(input, text, endOfInput);
+      if (endOfInput) {
+        decoder.flush(text);
+      }
+      input.compact();
+      text.flip();
+      if (text.hasRemaining()) {
+        System.out.println("收到数据：" + text);
+      }
+    }
+  }
 
   public static void main(String[] args) {
     try {
@@ -315,32 +342,29 @@ public class NioSelectorExample {
             client.configureBlocking(false);
 
             // 将客户端通道注册到 Selector 并监听 OP_READ 事件
-            client.register(selector, SelectionKey.OP_READ);
+            client.register(selector, SelectionKey.OP_READ, new ClientState());
           } else if (key.isReadable()) {
             // 处理读事件
             SocketChannel client = (SocketChannel) key.channel();
-            ByteBuffer buffer = ByteBuffer.allocate(1024);
-            int bytesRead = client.read(buffer);
+            ClientState state = (ClientState) key.attachment();
+            int bytesRead = client.read(state.input);
 
             if (bytesRead > 0) {
-              buffer.flip();
-              System.out.println("收到数据：" +new String(buffer.array(), 0, bytesRead));
-              // 保存待发送数据并监听 OP_WRITE 事件
-              key.attach(ByteBuffer.wrap("Hello, Client!".getBytes()));
+              state.printReceived(false);
+              state.reply.rewind();
               key.interestOps(SelectionKey.OP_WRITE);
             } else if (bytesRead < 0) {
-              // 客户端断开连接
+              state.printReceived(true);
               client.close();
             }
           } else if (key.isWritable()) {
             // 处理写事件
             SocketChannel client = (SocketChannel) key.channel();
-            ByteBuffer buffer = (ByteBuffer) key.attachment();
+            ByteBuffer buffer = ((ClientState) key.attachment()).reply;
             client.write(buffer);
 
             // 非阻塞 write 可能只写入部分数据，全部写完后再切换回 OP_READ
             if (!buffer.hasRemaining()) {
-              key.attach(null);
               key.interestOps(SelectionKey.OP_READ);
             }
           }
@@ -355,7 +379,9 @@ public class NioSelectorExample {
 }
 ```
 
-在示例中，我们创建了一个简单的服务器，监听 8080 端口，使用 Selector 处理连接、读取和写入事件。当接收到客户端的数据时，服务器将读取数据并将其打印到控制台，然后向客户端回复 "Hello, Client!"。
+服务器监听 8080 端口。每次 `read()` 读到数据，就打印能解码的文本，并向客户端回复一次 `Hello, Client!`。回复次数取决于读到数据的次数，和客户端调用 `write()` 的次数不一定相同。
+
+为什么要把 `ClientState` 绑定到每个连接的 `SelectionKey` 上？假设客户端发送 UTF-8 编码的“中”（`E4 B8 AD`），第一次只读到 `E4`。解码器暂时不消费这个字节。`compact()` 把它保留在缓冲区开头，并将 `position` 设为 1。等同一个连接读到 `B8 AD`，三个字节就能一起解码成“中”。如果此时另一个连接先发来数据，两个连接的字节也不会混在一起。
 
 ## NIO 零拷贝
 
