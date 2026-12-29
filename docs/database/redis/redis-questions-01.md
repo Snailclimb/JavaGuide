@@ -733,7 +733,7 @@ dynamic-hz yes
 为了避免这些问题，可以采取以下方案：
 
 1. **尽量避免 key 集中过期**：在设置键的过期时间时尽量随机一点。
-2. **开启 lazy free 机制**：修改 `redis.conf` 配置文件，将 `lazyfree-lazy-expire` 参数设置为 `yes`，即可开启 lazy free 机制。开启 lazy free 机制后，Redis 会在后台异步删除过期的 key，不会阻塞主线程的运行，从而降低对 Redis 性能的影响。
+2. **开启 lazy free 机制**：在 `redis.conf` 中将 `lazyfree-lazy-expire` 设置为 `yes`。主线程仍负责从键空间移除过期的 key。对于释放开销较大且只有一个引用的值对象，Redis 会把释放工作交给后台线程，减少主线程的耗时。
 
 以第一种做法为例，同一批写入的三个键原本都在第 10 秒过期。给它们的 TTL 分别加上 0、1、2 秒，就能把过期时间错开。
 
@@ -800,6 +800,12 @@ maxmemory-policy noeviction
 ```
 
 关于淘汰策略的详细说明可以参考 Redis 官方文档：<https://redis.io/docs/reference/eviction/>。
+
+**key 被删除后，它的值对象会立即释放吗？**
+
+过期策略和淘汰策略决定删除哪些 key。值对象能否释放，还要看它的引用计数（`refcount`）。
+
+以 [Redis 7.2.5 中的 `RENAME old new`](https://github.com/redis/redis/blob/7.2.5/src/db.c#L1243-L1274) 为例。假设只有 `old` 引用了这个值对象。Redis 先把引用计数从 1 加到 2，让 `new` 指向这个对象，再删除 `old`。此时引用计数从 2 减到 1，通过 `new` 仍能读到原来的值。等到最后一个引用也被移除，Redis 才会释放这个对象。
 
 ## 参考
 
