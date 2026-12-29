@@ -270,7 +270,7 @@ Selector 还提供了一系列和 `select()` 相关的方法：
 - `Selector wakeup()`：使一个还未返回的 `select()` 方法立刻返回。
 - ……
 
-使用 Selector 实现网络读写的简单示例：
+下面用 Selector 实现一个回显服务器。客户端发来哪些字节，服务器就按原顺序写回哪些字节。
 
 ```java
 import java.io.IOException;
@@ -324,9 +324,8 @@ public class NioSelectorExample {
 
             if (bytesRead > 0) {
               buffer.flip();
-              System.out.println("收到数据：" +new String(buffer.array(), 0, bytesRead));
-              // 保存待发送数据并监听 OP_WRITE 事件
-              key.attach(ByteBuffer.wrap("Hello, Client!".getBytes()));
+              // 保存本次读到的字节，等通道可写时从 position 开始回传
+              key.attach(buffer);
               key.interestOps(SelectionKey.OP_WRITE);
             } else if (bytesRead < 0) {
               // 客户端断开连接
@@ -355,7 +354,13 @@ public class NioSelectorExample {
 }
 ```
 
-在示例中，我们创建了一个简单的服务器，监听 8080 端口，使用 Selector 处理连接、读取和写入事件。当接收到客户端的数据时，服务器将读取数据并将其打印到控制台，然后向客户端回复 "Hello, Client!"。
+**为什么不在每次 `read()` 之后直接转成字符串？**
+
+假设客户端往 8080 端口发送一个 UTF-8 编码的“中”字，共 3 个字节 `E4 B8 AD`。第一次 `read()` 可能只读到 `E4`，第二次才读到 `B8 AD`。把两段分别交给 `new String(bytes, StandardCharsets.UTF_8)` 再拼接，得到的就是乱码。即使把缓冲区从 1 KB 换成 8 KB，也无法保证一次读到完整的字符。
+
+回显只需要保留字节顺序。第一次读到 `E4` 后，`flip()` 把 `limit` 设为 1，`position` 归零。即便第一次 `write()` 写入了 0 个字节，下次可写时仍能从同一个缓冲区继续写。等这一段写完，再切回 `OP_READ` 读取后面的字节。
+
+如果业务要求每条消息回复一次，还得先约定消息边界。例如，双方约定用换行符分隔 UTF-8 文本，接收端就可以先按连接保留没读完的部分，找到换行符后再解码一整行。一次读到多行时，也要逐行处理。
 
 ## NIO 零拷贝
 
