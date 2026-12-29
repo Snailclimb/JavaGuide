@@ -1,5 +1,5 @@
 ---
-title: JavaGuide｜后端 + AI 全栈（知识星球介绍）
+title: JavaGuide 知识星球介绍：后端 + AI 应用开发、简历修改与实战项目
 description: 在 JavaGuide 知识星球，跟小 G 一起学 Java 后端、AI 编程和 AI 应用开发，看看如何用 3 天独立开发并上线一个插件推荐网站。准备校招或社招的同学，还可以找我改简历、一对一聊面试。
 category: 知识星球
 star: 2

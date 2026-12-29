@@ -1,6 +1,6 @@
 ---
-title: CGuide 是什么？聊聊 AI 全栈开发、Java 实战项目和求职
-description: 在 CGuide，我会带大家用 Java 开发 AI 模拟面试系统、搭建 RAG 知识库，也会聊聊怎么把项目写进简历、怎么回答面试官的追问。想自己做产品的同学，可以看看我是怎么借助 AI，用 3 天时间独立开发并上线一个插件推荐网站的。文中还介绍了 JavaGuide 会员权益，以及老球友如何领取四本专栏的永久阅读权。
+title: AI 时代的程序员成长指南：AI 全栈开发、Agent 开发、实战项目、求职指导
+description: CGuide 是 JavaGuide 作者小 G 创办的程序员学习平台，提供 Java 后端、AI 全栈开发和 AI Agent 实战教程。AI 模拟面试系统和多 Agent 股票分析两个开源项目均配有源码解析、简历示例和项目面试题。针对校招和社招，CGuide 还提供后端系统设计专栏、简历修改和一对一求职答疑。
 category: CGuide
 star: 6
 prev: false
