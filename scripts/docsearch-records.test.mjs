@@ -53,3 +53,19 @@ test("旧介绍不收录，知识星球搜索词指向 CGuide 老球友权益小
   assert.equal(records[3].url, records[2].url);
   assert.ok(records[2].weight.pageRank > records[3].weight.pageRank);
 });
+
+test("标题层级越高权重越大，正文最低", () => {
+  const records = extractRecords(
+    "https://javaguide.cn/java/collection/hashmap-source-code.html",
+    page(
+      `<h2 id="a">二级</h2><h3 id="b">三级</h3><h4 id="c">四级</h4><h5 id="d">五级</h5><h6 id="e">六级</h6><p>正文</p>`,
+    ),
+  );
+  // customRanking 按 desc(weight.level) 排序。
+  assert.deepEqual(
+    records
+      .toSorted((a, b) => b.weight.level - a.weight.level)
+      .map(({ type }) => type),
+    ["lvl1", "lvl2", "lvl3", "lvl4", "lvl5", "lvl6", "content"],
+  );
+});

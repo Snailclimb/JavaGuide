@@ -29,7 +29,7 @@ function recordFor({
     tags: ["javaguide"],
     weight: {
       pageRank,
-      level: type === "content" ? 0 : Number(type.replace("lvl", "")) || 0,
+      level: type === "content" ? 0 : 100 - Number(type.slice(3)) * 10,
       position,
     },
     title,
