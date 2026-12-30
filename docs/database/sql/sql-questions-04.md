@@ -813,9 +813,9 @@ GROUP BY exam_id,
 
 大致流程：
 
-（1）统计每个人的首次登陆月份 `min()`
+（1）统计每个人的首次登录月份 `min()`
 
-（2）统计每月的月活和新增用户数：先得到每个人的首次登陆月份，再对首次登陆月份分组求和是该月份的新增人数
+（2）统计每月的月活和新增用户数：先得到每个人的首次登录月份，再对首次登录月份分组求和是该月份的新增人数
 
 （3）统计截止当月的单月最大新增用户数、截止当月的累积用户数 ，最终按照按月份升序输出
 
@@ -839,7 +839,7 @@ FROM
 	FROM
 		exam_record a
 		LEFT JOIN (
-         -- 统计每个人的首次登陆月份
+         -- 统计每个人的首次登录月份
 		SELECT uid, min( date_format( start_time, '%Y%m' )) AS first_month FROM exam_record GROUP BY uid ) b ON date_format( a.start_time, '%Y%m' ) = b.first_month
 	GROUP BY
 		start_month
