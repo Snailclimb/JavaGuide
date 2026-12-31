@@ -134,14 +134,14 @@ public String readAllCookies(HttpServletRequest request) {
 
 很多时候我们都是通过 `SessionID` 来实现特定的用户，`SessionID` 一般会选择存放在 Redis 中。举个例子：
 
-1. 用户成功登陆系统，然后返回给客户端具有 `SessionID` 的 `Cookie` 。
+1. 用户成功登录系统，然后返回给客户端具有 `SessionID` 的 `Cookie` 。
 2. 当用户向后端发起请求的时候会把 `SessionID` 带上，这样后端就知道你的身份状态了。
 
 关于这种认证方式更详细的过程如下：
 
 ![浏览器保存 Session ID，服务端据此查找会话并确认用户身份](https://oss.javaguide.cn/github/javaguide/system-design/security/cookie-session-lookup.svg)
 
-1. 用户向服务器发送用户名、密码、验证码用于登陆系统。
+1. 用户向服务器发送用户名、密码、验证码用于登录系统。
 2. 服务器验证通过后，会为这个用户创建一个专属的 Session 对象（可以理解为服务器上的一块内存，存放该用户的状态数据，如购物车、登录信息等）存储起来，并给这个 Session 分配一个唯一的 `SessionID`。
 3. 服务器通过 HTTP 响应头中的 `Set-Cookie` 指令，把这个 `SessionID` 发送给用户的浏览器。
 4. 浏览器接收到 `SessionID` 后，会将其以 Cookie 的形式保存在本地。当用户保持登录状态时，每次向该服务器发请求，浏览器都会自动带上这个存有 `SessionID` 的 Cookie。
@@ -163,7 +163,7 @@ public String readAllCookies(HttpServletRequest request) {
 
 Session-Cookie 方案在单体环境是一个非常好的身份认证方案。但是，当服务器水平拓展成多节点时，Session-Cookie 方案就要面临挑战了。
 
-举个例子：假如我们部署了两份相同的服务 A，B，用户第一次登陆的时候 ，Nginx 通过负载均衡机制将用户请求转发到 A 服务器，此时用户的 Session 信息保存在 A 服务器。结果，用户第二次访问的时候 Nginx 将请求路由到 B 服务器，由于 B 服务器没有保存 用户的 Session 信息，导致用户需要重新进行登陆。
+举个例子：假如我们部署了两份相同的服务 A，B，用户第一次登录的时候 ，Nginx 通过负载均衡机制将用户请求转发到 A 服务器，此时用户的 Session 信息保存在 A 服务器。结果，用户第二次访问的时候 Nginx 将请求路由到 B 服务器，由于 B 服务器没有保存 用户的 Session 信息，导致用户需要重新进行登录。
 
 **我们应该如何避免上面这种情况的出现呢？**
 
@@ -227,7 +227,7 @@ XSS 中攻击者会用各种方式将恶意代码注入到其他用户的页面�
 
 ## 什么是 SSO?
 
-SSO(Single Sign On)即单点登录说的是用户登陆多个子系统的其中一个就有权访问与其相关的其他系统。举个例子我们在登陆了京东金融之后，我们同时也成功登陆京东的京东超市、京东国际、京东生鲜等子系统。
+SSO(Single Sign On)即单点登录说的是用户登录多个子系统的其中一个就有权访问与其相关的其他系统。举个例子我们在登录了京东金融之后，我们同时也成功登录京东的京东超市、京东国际、京东生鲜等子系统。
 
 ![SSO 示意图](https://oss.javaguide.cn/github/javaguide/system-design/security/sso.png)
 
