@@ -1295,7 +1295,7 @@ public Semaphore(int permits, boolean fair) {
 
 `Semaphore` 是共享锁的一种实现，它默认构造 AQS 的 `state` 值为 `permits`，你可以将 `permits` 的值理解为许可证的数量，只有拿到许可证的线程才能执行。
 
-调用 `semaphore.acquire()`，线程尝试获取许可证，如果 `state >= 0` 的话，则表示可以获取成功。如果获取成功的话，使用 CAS 操作去修改 `state` 的值 `state=state-1`。如果 `state<0` 的话，则表示许可证数量不足。此时会创建一个 Node 节点加入阻塞队列，挂起当前线程。
+以非公平模式下的 `semaphore.acquire()` 为例，线程需要获取 1 个许可证。当 `state > 0` 时，线程尝试通过 CAS 将 `state` 减 1，成功后即可继续执行。当 `state <= 0` 时，可用许可证不足，线程需要等待其他线程释放许可证。
 
 ```java
 /**
