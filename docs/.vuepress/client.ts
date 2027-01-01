@@ -1,6 +1,8 @@
 import { defineClientConfig } from "vuepress/client";
 import { defineAsyncComponent, h } from "vue";
 import AuthorLink from "./components/AuthorLink.vue";
+import SiteBrand from "./components/SiteBrand.vue";
+import BlogLayout from "./components/BlogLayout.vue";
 import SiteAnnouncement from "./components/SiteAnnouncement.vue";
 import DeferredLayoutToggle from "./components/DeferredLayoutToggle.vue";
 import ClickImagePreview from "./components/ClickImagePreview.vue";
@@ -26,7 +28,9 @@ const getCurrentLocation = (): string =>
   `${window.location.pathname}${window.location.search}${window.location.hash}`;
 
 export default defineClientConfig({
+  layouts: { Blog: BlogLayout },
   enhance({ app, router }) {
+    app.component("SiteBrand", SiteBrand);
     app.component("AuthorLink", AuthorLink);
     app.component("SiteAnnouncement", SiteAnnouncement);
     app.component("UnlockContent", UnlockContent);

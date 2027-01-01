@@ -1,5 +1,5 @@
 ---
-title: AI Agent 核心概念：Agent Loop、Plan-and-Execute、结构化任务契约、Agentic Workflows、Tools 注册
+title: AI Agent 核心概念详解（Agent Loop、工具调用、ReAct 与工作流）
 description: 以 Java 服务接口变慢为例，介绍 Agent Loop、工具调用、ReAct 和 Plan-and-Execute，说明什么时候用 Agent，什么时候用工作流。
 category: AI 应用开发
 head:

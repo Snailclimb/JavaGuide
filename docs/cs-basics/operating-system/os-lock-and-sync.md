@@ -1,5 +1,5 @@
 ---
-title: 操作系统锁与同步机制详解：mutex、semaphore、condition variable、spinlock 与 futex
+title: 操作系统锁与同步机制详解（互斥锁、自旋锁、信号量、条件变量与 futex）
 description: 操作系统锁与同步机制高频面试题总结，讲清临界区、mutex、spinlock、semaphore、condition variable、futex、原子指令、内存顺序、优先级反转，以及用户态锁和 Linux 内核锁的区别。
 category: 计算机基础
 tag:

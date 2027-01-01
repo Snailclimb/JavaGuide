@@ -1,5 +1,5 @@
 ---
-title: 分布式配置中心详解：Apollo、Nacos、Spring Cloud Config 与 K8s ConfigMap 对比
+title: 分布式配置中心选型（Apollo、Nacos、Spring Cloud Config 与 ConfigMap）
 description: 分布式配置中心原理与选型详解，涵盖 Apollo、Nacos、Spring Cloud Config、Kubernetes ConfigMap 的架构差异、配置推送机制、灰度发布、高可用设计和面试高频考点。
 category: 分布式
 keywords:

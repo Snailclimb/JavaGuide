@@ -1,5 +1,5 @@
 ---
-title: API 网关详解：核心功能、工作原理与 Spring Cloud Gateway / Kong / APISIX 选型
+title: API 网关原理与选型（Spring Cloud Gateway、Kong、APISIX）
 category: 分布式
 description: API 网关核心知识详解，涵盖请求路由、认证鉴权、限流熔断、负载均衡、灰度发布、双层网关架构，以及 Spring Cloud Gateway、Kong、APISIX、ShenYu 等常见网关选型对比。
 tag:

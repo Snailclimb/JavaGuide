@@ -4,6 +4,7 @@ icon: "mdi:home-outline"
 title: JavaGuide（Java面试指南 & 后端 + AI 全栈开发）
 description: JavaGuide 是一份免费开源的 Java面试指南与后端 + AI 全栈学习指南，系统覆盖 Java、Go、Python、计算机基础、数据库、分布式、高并发、系统设计、前端开发、AI 应用开发和 AI 编程，适合校招、社招、跳槽面试及全栈开发能力提升。
 heroImage: /logo.svg
+heroAlt: JavaGuide 标志
 heroText: JavaGuide
 tagline: 从 Java 面试到后端 + AI 全栈开发，覆盖 Java、Go、Python、计算机基础、数据库、分布式、高并发、系统设计、AI 应用开发和 AI 编程。
 sitemap:

@@ -38,6 +38,7 @@ const legacyRedirects = {
   "/ai-coding/practices/mattpocock-skills-picks.html":
     "https://ai.javaguide.cn/tools/mattpocock-skills/",
   "/category/分布式系统/": "/distributed-system/",
+  "/category/知识星球/": "/category/cguide/",
   "/cs-basics/data-structure/bloom-filter/":
     "/cs-basics/data-structure/bloom-filter.html",
   "/cs-basics/network/osi&tcp-ip-model.html":
@@ -263,7 +264,7 @@ export default hopeTheme({
   breadcrumb: false,
   navbar,
   navbarLayout: {
-    start: ["Brand", "AuthorLink"],
+    start: ["SiteBrand", "AuthorLink"],
     center: ["Links"],
     end: ["Language", "Repo", "Outlook", "Search", "SiteAnnouncement"],
   },

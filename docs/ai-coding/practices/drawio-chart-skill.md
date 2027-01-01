@@ -1,5 +1,5 @@
 ---
-title: JavaGuide 专属 draw.io 绘图 Skill 开源：用 Agent 自动生成可编辑的 draw.io 技术图
+title: 用开源 draw.io 绘图 Skill 让 Agent 生成可编辑的技术图
 description: 分享 xg-drawio Skill 的设计思路、安装方式和使用流程，说明为什么技术文章配图更适合保留 draw.io 源文件，以及如何让 Agent 生成可维护的流程图、架构图和模块关系图。
 category: AI 编程实战
 tag:

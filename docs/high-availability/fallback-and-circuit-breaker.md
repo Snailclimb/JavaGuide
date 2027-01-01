@@ -1,5 +1,5 @@
 ---
-title: 服务降级与熔断详解：Fallback、熔断器状态机与 Sentinel / Hystrix / Resilience4j 选型
+title: 服务降级与熔断原理及选型（Sentinel、Hystrix、Resilience4j）
 description: 服务降级与熔断机制详解，讲解 Fallback 兜底、降级开关、熔断器 Closed/Open/Half-Open 状态机、雪崩效应、隔离策略，以及 Sentinel、Hystrix、Resilience4j 的选型对比。
 category: 高可用
 icon: "mdi:electric-switch"

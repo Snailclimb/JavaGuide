@@ -1,5 +1,5 @@
 ---
-title: Claude Code Multi-Agent 机制详解：Subagent、Subtask、Fork 与 Agent Teams
+title: Claude Code Multi-Agent 机制详解（Subagent、Fork 与 Agent Teams）
 description: 结合 Claude Code 官方文档和社区源码分析，梳理 Subagent、Subtask、Fork Session、Agent Teams、任务协作、权限回流和成本控制，帮助理解 Claude Code 多 Agent 机制如何拆分任务、隔离上下文并管理协作。
 category: AI 编程原理
 tag:

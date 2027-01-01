@@ -1,5 +1,5 @@
 ---
-title: 什么是 Model Context Protocol (MCP)？和 Function Calling、Agent 什么关系？
+title: 什么是 MCP？它和 Function Calling、AI Agent 有什么关系？
 description: 结合读取 Git 提交记录的例子，区分 MCP 的 Host、Client 和 Server，介绍工具发现、JSON-RPC 消息、传输方式和 MCP Server 的调试方法。
 category: AI 应用开发
 head:

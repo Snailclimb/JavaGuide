@@ -10,8 +10,6 @@ head:
       content: 红黑树,自平衡,旋转,插入删除,性质,黑高,时间复杂度
 ---
 
-# 红黑树
-
 ## 红黑树介绍
 
 红黑树（Red Black Tree）是一种自平衡二叉查找树。它是在 1972 年由 Rudolf Bayer 发明的，当时被称为平衡二叉 B 树（symmetric binary B-trees）。后来，在 1978 年被 Leo J. Guibas 和 Robert Sedgewick 修改为如今的“红黑树”。

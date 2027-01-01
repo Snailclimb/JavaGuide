@@ -18,7 +18,7 @@ on:
         default: status
         required: true
       target:
-        description: check-build 或 publish 填成功的 Docs Test 运行 ID；回滚填 status 列出的版本；其他操作留空
+        description: check-build 或 publish 填 Docs Test 运行 ID；回滚填版本；submit-bing 填需补交的主站路径（逗号分隔）
         type: string
         required: false
 
@@ -61,6 +61,7 @@ jobs:
 
       - name: Run the selected operation
         id: site
+        if: inputs.operation != 'submit-bing'
         env:
           DEPLOY_KEY: ${{ secrets.SITE_DEPLOY_KEY }}
           KNOWN_HOST: ${{ secrets.SITE_KNOWN_HOST }}
@@ -76,8 +77,21 @@ jobs:
           remote=(ssh -T -p 1030 -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes
                   -o UserKnownHostsFile="$sshdir/known_hosts" -o ConnectTimeout=20
                   -o ServerAliveInterval=15 -i "$sshdir/key" "javaguide-deploy@$SSH_HOST")
+
+          # 服务器只允许导出当前版本。先留一份快照，不能用上一次 Git 提交代替线上版本。
+          if [[ "$OPERATION" == publish || "$OPERATION" == rollback ]]; then
+            before="$RUNNER_TEMP/before-release"
+            if previous=$("${remote[@]}" status | sed -n 's/^Current version: //p') &&
+               [[ "$previous" =~ ^(baseline|build-[0-9]+-[0-9a-f]{40}|rehearsal-[0-9]+-[0-9]+)$ ]] &&
+               mkdir "$before" &&
+               "${remote[@]}" "export-search-source $previous" | tar -xz -C "$before"; then
+              echo "previous_source=$before" >> "$GITHUB_OUTPUT"
+            else
+              echo "::warning::No previous snapshot. Continue deployment without a full IndexNow submission."
+            fi
+          fi
           case "$OPERATION" in
-            status|submit-bing|submit-google) "${remote[@]}" status | tee "$RUNNER_TEMP/site-status" ;;
+            status|submit-google) "${remote[@]}" status | tee "$RUNNER_TEMP/site-status" ;;
             check-build) "${remote[@]}" check-build < "$RUNNER_TEMP/build/site.tar.gz" ;;
             publish) "${remote[@]}" "publish $SITE_VERSION" < "$RUNNER_TEMP/build/site.tar.gz" ;;
             rehearse)
@@ -93,7 +107,7 @@ jobs:
 
           case "$OPERATION" in
             publish) version=$SITE_VERSION ;;
-            submit-bing|submit-google)
+            submit-google)
               version=$(sed -n 's/^Current version: //p' "$RUNNER_TEMP/site-status")
               [[ "$version" =~ ^build-[0-9]+-[0-9a-f]{40}$ ]]
               ;;
@@ -110,7 +124,7 @@ jobs:
 
       - name: Checkout the release tooling
         id: tooling
-        if: steps.site.outputs.search_version != '' && inputs.operation != 'submit-google'
+        if: inputs.operation == 'submit-bing' || (steps.site.outputs.search_version != '' && inputs.operation != 'submit-google')
         uses: actions/checkout@v6
         with:
           persist-credentials: false
@@ -140,18 +154,24 @@ jobs:
           : "${DOCSEARCH_INDEX_NAME:?Missing production search index name}"
           DOCSEARCH_SOURCE_DIR="$RUNNER_TEMP/search-source" pnpm docsearch:index
 
-      - name: Submit live URLs to Bing IndexNow
+      - name: Notify Bing IndexNow of changed URLs
         if: >-
           !cancelled() && steps.tooling.outcome == 'success' &&
-          (inputs.operation == 'publish' || inputs.operation == 'submit-bing')
+          (steps.site.outputs.previous_source != '' || inputs.operation == 'submit-bing')
         env:
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
           INDEXNOW_ENDPOINT: https://www.bing.com/indexnow
+          INDEXNOW_PREVIOUS_DIR: ${{ steps.site.outputs.previous_source }}
         run: |
           set -euo pipefail
           : "${INDEXNOW_KEY:?Missing production IndexNow key}"
-          export INDEXNOW_SITEMAP_PATH="$RUNNER_TEMP/search-source/sitemap.xml"
-          node scripts/indexnow-submit.mjs --sitemap | tee -a "$GITHUB_STEP_SUMMARY"
+          if [[ "$OPERATION" == submit-bing ]]; then
+            export INDEXNOW_URLS="${TARGET:?Provide the URL paths to resubmit}"
+            node scripts/indexnow-submit.mjs
+          else
+            export INDEXNOW_SITEMAP_PATH="$RUNNER_TEMP/search-source/sitemap.xml"
+            node scripts/indexnow-submit.mjs --changes
+          fi | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Verify the public sitemap for Google
         id: sitemap
