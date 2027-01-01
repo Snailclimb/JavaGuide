@@ -1295,7 +1295,9 @@ public Semaphore(int permits, boolean fair) {
 
 `Semaphore` 是共享锁的一种实现，它默认构造 AQS 的 `state` 值为 `permits`，你可以将 `permits` 的值理解为许可证的数量，只有拿到许可证的线程才能执行。
 
-以非公平模式下的 `semaphore.acquire()` 为例，线程需要获取 1 个许可证。当 `state > 0` 时，线程尝试通过 CAS 将 `state` 减 1，成功后即可继续执行。当 `state <= 0` 时，可用许可证不足，线程需要等待其他线程释放许可证。
+以非公平模式下的 `semaphore.acquire()` 为例，线程读取当前可用许可证数 `available`，计算获取 1 个许可证后的剩余数量 `remaining = available - 1`。只有 `remaining >= 0` 且 CAS 成功将 `state` 从 `available` 更新为 `remaining`，线程才拿到许可证。CAS 失败时，线程会重新读取并计算。
+
+例如，`state` 从 1 成功更新为 0，表示拿到了最后一个许可证。此时再申请 1 个许可证，算出的 `remaining` 为 -1，线程需要等待其他线程释放许可证，不会把 -1 写入 `state`。
 
 ```java
 /**
@@ -1305,19 +1307,19 @@ public void acquire() throws InterruptedException {
     sync.acquireSharedInterruptibly(1);
 }
 /**
- * 共享模式下获取许可证，获取成功则返回，失败则加入阻塞队列，挂起线程
+ * 共享模式下获取许可证，获取成功则返回，失败则进入等待队列
  */
 public final void acquireSharedInterruptibly(int arg)
     throws InterruptedException {
     if (Thread.interrupted())
       throw new InterruptedException();
-        // 尝试获取许可证，arg为获取许可证个数，当可用许可证数减当前获取的许可证数结果小于0,则创建一个节点加入阻塞队列，挂起当前线程。
+    // arg 为申请的许可证数，返回负值表示本次获取失败
     if (tryAcquireShared(arg) < 0)
       doAcquireSharedInterruptibly(arg);
 }
 ```
 
-调用 `semaphore.release();`，线程尝试释放许可证，并使用 CAS 操作去修改 `state` 的值 `state=state+1`。释放许可证成功之后，同时会唤醒同步队列中的一个线程。被唤醒的线程会重新尝试去修改 `state` 的值 `state=state-1`，如果 `state>=0` 则获取令牌成功，否则重新进入阻塞队列，挂起线程。
+调用 `semaphore.release()` 时，线程通过 CAS 将 `state` 加 1，随后 AQS 尝试唤醒等待线程。被唤醒的线程仍需重新竞争许可证。如果许可证已被其他线程拿走，它就需要继续等待。
 
 ```java
 // 释放一个许可证
@@ -1325,11 +1327,11 @@ public void release() {
     sync.releaseShared(1);
 }
 
-// 释放共享锁，同时会唤醒同步队列中的一个线程。
+// 释放共享资源，并尝试唤醒等待线程
 public final boolean releaseShared(int arg) {
     //释放共享锁
     if (tryReleaseShared(arg)) {
-      //唤醒同步队列中的一个线程
+      // 尝试唤醒后继节点上的等待线程
       doReleaseShared();
       return true;
     }

@@ -1363,9 +1363,12 @@ public Semaphore(int permits, boolean fair) {
 
 `Semaphore` 是共享锁的一种实现，它默认构造 AQS 的 `state` 值为 `permits`，你可以将 `permits` 的值理解为许可证的数量，只有拿到许可证的线程才能执行。
 
-以无参 `acquire` 方法为例，调用 `semaphore.acquire()`，线程尝试获取许可证，如果 `state > 0` 的话，则表示可以获取成功，如果 `state <= 0` 的话，则表示许可证数量不足，获取失败。
+以非公平模式下的 `semaphore.acquire()` 为例，线程先读取当前可用许可证数 `available`，再计算获取 1 个许可证后的剩余数量 `remaining = available - 1`。
 
-如果可以获取成功的话(`state > 0` )，会尝试使用 CAS 操作去修改 `state` 的值 `state=state-1`。如果获取失败则会创建一个 Node 节点加入等待队列，挂起当前线程。
+- 当 `remaining >= 0` 时，线程尝试通过 CAS 将 `state` 从 `available` 更新为 `remaining`。CAS 成功就拿到了许可证，失败则重新读取可用许可证数并重试。
+- 当 `remaining < 0` 时，许可证不足，本次尝试不会把负值写入 `state`。线程需要等待其他线程释放许可证。
+
+例如，只剩 1 个许可证时，成功将 `state` 从 1 更新为 0 的线程拿到了最后一个许可证。此时另一个线程再申请 1 个许可证，算出的 `remaining` 为 -1，本次获取失败。
 
 ```java
 // 获取1个许可证
@@ -1383,12 +1386,12 @@ public void acquire(int permits) throws InterruptedException {
 `acquireSharedInterruptibly` 方法是 `AbstractQueuedSynchronizer` 中的默认实现。
 
 ```java
-// 共享模式下获取许可证，获取成功则返回，失败则加入等待队列，挂起线程
+// 共享模式下获取许可证，获取成功则返回，失败则进入等待队列
 public final void acquireSharedInterruptibly(int arg)
     throws InterruptedException {
     if (Thread.interrupted())
       throw new InterruptedException();
-        // 尝试获取许可证，arg为获取许可证个数，当获取失败时,则创建一个节点加入等待队列，挂起当前线程。
+    // arg 为申请的许可证数，返回负值表示本次获取失败
     if (tryAcquireShared(arg) < 0)
       doAcquireSharedInterruptibly(arg);
 }
@@ -1407,10 +1410,7 @@ final int nonfairTryAcquireShared(int acquires) {
     for (;;) {
         // 当前可用许可证数量
         int available = getState();
-        /*
-         * 尝试获取许可证，当前可用许可证数量小于等于0时，返回负值，表示获取失败，
-         * 当前可用许可证大于0时才可能获取成功，CAS失败了会循环重新获取最新的值尝试获取
-         */
+        // 余量为负时直接返回。否则尝试 CAS，失败后重新读取可用许可证数。
         int remaining = available - acquires;
         if (remaining < 0 ||
             compareAndSetState(available, remaining))
@@ -1419,7 +1419,7 @@ final int nonfairTryAcquireShared(int acquires) {
 }
 ```
 
-以无参 `release` 方法为例，调用 `semaphore.release();`，线程尝试释放许可证，并使用 CAS 操作去修改 `state` 的值 `state=state+1`。释放许可证成功之后，同时会唤醒等待队列中的一个线程。被唤醒的线程会重新尝试去修改 `state` 的值 `state=state-1`，如果 `state > 0` 则获取令牌成功，否则重新进入等待队列，挂起线程。
+调用 `semaphore.release()` 时，线程通过 CAS 将 `state` 加 1，随后 AQS 尝试唤醒等待线程。被唤醒的线程仍需重新竞争许可证。如果许可证已被其他线程拿走，它就需要继续等待。
 
 ```java
 // 释放一个许可证
@@ -1438,11 +1438,11 @@ public void release(int permits) {
 
 ```java
 // 释放共享锁
-// 如果 tryReleaseShared 返回 true，就唤醒等待队列中的一个或多个线程。
+// 如果 tryReleaseShared 返回 true，就尝试唤醒等待线程。
 public final boolean releaseShared(int arg) {
     //释放共享锁
     if (tryReleaseShared(arg)) {
-      //释放当前节点的后置等待节点
+      // 尝试唤醒后继节点上的等待线程
       doReleaseShared();
       return true;
     }
@@ -1458,7 +1458,7 @@ public final boolean releaseShared(int arg) {
 protected final boolean tryReleaseShared(int releases) {
     for (;;) {
         int current = getState();
-        // 可用许可证+1
+        // 增加本次释放的许可证数
         int next = current + releases;
         if (next < current) // overflow
             throw new Error("Maximum permit count exceeded");
@@ -1469,10 +1469,10 @@ protected final boolean tryReleaseShared(int releases) {
 }
 ```
 
-可以看到，上面提到的几个方法底层基本都是通过同步器 `sync` 实现的。`Sync` 是 `CountDownLatch` 的内部类 , 继承了 `AbstractQueuedSynchronizer`，重写了其中的某些方法。并且，Sync 对应的还有两个子类 `NonfairSync`（对应非公平模式） 和 `FairSync`（对应公平模式）。
+上面几个方法都通过同步器 `sync` 实现。`Sync` 是 `Semaphore` 的抽象静态嵌套类，继承了 `AbstractQueuedSynchronizer`。它的两个子类 `NonfairSync` 和 `FairSync` 分别实现非公平模式和公平模式。
 
 ```java
-private static final class Sync extends AbstractQueuedSynchronizer {
+abstract static class Sync extends AbstractQueuedSynchronizer {
   // ...
 }
 static final class NonfairSync extends Sync {
@@ -1543,6 +1543,8 @@ try {
 [issue645 补充内容](https://github.com/Snailclimb/JavaGuide/issues/645)：
 
 > `Semaphore` 基于 AQS 实现，用于控制并发访问的线程数量，但它与共享锁的概念有所不同。`Semaphore` 的构造函数使用 `permits` 参数初始化 AQS 的 `state` 变量，该变量表示可用的许可数量。当线程调用 `acquire()` 方法尝试获取许可时，`state` 会原子性地减 1。如果 `state` 减 1 后大于等于 0，则 `acquire()` 成功返回，线程可以继续执行。如果 `state` 减 1 后小于 0，表示当前并发访问的线程数量已达到 `permits` 的限制，该线程会被放入 AQS 的等待队列并阻塞，**而不是自旋等待**。当其他线程完成任务并调用 `release()` 方法时，`state` 会原子性地加 1。`release()` 操作会唤醒 AQS 等待队列中的一个或多个阻塞线程。这些被唤醒的线程将再次尝试 `acquire()` 操作，竞争获取可用的许可。因此，`Semaphore` 通过控制许可数量来限制并发访问的线程数量，而不是通过自旋和共享锁机制。
+
+注意，引文中的“减 1 后小于 0”指的是计算出的剩余数量小于 0。此时获取失败，本次尝试不会修改 `state`。
 
 ### CountDownLatch（倒计时器）
 
