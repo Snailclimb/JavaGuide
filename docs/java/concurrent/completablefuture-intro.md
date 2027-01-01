@@ -129,7 +129,7 @@ CompletableFuture<RpcResponse<Object>> resultFuture = new CompletableFuture<>();
 假设在未来的某个时刻，我们得到了最终的结果。这时，我们可以调用 `complete()` 方法为其传入结果，这表示 `resultFuture` 已经被完成了。
 
 ```java
-// complete() 方法只能调用一次，后续调用将被忽略。
+// 如果 resultFuture 已经完成，complete() 会返回 false，保留原来的结果。
 resultFuture.complete(rpcResponse);
 ```
 
@@ -144,7 +144,7 @@ public boolean isDone() {
 获取异步计算的结果也非常简单，直接调用 `get()` 方法即可。调用 `get()` 方法的线程会阻塞直到 `CompletableFuture` 完成运算。
 
 ```java
-rpcResponse = completableFuture.get();
+rpcResponse = resultFuture.get();
 ```
 
 如果你已经知道计算的结果的话，可以使用静态方法 `completedFuture()` 来创建 `CompletableFuture`。
@@ -238,15 +238,15 @@ public <U> CompletableFuture<U> thenApplyAsync(
 }
 ```
 
-`thenApply()` 方法使用示例如下：
+`thenApply()` 会返回一个新的阶段。即使没有保存返回值，原阶段正常完成后，回调仍会执行。要获取转换后的结果，需要读取新阶段：
 
 ```java
 CompletableFuture<String> future = CompletableFuture.completedFuture("hello!")
         .thenApply(s -> s + "world!");
 assertEquals("hello!world!", future.get());
-// 这次调用将被忽略。
-future.thenApply(s -> s + "nice!");
+CompletableFuture<String> next = future.thenApply(s -> s + "nice!");
 assertEquals("hello!world!", future.get());
+assertEquals("hello!world!nice!", next.get());
 ```
 
 你还可以进行 **流式调用**：
@@ -372,7 +372,7 @@ assertEquals("hello!", future.get());
 
 ### 异常处理
 
-你可以通过 `handle()` 方法来处理任务执行过程中可能出现的抛出异常的情况。
+任务正常完成或异常完成时，`handle()` 的回调都会执行。正常结果也可能是 `null`，所以要通过第二个参数是否为 `null` 来判断有没有异常。
 
 ```java
 public <U> CompletableFuture<U> handle(
@@ -394,18 +394,15 @@ public <U> CompletableFuture<U> handleAsync(
 示例代码如下：
 
 ```java
-CompletableFuture<String> future
-        = CompletableFuture.supplyAsync(() -> {
-    if (true) {
-        throw new RuntimeException("Computation error!");
-    }
-    return "hello!";
-}).handle((res, ex) -> {
-    // res 代表返回的结果
-    // ex 的类型为 Throwable ，代表抛出的异常
-    return res != null ? res : "world!";
+BiFunction<String, Throwable, String> recover = (res, ex) -> ex == null ? res : "world!";
+
+CompletableFuture<String> failed = CompletableFuture.supplyAsync(() -> {
+    throw new RuntimeException("Computation error!");
 });
-assertEquals("world!", future.get());
+assertEquals("world!", failed.handle(recover).get());
+
+CompletableFuture<String> empty = CompletableFuture.completedFuture(null);
+assertNull(empty.handle(recover).get());
 ```
 
 你还可以通过 `exceptionally()` 方法来处理异常情况。
