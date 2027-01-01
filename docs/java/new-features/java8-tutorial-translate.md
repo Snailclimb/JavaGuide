@@ -857,7 +857,7 @@ System.out.println(legacyDate);     // Wed Dec 31 23:59:59 CET 2014
 ```java
 DateTimeFormatter formatter =
     DateTimeFormatter
-        .ofPattern("MMM dd, yyyy - HH:mm");
+        .ofPattern("MMM dd, yyyy - HH:mm", Locale.ENGLISH);
 LocalDateTime parsed = LocalDateTime.parse("Nov 03, 2014 - 07:13", formatter);
 String string = formatter.format(parsed);
 System.out.println(string);     // Nov 03, 2014 - 07:13
