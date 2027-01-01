@@ -349,9 +349,13 @@ public class NioSelectorExample {
               }
             }
           } catch (IOException e) {
-            // 当前连接读写失败时，继续处理其他客户端
+            // 关闭连接也可能失败，保留两个异常并继续处理其他客户端
+            try {
+              client.close();
+            } catch (IOException closeError) {
+              e.addSuppressed(closeError);
+            }
             e.printStackTrace();
-            client.close();
           }
         }
       }
@@ -365,6 +369,8 @@ public class NioSelectorExample {
 在示例中，我们创建了一个简单的服务器，监听 8080 端口，使用 Selector 处理连接、读取和写入事件。当接收到客户端的数据时，服务器将读取数据并将其打印到控制台，然后向客户端回复 "Hello, Client!"。
 
 Selector 报告连接就绪后，如果调用 `accept()` 时已经没有等待接收的连接，非阻塞的 `accept()` 会返回 `null`。因此要先判空再注册读事件。单个客户端读写时抛出的 `IOException` 也要在循环内处理，否则其他客户端会一起失去服务。
+
+如果关闭连接时也抛出了 `IOException`，可以用 `addSuppressed()` 把它附加到原来的读写异常上。这样既能在日志中看到两次异常，也能让事件循环继续处理其他连接。
 
 ## NIO 零拷贝
 
