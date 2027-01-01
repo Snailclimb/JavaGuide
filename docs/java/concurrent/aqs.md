@@ -1336,7 +1336,7 @@ semaphore.acquire();
 semaphore.release();
 ```
 
-当初始的资源个数为 1 的时候，`Semaphore` 退化为排他锁。
+当初始许可数为 1 且获取和释放成对出现时，`Semaphore` 可以限制同一时刻只有一个线程访问共享资源。许可没有线程所有权，可以由其他线程释放。
 
 `Semaphore` 有两种模式：。
 
@@ -1498,16 +1498,17 @@ public class SemaphoreExample {
 
     for (int i = 0; i < threadCount; i++) {
       final int threadnum = i;
-      threadPool.execute(() -> {// Lambda 表达式的运用
+      threadPool.execute(() -> {
         try {
-          semaphore.acquire();// 获取一个许可，所以可运行线程数量为20/1=20
-          test(threadnum);
-          semaphore.release();// 释放一个许可
+          semaphore.acquire();
+          try {
+            test(threadnum);
+          } finally {
+            semaphore.release();
+          }
         } catch (InterruptedException e) {
-          // TODO Auto-generated catch block
-          e.printStackTrace();
+          Thread.currentThread().interrupt();
         }
-
       });
     }
     threadPool.shutdown();
@@ -1524,12 +1525,17 @@ public class SemaphoreExample {
 
 执行 `acquire()` 方法阻塞，直到有一个许可证可以获得然后拿走一个许可证；每个 `release` 方法增加一个许可证，这可能会释放一个阻塞的 `acquire()` 方法。然而，其实并没有实际的许可证这个对象，`Semaphore` 只是维持了一个可获得许可证的数量。 `Semaphore` 经常用于限制获取某种资源的线程数量。
 
-当然一次也可以一次拿取和释放多个许可，不过一般没有必要这样做：
+只有成功获取许可后才进入内层 `try`。这样，即使 `test(threadnum)` 被中断或抛出异常，`finally` 也会归还许可。如果线程在等待 `acquire()` 时被中断，就不会多释放一个许可。
+
+也可以一次获取多个许可。例如每个任务需要 5 个许可，20 个许可最多允许 4 个任务同时执行。上例中获取、使用和释放许可的代码可以这样写。
 
 ```java
-semaphore.acquire(5);// 获取5个许可，所以可运行线程数量为20/5=4
-test(threadnum);
-semaphore.release(5);// 释放5个许可
+semaphore.acquire(5);
+try {
+  test(threadnum);
+} finally {
+  semaphore.release(5);
+}
 ```
 
 除了 `acquire()` 方法之外，另一个比较常用的与之对应的方法是 `tryAcquire()` 方法，该方法如果获取不到许可就立即返回 false。
