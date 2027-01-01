@@ -628,19 +628,17 @@ public interface Callable<V> {
 ```java
 // 这里只是为了演示使用，推荐使用 `ThreadPoolExecutor` 构造方法来创建线程池。
 ExecutorService executorService = Executors.newFixedThreadPool(3);
-
-Future<String> submit = executorService.submit(() -> {
-    try {
+try {
+    Future<String> submit = executorService.submit(() -> {
         Thread.sleep(5000L);
-    } catch (InterruptedException e) {
-        e.printStackTrace();
-    }
-    return "abc";
-});
+        return "abc";
+    });
 
-String s = submit.get();
-System.out.println(s);
-executorService.shutdown();
+    String s = submit.get();
+    System.out.println(s);
+} finally {
+    executorService.shutdown();
+}
 ```
 
 输出：
@@ -653,19 +651,17 @@ abc
 
 ```java
 ExecutorService executorService = Executors.newFixedThreadPool(3);
-
-Future<String> submit = executorService.submit(() -> {
-    try {
+try {
+    Future<String> submit = executorService.submit(() -> {
         Thread.sleep(5000L);
-    } catch (InterruptedException e) {
-        e.printStackTrace();
-    }
-    return "abc";
-});
+        return "abc";
+    });
 
-String s = submit.get(3, TimeUnit.SECONDS);
-System.out.println(s);
-executorService.shutdown();
+    String s = submit.get(3, TimeUnit.SECONDS);
+    System.out.println(s);
+} finally {
+    executorService.shutdown();
+}
 ```
 
 输出：
@@ -674,6 +670,8 @@ executorService.shutdown();
 Exception in thread "main" java.util.concurrent.TimeoutException
   at java.util.concurrent.FutureTask.get(FutureTask.java:205)
 ```
+
+这里的 3 秒只限制调用线程等待结果的时间，`get()` 超时不会自动取消任务。如果只在 `get()` 正常返回后调用 `shutdown()`，超时抛出异常时就会跳过这一步。即使任务已经执行完，线程池中的非守护线程仍会等待新任务，导致 JVM 无法退出。把 `shutdown()` 放在 `finally` 中，既能在异常时关闭线程池，也能让已提交的任务执行完。
 
 #### `shutdown()`VS`shutdownNow()`
 
