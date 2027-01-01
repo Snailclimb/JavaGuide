@@ -191,7 +191,7 @@ public class VolatileHappensBeforeDemo {
 
 **`volatile` 关键字能保证变量的可见性，但不能保证对变量的操作是原子性的。**
 
-我们通过下面的代码即可证明：
+让 5 个线程共享同一个计数器，每个线程执行 500 次 `inc++`，看看最终的计数是多少。
 
 ```java
 /**
@@ -201,35 +201,34 @@ public class VolatileHappensBeforeDemo {
  * @date 2022/08/03 13:40
  **/
 public class VolatileAtomicityDemo {
-    public volatile static int inc = 0;
+    public volatile int inc = 0;
 
     public void increase() {
         inc++;
     }
 
     public static void main(String[] args) throws InterruptedException {
-        ExecutorService threadPool = Executors.newFixedThreadPool(5);
-        VolatileAtomicityDemo volatileAtomicityDemo = new VolatileAtomicityDemo();
-        for (int i = 0; i < 5; i++) {
-            threadPool.execute(() -> {
+        VolatileAtomicityDemo demo = new VolatileAtomicityDemo();
+        Thread[] workers = new Thread[5];
+        for (int i = 0; i < workers.length; i++) {
+            workers[i] = new Thread(() -> {
                 for (int j = 0; j < 500; j++) {
-                    volatileAtomicityDemo.increase();
+                    demo.increase();
                 }
             });
+            workers[i].start();
         }
-        // 等待1.5秒，保证上面程序执行完成
-        Thread.sleep(1500);
-        System.out.println(inc);
-        threadPool.shutdown();
+        for (Thread worker : workers) {
+            worker.join();
+        }
+        System.out.println(demo.inc);
     }
 }
 ```
 
-正常情况下，运行上面的代码理应输出 `2500`。但你真正运行了上面的代码之后，你会发现每次输出结果都小于 `2500`。
+主线程先启动所有工作线程，再逐个调用 `join()` 等待它们结束。这样读取 `demo.inc` 时，5 个线程都已经执行完毕。固定休眠一段时间无法保证这一点。
 
-为什么会出现这种情况呢？不是说好了，`volatile` 可以保证变量的可见性嘛！
-
-也就是说，如果 `volatile` 能保证 `inc++` 操作的原子性的话。每个线程中对 `inc` 变量自增完之后，其他线程可以立即看到修改后的值。5 个线程分别进行了 500 次操作，那么最终 inc 的值应该是 5\*500=2500。
+如果每次自增都生效，结果就是 `2500`。实际运行时，结果可能小于 `2500`，也可能恰好等于 `2500`，取决于各个线程的执行顺序。即使某次结果等于 `2500`，也不能说明 `inc++` 具有原子性。
 
 很多人会误认为自增操作 `inc++` 是原子性的，实际上，`inc++` 其实是一个复合操作，包括三步：
 
