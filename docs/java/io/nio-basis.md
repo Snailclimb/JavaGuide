@@ -307,45 +307,52 @@ public class NioSelectorExample {
 
         while (keyIterator.hasNext()) {
           SelectionKey key = keyIterator.next();
+          keyIterator.remove();
 
           if (key.isAcceptable()) {
-            // 处理连接事件
             ServerSocketChannel server = (ServerSocketChannel) key.channel();
             SocketChannel client = server.accept();
-            client.configureBlocking(false);
-
-            // 将客户端通道注册到 Selector 并监听 OP_READ 事件
-            client.register(selector, SelectionKey.OP_READ);
-          } else if (key.isReadable()) {
-            // 处理读事件
-            SocketChannel client = (SocketChannel) key.channel();
-            ByteBuffer buffer = ByteBuffer.allocate(1024);
-            int bytesRead = client.read(buffer);
-
-            if (bytesRead > 0) {
-              buffer.flip();
-              System.out.println("收到数据：" +new String(buffer.array(), 0, bytesRead));
-              // 保存待发送数据并监听 OP_WRITE 事件
-              key.attach(ByteBuffer.wrap("Hello, Client!".getBytes()));
-              key.interestOps(SelectionKey.OP_WRITE);
-            } else if (bytesRead < 0) {
-              // 客户端断开连接
-              client.close();
+            // 非阻塞模式下，没有待接收的连接时会返回 null
+            if (client != null) {
+              client.configureBlocking(false);
+              client.register(selector, SelectionKey.OP_READ);
             }
-          } else if (key.isWritable()) {
-            // 处理写事件
-            SocketChannel client = (SocketChannel) key.channel();
-            ByteBuffer buffer = (ByteBuffer) key.attachment();
-            client.write(buffer);
-
-            // 非阻塞 write 可能只写入部分数据，全部写完后再切换回 OP_READ
-            if (!buffer.hasRemaining()) {
-              key.attach(null);
-              key.interestOps(SelectionKey.OP_READ);
-            }
+            continue;
           }
 
-          keyIterator.remove();
+          SocketChannel client = (SocketChannel) key.channel();
+          try {
+            if (key.isReadable()) {
+              // 处理读事件
+              ByteBuffer buffer = ByteBuffer.allocate(1024);
+              int bytesRead = client.read(buffer);
+
+              if (bytesRead > 0) {
+                buffer.flip();
+                System.out.println("收到数据：" + new String(buffer.array(), 0, bytesRead));
+                // 保存待发送数据并监听 OP_WRITE 事件
+                key.attach(ByteBuffer.wrap("Hello, Client!".getBytes()));
+                key.interestOps(SelectionKey.OP_WRITE);
+              } else if (bytesRead < 0) {
+                // 客户端断开连接
+                client.close();
+              }
+            } else if (key.isWritable()) {
+              // 处理写事件
+              ByteBuffer buffer = (ByteBuffer) key.attachment();
+              client.write(buffer);
+
+              // 非阻塞 write 可能只写入部分数据，全部写完后再切换回 OP_READ
+              if (!buffer.hasRemaining()) {
+                key.attach(null);
+                key.interestOps(SelectionKey.OP_READ);
+              }
+            }
+          } catch (IOException e) {
+            // 当前连接读写失败时，继续处理其他客户端
+            e.printStackTrace();
+            client.close();
+          }
         }
       }
     } catch (IOException e) {
@@ -356,6 +363,8 @@ public class NioSelectorExample {
 ```
 
 在示例中，我们创建了一个简单的服务器，监听 8080 端口，使用 Selector 处理连接、读取和写入事件。当接收到客户端的数据时，服务器将读取数据并将其打印到控制台，然后向客户端回复 "Hello, Client!"。
+
+Selector 报告连接就绪后，如果调用 `accept()` 时已经没有等待接收的连接，非阻塞的 `accept()` 会返回 `null`。因此要先判空再注册读事件。单个客户端读写时抛出的 `IOException` 也要在循环内处理，否则其他客户端会一起失去服务。
 
 ## NIO 零拷贝
 
