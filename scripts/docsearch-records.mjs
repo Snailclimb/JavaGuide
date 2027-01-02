@@ -77,11 +77,18 @@ export function extractRecords(url, html) {
   ];
   let currentAnchor = null;
 
+  const blocks = "h2,h3,h4,h5,h6,p,li,td,blockquote";
   contentRoot
-    .find("h2,h3,h4,h5,h6,p,li,td,blockquote")
+    // 嵌套的正文块会单独收录，不能再拼进上级的搜索摘要。
+    .find(blocks)
     .each((index, element) => {
       const tag = element.name;
-      const content = $(element).text().replace(/\s+/g, " ").trim();
+      let block = $(element);
+      if (block.find(blocks).length) {
+        block = block.clone();
+        block.find(blocks).replaceWith(" ");
+      }
+      const content = block.text().replace(/\s+/g, " ").trim();
 
       if (!content) {
         return;
