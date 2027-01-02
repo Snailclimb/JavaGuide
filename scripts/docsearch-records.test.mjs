@@ -54,6 +54,30 @@ test("旧介绍不收录，知识星球搜索词指向 CGuide 老球友权益小
   assert.ok(records[2].weight.pageRank > records[3].weight.pageRank);
 });
 
+test("嵌套列表和引用只索引各自的正文，保留行内格式和上级锚点", () => {
+  const url =
+    "https://javaguide.cn/java/collection/linkedlist-source-code.html";
+  const records = extractRecords(
+    url,
+    page(`
+      <h2 id="删除">删除节点</h2>
+      <ol><li>判断 <code>x</code> 的位置：
+        <ul><li>头节点更新 first</li><li>尾节点更新 last</li></ul>
+      </li></ol>
+      <blockquote id="说明"><p>修改链表长度</p></blockquote>
+    `),
+  );
+  assert.deepEqual(
+    records.filter((r) => r.content).map((r) => [r.content, r.anchor]),
+    [
+      ["判断 x 的位置：", "删除"],
+      ["头节点更新 first", "删除"],
+      ["尾节点更新 last", "删除"],
+      ["修改链表长度", "说明"],
+    ],
+  );
+});
+
 test("标题层级越高权重越大，正文最低", () => {
   const records = extractRecords(
     "https://javaguide.cn/java/collection/hashmap-source-code.html",
